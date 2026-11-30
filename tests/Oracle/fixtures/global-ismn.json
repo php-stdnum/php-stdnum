@@ -1,0 +1,824 @@
+[
+    {
+        "input": "9790230671187",
+        "valid": true,
+        "note": "https://ismn-international.org/ismn/the-ismn/; Agency historical example"
+    },
+    {
+        "input": "ISMN M-2306-7118-7",
+        "valid": true,
+        "note": "Same official illustration; exact qualified presentation."
+    },
+    {
+        "input": "M230671187",
+        "valid": true,
+        "note": "Same digits as official illustration, historically encoded without checksum change."
+    },
+    {
+        "input": "9790345246805",
+        "valid": true,
+        "note": "https://ismn-international.org/web_ismn_users_manual_2016/; 2016§2.1.4 worked MOD10 example; sum95/control5"
+    },
+    {
+        "input": "ISMN 979-0-3452-4680-5",
+        "valid": true,
+        "note": "Same official illustration; exact qualified presentation."
+    },
+    {
+        "input": "M345246805",
+        "valid": true,
+        "note": "Same digits as official illustration, historically encoded without checksum change."
+    },
+    {
+        "input": "9790260000438",
+        "valid": true,
+        "note": "https://loc.gov/ismn/structure.html; US Agency worked example; sum72/control8"
+    },
+    {
+        "input": "ISMN 979-0-2600-0043-8",
+        "valid": true,
+        "note": "Same official illustration; exact qualified presentation."
+    },
+    {
+        "input": "M260000438",
+        "valid": true,
+        "note": "Same digits as official illustration, historically encoded without checksum change."
+    },
+    {
+        "input": "9790692006282",
+        "valid": true,
+        "note": "https://loc.gov/marc/bibliographic/bd024.html; MARC024 input/display illustration; corresponding modern979-0-69200-628-2"
+    },
+    {
+        "input": "ISMN M69200-628-2",
+        "valid": true,
+        "note": "Same official illustration; exact qualified presentation."
+    },
+    {
+        "input": "M692006282",
+        "valid": true,
+        "note": "Same digits as official illustration, historically encoded without checksum change."
+    },
+    {
+        "input": "9790299102349",
+        "valid": true,
+        "note": "https://ismn-international.org/web_ismn_users_manual_2016/; 2016§2.2 registrant extraction illustration"
+    },
+    {
+        "input": "ISMN 979-0-2991-0234-9",
+        "valid": true,
+        "note": "Same official illustration; exact qualified presentation."
+    },
+    {
+        "input": "M299102349",
+        "valid": true,
+        "note": "Same digits as official illustration, historically encoded without checksum change."
+    },
+    {
+        "input": "9790000000070",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000071",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000001",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000002",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000032",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000033",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000063",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000064",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000094",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000095",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000025",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000026",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000056",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000057",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000087",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000088",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000018",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000019",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000049",
+        "valid": true,
+        "note": "Independent pre-code MOD10 construction; no assignment assertion."
+    },
+    {
+        "input": "9790000000040",
+        "valid": false,
+        "note": "Altered control; no issuer lookup.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9790000000001",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-000-00000-1",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M000000001",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790099999996",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-099-99999-6",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M099999996",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790100000000",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-1000-0000-0",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M100000000",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790199999995",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-1999-9999-5",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M199999995",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790200000009",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-2000-0000-9",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M200000009",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790299999994",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-2999-9999-4",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M299999994",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790300000008",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-3000-0000-8",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M300000008",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790399999993",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-3999-9999-3",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M399999993",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790400000007",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-40000-000-7",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M400000007",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790499999992",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-49999-999-2",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M499999992",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790500000006",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-50000-000-6",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M500000006",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790599999991",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-59999-999-1",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M599999991",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790600000005",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-60000-000-5",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M600000005",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790699999990",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-69999-999-0",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M699999990",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790700000004",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-700000-00-4",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M700000004",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790799999999",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-799999-99-9",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M799999999",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790800000003",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-800000-00-3",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M800000003",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790899999998",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-899999-99-8",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M899999998",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790900000002",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-9000000-0-2",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M900000002",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790999999997",
+        "valid": true,
+        "note": "Independent range-boundary construction; no membership gate."
+    },
+    {
+        "input": "979-0-9999999-9-7",
+        "valid": true,
+        "note": "Official lead-digit component partition."
+    },
+    {
+        "input": "M999999997",
+        "valid": true,
+        "note": "Same mathematical control in historical representation."
+    },
+    {
+        "input": "9790100000000",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790300000008",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790700000004",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790900000002",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790010000008",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790030000002",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790070000000",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790090000004",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790001000000",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790003000008",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790007000004",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790009000002",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000100008",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000300002",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000700000",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000900004",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000010000",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000030008",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000070004",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000090002",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000001008",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000003002",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000007000",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000009004",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000100",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000308",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000704",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000902",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000018",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000032",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000070",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000094",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790111111115",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790011111116",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790001111119",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000111110",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000011113",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000001114",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000117",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000018",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "9790000000001",
+        "valid": true,
+        "note": "Independent arithmetic, not issued evidence."
+    },
+    {
+        "input": "M-345-24680-5",
+        "valid": false,
+        "note": "Source illustration groups lead3 as3+5 contrary to its own range table; digits valid, grouping malformed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "979-0-345-24680-5",
+        "valid": false,
+        "note": "Source illustration groups lead3 as3+5 contrary to its own range table; digits valid, grouping malformed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "m230671187",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "M23067118X",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "979023067118X",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISMN  M230671187",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ismn M230671187",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "M-2306 7118-7",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "M--2306-7118-7",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "979-0-230-67118-7",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "9790.2306.7118.7",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "Ｍ230671187",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "M２30671187",
+        "valid": false,
+        "note": "Outside qualified ASCII grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "M",
+        "valid": false,
+        "note": "Wrong native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "note": "Wrong native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "230671187",
+        "valid": false,
+        "note": "Wrong native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "979023067118",
+        "valid": false,
+        "note": "Wrong native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "09790230671187",
+        "valid": false,
+        "note": "Wrong native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "9780230671188",
+        "valid": false,
+        "note": "Correct width but outside ISMN9790.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "9791230671186",
+        "valid": false,
+        "note": "Correct width but outside ISMN9790.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "0000000000000",
+        "valid": false,
+        "note": "Correct width but outside ISMN9790.",
+        "reason": "invalid_component"
+    }
+]

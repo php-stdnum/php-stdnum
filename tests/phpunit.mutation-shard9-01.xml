@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="North America">
+            <directory>CA</directory>
+            <directory>MX</directory>
+            <directory>US</directory>
+            <file>Detection/DetectorTest.php</file>
+            <file>Detection/MxClabeAmbiguityTest.php</file>
+            <file>Faker/Arithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedRegistration/RegistrationTest.php</file>
+            <file>Faker/CaLexical/FakerTest.php</file>
+            <file>Faker/CommercialLexical/FakerTest.php</file>
+            <file>Faker/FinalComponents/FakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Geographic/FormationTest.php</file>
+            <file>Geographic/RegistrationTest.php</file>
+            <file>Integration/BrazilianIdentifiersTest.php</file>
+            <file>Integration/BusinessNumberTest.php</file>
+            <file>Integration/CanadianTaxNumbersTest.php</file>
+            <file>Integration/GstHstTest.php</file>
+            <file>Integration/IndiaMexicoIdentifiersTest.php</file>
+            <file>Integration/MxClabeTest.php</file>
+            <file>Integration/NaceEditionTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Integration/SinTest.php</file>
+            <file>Integration/TrustAccountNumberTest.php</file>
+            <file>Integration/UsRtnTest.php</file>
+            <file>Oracle/CaBusinessNumberCorpusTest.php</file>
+            <file>Oracle/CaGstHstCorpusTest.php</file>
+            <file>Oracle/CaSinCorpusTest.php</file>
+            <file>Oracle/CaTaxNumberCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/IndiaMexicoCorpusTest.php</file>
+            <file>Oracle/MxClabeCorpusTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Oracle/UsRtnCorpusTest.php</file>
+            <file>Postal/AmericanAndInternationalProfilesTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/US</directory>
+            <directory>../src/CA</directory>
+            <file>../src/MX/Clabe.php</file>
+            <file>../src/MX/ClabeFormat.php</file>
+            <file>../src/MX/CodigoPostal.php</file>
+            <file>../src/MX/Curp.php</file>
+            <file>../src/MX/CurpFormat.php</file>
+            <file>../src/MX/Internal/ClabeChecksum.php</file>
+            <file>../src/MX/InvalidClabeException.php</file>
+            <file>../src/MX/InvalidCodigoPostalException.php</file>
+            <file>../src/MX/InvalidCurpException.php</file>
+            <file>../src/MX/InvalidPassportException.php</file>
+            <file>../src/MX/InvalidRfcException.php</file>
+            <file>../src/MX/Passport.php</file>
+            <file>../src/MX/PassportFormat.php</file>
+            <file>../src/MX/RfcFormat.php</file>
+        </include>
+    </source>
+</phpunit>

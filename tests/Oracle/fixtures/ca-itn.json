@@ -1,0 +1,229 @@
+[
+    {
+        "input": "080000000",
+        "valid": true,
+        "note": "Independent frozen CRA lexical-format example. No checksum, assignment, existence, status, eligibility or measured third-party-oracle result is asserted."
+    },
+    {
+        "input": "089999999",
+        "valid": true,
+        "note": "Independent frozen CRA lexical-format example. No checksum, assignment, existence, status, eligibility or measured third-party-oracle result is asserted."
+    },
+    {
+        "input": "090000000",
+        "valid": true,
+        "note": "Independent frozen CRA lexical-format example. No checksum, assignment, existence, status, eligibility or measured third-party-oracle result is asserted."
+    },
+    {
+        "input": "099999999",
+        "valid": true,
+        "note": "Independent frozen CRA lexical-format example. No checksum, assignment, existence, status, eligibility or measured third-party-oracle result is asserted."
+    },
+    {
+        "input": "080010002",
+        "valid": true,
+        "note": "Independent frozen CRA lexical-format example. No checksum, assignment, existence, status, eligibility or measured third-party-oracle result is asserted."
+    },
+    {
+        "input": "080000003",
+        "valid": true,
+        "note": "Independent frozen CRA lexical-format example. No checksum, assignment, existence, status, eligibility or measured third-party-oracle result is asserted."
+    },
+    {
+        "input": " \t\n\r\u000b\f090000000\f\u000b\r\n\t ",
+        "valid": true,
+        "note": "Independent frozen CRA lexical-format example. No checksum, assignment, existence, status, eligibility or measured third-party-oracle result is asserted."
+    },
+    {
+        "input": "010000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "030000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "070000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "100000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": " \t\r\n\u000b\f",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "08000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "0800000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "80000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "10000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "０８０００００００",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "٠٨٠٠٠٠٠٠٠",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "08000000０",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080-000-000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080 000 000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080\t000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080000\n000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080\r000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080\u000b000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080\f000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "CA080000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "+080000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "08000000.0",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "080/000/000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "08X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "\u0000080000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "08000\u00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": " 080000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": " 080000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "​080000000​",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    },
+    {
+        "input": "\u001c080000000\u001c",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen ASCII-character, width or identifier-specific prefix boundary. No personal number or constructed value was queried at CRA."
+    }
+]

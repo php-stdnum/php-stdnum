@@ -1,0 +1,18 @@
+{
+    "identifier": "Stdnum\\RO\\Vat",
+    "country": "RO",
+    "expectation": "issued",
+    "source": {
+        "authority": "EU VIES (European Commission facade over each member state VAT register)",
+        "endpoint": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/RO/vat/{number}",
+        "fetched": "2026-07-20",
+        "method": "Company VAT numbers published by the companies themselves (imprint / legal notice / official register listing), each individually confirmed isValid:true by live EU VIES on the fetch date. Numbers VIES did not confirm were dropped rather than kept, so every value here is a registration the issuing member state vouched for.",
+        "personal_data": "Large corporate registrations only. No sole traders, no natural persons.",
+        "adjudication": "Each value was confirmed by EU VIES (European Commission facade over each member state VAT register) as a live registration on the fetch date, by the method recorded above; the validator must therefore accept all of them, and a rejection is a false negative in the rule that caused it. No further inference is drawn: an authority saying a number is registered says nothing about numbers it does not list."
+    },
+    "values": [
+        "14399840",
+        "1590082",
+        "160796"
+    ]
+}

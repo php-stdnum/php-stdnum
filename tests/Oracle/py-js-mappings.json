@@ -1,0 +1,3454 @@
+{
+  "schema_version": 1,
+  "qualification": "Editorial identity mapping only. No competitor is normative authority; PARTIAL is used for matching identities until semantic parity is independently established.",
+  "identities": {
+    "au.abn": {
+      "identity": "au.abn",
+      "php_ids": [
+        "au.abn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "au.acn": {
+      "identity": "au.acn",
+      "php_ids": [
+        "au.acn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "au.tfn": {
+      "identity": "au.tfn",
+      "php_ids": [
+        "au.tfn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "be.bis": {
+      "identity": "be.bis",
+      "php_ids": [
+        "be.bis"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "bg.egn": {
+      "identity": "bg.egn",
+      "php_ids": [
+        "bg.egn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "bg.vat": {
+      "identity": "bg.vat",
+      "php_ids": [
+        "bg.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ca.sin": {
+      "identity": "ca.sin",
+      "php_ids": [
+        "ca.sin"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ch.uid": {
+      "identity": "ch.uid",
+      "php_ids": [
+        "ch.uid"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ch.vat": {
+      "identity": "ch.vat",
+      "php_ids": [
+        "ch.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "cy.vat": {
+      "identity": "cy.vat",
+      "php_ids": [
+        "cy.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "cz.rc": {
+      "identity": "cz.rc",
+      "php_ids": [
+        "cz.rc"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "de.vat": {
+      "identity": "de.vat",
+      "php_ids": [
+        "de.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "dk.cpr": {
+      "identity": "dk.cpr",
+      "php_ids": [
+        "dk.cpr"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "es.dni": {
+      "identity": "es.dni",
+      "php_ids": [
+        "es.dni"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "eu.vat": {
+      "identity": "eu.vat",
+      "php_ids": [
+        "eu.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "fi.hetu": {
+      "identity": "fi.hetu",
+      "php_ids": [
+        "fi.hetu"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "fr.nir": {
+      "identity": "fr.nir",
+      "php_ids": [
+        "fr.nir"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "fr.siren": {
+      "identity": "fr.siren",
+      "php_ids": [
+        "fr.siren"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "fr.siret": {
+      "identity": "fr.siret",
+      "php_ids": [
+        "fr.siret"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "gb.utr": {
+      "identity": "gb.utr",
+      "php_ids": [
+        "gb.utr"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "gb.vat": {
+      "identity": "gb.vat",
+      "php_ids": [
+        "gb.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "gr.amka": {
+      "identity": "gr.amka",
+      "php_ids": [
+        "gr.amka"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "gr.vat": {
+      "identity": "gr.vat",
+      "php_ids": [
+        "gr.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ie.pps": {
+      "identity": "ie.pps",
+      "php_ids": [
+        "ie.pps"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ie.vat": {
+      "identity": "ie.vat",
+      "php_ids": [
+        "ie.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "mt.vat": {
+      "identity": "mt.vat",
+      "php_ids": [
+        "mt.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "nl.bsn": {
+      "identity": "nl.bsn",
+      "php_ids": [
+        "nl.bsn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "se.personnummer": {
+      "identity": "se.personnummer",
+      "php_ids": [
+        "se.personnummer"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "se.vat": {
+      "identity": "se.vat",
+      "php_ids": [
+        "se.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "sk.rc": {
+      "identity": "sk.rc",
+      "php_ids": [
+        "sk.rc"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "us.atin": {
+      "identity": "us.atin",
+      "php_ids": [
+        "us.atin"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "us.ein": {
+      "identity": "us.ein",
+      "php_ids": [
+        "us.ein"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "us.itin": {
+      "identity": "us.itin",
+      "php_ids": [
+        "us.itin"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "us.ssn": {
+      "identity": "us.ssn",
+      "php_ids": [
+        "us.ssn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "at.uid": {
+      "identity": "at.uid",
+      "php_ids": [
+        "at.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "at.vnr": {
+      "identity": "at.vnr",
+      "php_ids": [
+        "at.vnr"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "be.nn": {
+      "identity": "be.nn",
+      "php_ids": [
+        "be.rrn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "be.vat": {
+      "identity": "be.vat",
+      "php_ids": [
+        "be.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ca.bn": {
+      "identity": "ca.bn",
+      "php_ids": [
+        "ca.business_number"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ch.ssn": {
+      "identity": "ch.ssn",
+      "php_ids": [
+        "ch.ahv"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "cz.dic": {
+      "identity": "cz.dic",
+      "php_ids": [
+        "cz.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "de.idnr": {
+      "identity": "de.idnr",
+      "php_ids": [
+        "de.id_nr"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "dk.cvr": {
+      "identity": "dk.cvr",
+      "php_ids": [
+        "dk.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ee.ik": {
+      "identity": "ee.ik",
+      "php_ids": [
+        "ee.isikukood"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ee.kmkr": {
+      "identity": "ee.kmkr",
+      "php_ids": [
+        "ee.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "es.nif": {
+      "identity": "es.nif",
+      "php_ids": [
+        "es.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "fi.alv": {
+      "identity": "fi.alv",
+      "php_ids": [
+        "fi.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "fr.tva": {
+      "identity": "fr.tva",
+      "php_ids": [
+        "fr.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "hr.oib": {
+      "identity": "hr.oib",
+      "php_ids": [
+        "hr.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "hu.anum": {
+      "identity": "hu.anum",
+      "php_ids": [
+        "hu.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "it.codicefiscale": {
+      "identity": "it.codicefiscale",
+      "php_ids": [
+        "it.codice_fiscale"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "it.iva": {
+      "identity": "it.iva",
+      "php_ids": [
+        "it.partita_iva"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "lt.asmens": {
+      "identity": "lt.asmens",
+      "php_ids": [
+        "lt.asmens_kodas"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "lt.pvm": {
+      "identity": "lt.pvm",
+      "php_ids": [
+        "lt.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "lu.tva": {
+      "identity": "lu.tva",
+      "php_ids": [
+        "lu.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "lv.pvn": {
+      "identity": "lv.pvn",
+      "php_ids": [
+        "lv.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "nl.btw": {
+      "identity": "nl.btw",
+      "php_ids": [
+        "nl.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "no.orgnr": {
+      "identity": "no.orgnr",
+      "php_ids": [
+        "no.organisasjonsnummer"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "no.mva": {
+      "identity": "no.mva",
+      "php_ids": [
+        "no.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "pl.nip": {
+      "identity": "pl.nip",
+      "php_ids": [
+        "pl.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "pl.pesel": {
+      "identity": "pl.pesel",
+      "php_ids": [
+        "pl.pesel"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "pt.nif": {
+      "identity": "pt.nif",
+      "php_ids": [
+        "pt.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ro.cnp": {
+      "identity": "ro.cnp",
+      "php_ids": [
+        "ro.cnp"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ro.cui": {
+      "identity": "ro.cui",
+      "php_ids": [
+        "ro.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "si.ddv": {
+      "identity": "si.ddv",
+      "php_ids": [
+        "si.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "si.emso": {
+      "identity": "si.emso",
+      "php_ids": [
+        "si.emso"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "sk.dph": {
+      "identity": "sk.dph",
+      "php_ids": [
+        "sk.vat"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "gb.nino": {
+      "identity": "gb.nino",
+      "php_ids": [
+        "gb.nino"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "bic": {
+      "identity": "bic",
+      "php_ids": [
+        "global.bic"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "iban": {
+      "identity": "iban",
+      "php_ids": [
+        "global.iban"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "isan": {
+      "identity": "isan",
+      "php_ids": [
+        "global.isan",
+        "global.visan"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "isin": {
+      "identity": "isin",
+      "php_ids": [
+        "global.isin"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "ismn": {
+      "identity": "ismn",
+      "php_ids": [
+        "global.ismn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "isni": {
+      "identity": "isni",
+      "php_ids": [
+        "global.isni"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "isrc": {
+      "identity": "isrc",
+      "php_ids": [
+        "global.isrc"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "issn": {
+      "identity": "issn",
+      "php_ids": [
+        "global.issn"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "lei": {
+      "identity": "lei",
+      "php_ids": [
+        "global.lei"
+      ],
+      "role": "standalone",
+      "note": "Name or alias matches; behavioral equivalence is unverified."
+    },
+    "iso9362": {
+      "identity": "bic",
+      "php_ids": [
+        "global.bic"
+      ],
+      "role": "alias",
+      "note": "Python iso9362 re-exports bic.validate. Both names represent BIC; counted once as an identity, twice as public modules. PHP general ISO BIC syntax/current finite country policy differs from external profiles; no messaging/status inference."
+    },
+    "ean": {
+      "identity": "global.gtin",
+      "php_ids": [
+        "global.gtin8",
+        "global.gtin12",
+        "global.gtin13",
+        "global.gtin14"
+      ],
+      "role": "width_family",
+      "note": "One external EAN/GTIN module versus four explicit PHP widths8/12/13/14. No UPC-E expansion, GLN or SSCC identity follows from common GS1 MOD10. Separator/normalization and allocation semantics remain qualified."
+    },
+    "isbn": {
+      "identity": "global.isbn",
+      "php_ids": [
+        "global.isbn10",
+        "global.isbn13"
+      ],
+      "role": "width_family",
+      "note": "One external ISBN10/13 module versus two PHP stable IDs. Python conversion/grouping includes range data; PHP deliberately avoids redistributing agency range data and documents structural grouping/conversion limits."
+    },
+    "be.ssn": {
+      "identity": "be.ssn",
+      "php_ids": [
+        "be.rrn",
+        "be.bis"
+      ],
+      "role": "aggregate",
+      "note": "Belgian national-number/BIS union rather than an independent checksum identifier. PHP has separate RRN and BIS types. Date ranges, BIS gender/month ambiguity and normalization require source-specific comparison."
+    },
+    "be.insz": {
+      "identity": "be.ssn",
+      "php_ids": [
+        "be.rrn",
+        "be.bis"
+      ],
+      "role": "aggregate",
+      "note": "Belgian national-number/BIS union rather than an independent checksum identifier. PHP has separate RRN and BIS types. Date ranges, BIS gender/month ambiguity and normalization require source-specific comparison."
+    },
+    "no.fodselsnummer": {
+      "identity": "no.fodselsnummer",
+      "php_ids": [
+        "no.fodselsnummer",
+        "no.d_nummer"
+      ],
+      "role": "aggregate",
+      "note": "Python combines ordinary, D and H encodings and determines a historical century/date using the current clock. PHP separates ordinary/D and accepts historical+documented2032 controls by policy, does not decode a verified DOB/sex, and excludes test H forms. JS scope must be reviewed separately; this aggregate mapping is partial, not equivalent."
+    },
+    "ro.cf": {
+      "identity": "ro.cf",
+      "php_ids": [
+        "ro.vat",
+        "ro.cnp"
+      ],
+      "role": "aggregate",
+      "note": "External fiscal union/dispatcher includes CUI and CNP branches; PHP separates VAT, CNP and ANAF NIF. ANAF NIF is not an alias for this union. PHP VAT deliberately refuses13-digit CNP. No one-object full equivalence."
+    },
+    "ro.cif": {
+      "identity": "ro.cf",
+      "php_ids": [
+        "ro.vat",
+        "ro.cnp"
+      ],
+      "role": "aggregate",
+      "note": "External fiscal union/dispatcher includes CUI and CNP branches; PHP separates VAT, CNP and ANAF NIF. ANAF NIF is not an alias for this union. PHP VAT deliberately refuses13-digit CNP. No one-object full equivalence."
+    },
+    "es.cif": {
+      "identity": "es.cif",
+      "php_ids": [
+        "es.vat"
+      ],
+      "role": "subtype",
+      "note": "External standalone subtype is covered only through the PHP Spanish NIF/VAT envelope; there is no separately registered CIF/NIE native API. Accepted historical forms, holder facets and normalization remain per-source qualification."
+    },
+    "es.nie": {
+      "identity": "es.nie",
+      "php_ids": [
+        "es.vat"
+      ],
+      "role": "subtype",
+      "note": "External standalone subtype is covered only through the PHP Spanish NIF/VAT envelope; there is no separately registered CIF/NIE native API. Accepted historical forms, holder facets and normalization remain per-source qualification."
+    },
+    "pt.nipc": {
+      "identity": "pt.nif",
+      "php_ids": [
+        "pt.vat"
+      ],
+      "role": "alias",
+      "note": "JS publishes the NIPC label but exports exactly pt.nif.validate with no separate company-subtype restriction. This is an implemented alias, not an independently validated company selector. PHP PT Vat retains its historical NIF API name; no full semantic equivalence is asserted."
+    },
+    "ca.gst": {
+      "identity": "ca.gst",
+      "php_ids": [
+        "ca.gst_hst"
+      ],
+      "role": "variant",
+      "note": "JS GST programme variant maps only partially to PHP complete fifteen-character GST/HST account. PHP verifies documented syntax only; external BN control/programme assumptions are not adopted. QST/PST are separate gaps."
+    },
+    "vatin": {
+      "identity": "vatin",
+      "php_ids": [
+        "eu.vat"
+      ],
+      "role": "cross_country_dispatcher",
+      "note": "Python worldwide VATIN dispatcher covers countries beyond PHP EU VAT; not equivalent to the EU-only dispatcher and not a new identifier per country. UK/XI and prefix rules differ; existing national PHP types are not inferred from this wrapper."
+    },
+    "us.tin": {
+      "identity": "us.tin",
+      "php_ids": [
+        "us.ssn",
+        "us.ein",
+        "us.itin",
+        "us.atin",
+        "us.ptin"
+      ],
+      "role": "aggregate",
+      "note": "The Python dispatcher combines SSN, EIN, ITIN, ATIN and PTIN. PHP registers these five individual types. The union and its normalization remain a partial mapping."
+    },
+    "be.iban": {
+      "identity": "be.iban",
+      "php_ids": [
+        "global.iban"
+      ],
+      "role": "country_iban_wrapper",
+      "note": "National wrapper adds country/domestic BBAN checks or bank data beyond international IBAN. PHP global.iban checks SWIFT national grammar and MOD97 only; domestic controls and bank/account allocation remain outside its contract. Counted as a wrapper, not a wholly new international identifier."
+    },
+    "es.iban": {
+      "identity": "es.iban",
+      "php_ids": [
+        "global.iban"
+      ],
+      "role": "country_iban_wrapper",
+      "note": "National wrapper adds country/domestic BBAN checks or bank data beyond international IBAN. PHP global.iban checks SWIFT national grammar and MOD97 only; domestic controls and bank/account allocation remain outside its contract. Counted as a wrapper, not a wholly new international identifier."
+    },
+    "me.iban": {
+      "identity": "me.iban",
+      "php_ids": [
+        "global.iban"
+      ],
+      "role": "country_iban_wrapper",
+      "note": "National wrapper adds country/domestic BBAN checks or bank data beyond international IBAN. PHP global.iban checks SWIFT national grammar and MOD97 only; domestic controls and bank/account allocation remain outside its contract. Counted as a wrapper, not a wholly new international identifier."
+    },
+    "no.iban": {
+      "identity": "no.iban",
+      "php_ids": [
+        "global.iban"
+      ],
+      "role": "country_iban_wrapper",
+      "note": "National wrapper adds country/domestic BBAN checks or bank data beyond international IBAN. PHP global.iban checks SWIFT national grammar and MOD97 only; domestic controls and bank/account allocation remain outside its contract. Counted as a wrapper, not a wholly new international identifier."
+    },
+    "az.tin": {
+      "identity": "az.voen",
+      "php_ids": [
+        "az.voen"
+      ],
+      "role": "alias",
+      "note": "Historical nine-digit registration or modern ten-digit VÖEN with entity/person marker 1 or 2. Historical conversion, territorial allocations and the ninth-place modern control are unverified. [Azerbaijani taxpayer identification number](../../docs/reference/az.md#az-voen-provenance)"
+    },
+    "ca.bc_bhn": {
+      "identity": "ca.bc_phn",
+      "php_ids": [
+        "ca.bc_phn"
+      ],
+      "role": "alias",
+      "note": "BC health ministry PHN. The PCR control and its two nondigit outcomes govern the ten-digit value. The bounded historical 13-place transport pads the field. [British Columbia Personal Health Number](../../docs/reference/ca.md#ca-bc-phn-provenance)"
+    },
+    "nz.bank": {
+      "identity": "nz.bank_account",
+      "php_ids": [
+        "nz.bank_account"
+      ],
+      "role": "alias",
+      "note": "Four padded domestic fields with applicable Inland Revenue checksum profiles. Semantic parity remains unqualified. [New Zealand domestic bank account number](../../docs/reference/nz.md#nz-bank-account-provenance)"
+    },
+    "th.idnr": {
+      "identity": "th.pin",
+      "php_ids": [
+        "th.pin"
+      ],
+      "role": "alias",
+      "note": "Thirteen decimal digits, compact or consistently separated into 1-4-5-2-1. Identity coverage is PARTIAL. [Thai civil-registration personal identification number](../../docs/reference/th.md#th-pin-provenance)"
+    },
+    "si.jmbg": {
+      "identity": "si.emso",
+      "php_ids": [
+        "si.emso"
+      ],
+      "role": "alias",
+      "note": "JS declares this Slovene EMŠO legacy spelling and exports exactly the same validator function as si.emso. It is not an extra identifier. Reused Bosnia JMBG code does not establish Slovenian region/date/history correctness; PHP retains its own authority-qualified rules."
+    },
+    "cl.run": {
+      "identity": "cl.rut",
+      "php_ids": [
+        "cl.rut"
+      ],
+      "role": "subtype",
+      "note": "SII registers qualifying natural persons using their Registro Civil RUN. The JavaScript RUN export delegates to RUT. RUT also covers legal entities and other SII assignments. This group counts the shared personal-number application once. Full civil-register RUN coverage requires an independent specification of that field."
+    },
+    "tw.ban": {
+      "identity": "tw.ubn",
+      "php_ids": [
+        "tw.ubn"
+      ],
+      "role": "variant",
+      "note": "The pinned JavaScript BAN and UBN modules denote one Taiwanese Unified Business Number. They implement different arithmetic. PHP exposes one contract using the Ministry of Finance rule in the identifier reference. Identity coverage is PARTIAL. [Taiwan unified business number (UBN/BAN)](../../docs/reference/tw.md#tw-ubn-provenance)"
+    },
+    "ma.ice9": {
+      "identity": "ma.ice9",
+      "php_ids": [],
+      "role": "subtype",
+      "note": "Nine-position enterprise component of ICE. PHP registers only the full 15-position identifier. The JavaScript short form has no standalone PHP parser."
+    },
+    "imei": {
+      "identity": "imei",
+      "php_ids": [
+        "global.imei",
+        "global.imeisv"
+      ],
+      "role": "standalone",
+      "note": "PHP implements checked 15-digit IMEI and checksum-free 16-digit IMEISV. Pinned Python imei exposes combined IMEI/IMEISV variants; mapping is PARTIAL identity coverage, not normalization, accepted-length, reserved-SVN, format, lookup or semantic parity. PHP accepts strict bare forms, exposes reserved 99 structurally and generates only ordinary SVN 00–98. No competitor rule is imported. [Global IMEI: checked decimal representation](../../docs/reference/international.md#global-imei-provenance) · [Global IMEISV: decimal structure and reserved software version](../../docs/reference/international.md#global-imeisv-provenance)"
+    },
+    "iso6346": {
+      "identity": "iso6346",
+      "php_ids": [
+        "global.iso6346"
+      ],
+      "role": "standalone",
+      "note": "The PHP ISO 6346 profile covers container identification. It specifies uppercase input, bounded horizontal separators, reason order, letter values, acceptance when the checksum remainder is ten, masking and synthetic generation. The Python module names the same identifier. It supplies no authority on allocation, BIC or SSCC. [ISO 6346 container identification: structure and synthetic construction](../../docs/reference/international.md#global-iso6346-provenance)"
+    },
+    "imo": {
+      "identity": "imo",
+      "php_ids": [
+        "global.imo"
+      ],
+      "role": "standalone",
+      "note": "PHP implements current seven-digit IMO ship structure. Python mapping is PARTIAL identity coverage only: parser presentation, zero-leading acceptance, typed errors, masking, current arithmetic qualification and synthetic generation are independent. IMO Company/RegisteredOwner, MMSI and ENI are separate; eight-digit extension is not activated by the acquired sources. No competitor code is normative and no lookup or assignment parity is claimed. [IMO ship number: current structure, arithmetic and synthetic construction](../../docs/reference/international.md#global-imo-provenance)"
+    },
+    "iso11649": {
+      "identity": "iso11649",
+      "php_ids": [
+        "global.rf_creditor_reference"
+      ],
+      "role": "standalone",
+      "note": "ISO11649 RF Creditor Reference matches the independently implemented global.rf_creditor_reference identity. PARTIAL means identity coverage only: strict RF prefix, preserved body case, grouping and congruent MOD97 seams follow the qualified PHP contract; no behavioral parity or external-oracle run is asserted. [ISO 11649 RF Creditor Reference](../../docs/reference/banking-and-securities.md#global-rf-creditor-reference-provenance)"
+    },
+    "us.rtn": {
+      "identity": "us.rtn",
+      "php_ids": [
+        "us.rtn"
+      ],
+      "role": "standalone",
+      "note": "PHP implements US ABA Routing Transit Number. PARTIAL means matching identifier identity only: strict bare-nine-digit input, source-qualified historical/special series, checksum, masking and ordinary synthetic generation retain the PHP contract. No normalization, assignment, bank identity, activity or ACH/Fedwire capability parity is asserted; Python is an independent comparison, never normative authority. [US ABA Routing Transit Number](../../docs/reference/us.md#us-rtn-provenance)"
+    },
+    "mx.clabe": {
+      "identity": "mx.clabe",
+      "php_ids": [
+        "mx.clabe"
+      ],
+      "role": "standalone",
+      "note": "PHP implements Mexican CLABE. PARTIAL is identity coverage only: PHP accepts exactly eighteen bare ASCII digits and the sourced control, preserves zeros, distinguishes bank/plaza from IFPE institution/product semantics, and makes qualified synthetic values without directory restrictions. Normalization, bank allocation, account existence, ownership, active status and payment eligibility parity are not asserted. The external implementation is a comparison target, never normative authority. [Mexican CLABE](../../docs/reference/mx.md#mx-clabe-provenance)"
+    },
+    "ar.cbu": {
+      "identity": "ar.cbu",
+      "php_ids": [
+        "ar.cbu"
+      ],
+      "role": "standalone",
+      "note": "PHP implements Argentine Clave Bancaria Uniforme. PARTIAL is identifier-identity coverage only: strict twenty-two bare ASCII digits, separately controlled eight/fourteen-digit blocks, significant zeros and the sourced 000 CVU identity boundary follow the PHP contract. CVU has its distinct PHP ar.cvu identity and is not covered by this CBU module mapping. Institution assignment, account existence, ownership, activity and transfer eligibility are not implemented or inferred. Formatting, normalization and external behavioral parity remain unqualified; neither Python nor JavaScript supplies normative rules. [Argentina Clave Bancaria Uniforme](../../docs/reference/ar.md#ar-cbu-provenance)"
+    },
+    "gb.sedol": {
+      "identity": "gb.sedol",
+      "php_ids": [
+        "global.sedol"
+      ],
+      "role": "standalone",
+      "note": "PHP implements the global SEDOL identity; the Python gb.sedol module names the same identifier. PARTIAL records identity coverage only. Strict uppercase seven-character modern or legacy numeric structure, exact MOD10, preserved leading zeros, safe errors and qualified modern synthetic generation follow LSEG v8.9. Python normalization/to_isin, assignment, instrument status and licensing authorization are not claimed as PHP equivalence. ISIN remains a distinct related identifier; no licensed dataset is bundled. [Global SEDOL securities identifier](../../docs/reference/banking-and-securities.md#global-sedol-provenance)"
+    },
+    "cfi": {
+      "identity": "cfi",
+      "php_ids": [
+        "global.cfi"
+      ],
+      "role": "standalone",
+      "note": "PHP implements the separately sourced CFI lexical identity; The identifier reference records the broader acceptance and source-qualified ordinary-share synthetic generation. PARTIAL denotes identity coverage only, not combination, normalization, historical-list or semantic parity. [Global Classification of Financial Instruments code](../../docs/reference/banking-and-securities.md#global-cfi-provenance)"
+    },
+    "cusip": {
+      "identity": "cusip",
+      "php_ids": [
+        "global.cusip"
+      ],
+      "role": "standalone",
+      "note": "PHP implements this separately sourced identity; The identifier reference records exact native scope, syntax/control and synthetic generation. PARTIAL is identity coverage only; normalization, conversion, allocation, data licensing and semantic parity with external implementations are not claimed. [CUSIP securities identification](../../docs/reference/banking-and-securities.md#global-cusip-provenance)"
+    },
+    "de.wkn": {
+      "identity": "de.wkn",
+      "php_ids": [
+        "de.wkn"
+      ],
+      "role": "standalone",
+      "note": "PHP implements this separately sourced identity; The identifier reference records exact native scope, syntax/control and synthetic generation. PARTIAL is identity coverage only; normalization, conversion, allocation, data licensing and semantic parity with external implementations are not claimed. [German Wertpapierkennnummer](../../docs/reference/de.md#de-wkn-provenance)"
+    },
+    "figi": {
+      "identity": "figi",
+      "php_ids": [
+        "global.figi"
+      ],
+      "role": "standalone",
+      "note": "PHP implements this separately sourced identity; The identifier reference records exact native scope, syntax/control and synthetic generation. PARTIAL is identity coverage only; normalization, conversion, allocation, data licensing and semantic parity with external implementations are not claimed. [Financial Instrument Global Identifier](../../docs/reference/banking-and-securities.md#global-figi-provenance)"
+    },
+    "be.ogm_vcs": {
+      "identity": "be.ogm_vcs",
+      "php_ids": [
+        "be.ogm_vcs"
+      ],
+      "role": "standalone",
+      "note": "Belgian OGM/VCS identity only. PHP accepts exactly12 ASCII digits or Febelfin +++3/4/5+++ printing, with outer ASCII trim and literal modulo97 zero-to97 controls. No semantic parity with Python cleaning or other print wrappers is asserted. [Belgian OGM/VCS payment reference](../../docs/reference/be.md#be-ogm-vcs-provenance)"
+    },
+    "ch.esr": {
+      "identity": "ch.esr",
+      "php_ids": [
+        "ch.qr_reference"
+      ],
+      "role": "standalone",
+      "note": "QR Reference subset of Python ch.esr only. PHP retains exactly27 ASCII digits or SIX2+5x5 grouping and rejects all-zero. Historical shortened ESR/ISR representations and Python leading-zero minimization are not implemented. No full historical behavioral parity. [Swiss QR Reference](../../docs/reference/ch.md#ch-qr-reference-provenance)"
+    },
+    "pl.regon": {
+      "identity": "pl.regon",
+      "php_ids": [
+        "pl.regon"
+      ],
+      "role": "standalone",
+      "note": "REGON entity9/local-unit14 identity only. PHP checks both embedded parent and full local-unit controls from GUS own published BIR arithmetic; exact bare ASCII forms, significant zeros and no historical checksum bypass. The identifier reference records executable-source scope and bounded reality evidence. No semantic parity with pinned external normalization or exceptions is asserted. [Polish REGON entity and local-unit numbers](../../docs/reference/pl.md#pl-regon-provenance)"
+    },
+    "fi.ytunnus": {
+      "identity": "fi.ytunnus",
+      "php_ids": [
+        "fi.ytunnus"
+      ],
+      "role": "standalone",
+      "note": "Separate Finnish Business ID identity, not VAT registration. Compact8 or exactly7-1 hyphenation; Vero/Finlex MOD11 rejects remainder1. Source-qualified synthetic Faker. No unpadded legacy normalization or semantic parity with external cleaners is claimed. [Finnish Y-tunnus / Business ID](../../docs/reference/fi.md#fi-ytunnus-provenance)"
+    },
+    "se.orgnr": {
+      "identity": "se.orgnr",
+      "php_ids": [
+        "se.orgnr"
+      ],
+      "role": "standalone",
+      "note": "Separate Swedish organisation identity, Company only. Ordinary10 or qualified16-prefixed12 presentation, third digit at least2 and Skatteverket MOD10; no legal-form/registration inference. No semantic parity with external prefix/normalization or historical domains is claimed. [Swedish organisationsnummer](../../docs/reference/se.md#se-orgnr-provenance)"
+    },
+    "ee.registrikood": {
+      "identity": "ee.registrikood",
+      "php_ids": [
+        "ee.registrikood"
+      ],
+      "role": "standalone",
+      "note": "PHP is validator-only eight-digit lexical scope; ordinary control/prefix/historical formation unqualified. Tax-register section59 is a different issuing context; no two-stage-checksum parity. [Estonian Registrikood structural identity](../../docs/reference/ee.md#ee-registrikood-provenance)"
+    },
+    "cz.ico": {
+      "identity": "cz.ico",
+      "php_ids": [
+        "cz.ico"
+      ],
+      "role": "standalone",
+      "note": "PHP accepts eight-digit historical-safe shapes, exposes ordinary ADDO through hasValidChecksum and generates only ordinary controls. Historical nonconforming values prevent universal checksum rejection. JS checksum parity is not claimed. [Czech IČO and historical control exceptions](../../docs/reference/cz.md#cz-ico-provenance)"
+    },
+    "si.maticna": {
+      "identity": "si.maticna",
+      "php_ids": [
+        "si.maticna"
+      ],
+      "role": "standalone",
+      "note": "PHP canonicalizes seven-digit entities to ten positions and preserves numeric/alphabetic unit references. Pinned Python2.2 already accepts seven or ten positions, collapses entity suffix000 to seven, and tolerates some internal spacing; identity mapping is PARTIAL, not semantic parity. JS1.16.0 has no corresponding module. [Slovenian matična številka](../../docs/reference/si.md#si-maticna-provenance)"
+    },
+    "br.cnpj": {
+      "identity": "br.cnpj",
+      "php_ids": [
+        "br.cnpj"
+      ],
+      "role": "standalone",
+      "note": "Matching Brazilian identifier identity only (PARTIAL). PHP follows independently qualified RFB rules, bounded strict ASCII compact/printed input, native safe errors and local synthetic generation. CNPJ includes legacy numeric and uppercase alphanumeric bodies; controls remain decimal. Pinned Python2.2/stdnum-js1.16.0 are comparison oracles, never normative sources; observed normalization and format differences do not establish semantic parity. [Brazilian CPF: structure, controls and synthetic generation](../../docs/reference/br.md#br-cpf-provenance) · [Brazilian CNPJ, numeric and alphanumeric](../../docs/reference/br.md#br-cnpj-provenance)"
+    },
+    "br.cpf": {
+      "identity": "br.cpf",
+      "php_ids": [
+        "br.cpf"
+      ],
+      "role": "standalone",
+      "note": "Matching Brazilian identifier identity only (PARTIAL). PHP follows independently qualified RFB rules, bounded strict ASCII compact/printed input, native safe errors and local synthetic generation. CNPJ includes legacy numeric and uppercase alphanumeric bodies; controls remain decimal. Pinned Python2.2/stdnum-js1.16.0 are comparison oracles, never normative sources; observed normalization and format differences do not establish semantic parity. [Brazilian CPF: structure, controls and synthetic generation](../../docs/reference/br.md#br-cpf-provenance) · [Brazilian CNPJ, numeric and alphanumeric](../../docs/reference/br.md#br-cnpj-provenance)"
+    },
+    "in.pan": {
+      "identity": "in.pan",
+      "php_ids": [
+        "in.pan"
+      ],
+      "role": "standalone",
+      "note": "PAN final issuer-generated letter is opaque; published holder-type and serial0001..9999 enforced. No Faker or registry inference. PARTIAL identity coverage only; no semantic parity claimed. [Indian Permanent Account Number structure](../../docs/reference/in.md#in-pan-provenance)"
+    },
+    "in.gstin": {
+      "identity": "in.gstin",
+      "php_ids": [
+        "in.gstin"
+      ],
+      "role": "standalone",
+      "note": "Restricted GSTIN envelope only; no universal PAN/Z, state allocation or checksum rule. Separate documented UIN/ONP shapes unsupported. The native generator constructs the ordinary state-22 corporate PAN profile with a receiver control. PARTIAL identity coverage only; no semantic parity claimed. [Indian GSTIN structural envelope and separate UIN contexts](../../docs/reference/in.md#in-gstin-provenance)"
+    },
+    "mx.rfc": {
+      "identity": "mx.rfc",
+      "php_ids": [
+        "mx.rfc"
+      ],
+      "role": "standalone",
+      "note": "SAT12/13grammar, Ñ/&, published month/day ranges and four generic fiscal-context literals; no universal checksum or homoclave allocation. The native generator samples five historical corporate scenarios. PARTIAL identity coverage only; no semantic parity claimed. [Mexican RFC technical structure and generic keys](../../docs/reference/mx.md#mx-rfc-provenance)"
+    },
+    "us.passport": {
+      "identity": "us.passport",
+      "php_ids": [
+        "us.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: State Department modern letter-plus-eight passport books and independently corroborated nine-digit/letter-plus-seven book families. No card or complete archival coverage; number shapes overlap document classes. Strict ASCII input, explicit masking and modern structural Faker. Pinned JS omits the supported historical letter-plus-seven family. [United States passport numbers: qualified book formats](../../docs/reference/us.md#us-passport-provenance)"
+    },
+    "gb.passport": {
+      "identity": "gb.passport",
+      "php_ids": [
+        "gb.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: HMPO nine-digit common-format generations through series C/D only; Old Blue and other unqualified historical/territorial families remain outside scope. Strict ASCII input, explicit masking and structural Faker. JS normalization is not copied. [British passport numbers: the published nine-digit structure](../../docs/reference/gb.md#gb-passport-provenance)"
+    },
+    "ca.passport": {
+      "identity": "ca.passport",
+      "php_ids": [
+        "ca.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL: issuer current LddddddLL and corroborated historical LLdddddd ordinary-book envelope; exact ASCII, full masking, current-only structural Faker. No allocation or complete class/history parity. [Canadian passport numbers: current and corroborated historical families](../../docs/reference/ca.md#ca-passport-provenance)"
+    },
+    "de.passport": {
+      "identity": "de.passport",
+      "php_ids": [
+        "de.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL: sourced historical numeric, legacy alphanumeric and temporary serial families; modern alphabet/date distinctions retained without a required issue date. Strict bare national number; JS MRZ suffix/checksum and normalization deliberately excluded. Current numeric-body Faker subset only. [German passport numbers: current and historical structural families](../../docs/reference/de.md#de-passport-provenance)"
+    },
+    "au.passport": {
+      "identity": "au.passport",
+      "php_ids": [
+        "au.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL: official Digital ID schema plus government identity guidance corroborate one/two letters and seven digits, beyond the issuer PA1234567 illustration. Unknown prefix allocation and broader history; explicit masking and PA-only synthetic Faker. [Australian passport numbers: the documented structural envelope](../../docs/reference/au.md#au-passport-provenance)"
+    },
+    "ro.passport": {
+      "identity": "ro.passport",
+      "php_ids": [
+        "ro.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: strict eight/nine ASCII decimal FORMAT_ONLY envelope; DGP2019 illustrates nine digits and Microsoft independently describes eight/nine-digit DLP syntax. No exhaustive issuing grammar or historical/class allocation claim. Nine-digit LEXICAL_ONLY synthetic Faker, explicit masking; JS cleanup is not copied. [Romanian passport numbers: qualified numeric representation](../../docs/reference/ro.md#ro-passport-qualification)"
+    },
+    "br.passport": {
+      "identity": "br.passport",
+      "php_ids": [
+        "br.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: Federal Police two-letter/six-digit passport-number representation. Strict uppercase ASCII parser, explicit masking and lexical Faker; historical/class allocation remains unqualified. No inferred checksum or series restrictions. [Brazilian passport numbers: qualified Federal Police representation](../../docs/reference/br.md#br-passport-provenance)"
+    },
+    "jp.passport": {
+      "identity": "jp.passport",
+      "php_ids": [
+        "jp.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: prefectural two-letter/seven-digit passport representation, before and after the March2025 generation. Strict uppercase ASCII, full masking and lexical Faker. No permanent holder identity, allocation or full historical/class parity claim. [Japanese passport numbers: pre-2025 and 2025 ordinary-book representation](../../docs/reference/jp.md#jp-passport-provenance)"
+    },
+    "fr.passport": {
+      "identity": "fr.passport",
+      "php_ids": [
+        "fr.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: ANTS two-digit/two-letter/five-digit passport representation, supported by historical ANSSI and secondary Microsoft. Historic letter exclusions are not modern rejection rules. Full masking; Faker selects the historical17-letter lexical subset. [French passport numbers: a qualified positional representation](../../docs/reference/fr.md#fr-passport-provenance)"
+    },
+    "it.passport": {
+      "identity": "it.passport",
+      "php_ids": [
+        "it.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: PRADO two-letter/seven-digit ordinary-passport representation and historical Polizia YA/TA series. Microsoft two-alphanumeric DLP envelope is broader and does not define issuer law; mixed/numeric prefixes remain unqualified. Full masking and historicalYA lexical Faker. [Italian passport numbers: ordinary-book lexical families](../../docs/reference/it.md#it-passport-provenance)"
+    },
+    "nl.passport": {
+      "identity": "nl.passport",
+      "php_ids": [
+        "nl.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: Nine uppercase ASCII positions: two non-O letters, six non-O alphanumeric characters, one digit. Historical zeros remain accepted. Strict bare ASCII and explicit masking. RvIG current N/B/D/S passport classes overlap the broader document-number grammar; parser does not identify document class. Complete historical allocation is unqualified. Lexical Faker; no semantic parity with pinned JS cleaning/allocation behavior. [Dutch passport numbers: current and historical lexical envelope](../../docs/reference/nl.md#nl-passport-provenance)"
+    },
+    "ie.passport": {
+      "identity": "ie.passport",
+      "php_ids": [
+        "ie.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: FAQ-qualified P/L plus one uppercase ASCII letter and seven digits, or separately historical S plus six digits. Strict bare ASCII and explicit masking. June2026 redesign numbering is not independently qualified by the obtained issuer/PRADO material; FAQ-qualified coverage is partial. No card/book class or allocation inference. Lexical Faker; no semantic parity with pinned JS cleaning/allocation behavior. [Irish passport books: FAQ-qualified biometric and historical families](../../docs/reference/ie.md#ie-passport-provenance)"
+    },
+    "pl.passport": {
+      "identity": "pl.passport",
+      "php_ids": [
+        "pl.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: Two uppercase ASCII letters followed by seven ASCII decimal digits; no qualified national checksum. Strict bare ASCII and explicit masking. Government2018 register and2022 passport model support the lexical envelope. Reported national checksum equation/orientation/applicability remains unqualified; lexical generation has no control assurance. Lexical Faker; no semantic parity with pinned JS cleaning/allocation behavior. [Polish passport numbers: qualified ordinary-book lexical representation](../../docs/reference/pl.md#pl-passport-provenance)"
+    },
+    "be.passport": {
+      "identity": "be.passport",
+      "php_ids": [
+        "be.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: Two uppercase ASCII letters followed by six or seven ASCII decimal digits. Strict bare ASCII and explicit masking. Foreign Affairs2024 supports six/seven-digit union; PRADO2014 explicitly describes six. Exact allocation of widths to2022–2025 generations is unqualified. P/PP document markers are separate from the number. Lexical Faker; no semantic parity with pinned JS cleaning/allocation behavior. [Belgian passport numbers: issuer-supported six/seven-digit representations](../../docs/reference/be.md#be-passport-provenance)"
+    },
+    "es.passport": {
+      "identity": "es.passport",
+      "php_ids": [
+        "es.passport"
+      ],
+      "role": "standalone",
+      "note": "Qualified PHP accepts one to three LETTERS plus six digits; pinned JS admits numeric/mixed prefixes and omits the seven-character historical family. Exact2015/classes remain unqualified. Both identities match; PHP requires bare ASCII input and safe sensitive outputs, unlike JS cleanUnicode normalization. No semantic parity or issuing-authority status is claimed. [Spanish passport booklet numbers: qualified current-era and historical representations](../../docs/reference/es.md#es-passport-provenance)"
+    },
+    "fi.passport": {
+      "identity": "fi.passport",
+      "php_ids": [
+        "fi.passport"
+      ],
+      "role": "standalone",
+      "note": "Police current two-letter/seven-digit syntax; historical and complete allocation rules unqualified. Both identities match; PHP requires bare ASCII input and safe sensitive outputs, unlike JS cleanUnicode normalization. No semantic parity or issuing-authority status is claimed. [Finnish passport numbers: Police-qualified current lexical format](../../docs/reference/fi.md#fi-passport-provenance)"
+    },
+    "pt.passport": {
+      "identity": "pt.passport",
+      "php_ids": [
+        "pt.passport"
+      ],
+      "role": "standalone",
+      "note": "Current two-letter/six-digit and historical one-letter/six-digit statutory union, including separately documented temporary passport layout. Both identities match; PHP requires bare ASCII input and safe sensitive outputs, unlike JS cleanUnicode normalization. No semantic parity or issuing-authority status is claimed. [Portuguese passport numbers: current and historical statutory representations](../../docs/reference/pt.md#pt-passport-provenance)"
+    },
+    "lt.passport": {
+      "identity": "lt.passport",
+      "php_ids": [
+        "lt.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: issuer-qualified eight ASCII decimal digits including zeros, with2019/2024/2026 applicability; complete history/allocation and specimen reality coverage remain open. Pinned JS admits any eight alphanumerics and Unicode/separator cleanup; PHP does not. Existing sensitive boundaries and lexical-only Faker apply. [Lithuanian passport numbers: issuer-qualified eight-digit representation](../../docs/reference/lt.md#lt-passport-provenance)"
+    },
+    "cy.passport": {
+      "identity": "cy.passport",
+      "php_ids": [
+        "cy.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: historical E/J-six and biometric K/L-eight ordinary passport families. Issuer2020 L00000000 SPECIMEN independently inspected. The2026 transition serial grammar remains unqualified; no universal current-history claim. Pinned JS admits any letter plus6–8digits with broad cleanup; PHP uses only declared source families. Sensitive boundaries and L-eight lexical Faker apply. [Cypriot passport numbers: qualified ordinary historical and biometric representations](../../docs/reference/cy.md#cy-passport-provenance)"
+    },
+    "ee.passport": {
+      "identity": "ee.passport",
+      "php_ids": [
+        "ee.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL national identity coverage only. PPA20February2026 bilingual notice via public-register mirror states KG from16March2026; direct original bytes/signature and historical prefixes remain unqualified. PHP requires exact ASCII text and retains explicit masking; pinned JS normalization, formation and allocation semantics are not parity. [Estonian citizen passport numbers: the qualified March 2026 KG subset](../../docs/reference/ee.md#ee-passport-provenance)"
+    },
+    "se.passport": {
+      "identity": "se.passport",
+      "php_ids": [
+        "se.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL national identity coverage only. Archived Police17November2021 announcement sources the eight-digit to nine-alphanumeric transition. Complete modern alphabet, positions and allocation remain unqualified; arbitrary nine-character acceptance is a lexical envelope only. PHP requires exact ASCII text and retains explicit masking; pinned JS normalization, formation and allocation semantics are not parity. [Swedish passport numbers: historical decimals and the 2022 lexical envelope](../../docs/reference/se.md#se-passport-provenance)"
+    },
+    "dk.passport": {
+      "identity": "dk.passport",
+      "php_ids": [
+        "dk.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL national identity coverage only. Ministry1997 instruction sources the model introduced1March1997; complete2021 ordinary and broader historical/regional serial rules remain unqualified. PHP requires exact ASCII text and retains explicit masking; pinned JS normalization, formation and allocation semantics are not parity. [Danish passport numbers: qualified historical lexical contract](../../docs/reference/dk.md#dk-passport-provenance)"
+    },
+    "gr.passport": {
+      "identity": "gr.passport",
+      "php_ids": [
+        "gr.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: direct Greek Police current two-uppercase-Latin/seven-digit rule. Pinned JS has the same compact shape but normalizes punctuation, case and Unicode; PHP requires bare ASCII and applies sensitive output/integration boundaries. Full historical/class allocation remains unqualified. [Greek passport numbers: direct issuer lexical rule](../../docs/reference/gr.md#gr-passport-provenance)"
+    },
+    "at.passport": {
+      "identity": "at.passport",
+      "php_ids": [
+        "at.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: Vienna current two-letter/seven-digit and older one-letter/seven-digit guidance, plus separately corroborated OCS historical one-letter/eight-digit family. Pinned JS admits one/two letters then seven digits and misses the last historical family; broad cleanup differs. No generation/class/allocation parity. [Austrian passport numbers: historical families and the 2023 model](../../docs/reference/at.md#at-passport-provenance)"
+    },
+    "hu.passport": {
+      "identity": "hu.passport",
+      "php_ids": [
+        "hu.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL identity coverage: ordinary two-letter/seven-digit and temporary two-letter/six-digit technical families corroborate the historical OCS union. Exact uppercase ASCII, no cleanup or class inference; DLP is nonnormative. Allocation/current comprehensive coverage remains unqualified. [Hungarian passport numbers: qualified ordinary and temporary representations](../../docs/reference/hu.md#hu-passport-provenance)"
+    },
+    "lu.passport": {
+      "identity": "lu.passport",
+      "php_ids": [
+        "lu.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL historical identity only: directly documented ordinary one-letter/five-digit or seven-decimal-digit families. Pinned JS seven/eight-alphanumeric detector differs materially; supplied JAH3X9Y7 is a PT travel document, not ordinary-passport proof. Modern/current ordinary grammar remains unqualified. [Luxembourg passport: qualified historical ordinary-number subsets](../../docs/reference/lu.md#lu-passport-provenance)"
+    },
+    "si.passport": {
+      "identity": "si.passport",
+      "php_ids": [
+        "si.passport"
+      ],
+      "role": "standalone",
+      "note": "PARTIAL corroborated P plus uppercase letter plus seven-digit lexical contract: issuer2024 PB illustration and independently read2026 PL specimen witness compatibility, not exhaustive allocation or current continuity. Pinned JS shares lexical pattern with broad cleanup. No issuing-law parity; fixed PL lexical Faker only. [Slovenian passport numbers: corroborated lexical representation and the 2026 transition](../../docs/reference/si.md#si-passport-provenance)"
+    },
+    "bg.passport": {
+      "identity": "bg.passport",
+      "php_ids": [
+        "bg.passport"
+      ],
+      "role": "standalone",
+      "note": "CIK2013 passport receiving rule plus independent Microsoft detector; complete2010 and current2026 grammar are unqualified. PHP uses strict ASCII FORMAT_ONLY input and optional display masking with independent LEXICAL_ONLY generation. Pinned stdnum-js cleanup, scope and accepted families differ; identity mapping is PARTIAL, not semantic parity."
+    },
+    "cz.passport": {
+      "identity": "cz.passport",
+      "php_ids": [
+        "cz.passport"
+      ],
+      "role": "standalone",
+      "note": "MV historical central/regional number rules and EC2014 width corroboration; complete modern and longer-number coverage remains unqualified. PHP uses strict ASCII FORMAT_ONLY input and optional display masking with independent LEXICAL_ONLY generation. Pinned stdnum-js cleanup, scope and accepted families differ; identity mapping is PARTIAL, not semantic parity."
+    },
+    "hr.passport": {
+      "identity": "hr.passport",
+      "php_ids": [
+        "hr.passport"
+      ],
+      "role": "standalone",
+      "note": "PRADO2009/2015 ordinary numbering and independently read MUP2009 SPECIMEN; complete older/later/class allocation is unqualified. PHP uses strict ASCII FORMAT_ONLY input and optional display masking with independent LEXICAL_ONLY generation. Pinned stdnum-js cleanup, scope and accepted families differ; identity mapping is PARTIAL, not semantic parity."
+    },
+    "lv.passport": {
+      "identity": "lv.passport",
+      "php_ids": [
+        "lv.passport"
+      ],
+      "role": "standalone",
+      "note": "PHP qualifies a corroborated historical citizen two-uppercase-letter/seven-digit envelope with strict original input, optional display masking and fixedLV lexical generation; current2024 grammar remains unqualified. Pinned JS admits two alphanumeric prefix characters and performs Unicode/separator cleanup. Identity coverage is PARTIAL, not semantic parity."
+    },
+    "sk.passport": {
+      "identity": "sk.passport",
+      "php_ids": [
+        "sk.passport"
+      ],
+      "role": "standalone",
+      "note": "Ministry2007 Bxxxxxxx ordinary representation; decimal tail corroborated separately. Current2024, other prefixes/widths and class allocation remain unqualified. PHP uses strict ASCII FORMAT_ONLY input and optional display masking with independent LEXICAL_ONLY generation. Pinned stdnum-js cleanup, scope and accepted families differ; identity mapping is PARTIAL, not semantic parity."
+    },
+    "md.passport": {
+      "identity": "md.passport",
+      "php_ids": [
+        "md.passport"
+      ],
+      "role": "standalone",
+      "note": "Qualified citizen LL7 envelope with 2023 enacted rule, 2018 PRADO and 2026 issuer illustrations; complete alphabet/allocation/history is unqualified. PHP strict input, optional display masking and independent LEXICAL_ONLY generation differ from pinned stdnum-js cleanup and candidate scopes; identity mapping is PARTIAL, not semantic parity. [Moldovan citizen passport numbers and the 2026 document-type change](../../docs/reference/md.md#md-passport-provenance)"
+    },
+    "ua.passport": {
+      "identity": "ua.passport",
+      "php_ids": [
+        "ua.passport"
+      ],
+      "role": "standalone",
+      "note": "Partial international LL6 receiving subset; domestic ID/card/booklet rules and broad detector families are not issuing authority. Complete current/history allocation unqualified. PHP strict input, optional display masking and independent LEXICAL_ONLY generation differ from pinned stdnum-js cleanup and candidate scopes; identity mapping is PARTIAL, not semantic parity. [Ukrainian international passport numbers: a bounded receiving subset](../../docs/reference/ua.md#ua-passport-provenance)"
+    },
+    "rs.passport": {
+      "identity": "rs.passport",
+      "php_ids": [
+        "rs.passport"
+      ],
+      "role": "standalone",
+      "note": "Sourced ordinary nine-decimal Article8 representation with 2026 applicability and earlier still-valid generations; complete allocation/history remains unqualified. PHP strict input, optional display masking and independent LEXICAL_ONLY generation differ from pinned stdnum-js cleanup and candidate scopes; identity mapping is PARTIAL, not semantic parity. [Serbian ordinary passport numbers](../../docs/reference/rs.md#rs-passport-provenance)"
+    },
+    "no.passport": {
+      "identity": "no.passport",
+      "php_ids": [
+        "no.passport"
+      ],
+      "role": "standalone",
+      "note": "Partial 2020 ordinary C+two alphanumeric+six-decimal envelope; current2026 specimen compatibility is not exhaustive contemporary formation. PHP strict input, optional display masking and independent LEXICAL_ONLY generation differ from pinned stdnum-js cleanup and candidate scopes; identity mapping is PARTIAL, not semantic parity. [Norwegian ordinary passport numbers: bounded 2020 envelope](../../docs/reference/no.md#no-passport-provenance)"
+    },
+    "ch.passport": {
+      "identity": "ch.passport",
+      "php_ids": [
+        "ch.passport"
+      ],
+      "role": "standalone",
+      "note": "Partial broad eight-character no-I/O envelope from government width and fedpol exclusions; complete positions/allocation and historical X applicability remain unqualified. PHP strict input, optional display masking and independent LEXICAL_ONLY generation differ from pinned stdnum-js cleanup and candidate scopes; identity mapping is PARTIAL, not semantic parity. [Swiss passport numbers: eight-character envelope](../../docs/reference/ch.md#ch-passport-provenance)"
+    },
+    "li.passport": {
+      "identity": "li.passport",
+      "php_ids": [
+        "li.passport"
+      ],
+      "role": "standalone",
+      "note": "Historical official receiving envelope [A-Z][0-9]{5}; R plus five decimals is the chosen Faker subset only. Complete3February2026 ordinary numbering remains unqualified. PHP strict inputs, optional display masking and independent LEXICAL_ONLY generation differ from pinned external cleanup/candidate scopes; identity mapping is PARTIAL, not semantic parity. [Liechtenstein passport numbers: historical receiving representation](../../docs/reference/li.md#li-passport-provenance)"
+    },
+    "al.passport": {
+      "identity": "al.passport",
+      "php_ids": [
+        "al.passport"
+      ],
+      "role": "standalone",
+      "note": "Corroborated LL7 financial receiver envelope plus official historical ordinary SPECIMEN; complete current/history/allocation unqualified. PHP strict inputs, optional display masking and independent LEXICAL_ONLY generation differ from pinned external cleanup/candidate scopes; identity mapping is PARTIAL, not semantic parity. [Albanian passport: qualified receiving envelope](../../docs/reference/al.md#al-passport-provenance)"
+    },
+    "ba.passport": {
+      "identity": "ba.passport",
+      "php_ids": [
+        "ba.passport"
+      ],
+      "role": "standalone",
+      "note": "Bounded historical ordinary2014 W plus seven-decimal subset; complete current/history/other-series allocations unqualified. PHP strict inputs, optional display masking and independent LEXICAL_ONLY generation differ from pinned external cleanup/candidate scopes; identity mapping is PARTIAL, not semantic parity. [Bosnia and Herzegovina passport: historical ordinary W subset](../../docs/reference/ba.md#ba-passport-provenance)"
+    },
+    "me.passport": {
+      "identity": "me.passport",
+      "php_ids": [
+        "me.passport"
+      ],
+      "role": "standalone",
+      "note": "Historical2008 envelope [A-Z0-9]{9}; A plus eight decimals is the chosen Faker subset only. Reported custom national-control equation, position and applicability, original Annex acquisition, and complete2021/current/history/class allocation remain unqualified. No national control is enforced. PHP strict inputs, optional display masking and independent LEXICAL_ONLY generation differ from pinned external cleanup/candidate scopes; identity mapping is PARTIAL, not semantic parity. [Montenegrin passport numbers: historical lexical envelope](../../docs/reference/me.md#me-passport-provenance)"
+    },
+    "by.passport": {
+      "identity": "by.passport",
+      "php_ids": [
+        "by.passport"
+      ],
+      "role": "standalone",
+      "note": "Ordinary biometric LL7 composition is sourced to Resolution 297/2021 Annex 4; exact ASCII envelope is CORROBORATED. Historical EEC paper-passport LL7 context is separate, with complete period, allocation and class gaps. PHP exact input, optional display masking and independent LEXICAL_ONLY generation have their own contracts; identity mapping is PARTIAL, not semantic parity. [Belarusian passport numbers: ordinary lexical envelope](../../docs/reference/by.md#by-passport-provenance)"
+    },
+    "ru.passport": {
+      "identity": "ru.passport",
+      "php_ids": [
+        "ru.passport"
+      ],
+      "role": "standalone",
+      "note": "Interior Ministry Orders 996/2019 and 186/2021 separately source the complete nine-digit international series-plus-number; exact broad ASCII envelope is CORROBORATED. Official MFC copies are acquired; central-original acquisition, complete current/historical series and successor formation after the scheduled 31 March 2027 repeal remain unqualified. Five-/ten-year international context is separate from domestic four-plus-six identifiers. PHP exact input, optional display masking and independent LEXICAL_ONLY generation have their own contracts; identity mapping is PARTIAL, not semantic parity. [Russian international passport numbers: series plus number](../../docs/reference/ru.md#ru-passport-provenance)"
+    },
+    "tr.passport": {
+      "identity": "tr.passport",
+      "php_ids": [
+        "tr.passport"
+      ],
+      "role": "standalone",
+      "note": "Historical ordinary 2010 one-letter/eight-digit number composition is sourced to PRADO; exact ASCII representation is CORROBORATED. Current 2018/2022 numbering and complete history/class allocation remain unqualified; U is not compulsory. PHP exact input, optional display masking and independent LEXICAL_ONLY generation have their own contracts; identity mapping is PARTIAL, not semantic parity. [Turkish ordinary passport numbers: historical lexical envelope](../../docs/reference/tr.md#tr-passport-provenance)"
+    },
+    "ge.passport": {
+      "identity": "ge.passport",
+      "php_ids": [
+        "ge.passport"
+      ],
+      "role": "standalone",
+      "note": "Shared two-digit/two-letter/five-digit envelope is sourced separately by current Order 1068/2025 and historical 2005 PRADO. Exact ASCII is CORROBORATED. Current ordinary generation begins 6 October 2025 with an old-form transition; current restrictions are not universal historical rules. Conservative lexical Faker has 6,480 values; allocation/history and printed-exclusion ambiguity remain open. PHP exact input, optional display masking and independent LEXICAL_ONLY generation have their own contracts; identity mapping is PARTIAL, not semantic parity. [Georgian passport numbers: shared historical/current lexical envelope](../../docs/reference/ge.md#ge-passport-provenance)"
+    },
+    "ad.passport": {
+      "identity": "ad.passport",
+      "php_ids": [
+        "ad.passport"
+      ],
+      "role": "standalone",
+      "note": "2016 seven/eight-digit historical passport numbering, 2017 O prefix and current PP rule are separate sources. Complete 2005/2007 mapping and the 2013 nine-digit stamp/field distinction remain unqualified; numeric historical allocation is not generated. PHP exact-input sensitive FORMAT_ONLY validation and independent LEXICAL_ONLY Faker are partial contracts; no semantic parity is asserted."
+    },
+    "sm.passport": {
+      "identity": "sm.passport",
+      "php_ids": [
+        "sm.passport"
+      ],
+      "role": "standalone",
+      "note": "Decree12/2014 Article8 states seven-character progressive ordinary numbering from O100001. Lexical construction uses that six-decimal interval, without issuance, rollover or allocation assurance. Earlier 2004/2006 numbering is not exhaustively qualified; parser deliberately admits O000000..O100000 without inferring historical allocation. PHP exact-input sensitive FORMAT_ONLY validation and independent LEXICAL_ONLY Faker are partial contracts; no semantic parity is asserted."
+    },
+    "in.aadhaar": {
+      "identity": "in.aadhaar",
+      "php_ids": [
+        "in.aadhaar"
+      ],
+      "role": "standalone",
+      "note": "Twelve-digit Aadhaar with Verhoeff and five published UIDAI test literals. Identity correspondence is PARTIAL. No general semantic parity established. [Indian Aadhaar number](../../docs/reference/in.md#in-aadhaar-provenance)"
+    },
+    "id.nik": {
+      "identity": "id.nik",
+      "php_ids": [
+        "id.nik"
+      ],
+      "role": "standalone",
+      "note": "Civil-register NIK including domestic and overseas coding; municipal legacy date exceptions. Activated resident NIK also serves as NPWP. Identity correspondence is PARTIAL. No general semantic parity established. [Indonesian Nomor Induk Kependudukan](../../docs/reference/id.md#id-nik-provenance)"
+    },
+    "mx.curp": {
+      "identity": "mx.curp",
+      "php_ids": [
+        "mx.curp"
+      ],
+      "role": "standalone",
+      "note": "RENAPO CURP with historical century discriminators, civil-date and birthplace checks; the final digit is opaque. Identity correspondence is PARTIAL. No general semantic parity established. [Mexican Clave Única de Registro de Población](../../docs/reference/mx.md#mx-curp-provenance)"
+    },
+    "pk.cnic": {
+      "identity": "pk.cnic",
+      "php_ids": [
+        "pk.cnic"
+      ],
+      "role": "standalone",
+      "note": "Adult NADRA citizen number in compact or printed form. No inferred region, parity or checksum. Identity correspondence is PARTIAL. No general semantic parity established. [Pakistani Computerised National Identity Card number](../../docs/reference/pk.md#pk-cnic-provenance)"
+    },
+    "cn.uscc": {
+      "identity": "cn.uscc",
+      "php_ids": [
+        "cn.uscc"
+      ],
+      "role": "standalone",
+      "note": "GB 32100 USCC with embedded organization-code and outer controls. Issuer, area and serial allocation remain outside local validation. Identity correspondence is PARTIAL. No general semantic parity established. [Chinese Unified Social Credit Code](../../docs/reference/cn.md#cn-uscc-provenance)"
+    },
+    "sg.uen": {
+      "identity": "sg.uen",
+      "php_ids": [
+        "sg.uen"
+      ],
+      "role": "standalone",
+      "note": "ACRA and other issuing-agency UEN formats with an opaque check letter. Identity correspondence is PARTIAL. No general semantic parity established. [Singapore Unique Entity Number](../../docs/reference/sg.md#sg-uen-provenance)"
+    },
+    "kr.brn": {
+      "identity": "kr.brn",
+      "php_ids": [
+        "kr.brn"
+      ],
+      "role": "standalone",
+      "note": "Korean ten-digit business registration number. Corporate generation covers a narrower domain than validation. Identity correspondence is PARTIAL. No general semantic parity established. [Korean business registration number](../../docs/reference/kr.md#kr-brn-provenance)"
+    },
+    "tr.vkn": {
+      "identity": "tr.vkn",
+      "php_ids": [
+        "tr.vkn"
+      ],
+      "role": "standalone",
+      "note": "Ten-digit Turkish VKN with a nonzero three-digit group and an opaque final check digit. Identity correspondence is PARTIAL. No general semantic parity established. [Turkish Vergi Kimlik Numarası](../../docs/reference/tr.md#tr-vkn-provenance)"
+    },
+    "kr.rrn": {
+      "identity": "kr.rrn",
+      "php_ids": [
+        "kr.rrn"
+      ],
+      "role": "standalone",
+      "note": "Korean resident registration number; PHP distinguishes resident and foreign registration numbers and permits the modern random tail. Identity coverage is PARTIAL. [Korean resident registration number](../../docs/reference/kr.md#kr-rrn-provenance)"
+    },
+    "za.idnr": {
+      "identity": "za.idnr",
+      "php_ids": [
+        "za.idnr"
+      ],
+      "role": "standalone",
+      "note": "South African national population-register identity number. Matching sampled verdicts do not establish exhaustive historical or allocation equivalence. Identity coverage is PARTIAL. [South African population-register identity number](../../docs/reference/za.md#za-idnr-provenance)"
+    },
+    "my.nric": {
+      "identity": "my.nric",
+      "php_ids": [
+        "my.nric"
+      ],
+      "role": "standalone",
+      "note": "Malaysian 12-digit national registration identity card number. PHP accepts exact printed grouping, checks a possible calendar date and leaves birthplace and serial allocation open. Identity coverage is PARTIAL. [Malaysian National Registration Identity Card number](../../docs/reference/my.md#my-nric-provenance)"
+    },
+    "hk.hkid": {
+      "identity": "hk.hkid",
+      "php_ids": [
+        "hk.hkid"
+      ],
+      "role": "standalone",
+      "note": "Hong Kong identity card number. PHP accepts the civil body without a processing character and preserves an optional compact or parenthesised character. Identity coverage is PARTIAL. [Hong Kong identity card number](../../docs/reference/hk.md#hk-hkid-provenance)"
+    },
+    "id.npwp": {
+      "identity": "id.npwp",
+      "php_ids": [
+        "id.npwp"
+      ],
+      "role": "standalone",
+      "note": "Indonesian tax-register number including the 15- and 16-digit forms. The civil NIK serves only a subset of taxpayers. Identity coverage is PARTIAL. [Indonesian taxpayer identification number](../../docs/reference/id.md#id-npwp-provenance)"
+    },
+    "ru.ogrn": {
+      "identity": "ru.ogrn",
+      "php_ids": [
+        "ru.ogrn"
+      ],
+      "role": "standalone",
+      "note": "Russian primary state registration number for legal entities in EGRUL. The entrepreneur OGRNIP and the tax-register INN are separate identities. Identity coverage is PARTIAL. [Russian primary state registration number (OGRN)](../../docs/reference/ru.md#ru-ogrn-provenance)"
+    },
+    "ar.cuit": {
+      "identity": "ar.cuit",
+      "php_ids": [
+        "ar.cuit"
+      ],
+      "role": "standalone",
+      "note": "Argentine tax identification key (CUIT). A matching body or numbering pattern does not establish assignment of a CUIL or CDI. Identity coverage is PARTIAL. [Argentine Clave Única de Identificación Tributaria](../../docs/reference/ar.md#ar-cuit-provenance)"
+    },
+    "tw.ubn": {
+      "identity": "tw.ubn",
+      "php_ids": [
+        "tw.ubn"
+      ],
+      "role": "standalone",
+      "note": "Taiwanese Unified Business Number. PHP uses the Ministry of Finance control including the expanded modulus-five rule. Identity coverage is PARTIAL. [Taiwan unified business number (UBN/BAN)](../../docs/reference/tw.md#tw-ubn-provenance)"
+    },
+    "jp.in": {
+      "identity": "jp.individual_number",
+      "php_ids": [
+        "jp.individual_number"
+      ],
+      "role": "standalone",
+      "note": "Twelve digits, compact or 4-4-4 spaced, with the statutory municipal number control. Identity coverage is PARTIAL. [Japanese Individual Number (My Number)](../../docs/reference/jp.md#jp-individual-number-provenance)"
+    },
+    "ng.nid": {
+      "identity": "ng.nin",
+      "php_ids": [
+        "ng.nin"
+      ],
+      "role": "standalone",
+      "note": "Eleven decimal digits assigned randomly by NIMC. Identity coverage is PARTIAL. [Nigerian National Identification Number](../../docs/reference/ng.md#ng-nin-provenance)"
+    },
+    "bd.nid": {
+      "identity": "bd.nid",
+      "php_ids": [
+        "bd.nid"
+      ],
+      "role": "standalone",
+      "note": "Ten, thirteen or seventeen compact decimal digits, retaining their original width. Identity coverage is PARTIAL. [Bangladeshi National Identity Card number](../../docs/reference/bd.md#bd-nid-provenance)"
+    },
+    "th.pin": {
+      "identity": "th.pin",
+      "php_ids": [
+        "th.pin"
+      ],
+      "role": "standalone",
+      "note": "Thirteen decimal digits, compact or consistently separated into 1-4-5-2-1. Identity coverage is PARTIAL. [Thai civil-registration personal identification number](../../docs/reference/th.md#th-pin-provenance)"
+    },
+    "vn.mst": {
+      "identity": "vn.mst",
+      "php_ids": [
+        "vn.mst"
+      ],
+      "role": "standalone",
+      "note": "Ten-digit tax numbers, thirteen-digit dependent units and twelve-digit personal tax substitutes. Identity coverage is PARTIAL. [Vietnamese taxpayer identification number (mã số thuế)](../../docs/reference/vn.md#vn-mst-provenance)"
+    },
+    "pe.ruc": {
+      "identity": "pe.ruc",
+      "php_ids": [
+        "pe.ruc"
+      ],
+      "role": "standalone",
+      "note": "Eleven compact ASCII digits with the SUNAT receipt control. Identity coverage is PARTIAL. [Peruvian Registro Único de Contribuyentes](../../docs/reference/pe.md#pe-ruc-provenance)"
+    },
+    "pk.ntn": {
+      "identity": "pk.ntn",
+      "php_ids": [
+        "pk.ntn"
+      ],
+      "role": "standalone",
+      "note": "Seven ASCII alphanumeric FBR NTN positions, with an optional decimal reporting digit. Identity coverage is PARTIAL. [Pakistani National Tax Number](../../docs/reference/pk.md#pk-ntn-provenance)"
+    },
+    "co.nit": {
+      "identity": "co.nit",
+      "php_ids": [
+        "co.nit"
+      ],
+      "role": "standalone",
+      "note": "One to thirteen decimal digits in RUT box 5 with optional explicit DIAN verification digit. Identity coverage is PARTIAL. [Colombian Número de Identificación Tributaria](../../docs/reference/co.md#co-nit-provenance)"
+    },
+    "il.idnr": {
+      "identity": "il.idnr",
+      "php_ids": [
+        "il.idnr"
+      ],
+      "role": "standalone",
+      "note": "Nine significant digits with the population-register modulus-ten check. Identity coverage is PARTIAL. [Israeli national identity number](../../docs/reference/il.md#il-idnr-provenance)"
+    },
+    "lk.nic": {
+      "identity": "lk.nic",
+      "php_ids": [
+        "lk.nic"
+      ],
+      "role": "standalone",
+      "note": "Nine digits followed by V or X, or twelve digits in the later DRP series. Identity coverage is PARTIAL. [Sri Lankan National Identity Card number](../../docs/reference/lk.md#lk-nic-provenance)"
+    },
+    "tw.natid": {
+      "identity": "tw.natid",
+      "php_ids": [
+        "tw.natid"
+      ],
+      "role": "standalone",
+      "note": "A capital letter, 1 or 2, and eight digits. The ordinary control is constructive, with documented exceptions on actual cards. Identity coverage is PARTIAL. [Taiwan national identification number](../../docs/reference/tw.md#tw-natid-provenance)"
+    },
+    "uy.cedula": {
+      "identity": "uy.cedula",
+      "php_ids": [
+        "uy.cedula"
+      ],
+      "role": "standalone",
+      "note": "Six or seven serial digits followed by the weighted modulus-ten verifier. Identity coverage is PARTIAL. [Uruguayan Cédula de Identidad](../../docs/reference/uy.md#uy-cedula-provenance)"
+    },
+    "is.kennitala": {
+      "identity": "is.kennitala",
+      "php_ids": [
+        "is.kennitala"
+      ],
+      "role": "standalone",
+      "note": "Ten digits or six and four separated by a hyphen. The historical modulus-eleven control remains applicable to the ordinary entity series. Identity coverage is PARTIAL. [Icelandic kennitala](../../docs/reference/is.md#is-kennitala-provenance)"
+    },
+    "ke.pin": {
+      "identity": "ke.pin",
+      "php_ids": [
+        "ke.pin"
+      ],
+      "role": "standalone",
+      "note": "Current KRA number with A or P, nine decimal digits and a capital letter. Identity coverage is PARTIAL. [Kenyan KRA Personal Identification Number](../../docs/reference/ke.md#ke-pin-provenance)"
+    },
+    "nz.ird": {
+      "identity": "nz.ird",
+      "php_ids": [
+        "nz.ird"
+      ],
+      "role": "standalone",
+      "note": "Eight or nine digits within the 2026 IRD range with the primary or secondary weighted modulus-eleven control. Identity coverage is PARTIAL. [New Zealand Inland Revenue number](../../docs/reference/nz.md#nz-ird-provenance)"
+    },
+    "ph.tin": {
+      "identity": "ph.tin",
+      "php_ids": [
+        "ph.tin"
+      ],
+      "role": "standalone",
+      "note": "The nine-digit BIR TIN, compact or in three groups. Branch codes are separate. Identity coverage is PARTIAL. [Philippine Taxpayer Identification Number proper](../../docs/reference/ph.md#ph-tin-provenance)"
+    },
+    "za.tin": {
+      "identity": "za.tin",
+      "php_ids": [
+        "za.tin"
+      ],
+      "role": "standalone",
+      "note": "Ten digits beginning with 0, 1, 2, 3 or 9 and passing the SARS modulus-ten control. Identity coverage is PARTIAL. [South African income tax reference number](../../docs/reference/za.md#za-tin-provenance)"
+    },
+    "ng.tin": {
+      "identity": "ng.tin",
+      "php_ids": [
+        "ng.jtb_tin"
+      ],
+      "role": "standalone",
+      "note": "Ten contiguous decimal digits in the historical Joint Tax Board register. The JTB field differs from the historical FIRS office-suffixed field and the thirteen-digit harmonised Tax ID effective in 2026. No terminal equation was established for JTB. [Nigerian historical Joint Tax Board TIN](../../docs/reference/ng.md#ng-jtb-tin-provenance)"
+    },
+    "cn.ric": {
+      "identity": "cn.ric",
+      "php_ids": [
+        "cn.ric"
+      ],
+      "role": "standalone",
+      "note": "Current GB 11643 and historical fifteen-digit RIC with generation-preserving canonical text. Identity coverage is PARTIAL. [Chinese Resident Identity Card number](../../docs/reference/cn.md#cn-ric-provenance)"
+    },
+    "de.stnr": {
+      "identity": "de.stnr",
+      "php_ids": [
+        "de.steuernummer"
+      ],
+      "role": "standalone",
+      "note": "Federal ELSTER representation, with explicit scope for state-specific checks. Identity coverage is PARTIAL. [German Steuernummer in the federal ELSTER representation](../../docs/reference/de.md#de-steuernummer-provenance)"
+    },
+    "de.svnr": {
+      "identity": "de.svnr",
+      "php_ids": [
+        "de.svnr"
+      ],
+      "role": "standalone",
+      "note": "Permanent statutory pension number with DSME area coverage, administrative birth components and VKVV verifier. Identity coverage is PARTIAL. [German statutory pension insurance number](../../docs/reference/de.md#de-svnr-provenance)"
+    },
+    "es.nss": {
+      "identity": "es.nss",
+      "php_ids": [
+        "es.nss"
+      ],
+      "role": "standalone",
+      "note": "TGSS twelve-digit NSS/NAF and its 2/8/2 presentation, without a universal control equation. Identity coverage is PARTIAL. [Spanish Social Security number (NSS/NAF)](../../docs/reference/es.md#es-nss-provenance)"
+    },
+    "eu.eic": {
+      "identity": "eu.eic",
+      "php_ids": [
+        "global.eic"
+      ],
+      "role": "standalone",
+      "note": "International ENTSO-E scheme including non-EU issuers and multiple object types. Identity coverage is PARTIAL. [Energy Identification Code (EIC)](../../docs/reference/international.md#global-eic-provenance)"
+    },
+    "eu.excise": {
+      "identity": "eu.excise",
+      "php_ids": [
+        "eu.excise"
+      ],
+      "role": "standalone",
+      "note": "SEED economic operator number in the EMCS exchange envelope. Role and authorisation require registry context. Identity coverage is PARTIAL. [EU excise operator number](../../docs/reference/eu.md#eu-excise-provenance)"
+    },
+    "gb.nhs": {
+      "identity": "gb.nhs",
+      "php_ids": [
+        "gb.nhs"
+      ],
+      "role": "standalone",
+      "note": "Current NHS ten-digit patient number, sourced modulus eleven and 3-3-4 input. Earlier alphanumeric numbers are outside the profile. Identity coverage is PARTIAL. [NHS Number](../../docs/reference/gb.md#gb-nhs-provenance)"
+    },
+    "jp.cn": {
+      "identity": "jp.cn",
+      "php_ids": [
+        "jp.corporate_number"
+      ],
+      "role": "standalone",
+      "note": "NTA thirteen-digit Corporate Number with leading verifier, distinct from the twelve-digit underlying register number. Identity coverage is PARTIAL. [Japanese Corporate Number](../../docs/reference/jp.md#jp-corporate-number-provenance)"
+    },
+    "tw.ui": {
+      "identity": "tw.ui",
+      "php_ids": [
+        "tw.ui"
+      ],
+      "role": "standalone",
+      "note": "Immigration UI in both generations. Documented actual-document check exceptions are admitted. Identity coverage is PARTIAL. [Taiwanese UI number for foreign nationals](../../docs/reference/tw.md#tw-ui-provenance)"
+    },
+    "in.epic": {
+      "identity": "in.epic",
+      "php_ids": [
+        "in.epic"
+      ],
+      "role": "standalone",
+      "note": "ECI standard FUSN series. The published control position and historical replacements are scoped in the identifier reference. Identity coverage is PARTIAL. [Indian Elector Photo Identity Card number](../../docs/reference/in.md#in-epic-provenance)"
+    },
+    "et.nid": {
+      "identity": "et.nid",
+      "php_ids": [
+        "et.fin"
+      ],
+      "role": "standalone",
+      "note": "National ID Program Fayda FIN. The PHP profile limits rejection to its published lexical form. Identity coverage is PARTIAL. [Ethiopian Fayda Identification Number](../../docs/reference/et.md#et-fin-provenance)"
+    },
+    "de.leitweg": {
+      "identity": "de.leitweg",
+      "php_ids": [
+        "de.leitweg_id"
+      ],
+      "role": "standalone",
+      "note": "German B2G routing identifier. The federal 2.x grammar, case handling and control are documented in the identifier reference. Identity coverage is PARTIAL. [German Leitweg-ID](../../docs/reference/de.md#de-leitweg-id-provenance)"
+    },
+    "casrn": {
+      "identity": "global.cas_rn",
+      "php_ids": [
+        "global.cas_rn"
+      ],
+      "note": "CAS registration identity only. PHP accepts compact digits and the CAS grouping, with issuer-sourced modulo-ten arithmetic. Allocation is unchecked."
+    },
+    "pt.cc": {
+      "identity": "pt.citizen_card",
+      "php_ids": [
+        "pt.citizen_card"
+      ],
+      "role": "standalone",
+      "note": "The twelve-position card document number with the AMA whole-document control. Semantic parity remains unqualified. [Portuguese Cartão de Cidadão document number](../../docs/reference/pt.md#pt-citizen-card-provenance)"
+    },
+    "es.cups": {
+      "identity": "es.cups",
+      "php_ids": [
+        "es.cups"
+      ],
+      "role": "standalone",
+      "note": "ES plus the supply-point body, control pair and optional endpoint extension. Electricity control verification is context-specific. Semantic parity remains unqualified. [Código Universal del Punto de Suministro](../../docs/reference/es.md#es-cups-provenance)"
+    },
+    "nz.bankaccount": {
+      "identity": "nz.bank_account",
+      "php_ids": [
+        "nz.bank_account"
+      ],
+      "role": "standalone",
+      "note": "Four padded domestic fields with applicable Inland Revenue checksum profiles. Semantic parity remains unqualified. [New Zealand domestic bank account number](../../docs/reference/nz.md#nz-bank-account-provenance)"
+    },
+    "no.kontonr": {
+      "identity": "no.kontonummer",
+      "php_ids": [
+        "no.kontonummer"
+      ],
+      "role": "standalone",
+      "note": "Eleven domestic account digits, with ordinary MOD11 and settlement exceptions. Semantic parity remains unqualified. [Norwegian domestic account number (kontonummer)](../../docs/reference/no.md#no-kontonummer-provenance)"
+    },
+    "imsi": {
+      "identity": "global.imsi",
+      "php_ids": [
+        "global.imsi"
+      ],
+      "role": "standalone",
+      "note": "Six to fifteen decimal digits. Country-dependent MNC boundaries are not inferred. Semantic parity remains unqualified. [International Mobile Subscription Identity](../../docs/reference/international.md#global-imsi-provenance)"
+    },
+    "us.ptin": {
+      "identity": "us.ptin",
+      "php_ids": [
+        "us.ptin"
+      ],
+      "role": "standalone",
+      "note": "Current IRS P series with eight decimal positions. IRS filing-field S inputs have a separate scope. Semantic parity remains unqualified. [US paid preparer tax identification number](../../docs/reference/us.md#us-ptin-provenance)"
+    },
+    "es.referenciacatastral": {
+      "identity": "es.referencia_catastral",
+      "php_ids": [
+        "es.referencia_catastral"
+      ],
+      "role": "standalone",
+      "note": "Twenty-character DGC property reference with the four-digit cargo and both control positions. Semantic parity remains unqualified. [Spanish cadastral property reference](../../docs/reference/es.md#es-referencia-catastral-provenance)"
+    },
+    "cz.bankaccount": {
+      "identity": "cz.bank_account",
+      "php_ids": [
+        "cz.bank_account"
+      ],
+      "role": "standalone",
+      "note": "Domestic customer account, prefix and bank code. PHP preserves a padded 6+10+4 canonical value and checks each customer component independently. Identity correspondence is PARTIAL."
+    },
+    "es.ccc": {
+      "identity": "es.ccc",
+      "php_ids": [
+        "es.ccc"
+      ],
+      "role": "standalone",
+      "note": "Twenty-digit domestic account with two separate national controls. An ES IBAN embeds the complete CCC. Identity correspondence is PARTIAL."
+    },
+    "ec.ruc": {
+      "identity": "ec.ruc",
+      "php_ids": [
+        "ec.ruc"
+      ],
+      "role": "standalone",
+      "note": "Ecuadorian taxpayer registration. The PHP scope accepts the main 001 taxpayer identity across classes and omits unqualified universal checks. Identity correspondence is PARTIAL."
+    },
+    "uy.rut": {
+      "identity": "uy.rut",
+      "php_ids": [
+        "uy.rut"
+      ],
+      "role": "standalone",
+      "note": "DGI registration includes older departmental offices and the 22 series. PHP checks the documented representation without calculating the final digit. Identity correspondence is PARTIAL."
+    },
+    "ma.ice": {
+      "identity": "ma.ice",
+      "php_ids": [
+        "ma.ice"
+      ],
+      "role": "standalone",
+      "note": "The complete 15-position ICE includes establishment and control positions. PHP preserves the final pair without enforcing an unqualified equation. Identity correspondence is PARTIAL."
+    },
+    "gh.tin": {
+      "identity": "gh.organisational_tin",
+      "php_ids": [
+        "gh.organisational_tin"
+      ],
+      "role": "aggregate",
+      "note": "PHP covers organisational GRA series including the entity-capable Q class. Personal TIN and Ghana Card scopes differ. Identity correspondence is PARTIAL."
+    },
+    "am.passport": {
+      "identity": "am.passport",
+      "php_ids": [
+        "am.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Armenian passport numbers: historical A/B lexical envelope](../../docs/reference/am.md#am-passport-provenance)"
+    },
+    "ar.passport": {
+      "identity": "ar.passport",
+      "php_ids": [
+        "ar.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Argentine ordinary electronic passport numbers](../../docs/reference/ar.md#ar-passport-provenance)"
+    },
+    "az.passport": {
+      "identity": "az.passport",
+      "php_ids": [
+        "az.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Azerbaijani passport numbers: ordinary biometric C8 representation](../../docs/reference/az.md#az-passport-provenance)"
+    },
+    "cl.passport": {
+      "identity": "cl.passport",
+      "php_ids": [
+        "cl.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Chilean ordinary electronic passport numbers](../../docs/reference/cl.md#cl-passport-provenance)"
+    },
+    "cn.passport": {
+      "identity": "cn.passport",
+      "php_ids": [
+        "cn.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Mainland Chinese ordinary passports: G, original E and E-letter generations](../../docs/reference/cn.md#cn-passport-provenance)"
+    },
+    "co.passport": {
+      "identity": "co.passport",
+      "php_ids": [
+        "co.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Colombian ordinary machine-readable passport numbers](../../docs/reference/co.md#co-passport-provenance)"
+    },
+    "in.passport": {
+      "identity": "in.passport",
+      "php_ids": [
+        "in.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [India passport numbers: bounded historical lexical representation](../../docs/reference/in.md#in-passport-provenance)"
+    },
+    "kr.passport": {
+      "identity": "kr.passport",
+      "php_ids": [
+        "kr.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Korean ordinary M-family ePassports: original and next-generation numbers](../../docs/reference/kr.md#kr-passport-provenance)"
+    },
+    "kz.passport": {
+      "identity": "kz.passport",
+      "php_ids": [
+        "kz.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Kazakhstan ordinary passport numbers: a bounded lexical envelope](../../docs/reference/kz.md#kz-passport-provenance)"
+    },
+    "mx.passport": {
+      "identity": "mx.passport",
+      "php_ids": [
+        "mx.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Mexican passport numbers: assigned number versus booklet serial](../../docs/reference/mx.md#mx-passport-provenance)"
+    },
+    "my.passport": {
+      "identity": "my.passport",
+      "php_ids": [
+        "my.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Malaysian international passport numbers in the nine-character family](../../docs/reference/my.md#my-passport-provenance)"
+    },
+    "ng.passport": {
+      "identity": "ng.passport",
+      "php_ids": [
+        "ng.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Nigeria ordinary passport number](../../docs/reference/ng.md#ng-passport-provenance)"
+    },
+    "nz.passport": {
+      "identity": "nz.passport",
+      "php_ids": [
+        "nz.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [New Zealand ordinary passport numbers, two-letter family](../../docs/reference/nz.md#nz-passport-provenance)"
+    },
+    "pe.passport": {
+      "identity": "pe.passport",
+      "php_ids": [
+        "pe.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Peru domestic ordinary electronic passport number](../../docs/reference/pe.md#pe-passport-provenance)"
+    },
+    "ph.passport": {
+      "identity": "ph.passport",
+      "php_ids": [
+        "ph.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Philippine ordinary ePassport numbers](../../docs/reference/ph.md#ph-passport-provenance)"
+    },
+    "pk.passport": {
+      "identity": "pk.passport",
+      "php_ids": [
+        "pk.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Pakistani ordinary passport numbers](../../docs/reference/pk.md#pk-passport-provenance)"
+    },
+    "qa.passport": {
+      "identity": "qa.passport",
+      "php_ids": [
+        "qa.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Qatar ordinary passport number, eight-digit family](../../docs/reference/qa.md#qa-passport-provenance)"
+    },
+    "sg.passport": {
+      "identity": "sg.passport",
+      "php_ids": [
+        "sg.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Singapore ordinary E- and K-series BioPass numbers](../../docs/reference/sg.md#sg-passport-provenance)"
+    },
+    "th.passport": {
+      "identity": "th.passport",
+      "php_ids": [
+        "th.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Thai ordinary passport numbers on the 2012 model](../../docs/reference/th.md#th-passport-provenance)"
+    },
+    "tw.passport": {
+      "identity": "tw.passport",
+      "php_ids": [
+        "tw.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Taiwan ordinary passport numbers in the 3-series](../../docs/reference/tw.md#tw-passport-provenance)"
+    },
+    "vn.passport": {
+      "identity": "vn.passport",
+      "php_ids": [
+        "vn.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [Vietnamese ordinary passport numbers](../../docs/reference/vn.md#vn-passport-provenance)"
+    },
+    "za.passport": {
+      "identity": "za.passport",
+      "php_ids": [
+        "za.passport"
+      ],
+      "role": "standalone",
+      "note": "The pinned JavaScript export names this country's passport document number. The passport reference qualifies the registered PHP passport profile by class and generation. Document-number identity matches; spellings and historical coverage can differ. [South African ordinary passport numbers](../../docs/reference/za.md#za-passport-provenance)"
+    },
+    "eu.at_02": {
+      "identity": "eu.at_02",
+      "php_ids": [
+        "global.sepa_creditor_identifier"
+      ],
+      "role": "alias",
+      "note": "AT-02 is the historical EPC rulebook name for the full SEPA Direct Debit Creditor Identifier. The current EPC rulebook names the same creditor field under current AT-E005. National controls and business-code handling differ. [SEPA Direct Debit Creditor Identifier](../../docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance)"
+    },
+    "mac": {
+      "identity": "mac",
+      "php_ids": [
+        "global.eui48"
+      ],
+      "role": "aggregate",
+      "note": "The universally administered individual Ethernet address is an EUI-48 (IEEE RA). PHP covers this class. The wider MAC module also handles locally administered and group addresses and consults a bundled manufacturer file. [IEEE 48-bit Extended Unique Identifier](../../docs/reference/international.md#global-eui48-provenance)"
+    },
+    "nl.identiteitskaartnummer": {
+      "identity": "nl.identiteitskaartnummer",
+      "php_ids": [
+        "nl.passport"
+      ],
+      "role": "aggregate",
+      "note": "The external module explicitly covers Paspoortnummer as well as Identiteitskaartnummer. RvIG sources describe the complete Dutch passport document-number class. The shared spelling does not register the identity-card class in PHP. [Dutch passport numbers: current and historical lexical envelope](../../docs/reference/nl.md#nl-passport-provenance)"
+    },
+    "fr.accise": {
+      "identity": "fr.accise",
+      "php_ids": [
+        "eu.excise"
+      ],
+      "role": "subtype",
+      "note": "The complete French EMCS excise operator number falls within the SEED operator profile. The external module enforces national positions. PHP checks the harmonised SEED operator envelope and does not validate French allocation or a separate warehouse identity. [EU excise operator number](../../docs/reference/eu.md#eu-excise-provenance)"
+    },
+    "th.tin": {
+      "identity": "th.tin",
+      "php_ids": [
+        "th.pin"
+      ],
+      "role": "aggregate",
+      "note": "The Thai personal PIN remains a TIN for its documented holder class. The external modules also delegate to a module named MOA. The registered company memorandum and the juristic-person registration number used for tax are separate fields under DBD numbering rules. Both external modules remain PARTIAL through th.pin. [Thai civil-registration personal identification number](../../docs/reference/th.md#th-pin-provenance) · [Thai memorandum of association registration number, 13-digit editions](../../docs/reference/th.md#th-moa-provenance)"
+    },
+    "mc.tva": {
+      "identity": "mc.tva",
+      "php_ids": [
+        "fr.vat"
+      ],
+      "role": "subtype",
+      "note": "Monaco uses an FR intra-community VAT number. The French VAT rules cover the 000-prefixed class. The French parser has broader scope; it does not identify Monaco or provide a Monaco-specific allocator. [FR VAT (n° TVA)](../../docs/reference/fr.md#fr-tva-provenance) · [French VAT keys and SIREN arithmetic](../../docs/reference/fr.md#fr-vat-key-width-and-siren-luhn)"
+    },
+    "ro.onrc": {
+      "identity": "ro.onrc",
+      "php_ids": [
+        "ro.onrc"
+      ],
+      "role": "standalone",
+      "note": "Historical and current Romanian trade-register order numbers; neither CUI nor the fiscal identifier substitutes for the complete ONRC. Behavioral parity remains unqualified. [Romanian trade register number](../../docs/reference/ro.md#ro-onrc-provenance)"
+    },
+    "tr.tckimlik": {
+      "identity": "tr.tckimlik",
+      "php_ids": [
+        "tr.tckimlik"
+      ],
+      "role": "standalone",
+      "note": "Eleven-digit Turkish citizen identity number; foreigner, residence, tax and MERSIS identifiers have different issuing scopes. Behavioral parity remains unqualified. [Turkish citizen identity number](../../docs/reference/tr.md#tr-tckimlik-provenance)"
+    },
+    "ru.inn": {
+      "identity": "ru.inn",
+      "php_ids": [
+        "ru.inn"
+      ],
+      "role": "standalone",
+      "note": "Both FNS ten-digit and twelve-digit taxpayer classes for organisations and natural persons. KPP is separate. Behavioral parity remains unqualified. [Russian taxpayer identification number (ИНН)](../../docs/reference/ru.md#ru-inn-provenance)"
+    },
+    "ua.edrpou": {
+      "identity": "ua.edrpou",
+      "php_ids": [
+        "ua.edrpou"
+      ],
+      "role": "standalone",
+      "note": "Eight-digit enterprise and organisation register code; the personal RNTRC and VAT registration identities are separate. Behavioral parity remains unqualified. [Ukrainian EDRPOU code](../../docs/reference/ua.md#ua-edrpou-provenance)"
+    },
+    "ua.rntrc": {
+      "identity": "ua.rntrc",
+      "php_ids": [
+        "ua.rntrc"
+      ],
+      "role": "standalone",
+      "note": "Ten-digit personal tax registration number. Declaration and passport alternatives do not become numbers. Behavioral parity remains unqualified. [Ukrainian taxpayer account card registration number (РНОКПП)](../../docs/reference/ua.md#ua-rntrc-provenance)"
+    },
+    "ar.dni": {
+      "identity": "ar.dni",
+      "php_ids": [
+        "ar.dni"
+      ],
+      "role": "standalone",
+      "note": "RENAPER personal DNI number, separate from card edition, procedure number, CUIL and CUIT. Behavioral parity remains unqualified. [Argentine Documento Nacional de Identidad](../../docs/reference/ar.md#ar-dni-provenance)"
+    },
+    "cl.rut": {
+      "identity": "cl.rut",
+      "php_ids": [
+        "cl.rut"
+      ],
+      "role": "standalone",
+      "note": "SII taxpayer RUT, including the documented personal RUN overlap and separate company registrations. Behavioral parity remains unqualified. [Chilean Rol Único Tributario](../../docs/reference/cl.md#cl-rut-provenance)"
+    },
+    "md.idno": {
+      "identity": "md.idno",
+      "php_ids": [
+        "md.idno"
+      ],
+      "role": "standalone",
+      "note": "Thirteen-digit legal-unit state register IDNO, separate from personal IDNP and VAT registration. Behavioral parity remains unqualified. [Moldovan state identification number of a legal unit](../../docs/reference/md.md#md-idno-provenance)"
+    },
+    "rs.pib": {
+      "identity": "rs.pib",
+      "php_ids": [
+        "rs.pib"
+      ],
+      "role": "standalone",
+      "note": "Nine-digit Serbian taxpayer registration class; the JMBG alternative is a separate identity. Behavioral parity remains unqualified. [Serbian nine-digit tax identification number](../../docs/reference/rs.md#rs-pib-provenance)"
+    },
+    "do.rnc": {
+      "identity": "do.rnc",
+      "php_ids": [
+        "do.rnc"
+      ],
+      "role": "standalone",
+      "note": "Nine-digit DGII registration class for legal persons and qualifying foreigners. The personal cédula and fiscal receipt numbers have different scopes. Behavioral parity remains unqualified. [Dominican nine-digit Registro Nacional de Contribuyentes](../../docs/reference/do.md#do-rnc-provenance)"
+    },
+    "py.ruc": {
+      "identity": "py.ruc",
+      "php_ids": [
+        "py.ruc"
+      ],
+      "role": "standalone",
+      "note": "The RUC is the body. Compact output preserves its bytes. The separate presentation DV is checked modulo eleven. Behavioral parity remains unqualified. [Paraguay Registro Único de Contribuyentes](../../docs/reference/py.md#py-ruc-provenance)"
+    },
+    "by.unp": {
+      "identity": "by.unp",
+      "php_ids": [
+        "by.unp"
+      ],
+      "role": "standalone",
+      "note": "The lettered route identifies individuals. Numeric contexts include entrepreneurs and organisations. Historical controls do not establish current universal rejection. Behavioral parity remains unqualified. [Belarusian Учетный номер плательщика](../../docs/reference/by.md#by-unp-provenance)"
+    },
+    "al.nipt": {
+      "identity": "al.nipt",
+      "php_ids": [
+        "al.nipt"
+      ],
+      "role": "standalone",
+      "note": "NIPT and NUIS name the same registered subject. Period letters, public registrations and check-letter formation have qualification limits. Behavioral parity remains unqualified. [Albanian registered-subject NIPT / NUIS](../../docs/reference/al.md#al-nipt-provenance)"
+    },
+    "do.cedula": {
+      "identity": "do.cedula",
+      "php_ids": [
+        "do.cedula"
+      ],
+      "role": "standalone",
+      "note": "Renewal preserves the JCE personal number. Unverified check digits and nonassigned sequences can pass. Behavioral parity remains unqualified. [Dominican personal identity number](../../docs/reference/do.md#do-cedula-provenance)"
+    },
+    "cr.cpj": {
+      "identity": "cr.cpj",
+      "php_ids": [
+        "cr.cpj"
+      ],
+      "role": "standalone",
+      "note": "The registry publishes a transition to alphanumeric serials. Registration chronology, allocation and historical controls remain open. Behavioral parity remains unqualified. [Costa Rican cédula de persona jurídica](../../docs/reference/cr.md#cr-cpj-provenance)"
+    },
+    "ve.rif": {
+      "identity": "ve.rif",
+      "php_ids": [
+        "ve.rif"
+      ],
+      "role": "standalone",
+      "note": "SENIAT documents classes and the use of a verifier. Universal coefficients and assigned serials remain open. Behavioral parity remains unqualified. [Venezuelan Registro Único de Información Fiscal](../../docs/reference/ve.md#ve-rif-provenance)"
+    },
+    "fr.nif": {
+      "identity": "fr.nif",
+      "php_ids": [
+        "fr.nif"
+      ],
+      "role": "standalone",
+      "note": "The last three digits equal the first ten modulo 511. The personal SPI has a distinct scope from territorial TINs. Behavioral parity remains unqualified. [French personal numéro fiscal (SPI)](../../docs/reference/fr.md#fr-nif-provenance)"
+    },
+    "at.tin": {
+      "identity": "at.tin",
+      "php_ids": [
+        "at.tin"
+      ],
+      "role": "standalone",
+      "note": "The ninth digit completes the double-and-sum mod-ten control. An office prefix does not identify the current payment destination. Behavioral parity remains unqualified. [Austrian Steuernummer](../../docs/reference/at.md#at-tin-provenance)"
+    },
+    "do.ncf": {
+      "identity": "do.ncf",
+      "php_ids": [
+        "do.ncf"
+      ],
+      "role": "standalone",
+      "note": "The series and document type select the sequence layout. The DGII fiscal-device representation can pad a B number. Authorisation and use cannot be inferred. Behavioral parity remains unqualified. [Dominican Número de Comprobante Fiscal](../../docs/reference/do.md#do-ncf-provenance)"
+    },
+    "gt.nit": {
+      "identity": "gt.nit",
+      "php_ids": [
+        "gt.nit"
+      ],
+      "role": "standalone",
+      "note": "A CUI supplied for tax use and the consumer marker CF have separate semantics. Conventional verifier arithmetic remains open. Behavioral parity remains unqualified. [Guatemalan conventional Número de Identificación Tributaria](../../docs/reference/gt.md#gt-nit-provenance)"
+    },
+    "at.businessid": {
+      "identity": "at.businessid",
+      "php_ids": [
+        "at.businessid"
+      ],
+      "role": "standalone",
+      "note": "One to six decimal serial digits and the Austrian modulo-17 check letter, with optional FN and documented serial padding. [Austrian Firmenbuchnummer](../../docs/reference/at.md#at-businessid-provenance)"
+    },
+    "il.hp": {
+      "identity": "il.hp",
+      "php_ids": [
+        "il.hp"
+      ],
+      "role": "standalone",
+      "note": "Nine digits in a supported company series, compact or hyphenated 2–6–1, with per-value SI 4186 checksum evidence. [Israeli company registration number](../../docs/reference/il.md#il-hp-provenance)"
+    },
+    "eg.tn": {
+      "identity": "eg.tn",
+      "php_ids": [
+        "eg.tn"
+      ],
+      "role": "standalone",
+      "note": "Nine decimal digits in compact or 3–3–3 hyphenated form. Arabic-Indic digits normalize to ASCII and all zeros survive. [Egyptian Tax Registration Number](../../docs/reference/eg.md#eg-tn-provenance)"
+    },
+    "it.aic": {
+      "identity": "it.aic",
+      "php_ids": [
+        "it.aic"
+      ],
+      "role": "standalone",
+      "note": "Nine digits beginning with zero, including the Ministry's direct digit-sum residue. The OCR-A field and six-character Italian base-32 barcode decode to the same decimal package code. [Italian human-medicine package AIC](../../docs/reference/it.md#it-aic-provenance)"
+    },
+    "ec.ci": {
+      "identity": "ec.ci",
+      "php_ids": [
+        "ec.ci"
+      ],
+      "role": "standalone",
+      "note": "Ten-digit NUI in compact or 9–1 presentation, and the separate nine-digit historical cédula spelling. Preserve width and zeros. [Ecuadorian cédula and Número Único de Identificación](../../docs/reference/ec.md#ec-ci-provenance)"
+    },
+    "cr.cpf": {
+      "identity": "cr.cpf",
+      "php_ids": [
+        "cr.cpf"
+      ],
+      "role": "standalone",
+      "note": "Nine civil digits. Accept grouped register, designated leading-zero payment and qualified historical national presentations. [Costa Rican personal cédula](../../docs/reference/cr.md#cr-cpf-provenance)"
+    },
+    "bg.pnf": {
+      "identity": "bg.pnf",
+      "php_ids": [
+        "bg.pnf"
+      ],
+      "role": "standalone",
+      "note": "Ten decimal positions, including leading zeros. [Bulgarian personal number of a foreigner (ЛНЧ)](../../docs/reference/bg.md#bg-pnf-provenance)"
+    },
+    "is.vsk": {
+      "identity": "is.vsk",
+      "php_ids": [
+        "is.vsk"
+      ],
+      "role": "standalone",
+      "note": "Five or six decimal digits preserved at their documented width, optionally prefixed with IS in invoice data. [Icelandic virðisaukaskattsnúmer](../../docs/reference/is.md#is-vsk-provenance)"
+    },
+    "me.pib": {
+      "identity": "me.pib",
+      "php_ids": [
+        "me.pib"
+      ],
+      "role": "standalone",
+      "note": "Eight decimal positions for entities and independent professionals. Preserve historical PIBs. [Montenegrin eight-digit PIB](../../docs/reference/me.md#me-pib-provenance)"
+    },
+    "dz.nif": {
+      "identity": "dz.nif",
+      "php_ids": [
+        "dz.nif"
+      ],
+      "role": "standalone",
+      "note": "Fifteen digits for the principal taxpayer or twenty for a separately registered establishment. Preserve significant zeros. [Algerian numéro d’identification fiscale](../../docs/reference/dz.md#dz-nif-provenance)"
+    },
+    "th.moa": {
+      "identity": "th.moa",
+      "php_ids": [
+        "th.moa"
+      ],
+      "role": "standalone",
+      "note": "Thirteen digits starting with zero, with memorandum class 4 or 6 in the position specified for the registration period. The registered memorandum and the later incorporation are separate registration events. The numeric verifier equation and all historical allocations remain unqualified. [Thai memorandum of association registration number, 13-digit editions](../../docs/reference/th.md#th-moa-provenance)"
+    },
+    "pe.cui": {
+      "identity": "pe.cui",
+      "php_ids": [
+        "pe.cui"
+      ],
+      "role": "standalone",
+      "note": "Eight decimal CUI digits, optionally followed by a historical uppercase verifier letter or a hyphen and a letter or digit. Canonical output keeps the eight CUI digits. Arithmetic for the separately printed verifier and its historical applicability remain unqualified. [Peruvian Código Único de Identificación](../../docs/reference/pe.md#pe-cui-provenance)"
+    },
+    "nl.onderwijsnummer": {
+      "identity": "nl.onderwijsnummer",
+      "php_ids": [
+        "nl.onderwijsnummer"
+      ],
+      "role": "standalone",
+      "note": "Nine decimal digits. The weighted sum of the first eight positions (9 through 2), modulo eleven, must equal the last digit plus five. The field preserves leading zeros. Student allocation, the absence of a BSN and any exhaustive first-position rule remain unverified. [Dutch onderwijsnummer](../../docs/reference/nl.md#nl-onderwijsnummer-provenance)"
+    },
+    "sv.nit": {
+      "identity": "sv.nit",
+      "php_ids": [
+        "sv.nit"
+      ],
+      "role": "standalone",
+      "note": "Fourteen decimal digits, compact or in 4–6–3–1 hyphenated groups, for a separately assigned tax number. The published registration formats leave the all-period allocation and control equation unresolved. The separate adult DUI route falls outside this contract. [Salvadoran independently assigned Número de Identificación Tributaria](../../docs/reference/sv.md#sv-nit-provenance)"
+    },
+    "mk.edb": {
+      "identity": "mk.edb",
+      "php_ids": [
+        "mk.edb"
+      ],
+      "role": "standalone",
+      "note": "Thirteen decimal digits. The uppercase MK customs presentation yields the same canonical EDB. Taxpayer-class allocations, historical prefixes and universal control arithmetic remain unqualified. No EDB or VAT registration is established. [North Macedonian единствен даночен број](../../docs/reference/mk.md#mk-edb-provenance)"
+    },
+    "mz.nuit": {
+      "identity": "mz.nuit",
+      "php_ids": [
+        "mz.nuit"
+      ],
+      "role": "standalone",
+      "note": "Nine decimal digits, compact or in three groups of three separated by single spaces. The class position and final control digit are documented. Exhaustive class allocations and the check equation remain unqualified. [Mozambican Número Único de Identificação Tributária](../../docs/reference/mz.md#mz-nuit-provenance)"
+    },
+    "ad.nrt": {
+      "identity": "ad.nrt",
+      "php_ids": [
+        "ad.nrt"
+      ],
+      "role": "standalone",
+      "note": "A class letter, six decimal digits and a terminal letter. Accept the compact field and documented hyphenated card layouts. Taxpayer-class allocation, historical ranges and a universal terminal letter calculation remain unqualified. [Andorran número de registre tributari](../../docs/reference/ad.md#ad-nrt-provenance)"
+    },
+    "mu.nid": {
+      "identity": "mu.nid",
+      "php_ids": [
+        "mu.nid"
+      ],
+      "role": "standalone",
+      "note": "An ASCII letter, twelve digits and an alphanumeric terminal. Canonical case is uppercase. Historical encoding, birth-record exceptions and issuer-wide control applicability remain unqualified. The card body serial is separate. [Mauritian National Identity Card number](../../docs/reference/mu.md#mu-nid-provenance)"
+    },
+    "fo.vn": {
+      "identity": "fo.vn",
+      "php_ids": [
+        "fo.vn"
+      ],
+      "role": "standalone",
+      "note": "Six contiguous decimal digits, including significant leading zeros. The TAKS allocation sequence does not establish registration or an issuer control equation. Some V-numbers serve purposes outside VAT. [Faroese Vinnutal](../../docs/reference/fo.md#fo-vn-provenance)"
+    },
+    "gn.nifp": {
+      "identity": "gn.nifp",
+      "php_ids": [
+        "gn.nifp"
+      ],
+      "role": "standalone",
+      "note": "Nine decimal places compact or grouped 3-3-3 with ASCII hyphens. The final digit satisfies Luhn. Allocation, transitional references and active tax status remain unknown. [Guinean permanent fiscal identification number](../../docs/reference/gn.md#gn-nifp-provenance)"
+    },
+    "tn.mf": {
+      "identity": "tn.mf",
+      "php_ids": [
+        "tn.mf"
+      ],
+      "role": "standalone",
+      "note": "A fiscal registration core or full supplier field. Uppercase the letters, left-pad the registration body to seven and retain the complete suffix when present. Other projections, nationwide key arithmetic, VAT and category allocations remain unqualified. [Tunisian matricule fiscal](../../docs/reference/tn.md#tn-mf-provenance)"
+    },
+    "cr.cr": {
+      "identity": "cr.dimex",
+      "php_ids": [
+        "cr.dimex"
+      ],
+      "role": "standalone",
+      "note": "Eleven or twelve compact digits with a nonzero first digit in tax filings, or thirteen compact digits in the historical document class. Preserve every digit. Hacienda invoice-key padding, SINPE controls and the diplomatic DIDI do not define the all-period migration field. [Costa Rican DIMEX](../../docs/reference/cr.md#cr-dimex-provenance)"
+    },
+    "li.peid": {
+      "identity": "li.peid",
+      "php_ids": [
+        "li.peid"
+      ],
+      "role": "standalone",
+      "note": "One to twelve compact decimal digits. Preserve the submitted width, including leading zeros. The register assigns sequentially without a check digit. The textual representation does not establish allocation or a unique identity across padding widths. [Liechtenstein PEID](../../docs/reference/li.md#li-peid-provenance)"
+    },
+    "cu.ni": {
+      "identity": "cu.ni",
+      "php_ids": [
+        "cu.ni"
+      ],
+      "role": "standalone",
+      "note": "Eleven compact decimal digits in the ordinary permanent identity number. Preserve leading zeros. The ordinary grammar can accept impossible dates and control values. Collision replacements and exceptional civil-register codes lack a qualified general grammar. [Cuban permanent identity number](../../docs/reference/cu.md#cu-ni-provenance)"
+    },
+    "sm.coe": {
+      "identity": "sm.coe",
+      "php_ids": [
+        "sm.coe"
+      ],
+      "role": "standalone",
+      "note": "One to five numeric places with optional uppercase SM, canonicalized as SM and a five-digit field. The bare invoice code also permits left-zero padding up to 28 places. The sequence can be unallocated. A local value cannot establish an active licence. [San Marino Codice Operatore Economico](../../docs/reference/sm.md#sm-coe-provenance)"
+    },
+    "gb.upn": {
+      "identity": "gb.upn",
+      "php_ids": [
+        "gb.upn"
+      ],
+      "role": "standalone",
+      "note": "Thirteen ASCII positions. The leading letter is selected by the DfE weighted mod-23 check. Permanent UPNs end in a digit and temporary UPNs end in a permitted check-alphabet letter. Local-authority, school, year and serial allocation depend on period and issuing context. A structural match cannot establish attendance or assignment. [Unique pupil number](../../docs/reference/gb.md#gb-upn-provenance)"
+    },
+    "meid": {
+      "identity": "global.meid",
+      "php_ids": [
+        "global.meid"
+      ],
+      "role": "standalone",
+      "note": "Fourteen hexadecimal positions including the eight-position manufacturer field and six-position serial. Optional printed controls use hexadecimal or decimal Luhn according to the representation. The RFC URN omits the control. The TIA hexadecimal and decimal multimode ranges describe structure. Allocation, earlier exceptions, and the identity of any device remain unverifiable locally. [Mobile Equipment Identifier](../../docs/reference/international.md#global-meid-provenance)"
+    },
+    "isil": {
+      "identity": "global.isil",
+      "php_ids": [
+        "global.isil"
+      ],
+      "role": "standalone",
+      "note": "An ASCII prefix and unit separated by a mandatory hyphen. Uppercase only the prefix. Support the ordinary 16-character envelope with an 11-position unit and the separate Korean extended numeric form. Agency-specific assignments and case-equivalence rules remain local. A permissible spelling can be unregistered. [International Standard Identifier for Libraries and Related Organizations](../../docs/reference/publications-and-products.md#global-isil-provenance)"
+    },
+    "az.voen": {
+      "identity": "az.voen",
+      "php_ids": [
+        "az.voen"
+      ],
+      "role": "standalone",
+      "note": "Historical nine-digit registration or modern ten-digit VÖEN with entity/person marker 1 or 2. Historical conversion, territorial allocations and the ninth-place modern control are unverified. [Azerbaijani taxpayer identification number](../../docs/reference/az.md#az-voen-provenance)"
+    },
+    "ca.bc_phn": {
+      "identity": "ca.bc_phn",
+      "php_ids": [
+        "ca.bc_phn"
+      ],
+      "role": "standalone",
+      "note": "BC health ministry PHN. The PCR control and its two nondigit outcomes govern the ten-digit value. The bounded historical 13-place transport pads the field. [British Columbia Personal Health Number](../../docs/reference/ca.md#ca-bc-phn-provenance)"
+    },
+    "eu.nace": {
+      "identity": "eu.nace",
+      "php_ids": [
+        "eu.nace_rev2",
+        "eu.nace_rev2_1"
+      ],
+      "role": "aggregate",
+      "note": "Python 2.2 exposes both NACE catalogs through a revision argument. Each PHP selector binds one immutable edition and its printed code syntax. [NACE classification and edition identity](../../docs/reference/eu.md#eu-nace-classification)"
+    },
+    "eu.oss": {
+      "identity": "eu.oss",
+      "php_ids": [
+        "eu.oss"
+      ],
+      "role": "standalone",
+      "note": "Non-Union, import and intermediary special-scheme forms. The domestic Union VAT identity stays with the national contract. Only EU and IM branches carry Vat. [EU special-scheme identification numbers](../../docs/reference/eu.md#eu-oss-provenance)"
+    },
+    "eu.ecnumber": {
+      "identity": "eu.ecnumber",
+      "php_ids": [
+        "eu.ecnumber"
+      ],
+      "role": "standalone",
+      "note": "Official EINECS, ELINCS and NLP numeric inventory references. Technical ECHA List numbers are outside scope. The historical ELINCS remainder-ten exception is documented. [European Community substance inventory number](../../docs/reference/eu.md#eu-ecnumber-provenance)"
+    },
+    "grid": {
+      "identity": "global.grid",
+      "php_ids": [
+        "global.grid"
+      ],
+      "role": "standalone",
+      "note": "IFPI release identity across compact and printed GRid forms and MOD 37,36. Release ownership and allocation stay unverified. [Global Release Identifier](../../docs/reference/publications-and-products.md#global-grid-provenance)"
+    },
+    "fi.veronumero": {
+      "identity": "fi.veronumero",
+      "php_ids": [
+        "fi.veronumero"
+      ],
+      "role": "standalone",
+      "note": "Finnish Tax Administration individual twelve-digit tax number. HETU and the Business ID have separate purposes. Registration status is outside the local contract. [Finnish individual tax number](../../docs/reference/fi.md#fi-veronumero-provenance)"
+    },
+    "be.eid": {
+      "identity": "be.eid",
+      "php_ids": [
+        "be.eid"
+      ],
+      "role": "standalone",
+      "note": "Adult citizen eID card document field. Other card types and card-control arithmetic are outside the qualified Belgian profile. [Belgian citizen electronic identity card number](../../docs/reference/be.md#be-eid-provenance)"
+    },
+    "es.cae": {
+      "identity": "es.cae",
+      "php_ids": [
+        "es.cae"
+      ],
+      "role": "standalone",
+      "note": "Spanish excise activity-and-establishment identity under Article 41, including its historical form. SEED operator authorisation is a different purpose. [Spanish excise activity and establishment code](../../docs/reference/es.md#es-cae-provenance)"
+    },
+    "sn.ninea": {
+      "identity": "sn.ninea",
+      "php_ids": [
+        "sn.ninea"
+      ],
+      "role": "standalone",
+      "note": "The Senegalese national economic-unit registration, including the seven- and nine-digit fields. Its supplementary COFI and establishment NINET have separate meanings. [Senegalese enterprise and association identification number](../../docs/reference/sn.md#sn-ninea-provenance)"
+    },
+    "nl.brin": {
+      "identity": "nl.brin",
+      "php_ids": [
+        "nl.brin"
+      ],
+      "role": "standalone",
+      "note": "The Dutch institutional registration. DUO maintains a separate establishment component. The PHP contract validates only the four-position institution field. [Dutch institution code (BRIN)](../../docs/reference/nl.md#nl-brin-provenance)"
+    },
+    "ba.jib": {
+      "identity": "ba.jib",
+      "php_ids": [
+        "ba.jib"
+      ],
+      "role": "standalone",
+      "note": "Thirteen decimal digits in the Bosnian entity and district tax registration fields. Issuer and branch prefix history and final control arithmetic remain incompletely sourced across jurisdictions. [Bosnia and Herzegovina taxpayer identification number](../../docs/reference/ba.md#ba-jib-provenance)"
+    },
+    "ba.jmbg": {
+      "identity": "ba.jmbg",
+      "php_ids": [
+        "ba.jmbg"
+      ],
+      "role": "standalone",
+      "note": "Thirteen digits with DDMMYYY containing a possible Gregorian birth date. All regional, individual and control digits are retained. The three year digits do not uniquely identify a century. Retained historical registrations and the universal control equation remain unresolved. [Bosnia and Herzegovina personal identification number](../../docs/reference/ba.md#ba-jmbg-provenance)"
+    },
+    "ca.pst": {
+      "identity": "ca.bc_pst",
+      "php_ids": [
+        "ca.bc_pst"
+      ],
+      "role": "standalone",
+      "note": "British Columbia PST followed by eight digits, compact or printed as PST-1234-5678. Registration activity and earlier Social Service Tax accounts are outside the BC PST registration profile. [British Columbia provincial sales tax registration number](../../docs/reference/ca.md#ca-bc-pst-provenance)"
+    },
+    "ca.qst": {
+      "identity": "ca.qst",
+      "php_ids": [
+        "ca.qst"
+      ],
+      "role": "standalone",
+      "note": "Ordinary ten-digit TQ account with a four-digit suffix, the NR eight-digit registration and the nine-digit selected listed financial institution branch. A bare nine-digit field cannot independently identify an SLFI. NR account width is corroborated by published registrations. [Québec sales tax registration number](../../docs/reference/ca.md#ca-qst-provenance)"
+    },
+    "eu.banknote": {
+      "identity": "eu.banknote",
+      "php_ids": [
+        "eu.banknote"
+      ],
+      "role": "standalone",
+      "note": "First series uses one uppercase national code and eleven digits. Europa uses an uppercase printing-works code, a second letter and ten digits. No universal control equation was qualified for either series. Serial structure cannot establish authenticity. [Euro banknote serial number](../../docs/reference/eu.md#eu-banknote-provenance)"
+    },
+    "fi.associationid": {
+      "identity": "fi.associationid",
+      "php_ids": [
+        "fi.associationid"
+      ],
+      "role": "standalone",
+      "note": "Positive historical association register serial of one to six digits, optionally grouped with a thousands point. Canonical text removes padding. The historical width is corroborated by PRH material. The register switched to the Business ID on 18 September 2019. [Historical Finnish Register of Associations registration number](../../docs/reference/fi.md#fi-associationid-provenance)"
+    },
+    "ge.nid": {
+      "identity": "ge.nid",
+      "php_ids": [
+        "ge.nid"
+      ],
+      "role": "standalone",
+      "note": "Eleven decimal digits identify a natural person in the Georgian civil register. The same number serves as the citizen’s TIN. Modern control arithmetic, old office allocations and assignment remain unresolved. Other taxpayer populations have separate numbers. [Georgian personal number](../../docs/reference/ge.md#ge-nid-provenance)"
+    },
+    "bitcoin": {
+      "identity": "global.bitcoin",
+      "php_ids": [
+        "global.bitcoin"
+      ],
+      "role": "standalone",
+      "note": "Mainnet and testnet P2PKH/P2SH Base58Check, and native SegWit v0–16 with the network, program length, padding and Bech32/Bech32m rules. A correct destination checksum leaves ownership, wallet support, spendability and network selection by the application unresolved. [Bitcoin payment address](../../docs/reference/banking-and-securities.md#global-bitcoin-provenance)"
+    },
+    "np.nid": {
+      "identity": "np.nid",
+      "php_ids": [
+        "np.nid"
+      ],
+      "role": "standalone",
+      "note": "Ten decimal digits, compact or in the department’s three-three-three-one hyphenated presentation. The civil registration representatives report a check digit. No applicable equation or reserved test allocation was qualified. [Nepal national identity number](../../docs/reference/np.md#np-nid-provenance)"
+    },
+    "za.vat": {
+      "identity": "za.vat",
+      "php_ids": [
+        "za.vat"
+      ],
+      "role": "standalone",
+      "note": "Ten decimal digits beginning with 4 and a SARS VAT-specific modulus-ten control. Registration, allocation, effective dates and authority to charge VAT require separate evidence. [South African VAT registration number](../../docs/reference/za.md#za-vat-provenance)"
+    },
+    "ge.tin": {
+      "identity": "ge.tin",
+      "php_ids": [
+        "ge.nid"
+      ],
+      "role": "aggregate",
+      "note": "The Georgian citizen personal number serves as the TIN. The nine-digit organisation and separately assigned foreign-person tax branches remain outside ge.nid. [Georgian personal number](../../docs/reference/ge.md#ge-nid-provenance)"
+    },
+    "gt.cui": {
+      "identity": "gt.cui",
+      "php_ids": [
+        "gt.cui"
+      ],
+      "role": "standalone",
+      "note": "Thirteen decimal digits, compact or printed in groups of four, five and four separated by spaces. The verification digit has no qualified universal equation. Civil authorities assign the department and municipality fields. [Guatemala Código Único de Identificación](../../docs/reference/gt.md#gt-cui-provenance)"
+    },
+    "bh.vat": {
+      "identity": "bh.vat",
+      "php_ids": [
+        "bh.vat"
+      ],
+      "role": "standalone",
+      "note": "Fifteen compact decimal digits for a complete VAT account, including group accounts. Prefixes, assignment and an all-account control equation remain unqualified. The ten-digit reporting VAN is a separate field. [Bahraini VAT account number](../../docs/reference/bh.md#bh-vat-provenance)"
+    },
+    "ba.vat": {
+      "identity": "ba.vat",
+      "php_ids": [
+        "ba.vat"
+      ],
+      "role": "standalone",
+      "note": "Twelve compact decimal digits, excluding the twelve-zero reporting marker. UIO assigns numbers by several routes. A JIB transformation or checksum for one route cannot qualify the entire population. [Bosnian and Herzegovinian indirect-tax registration number](../../docs/reference/ba.md#ba-vat-provenance)"
+    },
+    "tz.nid": {
+      "identity": "tz.nin",
+      "php_ids": [
+        "tz.nin"
+      ],
+      "role": "standalone",
+      "note": "Twenty decimal digits, compact or hyphenated in groups of eight, five, five and two. The hyphenated presentation is corroborated. The date, postcode, series and terminal positions have no qualified all-generation rejection rules. [Tanzanian national identification number](../../docs/reference/tz.md#tz-nin-provenance)"
+    },
+    "pe.ce": {
+      "identity": "pe.ce",
+      "php_ids": [
+        "pe.ce"
+      ],
+      "role": "standalone",
+      "note": "Nine compact decimal digits for the modern field or eleven for the documented 2003 card. Older lettered serials, replacement-number continuity and other widths lack a qualified grammar. The permanent migration-register CUE is separate. [Peru Carné de Extranjería number](../../docs/reference/pe.md#pe-ce-provenance)"
+    },
+    "py.cedula": {
+      "identity": "py.cedula",
+      "php_ids": [
+        "py.cedula"
+      ],
+      "role": "standalone",
+      "note": "Positive decimal serial with optional uppercase duplicate letter. Dots may group thousands and a hyphen may precede the letter. Historical and current serial ceilings, padding and exhaustive duplicate-letter allocation remain unresolved. [Paraguay Cédula de Identidad Civil](../../docs/reference/py.md#py-cedula-provenance)"
+    },
+    "bo.ci": {
+      "identity": "bo.ci",
+      "php_ids": [
+        "bo.ci"
+      ],
+      "role": "standalone",
+      "note": "Decimal identity number, optionally followed by a hyphen and two uppercase alphanumeric complement positions. The complement distinguishes duplicate roots. Serial width, leading-zero allocation and all historical complement combinations remain open. The department extension is separate. [Bolivia Cédula de Identidad](../../docs/reference/bo.md#bo-ci-provenance)"
+    },
+    "ao.nif": {
+      "identity": "ao.nif",
+      "php_ids": [
+        "ao.nif"
+      ],
+      "role": "standalone",
+      "note": "Ten compact decimal digits for the documented independently assigned tax series. The corporate and historical personal trade series are qualified. The separate current foreign-person sequence has no qualified universal width or control. Citizen BI numbers lie outside this numeric profile. [Angolan decimal tax registration number](../../docs/reference/ao.md#ao-nif-provenance)"
+    },
+    "uy.nie": {
+      "identity": "uy.nie",
+      "php_ids": [
+        "uy.nie"
+      ],
+      "role": "standalone",
+      "note": "Nine compact decimal digits beginning with nine for the DGI foreign-person registration. The ninth digit is a verifier. Its calculation and historical exceptions remain unqualified. The civil cédula has a separate issuing authority. [Uruguay Número de Identificación de Extranjero](../../docs/reference/uy.md#uy-nie-provenance)"
+    },
+    "rs.jmbg": {
+      "identity": "rs.jmbg",
+      "php_ids": [
+        "rs.jmbg"
+      ],
+      "role": "standalone",
+      "note": "Thirteen decimal digits with a possible Gregorian birth date in DDMMYYY positions. The date lacks its millennium. Region allocations, historical exceptions and the applicability of control arithmetic depend on the issuing generation. [Serbian unique master citizen number](../../docs/reference/rs.md#rs-jmbg-provenance)"
+    },
+    "fr.rcs": {
+      "identity": "fr.rcs",
+      "php_ids": [
+        "fr.siren"
+      ],
+      "role": "aggregate",
+      "note": "Partial through the SIREN that identifies the legal unit. DILA describes the current RCS mention as RCS, registry city and SIREN. The pinned module also parses the city and A/B section and exposes to_siren. Historical clerk-assigned references included a class and local registry. PHP validates the SIREN alone. [French SIREN](../../docs/reference/fr.md#fr-siren-provenance)"
+    },
+    "af.tin": {
+      "identity": "af.tin",
+      "php_ids": [
+        "af.tin"
+      ],
+      "role": "standalone",
+      "note": "Ten compact decimal digits, including leading zeros. Current registration notices confirm issuance. A universal prefix, allocation table and checksum remain unqualified. [Afghan taxpayer identification number](../../docs/reference/af.md#af-tin-provenance)"
+    },
+    "am.tin": {
+      "identity": "am.tin",
+      "php_ids": [
+        "am.tin"
+      ],
+      "role": "standalone",
+      "note": "Eight compact decimal digits. Position eight verifies the seven-digit serial. The Tax Code delegates the calculation to the tax authority. The weights and exception rules remain unqualified. [Armenian taxpayer identification number](../../docs/reference/am.md#am-tin-provenance)"
+    },
+    "jm.tin": {
+      "identity": "jm.trn",
+      "php_ids": [
+        "jm.trn"
+      ],
+      "role": "standalone",
+      "note": "Nine decimal digits, compact or in three hyphen-separated groups of three. Time-specific individual and organisation prefixes do not establish a universal first digit. Branch suffixes belong to separate reporting fields. A universal checksum remains unqualified. [Jamaican primary taxpayer registration number](../../docs/reference/jm.md#jm-trn-provenance)"
+    },
+    "sc.tin": {
+      "identity": "sc.tin",
+      "php_ids": [
+        "sc.tin"
+      ],
+      "role": "standalone",
+      "note": "Nine compact decimal digits. The Revenue Commission assigns the TIN independently of the civil NIN. The issuer confirms a checksum but its position and arithmetic remain unqualified. All final digits pass lexical validation. [Seychelles tax identification number](../../docs/reference/sc.md#sc-tin-provenance)"
+    },
+    "tt.nid": {
+      "identity": "tt.bir",
+      "php_ids": [
+        "tt.bir"
+      ],
+      "role": "standalone",
+      "note": "Ten decimal digits, or a documented seven-digit BIR number left-padded with three zeros. The jurisdiction confirms there is no check digit. The qualified short spelling comes from IRD payroll guidance. Other historical widths remain open. [Trinidad and Tobago BIR file number](../../docs/reference/tt.md#tt-bir-provenance)"
+    },
+    "az.pin": {
+      "identity": "az.fin",
+      "php_ids": [
+        "az.fin"
+      ],
+      "role": "standalone",
+      "note": "Seven uppercase English letters or decimal digits, excluding I and O. The older card prints a separate character after the FIN. Complete resident-permit history, allocation and any further controls remain unqualified. [Azerbaijani personal identification number](../../docs/reference/az.md#az-fin-provenance)"
+    },
+    "de.pwnr": {
+      "identity": "de.personalausweis",
+      "php_ids": [
+        "de.personalausweis"
+      ],
+      "role": "aggregate",
+      "note": "Nine digits on the older ordinary card, nine restricted alphanumerics on modern ordinary cards, or one uppercase letter and seven digits on temporary and replacement cards. Date-specific restrictions on zero and all-letter serials cannot identify the issuing period from the bare field. The MRZ check digit and six-digit access number are separate. [German identity card serial number](../../docs/reference/de.md#de-personalausweis-provenance)"
+    },
+    "ao.bi": {
+      "identity": "ao.bi",
+      "php_ids": [
+        "ao.bi"
+      ],
+      "role": "standalone",
+      "note": "Fourteen compact characters with nine decimal sequence digits, four uppercase alphanumerics and a terminal decimal control. The middle pair and version follow the citizen card laws. The current version repertoire and control equation remain unqualified. The independently assigned decimal NIF has a separate selector. [Angolan citizen identity card number](../../docs/reference/ao.md#ao-bi-provenance)"
+    },
+    "mz.bi": {
+      "identity": "mz.bi",
+      "php_ids": [
+        "mz.bi"
+      ],
+      "role": "standalone",
+      "note": "Thirteen characters in the modern field, with twelve decimal positions and a terminal uppercase letter or digit. Historical profiles include seven decimal digits and nine digits followed by a letter. The regional code positions are corroborated by DNIC specimens. The full control alphabet, arithmetic, historical serial widths and administrative allocations remain open. [Mozambican civil identification number on the Bilhete de Identidade](../../docs/reference/mz.md#mz-bi-provenance)"
+    },
+    "tw.tax_code": {
+      "identity": "tw.tax_code",
+      "php_ids": [
+        "tw.tax_code"
+      ],
+      "role": "standalone",
+      "note": "A leading 9 and six birth-date digits (YYMMDD), or eight birth-date digits (YYYYMMDD) and two passport-name letters. Canonical letters are uppercase. The short form leaves the century open. The full date must be possible and cannot be in the future. Historical routes and name transliterations outside the documented forms remain unresolved. [Taiwanese individual Tax Code](../../docs/reference/tw.md#tw-tax-code-provenance)"
+    },
+    "mk.jmbg": {
+      "identity": "mk.jmbg",
+      "php_ids": [
+        "mk.jmbg"
+      ],
+      "role": "standalone",
+      "note": "Thirteen digits with a possible DDMMYYY birth date, a citizen registration area from 41 to 49, three serial digits and one control digit. The foreigner series is separate. The terminal calculation across all citizen cohorts remains unqualified. [North Macedonian citizen identification number](../../docs/reference/mk.md#mk-jmbg-provenance)"
+    },
+    "me.jmbg": {
+      "identity": "me.jmbg",
+      "php_ids": [
+        "me.jmbg"
+      ],
+      "role": "standalone",
+      "note": "Thirteen digits, including a possible DDMMYYY birth date. Earlier assigned regional codes survive. The 2008 regulation describes a modular control. Retained older assignments and the residue-zero wording limit its use for rejection. [Montenegrin personal master number](../../docs/reference/me.md#me-jmbg-provenance)"
+    },
+    "fj.tin": {
+      "identity": "fj.tin",
+      "php_ids": [
+        "fj.tin"
+      ],
+      "role": "standalone",
+      "note": "Nine decimal digits in the historical system, including the printed 2-5-1-1 grouping, or ten compact digits starting with 29 under TPOS. Pre-TPOS registrations remain in use. A terminal equation covering both systems remains unqualified. [Fiji taxpayer identification number](../../docs/reference/fj.md#fj-tin-provenance)"
+    },
+    "bb.tin": {
+      "identity": "bb.tin",
+      "php_ids": [
+        "bb.tin"
+      ],
+      "role": "standalone",
+      "note": "Thirteen contiguous digits beginning with 1 for the TAMIS taxpayer register. TAMIS replaced older registration references. Application references and any terminal control are outside the qualified profile. [Barbados taxpayer identification number](../../docs/reference/bb.md#bb-tin-provenance)"
+    },
+    "cw.tin": {
+      "identity": "cw.tin",
+      "php_ids": [
+        "cw.crib"
+      ],
+      "role": "standalone",
+      "note": "Nine decimal digits retaining leading zeros for the Curaçao tax register. A reporting manual supplies a weighted control for an older profile. The current issuer payment illustration falls outside that profile. [Curaçao CRIB-nummer](../../docs/reference/cw.md#cw-crib-provenance)"
+    },
+    "aw.tin": {
+      "identity": "aw.tin",
+      "php_ids": [
+        "aw.persoonsnummer"
+      ],
+      "role": "standalone",
+      "note": "Seven or eight contiguous decimal digits, preserving the supplied width and leading zeros. A sole proprietor uses the owner’s fiscal number. No universal control equation or reserved testing domain was established. [Aruban persoonsnummer](../../docs/reference/aw.md#aw-persoonsnummer-provenance)"
+    },
+    "ai.tin": {
+      "identity": "ai.tin",
+      "php_ids": [
+        "ai.tin"
+      ],
+      "role": "standalone",
+      "note": "Ten contiguous decimal digits starting with 1 for individuals or 2 for non-individuals. The issuer identifies a check digit. Its equation and historical exceptions remain unqualified. [Anguillan Tax Identification Number](../../docs/reference/ai.md#ai-tin-provenance)"
+    },
+    "bz.tin": {
+      "identity": "bz.tin",
+      "php_ids": [
+        "bz.tin"
+      ],
+      "role": "standalone",
+      "note": "Six visible decimal digits in the Belize taxpayer register. The system uses a hidden check digit. Tax-type reporting extensions do not change the taxpayer-visible base. [Belize tax identification number](../../docs/reference/bz.md#bz-tin-provenance)"
+    },
+    "gd.tin": {
+      "identity": "gd.tin",
+      "php_ids": [
+        "gd.tin"
+      ],
+      "role": "standalone",
+      "note": "Six contiguous decimal digits in the documented taxpayer identification profile. VAT adds registration digits. G-TAX migration assigns new TINs to affected taxpayers and the successor syntax remains unqualified. [Grenada tax identification number, six-digit profile](../../docs/reference/gd.md#gd-tin-provenance)"
+    },
+    "ck.tin": {
+      "identity": "ck.rmd",
+      "php_ids": [
+        "ck.rmd"
+      ],
+      "role": "standalone",
+      "note": "Five contiguous ASCII decimal digits in the RMD taxpayer field. Earlier spellings and allocation, including any control equation or reserved series, remain unqualified. [Cook Islands Revenue Management Division number](../../docs/reference/ck.md#ck-rmd-provenance)"
+    },
+    "gh.passport": {
+      "identity": "gh.passport",
+      "php_ids": [
+        "gh.passport"
+      ],
+      "role": "standalone",
+      "note": "One uppercase ASCII letter followed by seven decimal digits in the documented 2010 ordinary series. The 1997 series, complete prefix allocation and later chip generation remain unqualified. [Ghanaian ordinary passport, historical eight-character family](../../docs/reference/gh.md#gh-passport-provenance)"
+    },
+    "tz.passport": {
+      "identity": "tz.passport",
+      "php_ids": [
+        "tz.passport"
+      ],
+      "role": "standalone",
+      "note": "One letter and seven digits, two letters and six digits, or three letters and six digits in the historical and East African ordinary families. Other series and allocation are unknown. The old books remain in the lexical contract. [Tanzanian ordinary passport numbers](../../docs/reference/tz.md#tz-passport-provenance)"
+    },
+    "ao.passport": {
+      "identity": "ao.passport",
+      "php_ids": [
+        "ao.passport"
+      ],
+      "role": "standalone",
+      "note": "One or two uppercase ASCII letters followed by seven decimal digits, including the historical N series. Serial allocation and other historical ordinary models are unverified. [Angolan ordinary passport number](../../docs/reference/ao.md#ao-passport-provenance)"
+    },
+    "tt.passport": {
+      "identity": "tt.passport",
+      "php_ids": [
+        "tt.passport"
+      ],
+      "role": "standalone",
+      "note": "Six digits, one letter followed by six or seven digits, or two letters followed by six digits. A prefix alone does not determine class, validity for international travel or date of issue. [Trinidad and Tobago ordinary passport number](../../docs/reference/tt.md#tt-passport-provenance)"
+    },
+    "uy.passport": {
+      "identity": "uy.passport",
+      "php_ids": [
+        "uy.passport"
+      ],
+      "role": "standalone",
+      "note": "One uppercase ASCII letter and six digits in the documented DNIC booklet number. The personal cédula, historical numbering and complete allocation of series require separate evidence. [Uruguayan ordinary passport booklet number](../../docs/reference/uy.md#uy-passport-provenance)"
+    },
+    "fj.passport": {
+      "identity": "fj.passport",
+      "php_ids": [
+        "fj.passport"
+      ],
+      "role": "standalone",
+      "note": "Six or seven contiguous ASCII decimal digits. The precise transition date, seven-digit allocation and modern generation boundaries remain open. [Fijian ordinary passport number, six- and seven-digit families](../../docs/reference/fj.md#fj-passport-provenance)"
+    },
+    "jm.passport": {
+      "identity": "jm.passport",
+      "php_ids": [
+        "jm.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase A followed by seven ASCII decimal digits in the documented ordinary machine-readable family. Other historical families and the complete ePassport series are unknown. [Jamaican ordinary passport number, A series](../../docs/reference/jm.md#jm-passport-provenance)"
+    },
+    "dz.passport": {
+      "identity": "dz.passport",
+      "php_ids": [
+        "dz.passport"
+      ],
+      "role": "standalone",
+      "note": "Seven, eight or nine contiguous ASCII digits. The seven- and eight-digit manual series and the nine-digit biometric family have different sources. Exceptional and pre-1979 series can be missed. [Algerian ordinary passport number](../../docs/reference/dz.md#dz-passport-provenance)"
+    },
+    "lk.passport": {
+      "identity": "lk.passport",
+      "php_ids": [
+        "lk.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase M or N followed by seven ASCII digits. The qualified ordinary M and N series have seven decimal positions. P issuance or procurement does not establish its complete number grammar. [Sri Lankan ordinary passport number, M and N series](../../docs/reference/lk.md#lk-passport-provenance)"
+    },
+    "af.passport": {
+      "identity": "af.passport",
+      "php_ids": [
+        "af.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase O followed by seven ASCII digits in the ordinary O series. Distinct ordinary models corroborate the O family. The newer P series and reported two-letter variants lack a qualified suffix. [Afghan ordinary passport number, O series](../../docs/reference/af.md#af-passport-provenance)"
+    },
+    "sn.passport": {
+      "identity": "sn.passport",
+      "php_ids": [
+        "sn.passport"
+      ],
+      "role": "standalone",
+      "note": "Six contiguous ASCII digits in the 1993 sequential ordinary series. The statutory six-digit series covers the 1993 ordinary model. The 2007 nine-character specimen falls outside this historical contract. The published implementation date is a placeholder. [Senegalese ordinary passport, six-digit historical series](../../docs/reference/sn.md#sn-passport-provenance)"
+    },
+    "tn.passport": {
+      "identity": "tn.passport",
+      "php_ids": [
+        "tn.passport"
+      ],
+      "role": "standalone",
+      "note": "One uppercase ASCII letter followed by six ASCII digits. The 2003 ordinary family is corroborated. The serial scheme for the statutory biometric transition and earlier books remains open. [Tunisian ordinary passport, one letter and six digits](../../docs/reference/tn.md#tn-passport-provenance)"
+    },
+    "zm.passport": {
+      "identity": "zm.passport",
+      "php_ids": [
+        "zm.passport"
+      ],
+      "role": "standalone",
+      "note": "Two uppercase ASCII letters followed by six ASCII digits. The 2008 model attests ZN. Allocation of other letter pairs and later electronic numbering remain open. [Zambian ordinary passport number](../../docs/reference/zm.md#zm-passport-provenance)"
+    },
+    "do.passport": {
+      "identity": "do.passport",
+      "php_ids": [
+        "do.passport"
+      ],
+      "role": "standalone",
+      "note": "Fixed uppercase SC followed by seven ASCII digits. Two ordinary Sede Central generations illustrate this family. Other offices, the full ordinary allocation and the electronic series remain open. [Dominican Republic ordinary passport number, historical SC series](../../docs/reference/do.md#do-passport-provenance)"
+    },
+    "ht.passport": {
+      "identity": "ht.passport",
+      "php_ids": [
+        "ht.passport"
+      ],
+      "role": "standalone",
+      "note": "Two uppercase ASCII letters and seven decimal digits. The 2004 and 2009 ordinary books support the two-letter family. Other lengths, the complete office series and electronic issues remain open. [Haitian ordinary passport number](../../docs/reference/ht.md#ht-passport-provenance)"
+    },
+    "cu.passport": {
+      "identity": "cu.passport",
+      "php_ids": [
+        "cu.passport"
+      ],
+      "role": "standalone",
+      "note": "One uppercase ASCII letter and six decimal digits. The ordinary machine-readable model introduced around 2001 is covered. Later reforms and earlier editions lack a complete allocation history. [Cuban ordinary passport number](../../docs/reference/cu.md#cu-passport-provenance)"
+    },
+    "ci.passport": {
+      "identity": "ci.passport",
+      "php_ids": [
+        "ci.passport"
+      ],
+      "role": "standalone",
+      "note": "Two decimal digits, two uppercase ASCII letters and five decimal digits. The 2008 biometric ordinary model supports these positions. The complete 1995 and later series are unqualified. [Ivorian ordinary passport number](../../docs/reference/ci.md#ci-passport-provenance)"
+    },
+    "bs.passport": {
+      "identity": "bs.passport",
+      "php_ids": [
+        "bs.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase ER and seven ASCII decimal digits. The represented ordinary ePassport series uses ER. Other initials and historical manual issues remain unqualified. [Bahamian ordinary passport number, electronic ER series](../../docs/reference/bs.md#bs-passport-provenance)"
+    },
+    "py.passport": {
+      "identity": "py.passport",
+      "php_ids": [
+        "py.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase A and six ASCII decimal digits. Two ordinary Policía Nacional books issued in 2024 establish the represented A family. Earlier cédula-linked and K series and complete current allocation remain open. [Paraguayan ordinary passport number, electronic A series](../../docs/reference/py.md#py-passport-provenance)"
+    },
+    "ec.passport": {
+      "identity": "ec.passport",
+      "php_ids": [
+        "ec.passport"
+      ],
+      "role": "standalone",
+      "note": "Ten ASCII digits on the historical model, or uppercase A or B and seven decimal digits. The 2003 ordinary visual number differs from its MRZ booklet code. Later ordinary A and B series use the document number. Other series and the precise transition remain open. [Ecuadorian ordinary passport number](../../docs/reference/ec.md#ec-passport-provenance)"
+    },
+    "la.passport": {
+      "identity": "la.passport",
+      "php_ids": [
+        "la.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase P and seven ASCII decimal digits, with one optional space after P. The P family appears on 2011 and April 2016 books. The electronic PA specimen leaves the assigned suffix unqualified. [Lao ordinary passport, historical P series](../../docs/reference/la.md#la-passport-provenance)"
+    },
+    "ve.passport": {
+      "identity": "ve.passport",
+      "php_ids": [
+        "ve.passport"
+      ],
+      "role": "standalone",
+      "note": "Nine ASCII decimal digits. The 2011 ordinary electronic edition and receiving guidance support the nine-position field. Earlier eight-digit claims and complete later allocations remain open. [Venezuelan ordinary passport number, nine-digit family](../../docs/reference/ve.md#ve-passport-provenance)"
+    },
+    "gt.passport": {
+      "identity": "gt.passport",
+      "php_ids": [
+        "gt.passport"
+      ],
+      "role": "standalone",
+      "note": "Nine ASCII digits, or the joined six-plus-nine printed form. The final nine digits are canonical. IGM joined the internal code to the first nine CUI positions in July 2023 and resumed separate printing in March 2024. The issuer directs machine readers to use the last nine. [Guatemalan ordinary passport number](../../docs/reference/gt.md#gt-passport-provenance)"
+    },
+    "ag.passport": {
+      "identity": "ag.passport",
+      "php_ids": [
+        "ag.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase A and six ASCII decimal digits. The consular standard renewal example documents the A family. Its issue period and the complete biometric series remain open. [Antigua and Barbuda ordinary passport number, A series](../../docs/reference/ag.md#ag-passport-provenance)"
+    },
+    "lb.passport": {
+      "identity": "lb.passport",
+      "php_ids": [
+        "lb.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase RL or LR and seven ASCII decimal digits. One visual space after RL is optional. RL belongs to the 2003 ordinary machine-readable issue and LR to the 2016 biometric issue. The historical visual prefix is absent from that model’s MRZ. [Lebanese ordinary passport number](../../docs/reference/lb.md#lb-passport-provenance)"
+    },
+    "om.passport": {
+      "identity": "om.passport",
+      "php_ids": [
+        "om.passport"
+      ],
+      "role": "standalone",
+      "note": "Eight ASCII decimal digits. The 1999 and 2005 ordinary editions have the historical decimal field. The 2014 biometric specimen alone leaves the assigned modern series open. [Historical Omani ordinary passport number](../../docs/reference/om.md#om-passport-provenance)"
+    },
+    "ws.passport": {
+      "identity": "ws.passport",
+      "php_ids": [
+        "ws.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase T and a six-digit serial from 158501 through 171000 inclusive. The two adjacent historical regular tourist passport batches cover the pre-redesign issue and the July 2003 redesign. The supplemental endpoint and later series remain open. [Samoan ordinary passport number, historical 2003 series](../../docs/reference/ws.md#ws-passport-provenance)"
+    },
+    "gy.passport": {
+      "identity": "gy.passport",
+      "php_ids": [
+        "gy.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase R and seven ASCII decimal digits. The ordinary book documented from May 2014 depicts this R family. Its coverage of the 2025 electronic issue remains unqualified. [Guyanese ordinary passport number, machine-readable R series](../../docs/reference/gy.md#gy-passport-provenance)"
+    },
+    "dm.passport": {
+      "identity": "dm.passport",
+      "php_ids": [
+        "dm.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase R and seven ASCII decimal digits. The 2006 ordinary book depicts the R family. Complete electronic series remain unqualified. [Commonwealth of Dominica ordinary passport number, machine-readable R series](../../docs/reference/dm.md#dm-passport-provenance)"
+    },
+    "kh.passport": {
+      "identity": "kh.passport",
+      "php_ids": [
+        "kh.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase N followed by seven or eight ASCII digits. Ordinary N-series examples cover seven digits in 2013–2014 and eight in 2015–2018. Other issues and current allocations remain open. [Cambodian ordinary passport, two N-series widths](../../docs/reference/kh.md#kh-passport-provenance)"
+    },
+    "cr.passport": {
+      "identity": "cr.passport",
+      "php_ids": [
+        "cr.passport"
+      ],
+      "role": "standalone",
+      "note": "Nine ASCII digits, compact or printed in groups of one, four and four separated by single ASCII spaces. The traditional ordinary book used the cédula number. The biometric generation introduced in March 2022 has a separate number. [Costa Rican traditional ordinary passport number](../../docs/reference/cr.md#cr-passport-provenance)"
+    },
+    "sv.passport": {
+      "identity": "sv.passport",
+      "php_ids": [
+        "sv.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase A followed by eight ASCII digits. The ordinary book introduced in December 2010 depicts the A series. The 2007 number, other initials and subsequent allocations remain unqualified. [Salvadoran ordinary passport number, A series](../../docs/reference/sv.md#sv-passport-provenance)"
+    },
+    "tj.passport": {
+      "identity": "tj.passport",
+      "php_ids": [
+        "tj.passport"
+      ],
+      "role": "standalone",
+      "note": "Nine ASCII decimal digits. A 2019 consular visa guide depicts the numeric ordinary foreign-passport field. The older lettered series and complete current allocations remain unqualified. [Tajik ordinary foreign passport, nine-digit numeric profile](../../docs/reference/tj.md#tj-passport-provenance)"
+    },
+    "bz.passport": {
+      "identity": "bz.passport",
+      "php_ids": [
+        "bz.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase P followed by seven ASCII digits. The Ordinary Passport Issue Register documents this family in 2005. Handwritten issues and the October 2022 ePassport series remain unqualified. [Belizean ordinary machine-readable passport number, P series](../../docs/reference/bz.md#bz-passport-provenance)"
+    },
+    "gd.passport": {
+      "identity": "gd.passport",
+      "php_ids": [
+        "gd.passport"
+      ],
+      "role": "standalone",
+      "note": "Uppercase G followed by seven ASCII digits. The ordinary book introduced in March 2001 depicts the G series. Later CARICOM and electronic editions remain outside the qualified scope. [Grenadian ordinary passport number, historical G series](../../docs/reference/gd.md#gd-passport-provenance)"
+    },
+    "ye.passport": {
+      "identity": "ye.passport",
+      "php_ids": [
+        "ye.passport"
+      ],
+      "role": "standalone",
+      "note": "Eight bare ASCII digits on the historical Yemeni ordinary PR passport, documented in 1997 and April 2013. Other editions, national controls and allocations remain unqualified. [Yemeni ordinary passport, eight-digit historical number](../../docs/reference/ye.md#ye-passport-provenance)"
+    },
+    "fo.passport": {
+      "identity": "fo.passport",
+      "php_ids": [
+        "dk.passport"
+      ],
+      "role": "subtype",
+      "note": "A Faroese resident could choose the ordinary Danish book. The 1997 Faroese specimen also exhibits the nine-digit representation. No all-edition territorial number equivalence or Registry alias; older FA/FB suffixes remain unresolved. [Faroese passport books under Danish issuing authority](../../docs/reference/fo.md#fo-passport-qualification)"
+    },
+    "ai.passport": {
+      "identity": "ai.passport",
+      "php_ids": [
+        "gb.passport"
+      ],
+      "role": "subtype",
+      "note": "The Anguilla-issued ordinary BOTC variant illustrated in 2006 shares the British nine-digit representation. Local issuing authority is distinct from a number rule. Other territorial series remain unqualified. No Registry alias. [Anguillan British Overseas Territories Citizen passport number](../../docs/reference/ai.md#ai-passport-qualification)"
+    },
+    "at.postleitzahl": {
+      "identity": "at.postleitzahl",
+      "php_ids": [
+        "at.postleitzahl"
+      ],
+      "role": "standalone",
+      "note": "Postal-routing syntax only. Directory membership, historical allocation and exact upstream input behavior are outside this correspondence. [Austrian Postleitzahl](../../docs/reference/at.md#at-postleitzahl-provenance)"
+    },
+    "es.postal_code": {
+      "identity": "es.postal_code",
+      "php_ids": [
+        "es.postal_code"
+      ],
+      "role": "standalone",
+      "note": "Postal-routing syntax only. Directory membership, historical allocation and exact upstream input behavior are outside this correspondence. [Spanish código postal](../../docs/reference/es.md#es-postal-code-provenance)"
+    },
+    "nl.postcode": {
+      "identity": "nl.postcode",
+      "php_ids": [
+        "nl.postcode"
+      ],
+      "role": "standalone",
+      "note": "Postal-routing syntax only. Directory membership, historical allocation and exact upstream input behavior are outside this correspondence. [PostNL postcode in the European Netherlands](../../docs/reference/nl.md#nl-postcode-provenance)"
+    },
+    "se.postnummer": {
+      "identity": "se.postnummer",
+      "php_ids": [
+        "se.postnummer"
+      ],
+      "role": "standalone",
+      "note": "Postal-routing syntax only. Directory membership, historical allocation and exact upstream input behavior are outside this correspondence. [Swedish postnummer](../../docs/reference/se.md#se-postnummer-provenance)"
+    },
+    "eg.passport": {
+      "identity": "eg.passport",
+      "php_ids": [
+        "eg.passport"
+      ],
+      "role": "standalone",
+      "note": "One uppercase Latin letter and eight ASCII digits, bounded to the represented Egyptian ordinary machine-readable passport. Prefix allocation and all-generation coverage remain unresolved. [Egyptian ordinary passport numbering](../../docs/reference/eg.md#eg-passport-qualification)"
+    },
+    "mt.passport": {
+      "identity": "mt.passport",
+      "php_ids": [
+        "mt.passport"
+      ],
+      "role": "standalone",
+      "note": "Seven ASCII digits on the qualified Maltese ordinary book. Other editions, classes and allocations remain unqualified. [Maltese ordinary passport number](../../docs/reference/mt.md#mt-passport-provenance)"
+    },
+    "ug.passport": {
+      "identity": "ug.passport",
+      "php_ids": [
+        "ug.passport"
+      ],
+      "role": "standalone",
+      "note": "The qualified Ugandan ordinary passport series uses uppercase A followed by eight ASCII digits. Other series, editions and allocations remain unqualified. [Ugandan ordinary passport number](../../docs/reference/ug.md#ug-passport-qualification)"
+    }
+  },
+  "related": {
+    "fi.ytunnus": [
+      "fi.vat"
+    ],
+    "se.orgnr": [
+      "se.vat"
+    ],
+    "es.iban": [
+      "global.iban"
+    ],
+    "de.wkn": [
+      "global.isin"
+    ],
+    "gb.sedol": [
+      "global.isin"
+    ],
+    "cusip": [
+      "global.isin"
+    ],
+    "gs1_128": [
+      "global.gtin8",
+      "global.gtin12",
+      "global.gtin13",
+      "global.gtin14"
+    ],
+    "ee.registrikood": [
+      "ee.vat"
+    ],
+    "it.aic": [
+      "global.gtin13"
+    ],
+    "id.npwp": [
+      "id.nik"
+    ],
+    "ma.ice9": [
+      "ma.ice"
+    ],
+    "ba.vat": [
+      "ba.jib"
+    ]
+  },
+  "gap_dispositions": {
+    "de.handelsregisternummer": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain dated court-key and alias mappings, sheet-zero rules and locality omission rules for a bounded HRA/HRB profile. Preserve the historical Landau LD and GER references separately. [Commercial register references](../../docs/reference/de.md#de-handelsregisternummer-provenance)"
+    },
+    "bd.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/bd.md#bd-passport-qualification."
+    },
+    "et.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/et.md#et-passport-qualification."
+    },
+    "hk.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/hk.md#hk-passport-qualification."
+    },
+    "id.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/id.md#id-passport-qualification."
+    },
+    "il.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/il.md#il-passport-qualification."
+    },
+    "is.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/is.md#is-passport-qualification."
+    },
+    "ke.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/ke.md#ke-passport-qualification."
+    },
+    "ma.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/ma.md#ma-passport-qualification."
+    },
+    "mc.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/mc.md#mc-passport-qualification."
+    },
+    "mk.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Qualify the missing ordinary-passport formation and generation evidence in docs/reference/mk.md#mk-passport-qualification."
+    },
+    "ma.ice9": {
+      "status": "IMPLEMENTED_NON_REGISTRY",
+      "next_action": "Use the explicit enterprise component on a validated full ICE. [Moroccan common enterprise identifier (ICE)](../../docs/reference/ma.md#ma-ice-provenance)"
+    },
+    "gs1_128": {
+      "status": "IMPLEMENTED_NON_REGISTRY",
+      "next_action": "Use the structured GS1 parser and encoder within its qualified profile. [GS1 element strings](../../docs/reference/publications-and-products.md#gs1-element-strings)"
+    },
+    "in.vid": {
+      "status": "IMPLEMENTED_NON_REGISTRY",
+      "next_action": "Use the transient reason-only VID check. [Indian Aadhaar Virtual Identity number](../../docs/reference/in.md#in-vid-non-storage)"
+    },
+    "np.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain a generation-specific formation specification for the separate ordinary passport-number field. See docs/reference/np.md#np-passport-qualification."
+    },
+    "gn.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain a generation-specific formation specification for the separate ordinary passport-number field. See docs/reference/gn.md#gn-passport-qualification."
+    },
+    "mz.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain the ordinary assigned visual-number series, including the relationship to the different 2019 perforation. See docs/reference/mz.md#mz-passport-qualification."
+    },
+    "cm.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain a complete assigned ordinary number and a positional rule for the 2013 or 2021 Cameroonian generation. See docs/reference/cm.md#cm-passport-qualification."
+    },
+    "bo.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain an independent rule for the assigned ordinary visual field on the pre-electronic or 2019 edition. See docs/reference/bo.md#bo-passport-qualification."
+    },
+    "mu.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain an assigned ordinary series and its positional rules. The eight PPT No. boxes on PF 136 establish neither the initial nor the remaining alphabet. See docs/reference/mu.md#mu-passport-qualification."
+    },
+    "mn.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain the variable positions following the official PE series and the ordinary number grammar for earlier books. PRADO N16369 is an external reference. See docs/reference/mn.md#mn-passport-qualification."
+    },
+    "bb.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Establish the variable positions of a serial on an identified ordinary edition. Neither a reported R number nor a receiving-service length range establishes its suffix. See docs/reference/bb.md#bb-passport-qualification."
+    },
+    "sr.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain an independently supported numeric suffix width and variable positions for the ordinary R series. The 2026 statutory ePassport model supplies one visual example. See docs/reference/sr.md#sr-passport-qualification."
+    },
+    "lc.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Link the assigned ordinary visual number to its prefix and suffix positions. The audit identifies cancelled or missing books without an ordinary-class field link. See docs/reference/lc.md#lc-passport-qualification."
+    },
+    "kn.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain a position rule for the ordinary series. The 2010 RX specimen, two 2011 R examples and a generic receiving range leave variable positions unresolved. See docs/reference/kn.md#kn-passport-qualification."
+    },
+    "vc.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Establish the printed ordinary serial for the pre-2014 or electronic book. An application field and a receiving template differ in width. See docs/reference/vc.md#vc-passport-qualification."
+    },
+    "to.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Identify an ordinary printed series. The R numbers in the court record lack a document-class link and the ordinary blanks have no reported numbers. See docs/reference/to.md#to-passport-qualification."
+    },
+    "pg.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Identify the ordinary class and suffix positions for an assigned B- or C-series number. See docs/reference/pg.md#pg-passport-qualification."
+    },
+    "tm.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Establish the ordinary passport suffix independently of the July 2008 specimen and the separate personal number. See docs/reference/tm.md#tm-passport-qualification."
+    },
+    "sb.passport": {
+      "status": "SOURCE_BLOCKED",
+      "next_action": "Obtain the assigned ordinary visual number and a position rule for an identified book. The forms distinguish allocation from application references. See docs/reference/sb.md#sb-passport-qualification."
+    }
+  }
+}

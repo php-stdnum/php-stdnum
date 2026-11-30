@@ -1,0 +1,249 @@
+[
+    {
+        "input": "999941057058",
+        "valid": true,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999971658847",
+        "valid": true,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999933119405",
+        "valid": true,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999955183433",
+        "valid": true,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999990501894",
+        "valid": true,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9999-4105-7058",
+        "valid": true,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9999 4105 7058",
+        "valid": true,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999941057059",
+        "valid": false,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099941057058",
+        "valid": false,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "199941057058",
+        "valid": false,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9999-4105 7058",
+        "valid": false,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": " 999941057058",
+        "valid": false,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "99994105705",
+        "valid": false,
+        "source_reference": "docs/reference/in.md#in-aadhaar-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.aadhaar",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.aadhaar",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

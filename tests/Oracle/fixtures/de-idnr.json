@@ -1,0 +1,20 @@
+[
+  { "input": "11234567890", "valid": true, "note": "'1' twice in the first ten; MOD 11,10 check 0. python-stdnum de/idnr VALID." },
+  { "input": "72148693092", "valid": true, "note": "Algorithm-constructed: '9' twice (non-adjacent) in the first ten, every other digit once; MOD 11,10 check 2. VALID." },
+  { "input": "56192837462", "valid": true, "note": "'6' twice; MOD 11,10 check 2. VALID." },
+  { "input": "65929970489", "valid": true, "note": "ELSTER Table 2-1 worked example (ITZBund concept): '9' three times at NON-consecutive positions (3,5,6). VALID (a tripled digit is allowed unless the three sit at consecutive positions)." },
+  { "input": "57549285017", "valid": true, "note": "ELSTER Table 2-1 worked example (ITZBund concept): '5' three times, non-consecutive. VALID." },
+
+  { "input": "72148693029", "valid": false, "reason": "invalid_checksum", "note": "Valid structure, wrong MOD 11,10 check. de/idnr InvalidChecksum." },
+
+  { "input": "12345678903", "valid": false, "reason": "invalid_format", "note": "First ten all distinct -> no repeated digit. de/idnr InvalidFormat." },
+  { "input": "22334455668", "valid": false, "reason": "invalid_format", "note": "Several digits repeat -> not exactly one. InvalidFormat." },
+  { "input": "72748693095", "valid": false, "reason": "invalid_format", "note": "Two digits repeat in the first ten ('7' and '9'); the MOD 11,10 check is valid, so the frequency rule is the only fault. InvalidFormat." },
+  { "input": "11123456786", "valid": false, "reason": "invalid_format", "note": "DIVERGENCE (verdict): '111' — a tripled digit at three consecutive positions. BZSt forbids it (\"dürfen diese gleichen Ziffern niemals an direkt aufeinander folgenden Stellen stehen\", ELSTER Prüfung der Steuer-/Steueridentifikationsnummer); we reject as invalid_format. python-stdnum de/idnr ACCEPTS it (frequency rule only)." },
+  { "input": "12345556788", "valid": false, "reason": "invalid_format", "note": "DIVERGENCE (verdict): '555' run at consecutive positions -> invalid_format. python-stdnum de/idnr ACCEPTS it." },
+  { "input": "02476291358", "valid": false, "reason": "invalid_format", "note": "Leading zero. de/idnr InvalidFormat." },
+  { "input": "1234567890X", "valid": false, "reason": "invalid_format", "note": "Non-digit. InvalidFormat." },
+
+  { "input": "1234567890", "valid": false, "reason": "invalid_length", "note": "10 digits. de/idnr InvalidLength." },
+  { "input": "361234567890", "valid": false, "reason": "invalid_length", "note": "12 digits. InvalidLength." }
+]

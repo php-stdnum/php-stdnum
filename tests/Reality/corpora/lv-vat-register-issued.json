@@ -1,0 +1,2294 @@
+{
+  "identifier": "Stdnum\\LV\\Vat",
+  "country": "LV",
+  "expectation": "issued",
+  "source": {
+    "authority": "Valsts ieņēmumu dienests (State Revenue Service), VAT-payer register \"PVN maksātāji\", published as open data on data.gov.lv; each value confirmed by live EU VIES",
+    "endpoint": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+    "licence": "Creative Commons CC0 1.0 (data.gov.lv dataset licence)",
+    "fetched": "2026-10-25",
+    "method": "Every register row whose number begins LV9 and names a fiscal representative (\"Fiskālais pārstāvis ...\"), a foreign permanent establishment, a VAT group or a sample of foreign companies (322 candidates, register file modified 2026-10-23) was asked of the EU VIES REST API once, 1.5 s apart, on 2026-10-25. The 253 that VIES confirmed isValid:true are kept; the rest were dropped. They test the legal-entity checksum LV\\Vat applies to every number whose first digit is above 3.",
+    "personal_data": "Organisations only: fiscal representatives, branches and permanent establishments of foreign companies, foreign companies and VAT groups. No natural persons."
+  },
+  "values": [
+    "90001741853",
+    "90001919252",
+    "90002294232",
+    "90002486966",
+    "90002537849",
+    "90002653825",
+    "90002715909",
+    "90009037794",
+    "90009190423",
+    "90009369383",
+    "90009489588",
+    "90009497250",
+    "90009573516",
+    "90009586328",
+    "90009594698",
+    "90009651473",
+    "90009727773",
+    "90009731069",
+    "90009778178",
+    "90009896988",
+    "90009983861",
+    "90009985542",
+    "90010054170",
+    "90010111469",
+    "90010123909",
+    "90010128785",
+    "90010155444",
+    "90010179211",
+    "90010198852",
+    "90010199913",
+    "90010206308",
+    "90010231856",
+    "90010282265",
+    "90010284069",
+    "90010340474",
+    "90010414839",
+    "90010486540",
+    "90010515712",
+    "90010517728",
+    "90010572113",
+    "90010670382",
+    "90010745210",
+    "90010771834",
+    "90010793687",
+    "90010811963",
+    "90010869205",
+    "90010953760",
+    "90011104110",
+    "90011104337",
+    "90011187945",
+    "90011264445",
+    "90011272743",
+    "90011281290",
+    "90011333357",
+    "90011487312",
+    "90011593150",
+    "90011648463",
+    "90011657038",
+    "90011755216",
+    "90011778473",
+    "90011778685",
+    "90011835530",
+    "90011836042",
+    "90011926261",
+    "90011977751",
+    "90012016544",
+    "90012039693",
+    "90012055363",
+    "90012078188",
+    "90012079709",
+    "90012125251",
+    "90012174740",
+    "90012242746",
+    "90012323271",
+    "90012387253",
+    "90012422987",
+    "90012424102",
+    "90012431087",
+    "90012460245",
+    "90012503597",
+    "90012519475",
+    "90012614430",
+    "90012617530",
+    "90012641621",
+    "90012664427",
+    "90012700287",
+    "90012702377",
+    "90012733057",
+    "90012767674",
+    "90012779743",
+    "90012849665",
+    "90012857126",
+    "90012859841",
+    "90012874107",
+    "90012876127",
+    "90012879481",
+    "90012880974",
+    "90012882180",
+    "90012882481",
+    "90012884853",
+    "90012897059",
+    "90012929994",
+    "90012933082",
+    "90012940351",
+    "90012952011",
+    "90012953854",
+    "90012957786",
+    "90012974589",
+    "90012979764",
+    "90012984746",
+    "90012997331",
+    "90013015940",
+    "90013025703",
+    "90013030032",
+    "90013030704",
+    "90013039243",
+    "90013040558",
+    "90013040581",
+    "90013040882",
+    "90013046372",
+    "90013064414",
+    "90013073991",
+    "90013081876",
+    "90013087972",
+    "90013089526",
+    "90013097858",
+    "90013099948",
+    "90013112339",
+    "90013112818",
+    "90013114202",
+    "90013115778",
+    "90013115797",
+    "90013123756",
+    "90013128310",
+    "90013132759",
+    "90013145109",
+    "90013145325",
+    "90013149543",
+    "90013151092",
+    "90013157023",
+    "90013166755",
+    "90013168417",
+    "90013168440",
+    "90013168845",
+    "90013175508",
+    "90013176185",
+    "90013178839",
+    "90013181650",
+    "90013183488",
+    "90013184820",
+    "90013189137",
+    "90013194547",
+    "90013196497",
+    "90013201285",
+    "90013206441",
+    "90013208122",
+    "90013216740",
+    "90013217801",
+    "90013224019",
+    "90013224146",
+    "90013229302",
+    "90013235987",
+    "90013237009",
+    "90013239160",
+    "90013241875",
+    "90013248695",
+    "90013250825",
+    "90013254314",
+    "90013254526",
+    "90013269790",
+    "90013272517",
+    "90013273512",
+    "90013277567",
+    "90013278346",
+    "90013281204",
+    "90013283417",
+    "90013292570",
+    "90013303893",
+    "90013310611",
+    "90013316205",
+    "90013316633",
+    "90013324861",
+    "90013328153",
+    "90013333510",
+    "90013333811",
+    "90013339053",
+    "90013342087",
+    "90013342316",
+    "90013347648",
+    "90013347807",
+    "90013349687",
+    "90013349920",
+    "90013351906",
+    "90013354156",
+    "90013355804",
+    "90013362280",
+    "90013365662",
+    "90013366193",
+    "90013369823",
+    "90013376030",
+    "90013384860",
+    "90013395031",
+    "90013396605",
+    "90013402761",
+    "90013406778",
+    "90013408177",
+    "90013410684",
+    "90013418457",
+    "90013419429",
+    "90013423975",
+    "90013434038",
+    "90013438881",
+    "90013440960",
+    "90013446978",
+    "90013447348",
+    "90013453753",
+    "90013457929",
+    "90013459084",
+    "90013464795",
+    "90013466438",
+    "90013471123",
+    "90013478920",
+    "90013483175",
+    "90013486913",
+    "90013487001",
+    "90013491929",
+    "90013492163",
+    "90013495865",
+    "90013496076",
+    "90013501841",
+    "90013511426",
+    "90013516029",
+    "90013520005",
+    "90013533692",
+    "90013534452",
+    "90013536078",
+    "90013542765",
+    "90013545691",
+    "90013553754",
+    "90013558639",
+    "90013565170",
+    "90013571209",
+    "90013576954",
+    "90013579700",
+    "90013585478",
+    "90013586083",
+    "90013594112",
+    "90013597617",
+    "90013599904",
+    "90013604711",
+    "90013607525",
+    "90013608732",
+    "90013615753"
+  ],
+  "evidence": {
+    "90013030032": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:25.997Z"
+      }
+    },
+    "90011836042": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:28.918Z"
+      }
+    },
+    "90013239160": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:31.252Z"
+      }
+    },
+    "90009985542": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:34.115Z"
+      }
+    },
+    "90010123909": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:39.139Z"
+      }
+    },
+    "90013457929": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:42.508Z"
+      }
+    },
+    "90013206441": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:45.083Z"
+      }
+    },
+    "90013123756": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:22:57.543Z"
+      }
+    },
+    "90010793687": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:00.519Z"
+      }
+    },
+    "90012997331": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:02.741Z"
+      }
+    },
+    "90012979764": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:05.550Z"
+      }
+    },
+    "90009586328": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:08.434Z"
+      }
+    },
+    "90013273512": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:10.569Z"
+      }
+    },
+    "90013438881": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:12.756Z"
+      }
+    },
+    "90013145109": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:31.318Z"
+      }
+    },
+    "90009594698": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:33.669Z"
+      }
+    },
+    "90011657038": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:36.036Z"
+      }
+    },
+    "90013324861": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:23:38.186Z"
+      }
+    },
+    "90013347807": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:24:07.781Z"
+      }
+    },
+    "90013349687": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:24:10.160Z"
+      }
+    },
+    "90013040882": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:25:22.728Z"
+      }
+    },
+    "90012929994": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:25:56.338Z"
+      }
+    },
+    "90012519475": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:26:47.263Z"
+      }
+    },
+    "90013466438": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:26:49.524Z"
+      }
+    },
+    "90013201285": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:26:52.421Z"
+      }
+    },
+    "90011264445": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:26:55.481Z"
+      }
+    },
+    "90012702377": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:26:58.360Z"
+      }
+    },
+    "90013565170": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:00.877Z"
+      }
+    },
+    "90013333811": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:03.433Z"
+      }
+    },
+    "90010771834": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:06.319Z"
+      }
+    },
+    "90013310611": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:08.681Z"
+      }
+    },
+    "90013495865": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:11.406Z"
+      }
+    },
+    "90013166755": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:13.849Z"
+      }
+    },
+    "90012016544": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:16.390Z"
+      }
+    },
+    "90013224146": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:18.870Z"
+      }
+    },
+    "90012078188": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:21.982Z"
+      }
+    },
+    "90012174740": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:24.384Z"
+      }
+    },
+    "90013025703": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:27.042Z"
+      }
+    },
+    "90012779743": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:29.530Z"
+      }
+    },
+    "90013196497": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:31.930Z"
+      }
+    },
+    "90013599904": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:34.367Z"
+      }
+    },
+    "90013608732": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:36.643Z"
+      }
+    },
+    "90013342316": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:38.897Z"
+      }
+    },
+    "90013349920": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:41.141Z"
+      }
+    },
+    "90013112818": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:43.474Z"
+      }
+    },
+    "90013250825": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:46.841Z"
+      }
+    },
+    "90013423975": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:49.541Z"
+      }
+    },
+    "90013607525": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:53.049Z"
+      }
+    },
+    "90012880974": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:56.541Z"
+      }
+    },
+    "90013453753": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:27:59.436Z"
+      }
+    },
+    "90013237009": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:04.086Z"
+      }
+    },
+    "90012641621": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:07.291Z"
+      }
+    },
+    "90013272517": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:10.003Z"
+      }
+    },
+    "90011977751": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:12.892Z"
+      }
+    },
+    "90012079709": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:17.020Z"
+      }
+    },
+    "90013040581": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:19.193Z"
+      }
+    },
+    "90013446978": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:21.404Z"
+      }
+    },
+    "90009497250": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:23.628Z"
+      }
+    },
+    "90013248695": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:27.320Z"
+      }
+    },
+    "90010199913": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:30.462Z"
+      }
+    },
+    "90011104337": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:33.851Z"
+      }
+    },
+    "90013168440": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:38.084Z"
+      }
+    },
+    "90013176185": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:41.359Z"
+      }
+    },
+    "90012953854": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:43.569Z"
+      }
+    },
+    "90013087972": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:47.404Z"
+      }
+    },
+    "90013217801": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:50.839Z"
+      }
+    },
+    "90013351906": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:53.142Z"
+      }
+    },
+    "90013487001": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:57.093Z"
+      }
+    },
+    "90013229302": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:28:59.627Z"
+      }
+    },
+    "90010340474": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:02.036Z"
+      }
+    },
+    "90013168417": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:04.242Z"
+      }
+    },
+    "90012933082": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:06.483Z"
+      }
+    },
+    "90011281290": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:08.814Z"
+      }
+    },
+    "90010198852": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:11.074Z"
+      }
+    },
+    "90009489588": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:13.411Z"
+      }
+    },
+    "90013115778": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:15.648Z"
+      }
+    },
+    "90013408177": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:17.792Z"
+      }
+    },
+    "90013184820": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:20.201Z"
+      }
+    },
+    "90009778178": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:22.549Z"
+      }
+    },
+    "90013418457": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:25.203Z"
+      }
+    },
+    "90013316205": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:27.474Z"
+      }
+    },
+    "90013615753": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:29.717Z"
+      }
+    },
+    "90012424102": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:32.144Z"
+      }
+    },
+    "90012879481": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:34.567Z"
+      }
+    },
+    "90013369823": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:36.883Z"
+      }
+    },
+    "90013604711": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:39.016Z"
+      }
+    },
+    "90010517728": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:41.194Z"
+      }
+    },
+    "90011778473": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:43.444Z"
+      }
+    },
+    "90011778685": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:46.121Z"
+      }
+    },
+    "90013115797": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:48.586Z"
+      }
+    },
+    "90013149543": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:51.211Z"
+      }
+    },
+    "90013278346": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:53.398Z"
+      }
+    },
+    "90013181650": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:55.746Z"
+      }
+    },
+    "90009651473": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:29:57.863Z"
+      }
+    },
+    "90013585478": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:00.134Z"
+      }
+    },
+    "90002653825": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:02.730Z"
+      }
+    },
+    "90010231856": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:05.042Z"
+      }
+    },
+    "90009731069": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:08.220Z"
+      }
+    },
+    "90013112339": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:10.656Z"
+      }
+    },
+    "90013511426": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:12.874Z"
+      }
+    },
+    "90012882180": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:15.136Z"
+      }
+    },
+    "90013269790": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:17.550Z"
+      }
+    },
+    "90013254526": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:19.722Z"
+      }
+    },
+    "90012957786": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:21.867Z"
+      }
+    },
+    "90013533692": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:24.221Z"
+      }
+    },
+    "90013545691": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:27.113Z"
+      }
+    },
+    "90012422987": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:29.478Z"
+      }
+    },
+    "90010128785": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:31.745Z"
+      }
+    },
+    "90012387253": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:34.215Z"
+      }
+    },
+    "90013534452": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:36.768Z"
+      }
+    },
+    "90011272743": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:39.260Z"
+      }
+    },
+    "90013281204": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:41.451Z"
+      }
+    },
+    "90013089526": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:45.616Z"
+      }
+    },
+    "90012874107": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:48.621Z"
+      }
+    },
+    "90010111469": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:51.314Z"
+      }
+    },
+    "90013183488": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:53.618Z"
+      }
+    },
+    "90009983861": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:56.713Z"
+      }
+    },
+    "90013097858": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:59.673Z"
+      }
+    },
+    "90012882481": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:03.684Z"
+      }
+    },
+    "90013406778": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:07.560Z"
+      }
+    },
+    "90013491929": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:10.295Z"
+      }
+    },
+    "90013355804": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:12.769Z"
+      }
+    },
+    "90013366193": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:15.608Z"
+      }
+    },
+    "90010515712": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:18.293Z"
+      }
+    },
+    "90013040558": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:21.602Z"
+      }
+    },
+    "90012460245": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:24.306Z"
+      }
+    },
+    "90013395031": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:26.678Z"
+      }
+    },
+    "90011333357": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:31.325Z"
+      }
+    },
+    "90002715909": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:36.195Z"
+      }
+    },
+    "90010282265": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:39.138Z"
+      }
+    },
+    "90012614430": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:41.377Z"
+      }
+    },
+    "90010745210": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:43.918Z"
+      }
+    },
+    "90013039243": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:46.261Z"
+      }
+    },
+    "90012055363": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:48.778Z"
+      }
+    },
+    "90013419429": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:51.006Z"
+      }
+    },
+    "90010155444": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:53.239Z"
+      }
+    },
+    "90001741853": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:55.926Z"
+      }
+    },
+    "90001919252": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:58.036Z"
+      }
+    },
+    "90002294232": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:00.326Z"
+      }
+    },
+    "90002486966": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:03.087Z"
+      }
+    },
+    "90002537849": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:06.391Z"
+      }
+    },
+    "90009037794": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:08.716Z"
+      }
+    },
+    "90009190423": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:10.983Z"
+      }
+    },
+    "90009369383": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:13.512Z"
+      }
+    },
+    "90009573516": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:15.714Z"
+      }
+    },
+    "90009727773": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:17.935Z"
+      }
+    },
+    "90009896988": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:20.278Z"
+      }
+    },
+    "90010054170": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:22.794Z"
+      }
+    },
+    "90010179211": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:25.201Z"
+      }
+    },
+    "90010206308": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:27.353Z"
+      }
+    },
+    "90010284069": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:29.792Z"
+      }
+    },
+    "90010414839": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:51.694Z"
+      }
+    },
+    "90010486540": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:53.947Z"
+      }
+    },
+    "90010572113": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:56.306Z"
+      }
+    },
+    "90010670382": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:58.563Z"
+      }
+    },
+    "90010811963": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:00.862Z"
+      }
+    },
+    "90010869205": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:03.076Z"
+      }
+    },
+    "90010953760": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:05.308Z"
+      }
+    },
+    "90011104110": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:07.585Z"
+      }
+    },
+    "90011187945": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:09.915Z"
+      }
+    },
+    "90011487312": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:31.419Z"
+      }
+    },
+    "90011593150": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:33.703Z"
+      }
+    },
+    "90011648463": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:36.424Z"
+      }
+    },
+    "90011755216": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:39.033Z"
+      }
+    },
+    "90011835530": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:42.227Z"
+      }
+    },
+    "90011926261": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:45.870Z"
+      }
+    },
+    "90012039693": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:48.888Z"
+      }
+    },
+    "90012125251": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:51.102Z"
+      }
+    },
+    "90012242746": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:53.243Z"
+      }
+    },
+    "90012323271": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:56.100Z"
+      }
+    },
+    "90012431087": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:58.569Z"
+      }
+    },
+    "90012503597": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:00.973Z"
+      }
+    },
+    "90012617530": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:04.464Z"
+      }
+    },
+    "90012664427": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:07.013Z"
+      }
+    },
+    "90012700287": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:09.848Z"
+      }
+    },
+    "90012733057": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:13.097Z"
+      }
+    },
+    "90012767674": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:15.273Z"
+      }
+    },
+    "90012849665": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:17.707Z"
+      }
+    },
+    "90012857126": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:19.918Z"
+      }
+    },
+    "90012859841": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:22.147Z"
+      }
+    },
+    "90012876127": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:26.037Z"
+      }
+    },
+    "90012884853": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:28.570Z"
+      }
+    },
+    "90012897059": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:32.060Z"
+      }
+    },
+    "90012940351": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:53.863Z"
+      }
+    },
+    "90012952011": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:56.191Z"
+      }
+    },
+    "90012974589": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:58.516Z"
+      }
+    },
+    "90012984746": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:01.514Z"
+      }
+    },
+    "90013015940": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:04.240Z"
+      }
+    },
+    "90013030704": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:06.553Z"
+      }
+    },
+    "90013046372": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:08.990Z"
+      }
+    },
+    "90013064414": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:11.145Z"
+      }
+    },
+    "90013073991": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:13.436Z"
+      }
+    },
+    "90013081876": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:16.037Z"
+      }
+    },
+    "90013099948": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:21.042Z"
+      }
+    },
+    "90013114202": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:23.363Z"
+      }
+    },
+    "90013128310": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:26.378Z"
+      }
+    },
+    "90013132759": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:28.758Z"
+      }
+    },
+    "90013145325": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:31.015Z"
+      }
+    },
+    "90013151092": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:33.237Z"
+      }
+    },
+    "90013157023": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:35.566Z"
+      }
+    },
+    "90013168845": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:37.873Z"
+      }
+    },
+    "90013175508": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:40.088Z"
+      }
+    },
+    "90013178839": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:42.290Z"
+      }
+    },
+    "90013189137": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:44.654Z"
+      }
+    },
+    "90013194547": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:47.052Z"
+      }
+    },
+    "90013208122": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:49.287Z"
+      }
+    },
+    "90013216740": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:51.521Z"
+      }
+    },
+    "90013224019": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:53.796Z"
+      }
+    },
+    "90013235987": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:56.026Z"
+      }
+    },
+    "90013241875": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:35:58.645Z"
+      }
+    },
+    "90013254314": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:01.078Z"
+      }
+    },
+    "90013277567": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:03.279Z"
+      }
+    },
+    "90013283417": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:05.471Z"
+      }
+    },
+    "90013292570": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:08.079Z"
+      }
+    },
+    "90013303893": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:10.675Z"
+      }
+    },
+    "90013316633": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:13.083Z"
+      }
+    },
+    "90013328153": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:15.332Z"
+      }
+    },
+    "90013333510": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:17.842Z"
+      }
+    },
+    "90013339053": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:19.974Z"
+      }
+    },
+    "90013342087": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:22.688Z"
+      }
+    },
+    "90013347648": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:25.215Z"
+      }
+    },
+    "90013354156": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:27.360Z"
+      }
+    },
+    "90013362280": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:30.001Z"
+      }
+    },
+    "90013365662": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:32.298Z"
+      }
+    },
+    "90013376030": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:34.667Z"
+      }
+    },
+    "90013384860": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:37.049Z"
+      }
+    },
+    "90013396605": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:39.248Z"
+      }
+    },
+    "90013402761": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:41.599Z"
+      }
+    },
+    "90013410684": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:43.772Z"
+      }
+    },
+    "90013434038": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:46.086Z"
+      }
+    },
+    "90013440960": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:49.562Z"
+      }
+    },
+    "90013447348": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:51.765Z"
+      }
+    },
+    "90013459084": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:53.921Z"
+      }
+    },
+    "90013464795": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:56.143Z"
+      }
+    },
+    "90013471123": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:36:59.597Z"
+      }
+    },
+    "90013478920": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:02.688Z"
+      }
+    },
+    "90013483175": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:06.660Z"
+      }
+    },
+    "90013486913": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:09.119Z"
+      }
+    },
+    "90013492163": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:12.596Z"
+      }
+    },
+    "90013496076": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:16.449Z"
+      }
+    },
+    "90013501841": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:19.771Z"
+      }
+    },
+    "90013516029": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:24.783Z"
+      }
+    },
+    "90013520005": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:27.565Z"
+      }
+    },
+    "90013536078": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:29.734Z"
+      }
+    },
+    "90013542765": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:33.149Z"
+      }
+    },
+    "90013553754": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:36.517Z"
+      }
+    },
+    "90013558639": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:39.194Z"
+      }
+    },
+    "90013571209": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:41.413Z"
+      }
+    },
+    "90013576954": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:44.749Z"
+      }
+    },
+    "90013579700": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:48.057Z"
+      }
+    },
+    "90013586083": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:52.107Z"
+      }
+    },
+    "90013594112": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:55.189Z"
+      }
+    },
+    "90013597617": {
+      "source_url": "https://data.gov.lv/dati/dataset/9a5eae1c-2438-48cf-854b-6a2c170f918f/resource/610910e9-e086-4c5b-a7ea-0a896a697672/download/pdb_pvnmaksataji_odata.csv",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:37:58.716Z"
+      }
+    }
+  }
+}

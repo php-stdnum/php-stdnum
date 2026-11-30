@@ -1,0 +1,776 @@
+[
+    {
+        "input": "0001234",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000040",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000041",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000043",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000044",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000045",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000046",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000047",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000048",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000049",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000040",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000041",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000043",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000044",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000045",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000046",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000047",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000048",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000049",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "99999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "4",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "444444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A001234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0A01234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00A1234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000A234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0001A34",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00012A4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000123A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 0001234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0001234 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0001234\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "\u0000001234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "４４４４４４４",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00.01234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00/01234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00-01234",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/aw.md#aw-persoonsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "aw.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

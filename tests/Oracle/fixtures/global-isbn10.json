@@ -1,0 +1,441 @@
+[
+    {
+        "input": "0491001304",
+        "valid": true,
+        "note": "https://www.loc.gov/marc/bibliographic/bd020.html; MARC21 bibliographic020,September2013,$a example;illustration,not book-observation"
+    },
+    {
+        "input": "0395363411",
+        "valid": true,
+        "note": "https://www.rfc-editor.org/rfc/rfc3187.html; ISBNAgency/HelsinkiUniversityLibrary RFC3187,October2001,ISBN-URN illustration"
+    },
+    {
+        "input": "0000000000",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000001",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000051",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000052",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000132",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000133",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000043",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000044",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000094",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000095",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000035",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000036",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000086",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000087",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000027",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000028",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000078",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000079",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000019",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000010",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "000000006X",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "0000000060",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "1000000001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "3000000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "7000000007",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9000000009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0100000002",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0300000006",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0700000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0900000007",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0010000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0030000009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "007000000X",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0090000005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0001000004",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0003000001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0007000006",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0009000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000100005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000300004",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000700002",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000900001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000010006",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000030007",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000070009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "000009000X",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000001007",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "000000300X",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000007005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000009008",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000108",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000302",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000701",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000906",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000019",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000035",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000078",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0000000094",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "0 0 0 0 0 0 0 0 0 0",
+        "valid": true,
+        "note": "Single ASCII separators ignored lexically; boundaries not verified."
+    },
+    {
+        "input": "0-0-0-0-0-0-0-0-0-0",
+        "valid": true,
+        "note": "Single ASCII separators ignored lexically; boundaries not verified."
+    },
+    {
+        "input": "0-000 000000",
+        "valid": true,
+        "note": "Single ASCII separators ignored lexically; boundaries not verified."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Malformed ASCII text or wrong selected native width.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00000000000",
+        "valid": false,
+        "note": "Malformed ASCII text or wrong selected native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "note": "Malformed ASCII text or wrong selected native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "ISBN 0000000000",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00--00000000",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00  00000000",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000000０",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000000Χ",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00.00000000",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "X000000000",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0X00000000",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00X0000000",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000X000000",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0000X00000",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00000X0000",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000X000",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0000000X00",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00000000X0",
+        "valid": false,
+        "note": "X only represents terminal historical control10.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000006x",
+        "valid": true,
+        "note": "Only ASCII terminal lowercase x normalizes to X."
+    }
+]

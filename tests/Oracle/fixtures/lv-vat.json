@@ -1,0 +1,78 @@
+[
+    {
+        "input": "52000000000",
+        "valid": true,
+        "note": "Synthetic anchor (legal entity, first digit > 3; weighted mod-11 check). Oracle VALID (agree)."
+    },
+    {
+        "input": "LV52000000000",
+        "valid": true,
+        "note": "Leading LV prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "65432109879",
+        "valid": true,
+        "note": "Synthetic legal entity (first digit > 3; weighted mod-11 == 3). Oracle VALID (agree)."
+    },
+    {
+        "input": "16117512867",
+        "valid": true,
+        "note": "Algorithm-constructed old personal code (1975-11-16, legacy check 7). Oracle VALID (agree)."
+    },
+    {
+        "input": "16117510001",
+        "valid": true,
+        "note": "Synthetic old personal code, 1975 birth date. Oracle VALID (agree)."
+    },
+    {
+        "input": "32729407152",
+        "valid": true,
+        "note": "Synthetic new personal code 3[2-9] (no birth date, no check digit). Oracle VALID (agree)."
+    },
+    {
+        "input": "32729407150",
+        "valid": true,
+        "note": "DIVERGENCE (LV VAT): new personal code whose 11th digit is random per statute Art. 6(2) — VALID here (no check digit). python-stdnum wrongly reports InvalidChecksum (common-mode error)."
+    },
+    {
+        "input": "38000000000",
+        "valid": true,
+        "note": "DIVERGENCE (LV VAT): a '38' adoption-prefix new code (3[2-9]) — VALID here. python-stdnum hardcodes '32' and wrongly reports InvalidComponent."
+    },
+    {
+        "input": "45492660031",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Legal entity with a wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "16117512866",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Old personal code with a wrong check digit (16117512867 corrupted 7->6). Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "16137512867",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Old personal code with month 13 — not a real calendar date. Oracle INVALID (component) (agree)."
+    },
+    {
+        "input": "4549266003",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Ten digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "520000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Twelve digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "4549266003A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

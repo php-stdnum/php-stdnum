@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Unsupported identifiers">
+            <file>tests/Registry/InventoryDocTest.php</file>
+            <file>tests/Registry/GlobalSchemeTest.php</file>
+            <file>tests/Registry/UnsupportedIdentifierClassTest.php</file>
+            <file>tests/Registry/UnsupportedIdentifierMatcherBoundaryTest.php</file>
+            <file>tests/DE/IdNr/IdNrTest.php</file>
+            <file>tests/DK/Cpr/CprTest.php</file>
+            <file>tests/FI/Hetu/HetuTest.php</file>
+            <file>tests/HU/Adoazonosito/AdoazonositoTest.php</file>
+            <file>tests/Integration/BritishVatTest.php</file>
+            <file>tests/NL/Bsn/BsnTest.php</file>
+            <file>tests/Oracle/HuAdoazonositoCorpusTest.php</file>
+            <file>tests/PT/Vat/VatTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source><include><file>src/Registry/UnsupportedIdentifiers.php</file></include></source>
+</phpunit>

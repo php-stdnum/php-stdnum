@@ -1,0 +1,63 @@
+[
+    {
+        "input": "2234567895",
+        "valid": true,
+        "note": "Published anchor: the EU/TAXUD-MF TIN specification's own worked example (check digit 5). Oracle VALID."
+    },
+    {
+        "input": "1234563218",
+        "valid": true,
+        "note": "Corroborated worked example. Oracle VALID."
+    },
+    {
+        "input": "1111111111",
+        "valid": true,
+        "note": "MF placeholder (self-consistent: Σweights=45≡1 mod 11). Oracle VALID."
+    },
+    {
+        "input": "PL2234567895",
+        "valid": true,
+        "note": "Leading PL prefix stripped -> 2234567895. Oracle VALID."
+    },
+    {
+        "input": "123-456-32-18",
+        "valid": true,
+        "note": "Separators stripped -> 1234563218. Oracle VALID."
+    },
+    {
+        "input": "1234567890",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Published remainder-10 case: weighted sum ≡ 10 mod 11, no single check digit satisfies it. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "2234567894",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digit (good = ...95). Oracle INVALID (checksum)."
+    },
+    {
+        "input": "223456789",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "9 digits. Oracle INVALID (length)."
+    },
+    {
+        "input": "22345678956",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "11 digits. Oracle INVALID (length)."
+    },
+    {
+        "input": "22345678AB",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Not all digits. Oracle INVALID (format)."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Empty. Oracle INVALID (format)."
+    }
+]

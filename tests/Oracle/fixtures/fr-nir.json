@@ -1,0 +1,23 @@
+[
+  { "input": "295109912608918", "valid": true, "note": "Algorithm-constructed (sex 2, 1995-10, born abroad: dept 99 and country 126, order 089), key 18. python-stdnum VALID." },
+  { "input": "185017520112339", "valid": true, "note": "Synthetic, check 39. VALID." },
+  { "input": "101010100100153", "valid": true, "note": "Synthetic, check 53. VALID." },
+  { "input": "185012A07300478", "valid": true, "note": "Corsica 2A -> 19 before mod-97, check 78. VALID." },
+  { "input": "185012B07300408", "valid": true, "note": "Corsica 2B -> 18 before mod-97, check 08. VALID." },
+
+  { "input": "299139912611142", "valid": true, "note": "POSTURE: encoded month 13 (an administrative non-calendar code). The NIR carries no century and admits such codes, so no calendar/future-birth-date rule rule is applied (docs/reference/fr.md#fr-nir-provenance) — checksum-valid, so VALID. python-stdnum agrees (it validates no date either)." },
+
+  { "input": "295109912608999", "valid": false, "reason": "invalid_checksum", "note": "Valid structure, wrong check digits (good = 18). Rejected." },
+  { "input": "185012A07300400", "valid": false, "reason": "invalid_checksum", "note": "Corsica 2A, wrong check (good = 78). Rejected." },
+
+  { "input": "29510991260891", "valid": false, "reason": "invalid_length", "note": "Length -1 (14 chars). Rejected." },
+  { "input": "2951099126089180", "valid": false, "reason": "invalid_length", "note": "Length +1 (16 chars). Rejected." },
+
+  { "input": "185012C07300478", "valid": false, "reason": "invalid_format", "note": "Department 2C — only 2A/2B carry a letter. InvalidFormat." },
+  { "input": "A95109912608918", "valid": false, "reason": "invalid_format", "note": "Non-digit sex field. Rejected." },
+  { "input": "2951099126089X8", "valid": false, "reason": "invalid_format", "note": "Non-digit in the check field. Rejected." },
+
+  { "input": "321127713123247", "valid": false, "reason": "invalid_component", "note": "DIVERGENCE (verdict): sex digit 3 with a valid mod-97 key. INSEE (RNIPP, information/6665188) fixes the sex digit to '1 pour les hommes, 2 pour les femmes'; 3 is unassignable for the NIR (a provisional NIA is a distinct number). We reject as InvalidComponent; python-stdnum ACCEPTS (it applies no first-digit rule). Not a fit to the oracle: the issuing authority is the tie-breaker." },
+  { "input": "021127713123203", "valid": false, "reason": "invalid_component", "note": "DIVERGENCE (verdict): sex digit 0 (below the {1,2} domain), valid mod-97 key. We reject; python-stdnum accepts." },
+  { "input": "921127713123238", "valid": false, "reason": "invalid_component", "note": "DIVERGENCE (verdict): sex digit 9 (above the {1,2} domain), valid mod-97 key. We reject; python-stdnum accepts." }
+]

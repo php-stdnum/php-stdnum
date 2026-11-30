@@ -1,0 +1,802 @@
+[
+    {
+        "input": "QZX0000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "qzx0000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AzZ9999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "AAA0000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA0000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "QZX00000X7",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "  QZX0000007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "QZX0000007\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "QZX000000０",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1AB0000001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A1B0000001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AB10000001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "QZX 0000007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "QZX000-0007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "GJ/00/000/000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-epic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.epic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.epic",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

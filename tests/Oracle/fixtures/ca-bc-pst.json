@@ -1,0 +1,704 @@
+[
+    {
+        "input": "PST12345678",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST-1234-5678",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST00000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST-0000-0000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST00000107",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST-0000-0107",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST99999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST-9999-9999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681350",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681351",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681352",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681353",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681354",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681355",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681356",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681357",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681358",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST24681359",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST1234567",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "PST123456789",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234-5678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "PST",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "PST-123-45678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST-12345-678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST-12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST1234-5678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST 1234 5678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "pst-1234-5678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "Pst12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "R123456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "PST1234_5678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123456789RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " PST12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST12345678\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "PST-0000-000０",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "PST0000\u0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-pst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.pst",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

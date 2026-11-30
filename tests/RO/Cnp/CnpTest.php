@@ -1,0 +1,460 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Stdnum\Contract\Corroboration;
+use Stdnum\RO\Cnp\Cnp;
+use Stdnum\RO\Cnp\Enum\CnpFormat;
+use Stdnum\RO\Cnp\Enum\CountyKind;
+use Stdnum\RO\Cnp\Enum\Gender;
+use Stdnum\RO\Cnp\Enum\InvalidCnpReason;
+use Stdnum\RO\Cnp\Exception\InvalidCnpException;
+use Stdnum\Tests\RO\Cnp\TestVectors;
+
+it('parses every documented valid CNP', function (string $cnp): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $parsed = Cnp::parse($cnp, now: $now);
+    expect($parsed->value)->toBe($cnp);
+})->with(array_values(TestVectors::VALID_CNPS));
+
+it('exposes derived properties for S=1 M 1985 Alba', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse('1850314011238', now: $now);
+    expect($cnp->gender)->toBe(Gender::Male);
+    expect($cnp->birthDate->format('Y-m-d'))->toBe('1985-03-14');
+    expect($cnp->county->code)->toBe('01');
+    expect($cnp->county->name)->toBe('Alba');
+    expect($cnp->sequenceNumber)->toBe(123);
+    expect($cnp->checkDigit)->toBe(8);
+    expect($cnp->century)->toBe(20);
+    expect($cnp->isForeignResident)->toBeFalse();
+    expect($cnp->isHistorical)->toBeFalse();
+});
+
+it('flags isHistorical for S=3,4', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    expect(Cnp::parse('3500620127897', now: $now)->isHistorical())->toBeTrue();
+    expect(Cnp::parse('4750903393211', now: $now)->isHistorical())->toBeTrue();
+});
+
+it('flags isForeignResident for S=7,8', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    expect(Cnp::parse('7850418122001', now: $now)->isForeignResident())->toBeTrue();
+    expect(Cnp::parse('8100822123001', now: $now)->isForeignResident())->toBeTrue();
+});
+
+it('flags isUnifiedCounty for JJ=70', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse('5250115708889', now: $now);
+    expect($cnp->isUnifiedCounty())->toBeTrue();
+    expect($cnp->county->kind)->toBe(CountyKind::Unified);
+});
+
+it('rejects a leading 9 — that is the NIF, a different identifier', function (): void {
+    // An ANAF NIF and other strings starting with 9 are outside the CNP field.
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+
+    foreach ([TestVectors::NIF_SPECIMEN, '9850314121234'] as $value) {
+        try {
+            Cnp::parse($value, now: $now);
+            $this->fail("Expected InvalidCnpException for {$value}.");
+        } catch (InvalidCnpException $e) {
+            expect($e->reason)->toBe(InvalidCnpReason::InvalidGender);
+        }
+    }
+});
+
+it('accepts the district codes the jurisdiction lists but does not explain', function (string $value): void {
+    // The Romania TIN sheet names the CNP and states the field "can only take the
+    // values 01 to 47, 51 and 52, 70 or 80 to 83". Codes 80–83 have no county name.
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse($value, now: $now);
+
+    expect($cnp->county->kind)->toBe(CountyKind::Unresolved)
+        ->and($cnp->county->isoCode)->toBeNull();
+})->with(TestVectors::UNRESOLVED_DISTRICT);
+
+it('throws InvalidFormat for malformed inputs', function (string $value, string $why): void {
+    try {
+        \Stdnum\RO\Cnp\Cnp::parse($value);
+        test()->fail("Expected InvalidCnpException for '{$value}' ({$why}).");
+    } catch (InvalidCnpException $e) {
+        expect($e->reason)->toBe(InvalidCnpReason::InvalidFormat);
+    }
+})->with(TestVectors::INVALID_CNPS['invalid_format']);
+
+it('throws InvalidGender for forbidden S values', function (string $value, string $why): void {
+    try {
+        \Stdnum\RO\Cnp\Cnp::parse($value);
+        test()->fail("Expected InvalidGender for '{$value}' ({$why}).");
+    } catch (InvalidCnpException $e) {
+        expect($e->reason)->toBe(InvalidCnpReason::InvalidGender);
+    }
+})->with(TestVectors::INVALID_CNPS['invalid_gender']);
+
+it('throws InvalidDate for impossible YYMMDD combinations', function (string $value, string $why): void {
+    try {
+        \Stdnum\RO\Cnp\Cnp::parse($value);
+        test()->fail("Expected InvalidDate for '{$value}' ({$why}).");
+    } catch (InvalidCnpException $e) {
+        expect($e->reason)->toBe(InvalidCnpReason::InvalidDate);
+    }
+})->with(TestVectors::INVALID_CNPS['invalid_date']);
+
+it('throws InvalidCounty for unallocated JJ codes', function (string $value, string $why): void {
+    try {
+        \Stdnum\RO\Cnp\Cnp::parse($value);
+        test()->fail("Expected InvalidCounty for '{$value}' ({$why}).");
+    } catch (InvalidCnpException $e) {
+        expect($e->reason)->toBe(InvalidCnpReason::InvalidCounty);
+    }
+})->with(TestVectors::INVALID_CNPS['invalid_county']);
+
+it('throws DefunctCounty for JJ=47/48 with dates on/after the 1979-08-04 abolition', function (string $value, string $why): void {
+    try {
+        \Stdnum\RO\Cnp\Cnp::parse($value);
+        test()->fail("Expected DefunctCounty for '{$value}' ({$why}).");
+    } catch (InvalidCnpException $e) {
+        expect($e->reason)->toBe(InvalidCnpReason::DefunctCounty);
+    }
+})->with(TestVectors::INVALID_CNPS['defunct_county']);
+
+it('reads an S=7/8 CNP from sector 47 or 48 in the only century the sector allows', function (): void {
+    // HG 255/2024 art. 153(6)(a): JJ is the county or sector "în care s-a născut persoana
+    // ori în care avea domiciliul sau reședința în momentul acordării C.N.P." A 47/48 CNP
+    // was granted, so its holder was born, before sectors 7 and 8 were abolished on
+    // 1979-08-04. S=7/8 encodes no century (art. 153(4) gives S only 1-6), so the 19YY
+    // reading is the one the sector allows; the 20YY reading the policy picked first was
+    // rejected as a defunct county. Values are synthetic, check digits by the algorithm.
+    $now = new DateTimeImmutable('2026-10-26', new DateTimeZone('UTC'));
+    $readings = static fn (Cnp $cnp): array => array_map(
+        static fn (DateTimeImmutable $d): string => $d->format('Y-m-d'),
+        $cnp->getBirthDateCandidates(),
+    );
+
+    foreach ([['7200315470013', '1920-03-15', Gender::Male], ['8200315480020', '1920-03-15', Gender::Female], ['8261015470014', '1926-10-15', Gender::Female], ['7100315470017', '1910-03-15', Gender::Male]] as [$value, $born, $gender]) {
+        $cnp = Cnp::parse($value, $now);
+
+        expect($cnp->getBirthDate()->format('Y-m-d'))->toBe($born)
+            ->and($readings($cnp))->toBe([$born])
+            ->and($cnp->centuryIsInferred)->toBeTrue()
+            // The reading the sector allows carries the rest of the decode with it.
+            ->and($cnp->getCentury())->toBe(20)
+            ->and($cnp->getGender())->toBe($gender)
+            ->and($cnp->isForeignResident())->toBeTrue()
+            ->and($cnp->isHistorical())->toBeFalse();
+    }
+
+    // When no reading precedes the abolition the county is still defunct: 2085 is in
+    // the future and 1985 is after it; 2000-02-29 is after it and 1900-02-29 is no date;
+    // S=5 encodes the 2000s.
+    expect(Cnp::check('7850315470012', $now))->toBe(InvalidCnpReason::DefunctCounty)
+        // The abolition day itself is already defunct (exclusive boundary), for the 19YY reading too.
+        ->and(Cnp::check('7790804470019', $now))->toBe(InvalidCnpReason::DefunctCounty)
+        ->and(Cnp::check('7000229470013', $now))->toBe(InvalidCnpReason::DefunctCounty)
+        ->and(Cnp::check('5200315470011', $now))->toBe(InvalidCnpReason::DefunctCounty)
+        // An ordinary county keeps both readings.
+        ->and($readings(Cnp::parse('7200315400012', $now)))->toBe(['2020-03-15', '1920-03-15']);
+});
+
+it('credits the cross-field corroboration to a former sector 47/48, valid only with a birth before 4 August 1979', function (): void {
+    // Registry and detection, RO CNP: the county x date relation holds for every valid 47/48 value.
+    $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
+    $four = [Corroboration::Checksum, Corroboration::EmbeddedDate, Corroboration::RegionTable, Corroboration::CrossField];
+    $three = [Corroboration::Checksum, Corroboration::EmbeddedDate, Corroboration::RegionTable];
+
+    expect(Cnp::parse('1250628472249', $now)->corroborations())->toBe($four)       // sector 47, 1925
+        ->and(Cnp::parse('1790803471017', $now)->corroborations())->toBe($four)    // sector 47, 1979-08-03, the last day
+        ->and(Cnp::parse('1850327414665', $now)->corroborations())->toBe($three);  // sector 1, 1985
+});
+
+it('throws InvalidSequence for the forbidden NNN=000', function (string $value, string $why): void {
+    try {
+        \Stdnum\RO\Cnp\Cnp::parse($value);
+        test()->fail("Expected InvalidSequence for '{$value}' ({$why}).");
+    } catch (InvalidCnpException $e) {
+        expect($e->reason)->toBe(InvalidCnpReason::InvalidSequence);
+    }
+})->with(TestVectors::INVALID_CNPS['invalid_sequence']);
+
+it('throws InvalidChecksum when the last digit does not match', function (string $value, string $why): void {
+    try {
+        \Stdnum\RO\Cnp\Cnp::parse($value);
+        test()->fail("Expected InvalidChecksum for '{$value}' ({$why}).");
+    } catch (InvalidCnpException $e) {
+        expect($e->reason)->toBe(InvalidCnpReason::InvalidChecksum);
+    }
+})->with(TestVectors::INVALID_CNPS['invalid_checksum']);
+
+it('tryParse returns null for any invalid CNP', function (): void {
+    expect(Cnp::tryParse(''))->toBeNull();
+    expect(Cnp::tryParse('1850314011233'))->toBeNull();
+});
+
+it('isValid covers all static facets', function (): void {
+    expect(Cnp::isValid('1850314011238'))->toBeTrue();
+    expect(Cnp::isValid('1850314011233'))->toBeFalse();
+    expect(Cnp::isValidFormat('1850314011238'))->toBeTrue();
+    expect(Cnp::isValidFormat('not-numeric'))->toBeFalse();
+    expect(Cnp::isValidChecksum('1850314011238'))->toBeTrue();
+    expect(Cnp::isValidChecksum('1850314011233'))->toBeFalse();
+    expect(Cnp::isValidCounty('1850314011238'))->toBeTrue();
+    expect(Cnp::isValidCounty('1850314491234'))->toBeFalse();
+    // JJ is 00; the adjacent 01 spans the county and sequence fields.
+    expect(Cnp::isValidCounty('1850314001000'))->toBeFalse();
+});
+
+it('formats raw, masked and separated', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse('1850314011238', now: $now);
+    expect($cnp->format(CnpFormat::Raw))->toBe('1850314011238');
+    expect($cnp->format(CnpFormat::Masked))->toBe('1*********238');
+    expect($cnp->format(CnpFormat::Separated))->toBe('1 85 03 14 01 123 8');
+    expect($cnp->mask())->toBe('1*********238');
+});
+
+it('strips whitespace so a CNP re-ingests its own format(Separated) output', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse('1850314011238', now: $now);
+
+    // The Separated presentation and stray pasted whitespace both round-trip to
+    // the canonical 13-digit value; a dot (not whitespace) is still InvalidFormat.
+    expect(Cnp::parse($cnp->format(CnpFormat::Separated), now: $now)->value())->toBe('1850314011238')
+        ->and(Cnp::parse(" 1850314011238\n", now: $now)->value())->toBe('1850314011238')
+        ->and(Cnp::check('1850314.011238', now: $now))->toBe(InvalidCnpReason::InvalidFormat);
+});
+
+it('serialises to JSON as the raw string only (PII safety)', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse('1850314011238', now: $now);
+    expect(json_encode($cnp))->toBe('"1850314011238"');
+    expect((string) $cnp)->toBe('1850314011238');
+});
+
+it('toArray expands the full set of derived attributes', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $arr = Cnp::parse('1850314011238', now: $now)->toArray($now);
+    $expected = [
+        'value' => '1850314011238',
+        'gender' => 'M',
+        'birthDate' => '1985-03-14',
+        'centuryIsInferred' => false,
+        'birthDateCandidates' => ['1985-03-14'],
+        'age' => 41,
+        'century' => 20,
+        'sequenceNumber' => 123,
+        'checkDigit' => 8,
+        'isForeignResident' => false,
+        'isHistorical' => false,
+        'county' => ['code' => '01', 'name' => 'Alba', 'nameAscii' => 'Alba', 'isoCode' => 'AB', 'kind' => 'county'],
+    ];
+    foreach ($expected as $key => $value) {
+        expect($arr)->toHaveKey($key)->and($arr[$key])->toBe($value);
+    }
+});
+
+it('age boundary: exactly 18 on the reference date → isAdult true', function (): void {
+    $at = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['18_exact'], now: $at);
+    expect($cnp->isAdult(at: $at))->toBeTrue();
+    expect($cnp->isMinor(at: $at))->toBeFalse();
+    expect($cnp->canVote(at: $at))->toBeTrue();
+});
+
+it('age boundary: 1 day short of 18 → isAdult false', function (): void {
+    $at = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['just_under_18'], now: $at);
+    expect($cnp->isAdult(at: $at))->toBeFalse();
+    expect($cnp->isMinor(at: $at))->toBeTrue();
+    expect($cnp->canVote(at: $at))->toBeFalse();
+});
+
+it('hasIdentityCard at exactly 14 → true', function (): void {
+    $at = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['14_exact'], now: $at);
+    expect($cnp->hasIdentityCard(at: $at))->toBeTrue();
+});
+
+it('hasIdentityCard 1 day short of 14 → false', function (): void {
+    $at = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['just_under_14'], now: $at);
+    expect($cnp->hasIdentityCard(at: $at))->toBeFalse();
+});
+
+it('isAdult accepts a configurable threshold', function (): void {
+    $at = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['14_exact'], now: $at);
+    expect($cnp->isAdult(threshold: 14, at: $at))->toBeTrue();
+    expect($cnp->isAdult(threshold: 18, at: $at))->toBeFalse();
+});
+
+it('a reference before the birth date yields age 0, never a positive age (DateInterval::invert)', function (): void {
+    // 'S=1 M 1985 Alba 01' => 1850314011238, born 1985-03-14. A reference decades
+    // before birth must not report the absolute |diff| as a positive age.
+    $cnp = Cnp::parse(TestVectors::VALID_CNPS['S=1 M 1985 Alba 01']);
+    $beforeBirth = new DateTimeImmutable('1900-01-01', new DateTimeZone('UTC'));
+
+    expect($cnp->getAgeInYears($beforeBirth))->toBe(0)
+        ->and($cnp->getAge($beforeBirth)->years)->toBe(0)
+        ->and($cnp->getAge($beforeBirth)->months)->toBe(0)
+        ->and($cnp->getAge($beforeBirth)->days)->toBe(0)
+        ->and($cnp->isAdult(at: $beforeBirth))->toBeFalse()
+        ->and($cnp->isMinor(at: $beforeBirth))->toBeFalse()
+        ->and($cnp->canVote(at: $beforeBirth))->toBeFalse()
+        ->and($cnp->hasIdentityCard(at: $beforeBirth))->toBeFalse();
+});
+
+it('one day before birth is still before birth → age 0, neither adult nor minor', function (): void {
+    $cnp = Cnp::parse(TestVectors::VALID_CNPS['S=1 M 1985 Alba 01']); // born 1985-03-14
+    $dayBefore = new DateTimeImmutable('1985-03-13', new DateTimeZone('UTC'));
+
+    expect($cnp->getAgeInYears($dayBefore))->toBe(0)
+        ->and($cnp->isAdult(at: $dayBefore))->toBeFalse()
+        ->and($cnp->isMinor(at: $dayBefore))->toBeFalse();
+});
+
+it('on the birth date itself the person exists: age 0 and a minor', function (): void {
+    $cnp = Cnp::parse(TestVectors::VALID_CNPS['S=1 M 1985 Alba 01']); // born 1985-03-14
+    $atBirth = new DateTimeImmutable('1985-03-14', new DateTimeZone('UTC'));
+
+    expect($cnp->getAgeInYears($atBirth))->toBe(0)
+        ->and($cnp->isAdult(at: $atBirth))->toBeFalse()
+        ->and($cnp->isMinor(at: $atBirth))->toBeTrue();
+});
+
+it('marks an S=7/8 birth date as inferred and exposes both readings', function (): void {
+    // S=7/8 identifies a foreign resident, NOT a century: the legislative portal
+    // defines them as "pentru persoanele străine rezidente în România" and, unlike
+    // S=1-6, attaches no century. getBirthDate() therefore returns a policy choice
+    // that MOVES as the reference date crosses the anniversary — the same stored
+    // number decoded 1926-04-18 on 17 April and 2026-04-18 on 18 April. The verdict
+    // was never wrong; the exact-date return type was overclaiming.
+    $before = Cnp::parse('7260418122001', new DateTimeImmutable('2026-04-17', new DateTimeZone('UTC')));
+    $after = Cnp::parse('7260418122001', new DateTimeImmutable('2026-04-18', new DateTimeZone('UTC')));
+
+    expect($before->centuryIsInferred)->toBeTrue()
+        ->and($after->centuryIsInferred)->toBeTrue()
+        ->and($before->getBirthDate()->format('Y-m-d'))->toBe('1926-04-18')
+        ->and($after->getBirthDate()->format('Y-m-d'))->toBe('2026-04-18')
+        // ...and the ambiguity is now visible rather than collapsed.
+        ->and(array_map(
+            static fn (DateTimeImmutable $d): string => $d->format('Y-m-d'),
+            $after->getBirthDateCandidates(),
+        ))->toBe(['2026-04-18', '1926-04-18']);
+});
+
+it('exports whether the century is inferred, with every birth-date reading', function (): void {
+    // The MAI's statement of the CNP structure gives S "sexul și secolul" for 1-6
+    // only, so for S=7/8 the century, and with it the birth date, age and century the
+    // export carries, is the library's inference. toArray()/toObject() exported those
+    // values without the flag the object itself exposes, so a consumer of the export
+    // saw an inferred century as a fact.
+    $foreign = Cnp::parse('7260418122001', new DateTimeImmutable('2026-04-18', new DateTimeZone('UTC')));
+    $arr = $foreign->toArray();
+
+    expect($arr['centuryIsInferred'])->toBeTrue()
+        ->and($arr['birthDateCandidates'])->toBe(['2026-04-18', '1926-04-18'])
+        ->and($arr['birthDate'])->toBe('2026-04-18')
+        ->and($foreign->toObject()->centuryIsInferred)->toBeTrue();
+
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $citizen = Cnp::parse('1850314011238', $now)->toArray($now);
+
+    expect($citizen['centuryIsInferred'])->toBeFalse()
+        ->and($citizen['birthDateCandidates'])->toBe(['1985-03-14']);
+});
+
+it('reports a citizen CNP birth date as certain — S=1..6 encodes the century', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $cnp = Cnp::parse('1850314011238', $now);
+
+    expect($cnp->centuryIsInferred)->toBeFalse()
+        ->and($cnp->getBirthDateCandidates())->toBe([$cnp->getBirthDate()]);
+});
+
+/*
+ * The age helpers' reference instant (Deterministic generation and time): one instant PER CALL.
+ *
+ * An earlier change diagnosed a real defect — isMinor() calls existsAt() AND
+ * isAdult(), and when each defaulted to its own fresh clock read the two could
+ * straddle a midnight and disagree — and then over-corrected, by defaulting the
+ * age helpers to $this->reference, the instant the CONSTRUCTOR ran. That froze
+ * every object at its construction time: a CNP built with now: 2020-01-01
+ * reported age 94 where the call-time answer is 101, permanently, with
+ * isAdult()/isMinor()/canVote()/hasIdentityCard() inheriting it.
+ *
+ * Age and eligibility helpers use the supplied reference instant or the current time.
+ */
+it('honours a supplied instant coherently across every age and eligibility helper', function (): void {
+    // A reference well away from the real "now", so any helper that ignored the
+    // argument and read a clock instead would diverge visibly.
+    $ref = new DateTimeImmutable('2030-06-15', new DateTimeZone('UTC'));
+    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['18_exact'], now: $ref); // born 2008-06-15
+
+    expect($cnp->getAgeInYears($ref))->toBe(22)
+        ->and($cnp->getAge($ref)->years)->toBe(22)
+        ->and($cnp->getAgeAt($ref)->years)->toBe(22)
+        ->and($cnp->isAdult(at: $ref))->toBeTrue()
+        ->and($cnp->isMinor(at: $ref))->toBeFalse()
+        ->and($cnp->canVote(at: $ref))->toBeTrue()
+        ->and($cnp->hasIdentityCard(at: $ref))->toBeTrue()
+        // isMinor() consults existsAt() and isAdult(); with one instant threaded to
+        // both it is exactly the complement of isAdult once born.
+        ->and($cnp->isMinor(at: $ref))->toBe(! $cnp->isAdult(18, $ref));
+
+    // ...and construction-time determinism is untouched: the century resolution
+    // still answers about the injected instant, not about now.
+    expect($cnp->getBirthDate()->format('Y-m-d'))->toBe('2008-06-15');
+});
+
+it('answers a null-default age helper about NOW, not about the construction instant (Deterministic generation and time)', function (): void {
+    // The frozen-object regression described above. Built against 2030, asked
+    // with no argument: the answer must track the wall clock, so it is the age
+    // today and NOT the 22 that instant would give.
+    $ref = new DateTimeImmutable('2030-06-15', new DateTimeZone('UTC'));
+    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['18_exact'], now: $ref); // born 2008-06-15
+    $callTime = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+
+    $expected = $cnp->getBirthDate()->diff($callTime)->y;
+
+    expect($cnp->getAgeInYears())->toBe($expected)
+        ->and($cnp->getAge()->years)->toBe($expected)
+        ->and($cnp->getAgeInYears())->not->toBe(22)
+        // Every eligibility helper inherits the same call-time reference, and
+        // isMinor() stays coherent with isAdult() when BOTH default.
+        ->and($cnp->isMinor())->toBe(! $cnp->isAdult());
+});
+
+it('defaults every eligibility helper to call time, so a holder who came of age after construction is an adult now', function (): void {
+    // The subject must be one for whom the construction instant and the call time
+    // disagree: someone who turned 18 after the object was built is a minor at
+    // that instant and an adult now (Deterministic generation and time).
+    $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+    $eighteenYearsAgo = $now->modify('-18 years')->modify('+1 day');
+
+    $cnp = Cnp::fake(
+        birthDate: $eighteenYearsAgo->modify('-1 day'),
+        seed: 7,
+        now: $now,
+    );
+
+    // Built against an instant one day BEFORE this person's 18th birthday...
+    $dayBefore = $cnp->getBirthDate()->modify('+18 years')->modify('-1 day');
+    $frozen = Cnp::parse($cnp->value(), now: $dayBefore);
+
+    expect($frozen->isAdult(18, at: $dayBefore))->toBeFalse()   // at the construction instant: not yet
+        ->and($frozen->isAdult())->toBeTrue()                    // now: yes
+        ->and($frozen->canVote())->toBeTrue()
+        ->and($frozen->isMinor())->toBeFalse()
+        ->and($frozen->hasIdentityCard())->toBeTrue();
+});
+
+it('lists only past or present century readings at its construction reference', function (): void {
+    $at = new DateTimeImmutable('2026-06-15 UTC');
+    $cnp = new Cnp('7270418122008', now: $at);
+    expect($cnp->toArray($at)['birthDateCandidates'])->toBe(['1927-04-18']);
+});

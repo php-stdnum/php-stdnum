@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="West and North Africa">
+            <directory>BF</directory>
+            <directory>CI</directory>
+            <directory>DZ</directory>
+            <directory>EG</directory>
+            <directory>GH</directory>
+            <directory>GN</directory>
+            <directory>GW</directory>
+            <directory>MA</directory>
+            <directory>NE</directory>
+            <directory>NG</directory>
+            <directory>SN</directory>
+            <directory>TN</directory>
+            <file>Detection/DetectorTest.php</file>
+            <file>Detection/MxClabeAmbiguityTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedLexical/FakerTest.php</file>
+            <file>Faker/CommercialLexical/FakerTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/LinkedFields/FakerTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Faker/NativeProfiles/FakerTest.php</file>
+            <file>Integration/ArCbuTest.php</file>
+            <file>Integration/BrazilianIdentifiersTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/GlobalLeiTest.php</file>
+            <file>Integration/IdentifierSamplesTest.php</file>
+            <file>Integration/IndiaMexicoIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PaymentReferencesTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/AfricanPostalRoutingTest.php</file>
+            <file>Postal/FinalRoutingProfilesTest.php</file>
+            <file>Postal/FourthPriorityGroupTest.php</file>
+            <file>Postal/NationalPostalFieldsTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/NG</directory>
+            <directory>../src/GH</directory>
+            <directory>../src/CI</directory>
+            <directory>../src/SN</directory>
+            <directory>../src/GN</directory>
+            <directory>../src/GW</directory>
+            <directory>../src/BF</directory>
+            <directory>../src/NE</directory>
+            <directory>../src/SD</directory>
+            <directory>../src/LR</directory>
+            <directory>../src/CV</directory>
+            <directory>../src/EG</directory>
+            <directory>../src/MA</directory>
+            <directory>../src/DZ</directory>
+            <directory>../src/TN</directory>
+        </include>
+    </source>
+</phpunit>

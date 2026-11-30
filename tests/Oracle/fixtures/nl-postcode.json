@@ -1,0 +1,398 @@
+[
+    {
+        "input": "6832 AM",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1052MA",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6880 AC",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1020BC",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1000AA",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9999ZZ",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1001ST",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2600FI",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0001 AB",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234SA",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234 SD",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234SS",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "683AM",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "68321AM",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6832 am",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6832-AM",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6832  AM",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6832A M",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A832AM",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6832A2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6832AM\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-postcode-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.postcode",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

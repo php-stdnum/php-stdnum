@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Run the supported release application graphs and three no-dev consumers.
+
+Every graph uses the existing storage-managed fixture runner. Dependencies and
+raw receipts are disposable execution data; this file is the reproducible graph
+definition. Composer downloads default to the qualified shared cache with network
+disabled; actual installed-lock audits still query Packagist.
+"""
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import argparse
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verification_storage import Workspace, checked_run, digest, source_identity, MIB
+from host_source_bridge import qualify_tool_changes
+
+
+def qualify_audit(audit):
+    if (not audit['installed_matches_lock'] or audit['exit'] != 0 or audit['abandoned']
+            or audit['advisory_count'] or audit['advisories'] or audit['ignored_advisories']):
+        raise RuntimeError('Release qualification requires a clean audit of the installed graph')
+
+
+def installed_lock(work):
+    """Require equality of every installed version and source/dist reference."""
+    lock = json.loads((work/'composer.lock').read_bytes())
+    installed = json.loads((work/'vendor/composer/installed.json').read_bytes())['packages']
+
+    def versions(packages):
+        rows = {p['name']: (p['version'], p.get('source', {}).get('reference'),
+                            p.get('dist', {}).get('reference')) for p in packages}
+        if len(rows) != len(packages):
+            raise RuntimeError('Duplicate package in graph identity')
+        return rows
+
+    if versions(installed) != versions(lock['packages'] + lock['packages-dev']):
+        raise RuntimeError('The installed graph differs from its own lock')
+    return digest(work/'composer.lock')
+
+
+def graphs():
+    rows = []
+
+    def add(name, kind, php, *arguments):
+        rows.append({'name': name, 'kind': kind, 'php': php, 'arguments': list(arguments)})
+
+    for major, version, runtimes in [('12', '12.75.0', ['8.3', '8.4', '8.5']),
+                                     ('13', '13.45.0', ['8.3', '8.4', '8.5'])]:
+        for php in runtimes:
+            add(f'laravel{major}-php{php}-current', 'laravel', php,
+                '--framework='+major, '--framework-version='+version)
+    add('laravel13-faker-php8.4', 'laravel', '8.4', '--framework=13', '--fakerphp=1.24.1')
+    for version, runtimes in [('6.4', ['8.3', '8.4', '8.5']),
+                              ('7.4', ['8.3', '8.4', '8.5']), ('8.1', ['8.4', '8.5']),
+                              ('8.2', ['8.4'])]:
+        for php in runtimes:
+            add(f'current{version}-php{php}', 'symfony', php, '--symfony='+version,
+                '--with-forms', '--with-serializer', *(['--phpunit'] if version == '6.4' else []))
+    for version, php in [('6.4', '8.3'), ('7.4', '8.3'), ('8.1', '8.4')]:
+        add(f'minimal{version}-php{php}', 'symfony', php, '--symfony='+version,
+            '--without-translation', *(['--phpunit'] if version == '6.4' else []))
+    add('no-validator74-php8.3', 'symfony', '8.3', '--symfony=7.4', '--installation-only', '--without-validator', '--without-translation')
+    add('serializer-no-validator81-php8.4', 'symfony', '8.4', '--symfony=8.1',
+        '--installation-only', '--without-validator', '--without-translation', '--with-serializer')
+    bundles = [
+        ('2', '3.10', '6.4', '8.3'), ('2', '3.10', '6.4', '8.5'),
+        ('2', '3.10', '7.4', '8.3'), ('2', '3.10', '7.4', '8.4'),
+        ('2', '4.5', '7.4', '8.3'), ('2', '4.5', '7.4', '8.4'), ('2', '4.5', '7.4', '8.5'),
+        ('3', '4.5', '6.4', '8.4'), ('3', '4.5', '7.4', '8.4'), ('3', '4.5', '7.4', '8.5'),
+        ('3', '4.5', '8.1', '8.4'), ('3', '4.5', '8.1', '8.5'),
+    ]
+    for bundle, dbal, symfony, php in bundles:
+        name = f'bundle{bundle}-dbal{dbal[0]}-sf{symfony.replace(".", "")}-php{php.replace(".", "")}'
+        add(name, 'doctrine', php, '--bundle='+bundle, '--dbal='+dbal, '--symfony='+symfony,
+            *(['--phpunit'] if symfony == '6.4' else []))
+    add('bundle3-dbal4.6-sf82-php84', 'doctrine', '8.4', '--dbal=4.6', '--bundle=3', '--symfony=8.2')
+    for dbal in ['3.10', '4.5']:
+        for php in ['8.3', '8.4', '8.5']:
+            add(f'dbal{dbal[0]}-php{php.replace(".", "")}', 'doctrine', php, '--dbal='+dbal, '--dbal-only')
+    for database in ['mariadb', 'pg']:
+        for dbal in ['3.10', '4.5']:
+            add(f'external-{database}-dbal{dbal[0]}', 'doctrine', '8.3', '--dbal='+dbal, '--database='+database)
+    add('minimum-bundle2', 'doctrine', '8.3', '--dbal=3.10', '--bundle=2', '--symfony=7.4',
+        '--bundle-version=2.18.0', '--orm-version=3.7.0', '--with-package=doctrine/dbal:3.10.0')
+    add('minimum-bundle3', 'doctrine', '8.4', '--dbal=4.5', '--bundle=3', '--symfony=7.4',
+        '--bundle-version=3.3.0', '--orm-version=3.7.0', '--with-package=doctrine/dbal:4.5.0')
+    add('minimum-dbal3', 'doctrine', '8.3', '--dbal=3.10', '--dbal-only', '--with-package=doctrine/dbal:3.10.0')
+    add('minimum-orm3', 'doctrine', '8.3', '--dbal=3.10', '--orm-version=3.7.0', '--with-package=doctrine/dbal:3.10.0')
+    add('orm3-dbal3-php83', 'doctrine', '8.3', '--dbal=3.10')
+    add('orm3-dbal4-php85', 'doctrine', '8.5', '--dbal=4.5')
+    expected = {'laravel': 7, 'symfony': 14, 'doctrine': 29}
+    if len({r['name'] for r in rows}) != sum(expected.values()) or {k: sum(r['kind'] == k for r in rows) for k in expected} != expected:
+        raise RuntimeError('The supported release graph definition is incomplete or duplicated')
+    return rows
+
+
+
+def run_graph_isolated(row, run_graph, database_locks):
+    """Serialize hosts sharing one private database; other graphs remain parallel."""
+    database = next((part.split('=', 1)[1] for part in row['arguments']
+                     if part.startswith('--database=')), None)
+    if database is None:
+        return run_graph(row)
+    with database_locks[database]:
+        return run_graph(row)
+
+
+class PrivateDatabases:
+    """Own Unix-socket-only databases; stop only a process with our exact datadir."""
+    def __init__(self, work, environment, pg_bin):
+        self.work, self.env, self.pg_bin = work, environment, Path(pg_bin)
+        self.pg_data = work/'postgres'; self.pg_socket = work/'p'
+        self.maria_data = work/'mariadb'; self.maria_socket = work/'m.sock'
+        self.servers = {}; self.configs = {}; self.started = []
+
+    def run(self, argv, label):
+        return checked_run([str(v) for v in argv], self.work, self.env, self.work/(label+'.log'))
+
+    @staticmethod
+    def own_pid(pid_file, datadir):
+        pid = int(pid_file.read_text().splitlines()[0])
+        proc = Path('/proc')/str(pid)
+        arguments = (proc/'cmdline').read_bytes().split(b'\0')
+        expected = str(datadir).encode()
+        if proc.stat().st_uid != os.getuid() or not (expected in arguments or b'--datadir='+expected in arguments):
+            raise RuntimeError('Database PID/datadir ownership mismatch; refusing shutdown')
+        return pid
+
+    def launch(self, name, command, ready_command, pid_file, datadir):
+        errors = []
+        def serve():
+            try: self.run(command, name+'-server')
+            except BaseException as error: errors.append(str(error))
+        thread = threading.Thread(target=serve, daemon=True)
+        self.servers[name] = (thread, errors); thread.start(); self.started.append(name)
+        deadline = time.monotonic()+30
+        while True:
+            if errors or time.monotonic() >= deadline:
+                raise RuntimeError('Private database did not become ready: '+name+' '+str(errors))
+            if pid_file.exists():
+                self.own_pid(pid_file, datadir)
+                try:
+                    self.run(ready_command, name+'-ready')
+                    break
+                except RuntimeError:
+                    pass
+            time.sleep(.25)
+
+    def start(self, selected):
+        socket_files = {'pg': self.pg_socket/'.s.PGSQL.55439', 'mariadb': self.maria_socket}
+        if any(len(os.fsencode(socket_files[name])) > 107 for name in selected):
+            raise RuntimeError('Use a shorter managed work path for private Unix sockets (107-byte platform limit)')
+        self.work.mkdir()
+        if 'pg' in selected:
+            self.pg_socket.mkdir()
+            self.run([self.pg_bin/'initdb', '-D', self.pg_data, '-A', 'trust', '-U', 'stdnum'], 'pg-init')
+            self.launch('pg', [self.pg_bin/'postgres', '-D', self.pg_data, '-h', '', '-k', self.pg_socket,
+                              '-p', '55439', '-c', 'logging_collector=off', '-c', 'log_min_messages=error'],
+                        [self.pg_bin/'pg_isready', '-h', self.pg_socket, '-p', '55439', '-U', 'stdnum'],
+                        self.pg_data/'postmaster.pid', self.pg_data)
+            self.run([self.pg_bin/'createdb', '-h', self.pg_socket, '-p', '55439', '-U', 'stdnum', 'stdnum'], 'pg-createdb')
+            self.configs['pg'] = {'driver': 'pdo_pgsql', 'host': str(self.pg_socket), 'port': 55439, 'user': 'stdnum', 'dbname': 'stdnum'}
+        if 'mariadb' in selected:
+            self.run(['mariadb-install-db', '--no-defaults', '--datadir='+str(self.maria_data),
+                      '--auth-root-authentication-method=normal', '--skip-test-db'], 'mariadb-init')
+            server = ['mariadbd', '--no-defaults', '--datadir='+str(self.maria_data),
+                      '--socket='+str(self.maria_socket), '--pid-file='+str(self.work/'mariadb.pid'),
+                      '--skip-networking', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci',
+                      '--innodb-buffer-pool-size=64M', '--log-error=/dev/stderr']
+            self.launch('mariadb', server,
+                        ['mariadb-admin', '--no-defaults', '--protocol=SOCKET', '--socket='+str(self.maria_socket), '--user=root', 'ping'],
+                        self.work/'mariadb.pid', self.maria_data)
+            self.run(['mariadb', '--no-defaults', '--protocol=SOCKET', '--socket='+str(self.maria_socket), '--user=root',
+                      '--execute=CREATE DATABASE stdnum CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'], 'mariadb-createdb')
+            self.configs['mariadb'] = {'driver': 'pdo_mysql', 'unix_socket': str(self.maria_socket), 'user': 'root', 'dbname': 'stdnum', 'charset': 'utf8mb4'}
+        for name, config in list(self.configs.items()):
+            target = self.work/(name+'.json'); target.write_text(json.dumps(config)+'\n'); self.configs[name] = target
+        return self.configs
+
+    def close(self):
+        errors = []
+        for name in reversed(self.started):
+            try:
+                thread, thread_errors = self.servers[name]
+                pid_file = self.pg_data/'postmaster.pid' if name == 'pg' else self.work/'mariadb.pid'
+                if not thread.is_alive() and not pid_file.exists():
+                    continue  # checked_run already reaped a startup failure; no live server can be stopped.
+                if name == 'pg':
+                    pid = self.own_pid(self.pg_data/'postmaster.pid', self.pg_data)
+                    self.run([self.pg_bin/'pg_ctl', '-D', self.pg_data, '-m', 'fast', '-w', '-t', '30', 'stop'], 'pg-stop')
+                else:
+                    pid = self.own_pid(self.work/'mariadb.pid', self.maria_data)
+                    self.run(['mariadb-admin', '--no-defaults', '--protocol=SOCKET', '--socket='+str(self.maria_socket), '--user=root', 'shutdown'], 'mariadb-stop')
+                thread.join(30)
+                if thread.is_alive() or thread_errors: raise RuntimeError(str(thread_errors))
+                if (Path('/proc')/str(pid)).exists(): raise RuntimeError('Owned database process remains after shutdown')
+            except BaseException as error: errors.append(name+': '+str(error))
+        if errors: raise RuntimeError('Private database shutdown failed: '+ '; '.join(errors))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--work-dir', type=Path)
+    parser.add_argument('--list', action='store_true', help='Print the release graph definitions without execution')
+    parser.add_argument('--only', action='append', default=[], help='Execute only these graph IDs; a subset never earns a complete-matrix claim')
+    parser.add_argument('--jobs', type=int, choices=[1, 2], default=1)
+    parser.add_argument('--allow-package-downloads', action='store_true', help='Permit Composer dist downloads when the qualified cache lacks a package')
+    parser.add_argument('--cached-repository', type=Path)
+    parser.add_argument('--repository-url', help='Qualified loopback dependency transport repository')
+    parser.add_argument('--pg-bin', type=Path, default=Path('/usr/lib/postgresql/16/bin'))
+    for version in ['83', '84', '85']:
+        parser.add_argument('--php'+version, default='php8.'+version[1])
+        parser.add_argument('--sqlite'+version, type=Path, help='Qualified directory with matching pdo_sqlite.so and sqlite3.so')
+        parser.add_argument('--tooling'+version, type=Path, help='Compatible external dev tooling for the no-dev consumer')
+    args = parser.parse_args()
+    if args.cached_repository and args.repository_url: parser.error('Choose one explicit dependency repository')
+    rows = graphs()
+    if args.list: print(json.dumps(rows, indent=2)); return
+    if args.work_dir is None: parser.error('--work-dir is required for execution')
+    names = {r['name'] for r in rows}
+    if len(set(args.only)) != len(args.only) or set(args.only)-names: parser.error('Unknown or duplicated selected graph')
+    if args.only: rows = [r for r in rows if r['name'] in args.only]
+    source = Path(__file__).resolve().parents[2]
+    manager = Workspace(source, args.work_dir, max_work_bytes=32768*MIB, max_output_bytes=16*MIB, reserve_bytes=4096*MIB)
+    initial_source = source_identity(source)
+    environment = manager.environment()
+    environment['COMPOSER_AUTH'] = '{}'
+    if not args.allow_package_downloads and not args.repository_url: environment['COMPOSER_DISABLE_NETWORK'] = '1'
+    runtime_env = {}; runtime_rows = {}
+    for version in ['83', '84', '85']:
+        php = shutil.which(getattr(args, 'php'+version))
+        if php is None: raise RuntimeError('Requested runtime is absent: '+version)
+        env = dict(environment)
+        modules = getattr(args, 'sqlite'+version)
+        if modules:
+            modules = modules.resolve(strict=True); scan = manager.work/('ini'+version); scan.mkdir()
+            for file in ['pdo_sqlite.so', 'sqlite3.so']:
+                if not (modules/file).is_file(): raise RuntimeError('Missing matching SQLite module '+str(modules/file))
+            (scan/'sqlite.ini').write_text('extension='+str(modules/'pdo_sqlite.so')+'\nextension='+str(modules/'sqlite3.so')+'\n')
+            env['PHP_INI_SCAN_DIR'] = env.get('PHP_INI_SCAN_DIR', '')+os.pathsep+str(scan)
+        observed = json.loads(checked_run([php, '-r', 'echo json_encode([PHP_VERSION,extension_loaded("pdo_sqlite"),extension_loaded("sqlite3")]);'], source, env, manager.work/('runtime'+version+'.log')))
+        if not observed[0].startswith('8.'+version[1]+'.') or not all(observed[1:]): raise RuntimeError('Runtime/SQLite qualification failed: '+str(observed))
+        runtime_env['8.'+version[1]] = (php, env)
+        runtime_rows[version] = {'binary': php, 'sha256': digest(Path(php).resolve()), 'observed': observed,
+                                 'sqlite': {file: digest(modules/file) for file in ['pdo_sqlite.so', 'sqlite3.so']} if modules else None}
+    (manager.work/'runtimes.json').write_text(json.dumps(runtime_rows, indent=2)+'\n')
+    databases = PrivateDatabases(manager.work/'databases', environment, args.pg_bin)
+    selected_databases = {part.split('=', 1)[1] for row in rows for part in row['arguments'] if part.startswith('--database=')}
+    database_locks = {name: threading.Lock() for name in selected_databases}
+    results = []
+    try:
+        configs = databases.start(selected_databases) if selected_databases else {}
+        def run_graph(row):
+            php, env = runtime_env[row['php']]
+            env = dict(env)
+            work = manager.work/row['name']
+            arguments = []
+            for part in row['arguments']:
+                arguments.append('--database-config='+str(configs[part.split('=', 1)[1]]) if part.startswith('--database=') else part)
+            command = [sys.executable, str(source/'tests/Integration'/row['kind']/'run.py'), '--work-dir='+str(work), '--php='+php, *arguments]
+            if args.cached_repository: command.append('--cached-repository='+str(args.cached_repository.resolve()))
+            if args.repository_url: command.append('--repository-url='+args.repository_url)
+            checked_run(command, source, env, manager.work/(row['name']+'.log'))
+            result = json.loads((work/'result.json').read_bytes())
+            audit = None
+            if row['kind'] in ['laravel', 'symfony']:
+                checked_run([sys.executable, str(source/'tests/Integration/laravel/audit.py'), '--app-dir='+str(work), '--out='+str(work/'actual-audit'), '--php='+php], source, env, manager.work/(row['name']+'-audit.log'))
+                audit = json.loads((work/'actual-audit/result.json').read_bytes())
+                qualify_audit(audit)
+            return {'graph': row, 'command': command, 'result': result, 'audit': audit, 'lock_sha256': installed_lock(work)}
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            futures = {pool.submit(run_graph_isolated, row, run_graph, database_locks): row for row in rows}
+            for future in as_completed(futures):
+                row = futures[future]
+                try:
+                    result = future.result()
+                except BaseException:
+                    for pending in futures: pending.cancel()
+                    raise
+                results.append(result)
+                (manager.work/'progress.json').write_text(json.dumps(results, indent=2)+'\n')
+                print(json.dumps({'completed': len(results), 'selected': len(rows), 'graph': row['name']}), flush=True)
+        cores = []
+        if not args.only:
+            for version in ['83', '84', '85']:
+                tooling = getattr(args, 'tooling'+version)
+                if tooling is None: raise RuntimeError('A complete run requires compatible --tooling'+version)
+                php, env = runtime_env['8.'+version[1]]; work = manager.work/('core'+version)
+                command = [sys.executable, str(source/'tests/Integration/verification_storage.py'), 'core', '--php='+php, '--work-dir='+str(work), '--tooling-dir='+str(tooling.resolve())]
+                checked_run(command, source, env, manager.work/('core'+version+'.log'))
+                result = json.loads((work/'result.json').read_bytes())
+                checked_run([php, shutil.which('composer'), 'audit', '--locked', '--format=json'], work, dict(env, COMPOSER_DISABLE_NETWORK='0'), manager.work/('core'+version+'-audit.log'))
+                cores.append({'command': command, 'result': result, 'lock_sha256': installed_lock(work)})
+        tool_changes = qualify_tool_changes(initial_source, source_identity(source))
+        expected = {r['name'] for r in rows}
+        if {r['graph']['name'] for r in results} != expected or len(results) != len(rows): raise RuntimeError('The measured graph population is incomplete')
+        summary = {'passed': True, 'complete_matrix': not args.only, 'application_hosts': len(results), 'no_dev_consumers': len(cores),
+                   'workers_per_host': 28, 'simultaneous_hosts': args.jobs, 'graphs': sorted(results, key=lambda r: r['graph']['name']), 'cores': cores,
+                   'unconsumed_tool_changes': tool_changes, 'full_snapshot_current': not tool_changes, 'host_reuse_allowed': False}
+    finally:
+        databases.close()
+    manager.complete_external(summary)
+    manager.close()
+    print(json.dumps({'passed': True, 'complete_matrix': summary['complete_matrix'], 'application_hosts': len(results), 'no_dev_consumers': len(cores)}))
+
+
+if __name__ == '__main__':
+    main()

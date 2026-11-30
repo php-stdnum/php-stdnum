@@ -1,0 +1,40 @@
+[
+    {
+        "input": "060000009",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; check digit computed by the algorithm. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "EL060000009",
+        "valid": true,
+        "note": "Greek VIES prefix EL normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "GR060000009",
+        "valid": true,
+        "note": "The ISO GR prefix is also stripped (lenient normalization). Oracle VALID (agree)."
+    },
+    {
+        "input": "60000009",
+        "valid": true,
+        "note": "Legacy eight-digit form, left-zero-padded to 060000009. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "123456781",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "12345678X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "0600000090",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Ten digits. Oracle INVALID (length) (agree)."
+    }
+]

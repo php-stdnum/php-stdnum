@@ -1,0 +1,353 @@
+[
+    {
+        "input": "USAAA2000000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "USAAA2099999",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "US0000000000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "GB1111111111",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "QT0A10000000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "QNZZZ9999999",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "VV0000000000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "XK9999900000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "CSABC9900000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "YUABC9900000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "QXABC9900000",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "PRA019999999",
+        "valid": true,
+        "note": "Independent pre-code structural construction, no actual allocation or recording claim."
+    },
+    {
+        "input": "USA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "QMA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "QZA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "QTA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "QNA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "VVA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "XKA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "YUA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "CSA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "IMA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "PRA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "QXA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "CPA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "DGA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "ZZA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "UKA0Z2500000",
+        "valid": true,
+        "note": "IFPI October2026 agency membership only; constructed remainder."
+    },
+    {
+        "input": "TCABC2500000",
+        "valid": true,
+        "note": "Exact October2026 TC reference-year policy, without century inference."
+    },
+    {
+        "input": "TCABC2600000",
+        "valid": false,
+        "note": "Exact October2026 TC reference-year policy, without century inference.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "TCABC2700000",
+        "valid": false,
+        "note": "Exact October2026 TC reference-year policy, without century inference.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "TCABC9900000",
+        "valid": false,
+        "note": "Exact October2026 TC reference-year policy, without century inference.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "AA6Q72000047",
+        "valid": false,
+        "note": "Official syntactic illustration, never an issued positive; AA lacks agency membership.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "ISRC AA-6Q7-20-00047",
+        "valid": false,
+        "note": "Official syntactic illustration, never an issued positive; AA lacks agency membership.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "AA6QZ2000047",
+        "valid": false,
+        "note": "Official syntactic illustration, never an issued positive; AA lacks agency membership.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "ISRC AA-6QZ-20-00047",
+        "valid": false,
+        "note": "Official syntactic illustration, never an issued positive; AA lacks agency membership.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "USS1Z0000000",
+        "valid": false,
+        "note": "IFPI Bulletin2015/01 explicitly nonallocatable illustrative prefix.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "USS1Z9900000",
+        "valid": false,
+        "note": "IFPI Bulletin2015/01 explicitly nonallocatable illustrative prefix.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "JMK400000000",
+        "valid": false,
+        "note": "IFPI Bulletin2015/01 explicitly nonallocatable illustrative prefix.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "JMK409900000",
+        "valid": false,
+        "note": "IFPI Bulletin2015/01 explicitly nonallocatable illustrative prefix.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "USAAA2000000",
+        "valid": true,
+        "note": "Five-digit boundary only; no registrant subrange or checksum rule."
+    },
+    {
+        "input": "USAAA2000001",
+        "valid": true,
+        "note": "Five-digit boundary only; no registrant subrange or checksum rule."
+    },
+    {
+        "input": "USAAA2000013",
+        "valid": true,
+        "note": "Five-digit boundary only; no registrant subrange or checksum rule."
+    },
+    {
+        "input": "USAAA2023800",
+        "valid": true,
+        "note": "Five-digit boundary only; no registrant subrange or checksum rule."
+    },
+    {
+        "input": "USAAA2023899",
+        "valid": true,
+        "note": "Five-digit boundary only; no registrant subrange or checksum rule."
+    },
+    {
+        "input": "USAAA2099999",
+        "valid": true,
+        "note": "Five-digit boundary only; no registrant subrange or checksum rule."
+    },
+    {
+        "input": "usaaa2000000",
+        "valid": true,
+        "note": "Qualified case normalization and exact printed envelope."
+    },
+    {
+        "input": "US-AAA-20-00000",
+        "valid": true,
+        "note": "Qualified case normalization and exact printed envelope."
+    },
+    {
+        "input": "ISRC US-AAA-20-00000",
+        "valid": true,
+        "note": "Qualified case normalization and exact printed envelope."
+    },
+    {
+        "input": "ISRC usaaa2000000",
+        "valid": true,
+        "note": "Qualified case normalization and exact printed envelope."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "US AAA 20 00000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "US-AAA-20-0000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "US--AAA-20-00000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "USAAA2A00000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "1SAAA2000000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "USAAA200000A",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "isrc USAAA2000000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "US.AAA.20.00000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": " USAAA2000000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "USAAA2０00000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISRC  USAAA2000000",
+        "valid": false,
+        "note": "Outside the qualified ASCII grammar or exact printed envelope.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "note": "Wrong compact character width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "USAAA200000",
+        "valid": false,
+        "note": "Wrong compact character width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "USAAA20000000",
+        "valid": false,
+        "note": "Wrong compact character width.",
+        "reason": "invalid_length"
+    }
+]

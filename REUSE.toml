@@ -1,0 +1,335 @@
+version = 1
+SPDX-PackageName = "php-stdnum"
+SPDX-PackageDownloadLocation = "https://github.com/php-stdnum/php-stdnum"
+
+# One attributed public statutory-institution GST registration fact. MIT covers
+# project selection/metadata, not the government certificate or IIT publications.
+[[annotations]]
+path = "tests/Reality/corpora/in-gstin-issued.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Minimal attributed institutional/company facts and independent Czech vectors.
+# MIT covers project selection, metadata and builders, not RIK, ČSÚ or AJPES
+# publications, underlying registers, or a general redistribution permission.
+[[annotations]]
+path = ["tests/CZ/Ico/*.generated.json", "tests/Reality/corpora/ee-registrikood-issued.json", "tests/Reality/corpora/cz-ico-issued.json", "tests/Reality/corpora/si-maticna-issued.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Independent company-identifier constructions and five minimal public
+# authority-body facts. MIT covers project selection/metadata and builders,
+# not GUS, PRH, Vero, Skatteverket, SCB or NFZ publications or application code.
+[[annotations]]
+path = ["tests/PL/Regon/*.generated.json", "tests/FI/Ytunnus/*.generated.json", "tests/SE/Orgnr/*.generated.json", "tests/Reality/corpora/pl-regon-issued.json", "tests/Reality/corpora/fi-ytunnus-issued.json", "tests/Reality/corpora/se-orgnr-issued.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Payment-reference illustrations and independent arithmetic/seed fixtures.
+# MIT covers project selection/builders, not Febelfin or SIX publications.
+[[annotations]]
+path = ["tests/BE/OgmVcs/native.generated.json", "tests/BE/OgmVcs/faker.generated.json", "tests/CH/QrReference/native.generated.json", "tests/CH/QrReference/faker.generated.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Isolated published RF illustrations and independent arithmetic/seed fixtures.
+# MIT covers selection and construction, not ISO/EPC/banking publications.
+[[annotations]]
+path = ["tests/Global/RfCreditorReference/native.generated.json", "tests/Global/RfCreditorReference/faker.generated.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Isolated attributed PAN test specimens and independent arithmetic/seed vectors.
+# MIT covers project selection, metadata and builders, not ISO/PCI publications
+# or payment-scheme allocation data. See NOTICE.md.
+[[annotations]]
+path = ["tests/Global/PaymentCardPan/native.generated.json", "tests/Global/PaymentCardPan/faker.generated.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Isolated source-attributed GLN/SSCC structural specimens and independently
+# constructed controls. MIT covers selection, metadata and builders; no GS1
+# standard, allocation licence or substantial register extract is relicensed.
+[[annotations]]
+path = ["tests/Global/Gs1Keys/native.generated.json", "tests/Oracle/fixtures/global-gln.json", "tests/Oracle/fixtures/global-sscc.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Isolated ISMN structural illustrations and two minimal first-party music
+# publication facts. MIT covers project selection, metadata and builders;
+# no ISO/GS1/agency publication, score, directory or catalogue is relicensed.
+[[annotations]]
+path = ["tests/Global/Ismn/native.generated.json", "tests/Global/Ismn/observed-publications.json", "tests/Oracle/fixtures/global-ismn.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Five isolated source-attributed ISSN illustrations and independent structural
+# constructions. MIT covers project selection, metadata and builders; no ISSN
+# Manual, ISO/GS1 standard or substantial ISSN registry extract is relicensed.
+[[annotations]]
+path = ["tests/Global/Issn/native.generated.json", "tests/Oracle/fixtures/global-issn.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Isolated ISBN specimens and three public bibliographic facts, with attribution
+# in their fixtures. MIT covers project selection, metadata and independent
+# construction; no ISO/agency manual, publisher text or ISBN range dataset is
+# relicensed or bundled.
+[[annotations]]
+path = ["tests/Global/Isbn/native.generated.json", "tests/Global/Isbn/observed-books.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Everything in the repository is MIT unless an entry below says otherwise. Files that
+# carry their own SPDX header keep it.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Contributor Covenant 2.1, with the project's reporting contact. See NOTICE.md.
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = "Coraline Ada Ehmke and Contributor Covenant contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Minimal attributed GS1 numeric format facts and one public FDA GUDID device
+# identifier observation. MIT covers this project's selection, metadata and
+# independent builders; no GS1 standard or product database is relicensed.
+[[annotations]]
+path = ["tests/Global/Gtin/native.generated.json", "tests/Global/Gtin/observed-products.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Minimal SWIFT national-format facts and independently constructed IBAN controls.
+# MIT covers this project's selection, metadata and independent implementation;
+# no ISO/SWIFT publication or database is relicensed. See NOTICE.md.
+[[annotations]]
+path = ["resources/bank/iban-profiles.generated.php", "tests/Global/Iban/registry-103.json", "tests/Global/Iban/vectors.generated.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# These two only mention the SPDX header in prose or configuration.
+[[annotations]]
+path = ["README.md", "pint.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Bundled third-party reference data (see NOTICE.md).
+[[annotations]]
+path = "resources/it/belfiore.esteri.tsv"
+precedence = "override"
+SPDX-FileCopyrightText = "ISTAT - Istituto Nazionale di Statistica"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Open data by operation of law: Codice dell'Amministrazione Digitale, art. 52, comma 2
+# (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82~art52);
+# the licence text carries the articles and the source URL.
+[[annotations]]
+path = "resources/it/belfiore.comuni.tsv"
+precedence = "override"
+SPDX-FileCopyrightText = "Agenzia delle Entrate"
+SPDX-License-Identifier = "LicenseRef-AdE-T4"
+
+[[annotations]]
+path = "resources/it/belfiore.esteri-historical.tsv"
+precedence = "override"
+SPDX-FileCopyrightText = "2020 Alexandre Olival and João Cruz (reducktion/socrates)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "resources/it/belfiore.php"
+precedence = "override"
+SPDX-FileCopyrightText = ["Agenzia delle Entrate", "ISTAT - Istituto Nazionale di Statistica", "2020 Alexandre Olival and João Cruz (reducktion/socrates)", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "MIT AND CC-BY-4.0 AND LicenseRef-AdE-T4"
+
+# Test data (not in the distribution). Origin and basis of every corpus:
+# tests/Reality/corpora/README.md; of every fixture and test vector:
+# tests/Oracle/fixtures/README.md. Checked 2026-10-27.
+
+# Skatteverket's complete open datasets of TEST personnummer and samordningsnummer (less the
+# future-dated rows), CC0 1.0 per the dcterms:license of both datasets' distributions on
+# skatteverket.entryscape.net; numbers the agency states are never assigned to real people.
+# The surrounding metadata is the project's.
+[[annotations]]
+path = ["tests/Reality/corpora/se-personnummer-issued.json", "tests/Reality/corpora/se-samordningsnummer-issued.json"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Skatteverket", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "CC0-1.0 AND MIT"
+
+# Rows of the VAT-payer register Valsts ieņēmumu dienests publishes on data.gov.lv
+# (licence_id CC0-1.0); organisations only.
+[[annotations]]
+path = "tests/Reality/corpora/lv-vat-register-issued.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["Valsts ieņēmumu dienests", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "CC0-1.0 AND MIT"
+
+# Legal-person matricules from CTIE's e-invoicing roster, which data.public.lu lists under CC0.
+[[annotations]]
+path = "tests/Reality/corpora/lu-legal-matricule-issued.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["Centre des technologies de l'information de l'Etat", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "CC0-1.0 AND MIT"
+
+# Attribution for individual registration facts and source terms appear in the corpus README.
+[[annotations]]
+path = ["tests/Reality/corpora/*-vat-issued.json", "tests/Reality/corpora/dk-vat-se-numbers-issued.json", "tests/Reality/corpora/be-vat-structurally-invalid.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Selected DGFiP VAT observations and project metadata.
+[[annotations]]
+path = "tests/Reality/corpora/fr-vat-issued.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["Direction générale des Finances publiques", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "etalab-2.0 AND MIT"
+
+# Source-specific terms apply to the Irish organisation registration observations.
+[[annotations]]
+path = "tests/Reality/corpora/ie-vat-issued.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["European Union, Publications Office and European Commission, DG Budget", "Wikidata contributors", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "LicenseRef-TED-Notices AND CC-BY-4.0 AND CC0-1.0 AND MIT"
+
+# Three minimal public GLEIF legal-organisation observations, under its LEI-data
+# CC0 terms. This covers data and project metadata, never ISO publications.
+[[annotations]]
+path = ["tests/Reality/corpora/global-lei-issued.json", "tests/Reality/builders/captures/global-lei-gleif.json"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Global Legal Entity Identifier Foundation (GLEIF)", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "CC0-1.0 AND MIT"
+
+# The fixture corpus and the oracle snapshot: values built by the algorithm, trivial patterns,
+# and issuers' published specimens quoted as values (facts) with their sources; the snapshot
+# is python-stdnum's verdict per input as measured by the project -- facts, no python-stdnum code.
+[[annotations]]
+path = ["tests/Oracle/fixtures/**", "tests/Oracle/oracle-verdicts.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# The reality corpus behind the Lithuanian corpus guard (tests/Reality/CorpusPersonalDataTest.php):
+# 21 nine-digit legal-entity VAT numbers, each confirmed registered by live EU VIES on
+# 2026-07-20 (https://ec.europa.eu/taxation_customs/vies/rest-api/ms/LT/vat/{number}), taken
+# from the companies' own publications and from directories carrying Registrų centras / VMI
+# data. A registration number is a public fact; the compilation is this project's. The file's
+# own "source" block records the method.
+[[annotations]]
+path = "tests/Reality/corpora/lt-vat-issued.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Bounded ASIC legal-organisation extracts; original data attribution is retained.
+[[annotations]]
+path = ["tests/Reality/corpora/au-abn-issued.json", "tests/Reality/corpora/au-acn-issued.json", "tests/Reality/corpora/au-arbn-issued.json"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Australian Securities and Investments Commission", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "CC-BY-3.0-AU AND MIT"
+
+# Bounded AS/ASA organisation records, under the issuer's open-data terms.
+[[annotations]]
+path = "tests/Reality/corpora/no-organisasjonsnummer-issued.json"
+precedence = "override"
+SPDX-FileCopyrightText = ["Brønnøysundregistrene", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "NLOD-2.0 AND MIT"
+
+# Bounded AS/ASA corporate VAT-status observations, with local MVA notation.
+[[annotations]]
+path = ["tests/Reality/corpora/no-vat-issued.json", "tests/Reality/builders/captures/no-vat-brreg.json"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Brønnøysundregistrene", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "NLOD-2.0 AND MIT"
+
+# Twelve fixed minimal Companies House corporate registration observations.
+# The authority's public-task/copyright guidance distinguishes Crown-authored
+# guidance (OGL) from statutory public-register disclosure. No blanket OGL
+# database licence or third-party filing relicensing is asserted; MIT covers
+# this project's factual selection, metadata and acquisition/replay builder.
+[[annotations]]
+path = ["tests/Reality/corpora/gb-company-number-issued.json", "tests/Reality/builders/captures/gb-company-number-ch.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Three isolated minimal public HMRC VAT/holder observations, with separately
+# observed Companies House corporate identity/form. Crown attribution and
+# minimal-fact reuse qualification are retained. No blanket VAT-register,
+# corporate-page or filing licence is asserted; MIT applies only to this
+# project's selection and metadata, not a relicensing of authority facts.
+[[annotations]]
+path = ["tests/Reality/corpora/gb-vat-issued.json", "tests/Reality/builders/captures/gb-vat-hmrc.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+# Unicode category data, after the default project annotation.
+[[annotations]]
+path = ["src/Global/Internal/DoiGraphic.php", "tests/Global/Doi/unicode.generated.json"]
+precedence = "override"
+SPDX-FileCopyrightText = ["1991-2026 Unicode, Inc.", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "MIT AND Unicode-3.0"
+
+# Published Bitcoin address and witness conformance vectors.
+[[annotations]]
+path = ["tests/Oracle/fixtures/global-bitcoin.json"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Bitcoin Core developers", "Pieter Wuille and Greg Maxwell", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "MIT AND BSD-2-Clause"
+
+# Individual corporate registration facts transcribed from dated public documents.
+# MIT covers the project’s selection and metadata. Source publications stay private.
+[[annotations]]
+path = ["tests/Reality/corpora/ao-nif-issued.json", "tests/Reality/corpora/ba-vat-issued.json", "tests/Reality/corpora/bh-vat-issued.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "resources/eu/nace-rev*.php"
+precedence = "override"
+SPDX-FileCopyrightText = ["2006, 2023, 2025 European Union", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "LicenseRef-EUR-Lex-Legal-Documents AND MIT"
+
+[[annotations]]
+path = ["resources/gs1/gs1-syntax-dictionary.txt", "resources/gs1/dictionary.php"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2020-2021 BWIPP project", "2020-2021 Zint Project", "2021-2025 GS1 AISBL"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Numeric and alpha-2 pairs extracted from the MIT-licensed OMG LCC ontology.
+# The ISO/SIX currency code-use terms and scope of the extract are in NOTICE.md.
+[[annotations]]
+path = "src/Gs1/Internal/IsoCodes.php"
+precedence = "override"
+SPDX-FileCopyrightText = ["2015-2021 Object Management Group, Inc.", "2015-2020 Adaptive Inc.", "2021 agnos.ai UK Ltd.", "2015-2021 Thematix Partners LLC", "2015-2017 Unisys", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "resources/ro/caen-rev*-labels.php"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors (PHP representation)"
+SPDX-License-Identifier = "LicenseRef-Romanian-Official-Texts AND MIT"
+
+[[annotations]]
+path = ["resources/us/naics-2022.php", "resources/us/naics-2022-labels.php"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors (PHP representation)"
+SPDX-License-Identifier = "LicenseRef-US-Government-Work AND MIT"

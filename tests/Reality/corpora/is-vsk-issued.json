@@ -1,0 +1,22 @@
+{
+    "identifier": "Stdnum\\IS\\Vsk",
+    "country": "IS",
+    "expectation": "issued",
+    "source": {
+        "authority": "Ríkisskattstjóri / Skatturinn, Icelandic VAT register",
+        "endpoint": "https://schmidt-export.ru/sites/default/files/pdf/egrul/register_extract_iceland.pdf",
+        "second_document": "https://fundur.reykjavik.is/sites/default/files/agenda-items/fylgiskjol_med_brefi_vordubergs_ehf.pdf",
+        "fetched": "2026-11-25",
+        "first_document_sha256": "a7445fa3a3c9e3ca3a3eca5973ec35f9209767cf94e17b12f6795bb62bf4e1d0",
+        "second_document_sha256": "a2e71ca27a951f6142f3c0d10fd77cf7d713b5f67675c8636d6a567a116dfd5a",
+        "method": "Read the Virðisaukaskattsnúmer rows on two published historical register extracts. The first extract records a registration from 1 January 1990. Page 3 of the Reykjavík council attachment records a registration from 1 May 2013.",
+        "attribution": "Ríkisskattstjóri and Skatturinn, Icelandic tax authority. Fixed extracts reproduced by Schmidt & Schmidt and Reykjavík City Council respectively.",
+        "reuse_basis": "Two isolated public corporate VAT numbers and their registration-date facts. Source publications and databases have their own rights.",
+        "personal_data": "Both holders are private limited companies (ehf.). Only their VSK numbers are retained. No person, official, address or Kennitala is included.",
+        "limitations": "The two historical records demonstrate an issued leading-zero five-digit form and an issued six-digit form. Neither record establishes current registration, allocation limits or the absence of exceptions."
+    },
+    "values": [
+        "09699",
+        "113284"
+    ]
+}

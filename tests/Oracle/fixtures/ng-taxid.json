@@ -1,0 +1,536 @@
+[
+    {
+        "input": "2511444152270",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2511444152271",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000018",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2602400000007",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2602400000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2612400000006",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2612400000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2622400000005",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2622400000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2639900000004",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2639900000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9999912345679",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9999912345670",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1010101010104",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1010101010105",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "3456789012342",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "3456789012343",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2511444162270",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567890",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345678901",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456780001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "251144415227",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "25114441522700",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345678-0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "25-1-14-4415227-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2511444152270\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "２５１１４４４１５２２７０",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 2511444152270",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "251144415227O",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ng.md#ng-tax-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

@@ -1,0 +1,154 @@
+[
+    {
+        "input": "1234512345670",
+        "valid": true,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234512345671",
+        "valid": true,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "12345-1234567-0",
+        "valid": true,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345-1234567-1",
+        "valid": true,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "12345 1234567 0",
+        "valid": false,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345–1234567–0",
+        "valid": false,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345--1234567-0",
+        "valid": false,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123451234567",
+        "valid": false,
+        "source_reference": "docs/reference/pk.md#pk-cnic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pk.cnic",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

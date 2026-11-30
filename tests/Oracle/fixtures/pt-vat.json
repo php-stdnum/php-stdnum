@@ -1,0 +1,47 @@
+[
+    {
+        "input": "111111110",
+        "valid": true,
+        "note": "Synthetic anchor (weighted mod-11 check; remainder-0 seam). Oracle VALID (agree)."
+    },
+    {
+        "input": "PT111111110",
+        "valid": true,
+        "note": "Leading PT prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "123456789",
+        "valid": true,
+        "note": "Sequential digits satisfying the weighted mod-11 check. Oracle VALID (agree)."
+    },
+    {
+        "input": "527820050",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Synthetic leading-5 number with the check digit off by one. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Leading zero (all digits, but number[0] == '0'). Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "012345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Nine digits but a leading zero -> format, not length. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "52782005X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Eight digits. Oracle INVALID (length) (agree)."
+    }
+]

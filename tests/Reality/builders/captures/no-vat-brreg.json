@@ -1,0 +1,89 @@
+{
+    "authority": "Brønnøysundregistrene",
+    "endpoint": "https://data.brreg.no/enhetsregisteret/api/enheter",
+    "api_media_type": "application/vnd.brreg.enhetsregisteret.enhet.v2+json;charset=UTF-8",
+    "licence": "NLOD-2.0",
+    "licence_url": "https://data.norge.no/nlod/no/2.0",
+    "attribution": "Contains data from Brønnøysundregistrene under NLOD 2.0; no endorsement implied.",
+    "modifications": "Bounded AS/ASA selection and minimal field projection; MVA canonical notation is derived locally.",
+    "pages": [
+        {
+            "request_url": "https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=AS&registrertIMvaregisteret=true&size=2&page=0&sort=organisasjonsnummer,ASC",
+            "retrieved": "2026-11-08T06:34:02.797718Z",
+            "http_status": 200,
+            "http_date": "Sun, 08 Nov 2026 06:34:02 GMT",
+            "content_type": "application/vnd.brreg.enhetsregisteret.enhet.v2+json;charset=UTF-8",
+            "response_sha256": "37b2d188746b9274e2b5ba4292c094fe26e11745c8e92459e005fd804a06fe83",
+            "page": {
+                "number": 0,
+                "size": 2,
+                "totalElements": 222686,
+                "totalPages": 111343
+            },
+            "rows": [
+                {
+                    "organisasjonsnummer": "810034882",
+                    "organisasjonsform": "AS",
+                    "registrertIMvaregisteret": true,
+                    "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/810034882"
+                },
+                {
+                    "organisasjonsnummer": "810094532",
+                    "organisasjonsform": "AS",
+                    "registrertIMvaregisteret": true,
+                    "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/810094532"
+                }
+            ]
+        },
+        {
+            "request_url": "https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=ASA&registrertIMvaregisteret=true&size=2&page=0&sort=organisasjonsnummer,ASC",
+            "retrieved": "2026-11-08T06:34:03.294899Z",
+            "http_status": 200,
+            "http_date": "Sun, 08 Nov 2026 06:34:03 GMT",
+            "content_type": "application/vnd.brreg.enhetsregisteret.enhet.v2+json;charset=UTF-8",
+            "response_sha256": "b3084f1ba069fbd6be71fb0e3b70b6fab3efed91566dfad8280ccb7eae66d19b",
+            "page": {
+                "number": 0,
+                "size": 2,
+                "totalElements": 182,
+                "totalPages": 91
+            },
+            "rows": [
+                {
+                    "organisasjonsnummer": "811413682",
+                    "organisasjonsform": "ASA",
+                    "registrertIMvaregisteret": true,
+                    "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/811413682"
+                },
+                {
+                    "organisasjonsnummer": "812206222",
+                    "organisasjonsform": "ASA",
+                    "registrertIMvaregisteret": true,
+                    "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/812206222"
+                }
+            ]
+        },
+        {
+            "request_url": "https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=AS&registrertIMvaregisteret=false&size=1&page=0&sort=organisasjonsnummer,ASC",
+            "retrieved": "2026-11-08T06:34:03.795872Z",
+            "http_status": 200,
+            "http_date": "Sun, 08 Nov 2026 06:34:03 GMT",
+            "content_type": "application/vnd.brreg.enhetsregisteret.enhet.v2+json;charset=UTF-8",
+            "response_sha256": "1b8bf293f9066e4cf1a91c1ab09fe74c5f29722eeeaa877c888116048eb263e5",
+            "page": {
+                "number": 0,
+                "size": 1,
+                "totalElements": 211812,
+                "totalPages": 211812
+            },
+            "rows": [
+                {
+                    "organisasjonsnummer": "810059672",
+                    "organisasjonsform": "AS",
+                    "registrertIMvaregisteret": false,
+                    "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/810059672"
+                }
+            ]
+        }
+    ]
+}

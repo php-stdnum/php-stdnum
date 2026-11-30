@@ -1,0 +1,22 @@
+[
+  { "input": "131052-308T", "valid": true, "note": "DVV's published example (dvv.fi/en/personal-identity-code: «Anna Suomalainen’s personal identity code is 131052-308T»). 1952-10-13 (marker -, 1900s). python-stdnum fi/hetu VALID." },
+  { "input": "010100A100N", "valid": true, "note": "2000-01-01 (marker A, 2000s). VALID." },
+  { "input": "290200A002C", "valid": true, "note": "2000-02-29 (leap). VALID." },
+  { "input": "150699+150W", "valid": true, "note": "1899-06-15 (marker +, 1800s). VALID." },
+  { "input": "131052Y308T", "valid": true, "note": "1952-10-13 (marker Y, an alternate 1900s marker). VALID." },
+
+  { "input": "131052-308U", "valid": false, "reason": "invalid_checksum", "note": "Valid date, wrong mod-31 control (good = T). fi/hetu InvalidChecksum." },
+
+  { "input": "132052-308T", "valid": false, "reason": "invalid_format", "note": "Month 20 fails the [01]d regex. fi/hetu InvalidFormat." },
+  { "input": "131052308T", "valid": false, "reason": "invalid_length", "note": "No century marker: ten characters, alphabet intact. Length is checked before the format regex, so InvalidLength (Validation and typed failures)." },
+  { "input": "131052G308T", "valid": false, "reason": "invalid_format", "note": "Invalid century marker G. InvalidFormat." },
+  { "input": "010200-002?", "valid": false, "reason": "invalid_format", "note": "Invalid control character. InvalidFormat." },
+
+  { "input": "131052-001W", "valid": false, "reason": "invalid_component", "note": "Individual number 001 < 002 (reserved). fi/hetu InvalidComponent." },
+  { "input": "131052-900W", "valid": false, "reason": "invalid_component", "note": "Individual number 900 is the artificial/test range (keinotunnus, HE 132/2022), rejected unless allowArtificial. fi/hetu InvalidComponent (allow_temporary defaults False) -- python-stdnum uses the same misnomer the option was renamed away from (Civil number component and presentation limits)." },
+
+  { "input": "310200A002N", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): Feb 31 is not a calendar date. We report invalid_date (via Support\\BirthDate); python-stdnum InvalidComponent. Same verdict." },
+
+  { "input": "010130A007D", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): resolves to 2030-01-01 (marker A), future vs now=2026-06-15. We reject via future-birth-date rule; python-stdnum ACCEPTS (it never future-checks). Deliberate: no real person is born in the future." },
+  { "input": "131052A308T", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): same digits as the valid 131052-308T but marker A -> 2052, future. We reject via future-birth-date rule; python-stdnum ACCEPTS. Same stance as RO/PL/SE." }
+]

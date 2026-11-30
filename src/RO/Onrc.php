@@ -1,0 +1,164 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+namespace Stdnum\RO;
+
+use DateTimeImmutable;
+use JsonSerializable;
+use LogicException;
+use SensitiveParameterValue;
+use Stdnum\Attribute\NumberType;
+use Stdnum\Contract\BranchFaceted;
+use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\Detectable;
+use Stdnum\Contract\Fakeable;
+use Stdnum\Contract\Formattable;
+use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Iso;
+use Stdnum\Kind;
+use Stdnum\Support\Fake;
+use Stdnum\Support\InputBound;
+use Stdnum\Support\Mask;
+use Stdnum\Support\SerializesIdentifier;
+use Stringable;
+
+/**
+ * Romanian trade register number (docs/reference/ro.md#ro-onrc-provenance).
+ *
+ * @see https://www.onrc.ro/index.php/ro/
+ */
+#[NumberType(iso: Iso::RO, kind: Kind::Company, name: 'Romanian trade register number', localName: 'Număr de ordine în registrul comerțului', abbreviation: 'ONRC', additionalKinds: [Kind::Person], id: 'ro.onrc')]
+final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+{
+    use SerializesIdentifier;
+
+    private SensitiveParameterValue $number;
+
+    public function __construct(#[\SensitiveParameter] string $value)
+    {
+        if (InputBound::exceeds($value)) {
+            throw InvalidOnrcException::inputTooLarge($value);
+        }
+        $canonical = strtoupper($value);
+        if (preg_match('~^([JFC]) ?([0-9]{1,2})/([0-9]+)/([0-9]{2}|[0-9]{4})$~D', $canonical, $legacy)) {
+            if ((int) $legacy[2] === 0 || trim($legacy[3], '0') === '' || (int) $legacy[4] > 2024) {
+                throw InvalidOnrcException::invalidComponent($value);
+            }
+            $canonical = $legacy[1].$legacy[2].'/'.$legacy[3].'/'.$legacy[4];
+        } elseif (preg_match('~^[JFC]([0-9]{4})([0-9]{6})([0-9]{2})([0-9])$~D', $canonical, $national)) {
+            $year = (int) $national[1];
+            $nationalOffice = $national[3] === '00';
+            if ($national[2] === '000000' || ($year < 2024 && $nationalOffice) || ($year > 2024 && ! $nationalOffice)) {
+                throw InvalidOnrcException::invalidComponent($value);
+            }
+            if (self::checkDigit(substr($canonical, 0, -1)) !== (int) $national[4]) {
+                throw InvalidOnrcException::invalidChecksum($value);
+            }
+        } else {
+            throw InvalidOnrcException::invalidFormat($value);
+        }
+
+        $this->number = new SensitiveParameterValue($canonical);
+    }
+
+    private static function checkDigit(#[\SensitiveParameter] string $body): int
+    {
+        return (ord($body[0]) + array_sum(str_split(substr($body, 1)))) % 10;
+    }
+
+    public static function parse(#[\SensitiveParameter] string $value): self
+    {
+        return new self($value);
+    }
+
+    public static function tryParse(#[\SensitiveParameter] string $value): ?self
+    {
+        try {
+            return new self($value);
+        } catch (InvalidOnrcException) {
+            return null;
+        }
+    }
+
+    public static function isValid(#[\SensitiveParameter] string $value): bool
+    {
+        return self::tryParse($value) !== null;
+    }
+
+    public static function check(#[\SensitiveParameter] string $value): ?InvalidReason
+    {
+        try {
+            new self($value);
+
+            return null;
+        } catch (InvalidOnrcException $exception) {
+            return $exception->reason;
+        }
+    }
+
+    /** @return list<Corroboration> */
+    public static function corroboration(): array
+    {
+        return [];
+    }
+
+    /** @return list<Kind> */
+    public function kinds(): array
+    {
+        return $this->value()[0] === 'F' ? [Kind::Company, Kind::Person] : [Kind::Company];
+    }
+
+    public static function fake(
+        #[\SensitiveParameter] ?int $seed = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+    ): static {
+        $body = sprintf('J2025%06d00', Fake::rng($seed)->nextInt(1, 999_999));
+
+        return new static($body.self::checkDigit($body));
+    }
+
+    public function value(): string
+    {
+        $value = $this->number->getValue();
+        if (! is_string($value)) {
+            throw new LogicException('Onrc has no canonical text.');
+        }
+
+        return $value;
+    }
+
+    public function compact(): string
+    {
+        return $this->value();
+    }
+
+    public function format(#[\SensitiveParameter] OnrcFormat $format = OnrcFormat::Raw): string
+    {
+        return match ($format) {
+            OnrcFormat::Raw => $this->value(),
+            OnrcFormat::Masked => Mask::window($this->value()),
+        };
+    }
+
+    public function jsonSerialize(): string
+    {
+        return $this->format();
+    }
+
+    public function __toString(): string
+    {
+        return $this->format();
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "identifier": "Stdnum\\FR\\Vat",
+    "country": "FR",
+    "expectation": "issued",
+    "source": {
+        "authority": "DGFiP -- the French tax administration's own published population of active intra-community VAT numbers, cross-checked against EU VIES",
+        "endpoint": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/numeros-de-tva-intracommunautaires-francais/exports/csv",
+        "fetched": "2026-07-21",
+        "method": "DGFiP, Numéros de TVA intracommunautaires français, export of 2026-07-21, Licence Ouverte 2.0. Selected organisation observations from 4,822,707 rows, SHA-256 337a67354dfdd550a57c59d6150173c26e5c3ba070547df072a5b94a5949ab5a.",
+        "personal_data": "Company, agricultural-partnership and municipal registrations only. French VAT numbers are also issued to sole traders, who are natural persons; none is recorded here. Each value below was matched to a named non-natural holder before being committed.",
+        "adjudication": "The municipal national key FR is part of the number. The agricultural partnership has a correct numeric key and a non-Luhn VAT body. EU VIES confirmed both registrations on 2026-07-21. The third row is an ordinary corporate registration.",
+        "coverage_note": "All 4,702,460 numeric-key rows in the export satisfy the mod-97 relation. All 120,247 alphanumeric-key rows satisfy SIREN Luhn. 8,486 rows carry a 000-prefixed Monaco pseudo-SIREN."
+    },
+    "values": [
+        "31413176033",
+        "FR218718708",
+        "61050377419"
+    ]
+}

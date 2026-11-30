@@ -1,0 +1,36 @@
+{
+  "identifier": "Stdnum\\PL\\Regon",
+  "country": "PL",
+  "expectation": "issued",
+  "source": {
+    "authority": "Statistics Poland (GUS) and National Health Fund (NFZ)",
+    "endpoint": "https://stat.gov.pl/kontakt/",
+    "fetched": "2026-11-12T16:45:01.200871Z",
+    "method": "Two minimal institutional/corporate fields read from public official publications: GUS contact page and NFZ list dated5January2022 PDF page98 record395. No existence API, registration lookup or generated-number query.",
+    "personal_data": "Institutional/corporate REGON fields only. No natural-person identifiers, personal names, addresses, contact fields or register dataset retained.",
+    "adjudication": "Nine-digit GUS institutional witness and fourteen-digit NFZ corporate local-unit observation. NFZ's display hyphen is removed only in this factual field projection, not accepted as general parser syntax. Historical coverage and all-issued-population completeness remain unproved; no current registration/status inference. Polish REGON entity and local-unit numbers.",
+    "reuse_basis": "Minimal factual field projection with official attribution; no protected source PDF, source application or substantial register is redistributed. No blanket licence or official endorsement is inferred."
+  },
+  "values": [
+    "000331501",
+    "52068822900014"
+  ],
+  "observations": [
+    {
+      "value": "000331501",
+      "source_url": "https://stat.gov.pl/kontakt/",
+      "source_date": "2026-11-12",
+      "kind": "GUS's own institutional REGON",
+      "response_sha256": "daf2cc138cecb6ff62c5fe76dacca28c4704616c9bbfdf69ace64f66fa9fd075"
+    },
+    {
+      "value": "52068822900014",
+      "source_url": "https://www.nfz.gov.pl/download/gfx/nfz/pl/defaultstronaopisowa/823/4/1/05-01_bip.pdf",
+      "source_date": "2022-01-05",
+      "location": "PDF page98, record395, corporate-body REGON field",
+      "source_sha256": "afeddfb0a5b0af5d9dca8dda4249cc889c4b996fe76b3db26f636222c02629a6",
+      "kind": "Government-published corporate local-unit observation, not a live GUS existence answer",
+      "response_sha256": "afeddfb0a5b0af5d9dca8dda4249cc889c4b996fe76b3db26f636222c02629a6"
+    }
+  ]
+}

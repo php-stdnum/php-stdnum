@@ -1,0 +1,71 @@
+{
+    "identifier": "Stdnum\\NO\\Vat",
+    "country": "NO",
+    "expectation": "issued",
+    "source": {
+        "authority": "Brønnøysundregistrene",
+        "endpoint": "https://data.brreg.no/enhetsregisteret/api/enheter",
+        "api_media_type": "application/vnd.brreg.enhetsregisteret.enhet.v2+json;charset=UTF-8",
+        "licence": "NLOD-2.0",
+        "licence_url": "https://data.norge.no/nlod/no/2.0",
+        "attribution": "Contains data from Brønnøysundregistrene under NLOD 2.0; no endorsement implied.",
+        "modifications": "Bounded AS/ASA selection and minimal field projection; MVA canonical notation is derived locally.",
+        "retrieved": "2026-11-08T06:34:03.294899Z",
+        "fetched": "2026-11-08T06:34:03.294899Z",
+        "personal_data": "Four corporate AS/ASA entities only; no sole traders, role/person endpoints, addresses or personal identifiers.",
+        "method": "Two approved filtered queries with two AS and two ASA VAT-positive records; exact response fields independently qualified. Canonical MVA text is derived locally.",
+        "adjudication": "Timestamped register observations, not perpetual registration proof. Parsing and Faker provide structural formation only; no current-status or holder-form inference."
+    },
+    "values": [
+        "810034882MVA",
+        "810094532MVA",
+        "811413682MVA",
+        "812206222MVA"
+    ],
+    "evidence": {
+        "810034882MVA": {
+            "authority": "brreg",
+            "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/810034882",
+            "retrieved": "2026-11-08T06:34:02.797718Z",
+            "brreg": {
+                "organisasjonsnummer": "810034882",
+                "organisasjonsform": "AS",
+                "registrertIMvaregisteret": true,
+                "observed_at": "2026-11-08T06:34:02.797718Z"
+            }
+        },
+        "810094532MVA": {
+            "authority": "brreg",
+            "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/810094532",
+            "retrieved": "2026-11-08T06:34:02.797718Z",
+            "brreg": {
+                "organisasjonsnummer": "810094532",
+                "organisasjonsform": "AS",
+                "registrertIMvaregisteret": true,
+                "observed_at": "2026-11-08T06:34:02.797718Z"
+            }
+        },
+        "811413682MVA": {
+            "authority": "brreg",
+            "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/811413682",
+            "retrieved": "2026-11-08T06:34:03.294899Z",
+            "brreg": {
+                "organisasjonsnummer": "811413682",
+                "organisasjonsform": "ASA",
+                "registrertIMvaregisteret": true,
+                "observed_at": "2026-11-08T06:34:03.294899Z"
+            }
+        },
+        "812206222MVA": {
+            "authority": "brreg",
+            "source_url": "https://data.brreg.no/enhetsregisteret/api/enheter/812206222",
+            "retrieved": "2026-11-08T06:34:03.294899Z",
+            "brreg": {
+                "organisasjonsnummer": "812206222",
+                "organisasjonsform": "ASA",
+                "registrertIMvaregisteret": true,
+                "observed_at": "2026-11-08T06:34:03.294899Z"
+            }
+        }
+    }
+}

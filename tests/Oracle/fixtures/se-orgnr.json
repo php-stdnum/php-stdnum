@@ -1,0 +1,92 @@
+[
+  {
+    "input": "1234567897",
+    "valid": true,
+    "note": "Independent synthetic structure from issuer arithmetic; no issued-entity claim."
+  },
+  {
+    "input": "1120000003",
+    "valid": true,
+    "note": "Independent synthetic structure from issuer arithmetic; no issued-entity claim."
+  },
+  {
+    "input": "2222222222",
+    "valid": true,
+    "note": "Independent synthetic structure from issuer arithmetic; no issued-entity claim."
+  },
+  {
+    "input": "0020000006",
+    "valid": true,
+    "note": "Independently constructed structural value; no assignment claim."
+  },
+  {
+    "input": "9999999999",
+    "valid": true,
+    "note": "Independently constructed structural value; no assignment claim."
+  },
+  {
+    "input": "0099999997",
+    "valid": true,
+    "note": "Independently constructed structural value; no assignment claim."
+  },
+  {
+    "input": "1120000003",
+    "valid": true,
+    "note": "Independently constructed structural value; no assignment claim."
+  },
+  {
+    "input": "0020000000",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "0000000000",
+    "valid": false,
+    "reason": "invalid_component"
+  },
+  {
+    "input": "0010000008",
+    "valid": false,
+    "reason": "invalid_component"
+  },
+  {
+    "input": "123456789",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "12345678970",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "191234567897",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "SE123456789701",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "123456789701",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "12 3456-7897",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "123456+7897",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "１２３４５６７８９７",
+    "valid": false,
+    "reason": "invalid_format"
+  }
+]

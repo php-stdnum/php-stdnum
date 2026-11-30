@@ -1,0 +1,2270 @@
+[
+    {
+        "input": "10004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-00-4",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-00-5",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10015",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-01-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-01-6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10219",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-21-9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-21-0",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10991",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-99-1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10-99-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-00-3",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-00-4",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01014",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-01-4",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-01-5",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01218",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-21-8",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-21-9",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01990",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-99-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01-99-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-00-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-00-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000011",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-01-1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-01-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-21-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-21-6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000997",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-99-7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-99-8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-00-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-00-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000011",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-01-1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-01-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-21-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-21-6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000997",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-99-7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000-99-8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-00-2",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-00-3",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123013",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-01-3",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-01-4",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123217",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-21-7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-21-8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-99-9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-99-0",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-00-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-00-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234011",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-01-1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-01-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-21-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-21-6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234997",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-99-7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-99-8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-00-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-00-6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345016",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-01-6",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-01-7",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345210",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-21-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-21-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345992",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-99-2",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345-99-3",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-00-8",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-00-9",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456019",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-01-9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-01-0",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456213",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-21-3",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-21-4",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456995",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-99-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456-99-6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-00-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-00-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543011",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-01-1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-01-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-21-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-21-6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543997",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-99-7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-99-8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1-00-1",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345678-00-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "98-765-4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-1-5",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-21-55",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-21",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543 21 5",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "987-65-43-2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543–21–5",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "987654321５",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-21-5\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9876543-21-5 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9.87",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "98765\u000043-21-5",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-cas-rn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "casrn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

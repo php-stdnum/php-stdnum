@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "source": {
+    "authority": "Global Legal Entity Identifier Foundation (GLEIF)",
+    "endpoint": "https://api.gleif.org/api/v1/lei-records",
+    "retrieved": "2026-11-09T15:27:56.410448Z",
+    "source_version": "GLEIF API v1 / LEI-CDF 3.1",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "terms_url": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "attribution": "Public LEI and legal-entity reference data: Global Legal Entity Identifier Foundation (GLEIF), CC0 1.0; access subject to published service terms.",
+    "modifications": "Three fixed public legal organisations only; selected returned facts and exact fixed legal-organisation identity qualification; no addresses, officers, ownership or unrelated reference data retained.",
+    "personal_data": "No natural-person or sole-trader records; no generated LEI submitted.",
+    "entity_identity_source": "https://www.gleif.org/en/organizational-identity/lei-vlei/the-legal-entity-identifier-lei ; https://www.jpmorgan.com/disclosures/jpm-lei"
+  },
+  "observations": [
+    {
+      "authority": "gleif",
+      "source_url": "https://api.gleif.org/api/v1/lei-records/506700GE1G29325QX363",
+      "retrieved": "2026-11-09T15:27:56.213162Z",
+      "gleif": {
+        "lei": "506700GE1G29325QX363",
+        "legal_name": "Global Legal Entity Identifier Foundation",
+        "legal_form": "2JZ4",
+        "entity_status": "ACTIVE",
+        "registration_status": "ISSUED",
+        "initial_registration_date": "2018-03-16T00:00:00Z",
+        "last_update_date": "2026-04-23T05:00:06Z",
+        "source_version": "GLEIF API v1 / LEI-CDF 3.1",
+        "golden_copy_publish_date": "2026-11-09T08:00:00Z",
+        "observed_at": "2026-11-09T15:27:56.213162Z"
+      }
+    },
+    {
+      "authority": "gleif",
+      "source_url": "https://api.gleif.org/api/v1/lei-records/8I5DZWZKVSZI1NUHU748",
+      "retrieved": "2026-11-09T15:27:56.408920Z",
+      "gleif": {
+        "lei": "8I5DZWZKVSZI1NUHU748",
+        "legal_name": "JPMORGAN CHASE & CO.",
+        "legal_form": "XTIQ",
+        "entity_status": "ACTIVE",
+        "registration_status": "ISSUED",
+        "initial_registration_date": "2012-06-06T15:53:00Z",
+        "last_update_date": "2026-10-05T09:23:50Z",
+        "source_version": "GLEIF API v1 / LEI-CDF 3.1",
+        "golden_copy_publish_date": "2026-11-09T08:00:00Z",
+        "observed_at": "2026-11-09T15:27:56.408920Z"
+      }
+    },
+    {
+      "authority": "gleif",
+      "source_url": "https://api.gleif.org/api/v1/lei-records/7H6GLXDRUGQFU57RNE97",
+      "retrieved": "2026-11-09T15:27:56.410448Z",
+      "gleif": {
+        "lei": "7H6GLXDRUGQFU57RNE97",
+        "legal_name": "JPMorgan Chase Bank, National Association",
+        "legal_form": "62VJ",
+        "entity_status": "ACTIVE",
+        "registration_status": "ISSUED",
+        "initial_registration_date": "2012-06-06T15:51:00Z",
+        "last_update_date": "2025-12-19T12:31:25Z",
+        "source_version": "GLEIF API v1 / LEI-CDF 3.1",
+        "golden_copy_publish_date": "2026-11-09T08:00:00Z",
+        "observed_at": "2026-11-09T15:27:56.410448Z"
+      }
+    }
+  ]
+}

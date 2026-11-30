@@ -1,0 +1,90 @@
+[
+    {
+        "input": "ESVUFR",
+        "valid": true,
+        "note": "Primary ISO/TC68 published specimen, reconfirmed by SIX's current ESXXXX attribute choices; no Python or JavaScript execution claim."
+    },
+    {
+        "input": "ESNTPB",
+        "valid": true,
+        "note": "Manually authored combination from SIX's current ordinary-share attribute choices; no instrument assignment or external-oracle claim."
+    },
+    {
+        "input": "ESXXXX",
+        "valid": true,
+        "note": "SIX's source pattern, accepted lexically; no instrument assignment or external-oracle claim."
+    },
+    {
+        "input": "EMXXXX",
+        "valid": true,
+        "note": "SIX's contextual miscellaneous-group pattern, accepted lexically; no instrument assignment or external-oracle claim."
+    },
+    {
+        "input": "MMXXXX",
+        "valid": true,
+        "note": "SIX's contextual miscellaneous pattern, accepted lexically; no instrument assignment or external-oracle claim."
+    },
+    {
+        "input": "XXXXXX",
+        "valid": true,
+        "note": "Deliberate lexical library acceptance, not a defined-category or maintained-combination claim; no external-oracle execution."
+    },
+    {
+        "input": "esvufr",
+        "valid": true,
+        "note": "Explicit library ASCII case-folding policy; no normative case-insensitivity or external-oracle claim."
+    },
+    {
+        "input": " \tesvufr\n ",
+        "valid": true,
+        "note": "Explicit library outer-ASCII-whitespace and case-folding policy; no external-oracle claim."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Manually authored empty-alphabet rejection from the primary six-letter structure."
+    },
+    {
+        "input": "ES VUFR",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Manually authored internal-separator rejection; no external-oracle claim."
+    },
+    {
+        "input": "ESVUFR0",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Manually authored digit rejection; grammar precedes width under the library contract."
+    },
+    {
+        "input": "ESVUF",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Manually authored short boundary against the primary six-letter structure."
+    },
+    {
+        "input": "ESVUFRR",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Manually authored long boundary against the primary six-letter structure."
+    },
+    {
+        "input": "ÉSVUFR",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Manually authored non-ASCII boundary; no external-oracle claim."
+    },
+    {
+        "input": "E-S-V-U-F-R",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Presentation separators are not bare CFI letters; manually authored primary-structure rejection."
+    },
+    {
+        "input": "ESVUFR\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NUL is outside the supported ASCII-whitespace envelope; manually authored library-policy boundary."
+    }
+]

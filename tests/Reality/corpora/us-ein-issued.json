@@ -1,0 +1,22 @@
+{
+    "identifier": "Stdnum\\US\\Ein",
+    "country": "US",
+    "expectation": "issued",
+    "source": {
+        "authority": "Internal Revenue Service",
+        "endpoint": "https://www.irs.gov/pub/irs-soi/eo_dc.csv",
+        "fetched": "2026-11-07",
+        "method": "first five IRS DC records with ORGANIZATION=1 Corporation, SUBSECTION=03, STATUS=01; no ICO, personal address or financial fields retained",
+        "source_sha256": "d2d74deb85226a5b4efc723e255c1eddc79a3ae99844f1d58589f39c8b3a4752",
+        "personal_data": "Five corporate legal organisations only, IRS ORGANIZATION=1. No sole traders, ICO, addresses or natural-person identifiers.",
+        "attribution": "Internal Revenue Service, Exempt Organizations Business Master File, District of Columbia, posted 2026-10-13. Minimal factual records; no whole-dataset relicensing claim.",
+        "adjudication": "Issuer-published registration evidence for this bounded population only. Structural acceptance does not establish tax status, employer status or complete historical allocation."
+    },
+    "values": [
+        "010262891",
+        "010466768",
+        "010471151",
+        "010490759",
+        "010551639"
+    ]
+}

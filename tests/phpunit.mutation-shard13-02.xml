@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Maltese, Cypriot, Portuguese, Croatian and European Union identifiers and VIES">
+            <directory>CY</directory>
+            <directory>EU</directory>
+            <directory>HR</directory>
+            <directory>MT</directory>
+            <directory>PT</directory>
+            <directory>Vies</directory>
+            <file>Detection/CorroborationTest.php</file>
+            <file>Detection/DetectorTest.php</file>
+            <file>Faker/BoundedArithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/DkPtSiVatFakerTest.php</file>
+            <file>Faker/EuVatFakerTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/FinalComponents/FakerTest.php</file>
+            <file>Faker/FiniteCompletion/FakerTest.php</file>
+            <file>Faker/FrGrEuVatFakerTest.php</file>
+            <file>Faker/MtIdentityCardFakerTest.php</file>
+            <file>Faker/NationalVatFakerTest.php</file>
+            <file>Integration/EoriTest.php</file>
+            <file>Integration/NaceEditionTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PresenterTest.php</file>
+            <file>Integration/SymfonySerializerTest.php</file>
+            <file>Oracle/CyVatCorpusTest.php</file>
+            <file>Oracle/EuVatCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/HrVatCorpusTest.php</file>
+            <file>Oracle/MtIdentityCardCorpusTest.php</file>
+            <file>Oracle/MtVatCorpusTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Oracle/PtVatCorpusTest.php</file>
+            <file>Postal/EuropeanAndNewZealandProfilesTest.php</file>
+            <file>Postal/NationalNumericProfilesTest.php</file>
+            <file>Registry/KindFacetTest.php</file>
+            <file>Registry/UnsupportedIdentifierClassTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/MT</directory>
+            <directory>../src/CY</directory>
+            <directory>../src/PT</directory>
+            <directory>../src/HR</directory>
+            <directory>../src/EU</directory>
+            <directory>../src/Vies</directory>
+        </include>
+    </source>
+</phpunit>

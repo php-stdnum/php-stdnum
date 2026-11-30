@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Caribbean">
+            <directory>AG</directory>
+            <directory>AI</directory>
+            <directory>AW</directory>
+            <directory>BB</directory>
+            <directory>BS</directory>
+            <directory>CU</directory>
+            <directory>CW</directory>
+            <directory>DM</directory>
+            <directory>DO</directory>
+            <directory>GD</directory>
+            <directory>HT</directory>
+            <directory>JM</directory>
+            <directory>TT</directory>
+            <file>Detection/DetectorTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedLexical/FakerTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Faker/NativeProfiles/FakerTest.php</file>
+            <file>Integration/BrazilianIdentifiersTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/FinalRoutingProfilesTest.php</file>
+            <file>Postal/FourthPriorityGroupTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/DO</directory>
+            <directory>../src/CU</directory>
+            <directory>../src/HT</directory>
+            <directory>../src/BS</directory>
+            <directory>../src/JM</directory>
+            <directory>../src/TT</directory>
+            <directory>../src/BB</directory>
+            <directory>../src/CW</directory>
+            <directory>../src/AW</directory>
+            <directory>../src/AI</directory>
+            <directory>../src/GD</directory>
+            <directory>../src/KN</directory>
+            <directory>../src/LC</directory>
+            <directory>../src/VC</directory>
+            <directory>../src/AG</directory>
+            <directory>../src/DM</directory>
+            <directory>../src/VG</directory>
+            <directory>../src/BM</directory>
+            <directory>../src/KY</directory>
+            <directory>../src/MS</directory>
+        </include>
+    </source>
+</phpunit>

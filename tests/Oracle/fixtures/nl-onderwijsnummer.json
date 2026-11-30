@@ -1,0 +1,2662 @@
+[
+    {
+        "input": "100000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "010000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "001000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000100001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000010000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000002003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000201",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000031",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000043",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000055",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000080",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "300000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "990000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000020",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000021",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000022",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000023",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000024",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000025",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000026",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000027",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000028",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000029",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000030",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000032",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000033",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000034",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000035",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000036",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000037",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000038",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000039",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000040",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000041",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000042",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000044",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000045",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000046",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000047",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000048",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000049",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000050",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000051",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000052",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000053",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000054",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000056",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000057",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000058",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000059",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000060",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000061",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000062",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000063",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000064",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000065",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000066",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000067",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000068",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000069",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000070",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000071",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000072",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000073",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000074",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000075",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000076",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000077",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000078",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000079",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000081",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000082",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000083",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000084",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000085",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000086",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000087",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000088",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000089",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000091",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000092",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000093",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000094",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000095",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000096",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000097",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000098",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000099",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000300",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000301",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000302",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000303",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000304",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000305",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000306",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000307",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000308",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000309",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "11111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000-000-031",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000 000 031",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000003X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000031\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "\t000000031",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "+000000031",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000\u00000031",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０００００００３１",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/nl.md#nl-onderwijsnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "nl.onderwijsnummer",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

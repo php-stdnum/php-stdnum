@@ -1,0 +1,3296 @@
+{
+  "schema_version": 1,
+  "id": "global.isin",
+  "prefix_policy": {
+    "version": "ANNA January 2024 + Guidelines26 June2026 + Members12June2026",
+    "national": [
+      "AD",
+      "AE",
+      "AF",
+      "AG",
+      "AI",
+      "AL",
+      "AM",
+      "AO",
+      "AQ",
+      "AR",
+      "AS",
+      "AT",
+      "AU",
+      "AW",
+      "AX",
+      "AZ",
+      "BA",
+      "BB",
+      "BD",
+      "BE",
+      "BF",
+      "BG",
+      "BH",
+      "BI",
+      "BJ",
+      "BL",
+      "BM",
+      "BN",
+      "BO",
+      "BQ",
+      "BR",
+      "BS",
+      "BT",
+      "BV",
+      "BW",
+      "BY",
+      "BZ",
+      "CA",
+      "CC",
+      "CD",
+      "CF",
+      "CG",
+      "CH",
+      "CI",
+      "CK",
+      "CL",
+      "CM",
+      "CN",
+      "CO",
+      "CR",
+      "CU",
+      "CV",
+      "CW",
+      "CX",
+      "CY",
+      "CZ",
+      "DE",
+      "DJ",
+      "DK",
+      "DM",
+      "DO",
+      "DZ",
+      "EC",
+      "EE",
+      "EG",
+      "EH",
+      "ER",
+      "ES",
+      "ET",
+      "FI",
+      "FJ",
+      "FK",
+      "FM",
+      "FO",
+      "FR",
+      "GA",
+      "GB",
+      "GD",
+      "GE",
+      "GF",
+      "GG",
+      "GH",
+      "GI",
+      "GL",
+      "GM",
+      "GN",
+      "GP",
+      "GQ",
+      "GR",
+      "GS",
+      "GT",
+      "GU",
+      "GW",
+      "GY",
+      "HK",
+      "HM",
+      "HN",
+      "HR",
+      "HT",
+      "HU",
+      "ID",
+      "IE",
+      "IL",
+      "IM",
+      "IN",
+      "IO",
+      "IQ",
+      "IR",
+      "IS",
+      "IT",
+      "JE",
+      "JM",
+      "JO",
+      "JP",
+      "KE",
+      "KG",
+      "KH",
+      "KI",
+      "KM",
+      "KN",
+      "KP",
+      "KR",
+      "KW",
+      "KY",
+      "KZ",
+      "LA",
+      "LB",
+      "LC",
+      "LI",
+      "LK",
+      "LR",
+      "LS",
+      "LT",
+      "LU",
+      "LV",
+      "LY",
+      "MA",
+      "MC",
+      "MD",
+      "ME",
+      "MF",
+      "MG",
+      "MH",
+      "MK",
+      "ML",
+      "MM",
+      "MN",
+      "MO",
+      "MP",
+      "MQ",
+      "MR",
+      "MS",
+      "MT",
+      "MU",
+      "MV",
+      "MW",
+      "MX",
+      "MY",
+      "MZ",
+      "NA",
+      "NC",
+      "NE",
+      "NF",
+      "NG",
+      "NI",
+      "NL",
+      "NO",
+      "NP",
+      "NR",
+      "NU",
+      "NZ",
+      "OM",
+      "PA",
+      "PE",
+      "PF",
+      "PG",
+      "PH",
+      "PK",
+      "PL",
+      "PM",
+      "PN",
+      "PR",
+      "PS",
+      "PT",
+      "PW",
+      "PY",
+      "QA",
+      "RE",
+      "RO",
+      "RS",
+      "RU",
+      "RW",
+      "SA",
+      "SB",
+      "SC",
+      "SD",
+      "SE",
+      "SG",
+      "SH",
+      "SI",
+      "SJ",
+      "SK",
+      "SL",
+      "SM",
+      "SN",
+      "SO",
+      "SR",
+      "SS",
+      "ST",
+      "SV",
+      "SX",
+      "SY",
+      "SZ",
+      "TC",
+      "TD",
+      "TF",
+      "TG",
+      "TH",
+      "TJ",
+      "TK",
+      "TL",
+      "TM",
+      "TN",
+      "TO",
+      "TR",
+      "TT",
+      "TV",
+      "TW",
+      "TZ",
+      "UA",
+      "UG",
+      "UM",
+      "US",
+      "UY",
+      "UZ",
+      "VA",
+      "VC",
+      "VE",
+      "VG",
+      "VI",
+      "VN",
+      "VU",
+      "WF",
+      "WS",
+      "YE",
+      "YT",
+      "ZA",
+      "ZM",
+      "ZW"
+    ],
+    "historical": [
+      "AN",
+      "CS",
+      "NQ",
+      "YU",
+      "ZR"
+    ],
+    "special": [
+      "EU",
+      "EZ",
+      "XA",
+      "XB",
+      "XC",
+      "XD",
+      "XK",
+      "XS",
+      "XT"
+    ]
+  },
+  "published_control_examples": [
+    {
+      "value": "DE000BAY0017",
+      "body": "DE000BAY001",
+      "expanded_body": "1314000111034001",
+      "weighted_body_sum": 33,
+      "source_url": "https://cashmarket.deutsche-boerse.com/cash-de/Get-Listed/List-Products/Aktien/regulierter-market/prime-standard/Listingprozess-Regulierter-Markt-Prime-Standard-4345296?frag=4345154"
+    },
+    {
+      "value": "DE000ENAG999",
+      "body": "DE000ENAG99",
+      "expanded_body": "13140001423101699",
+      "weighted_body_sum": 51,
+      "source_url": "https://cashmarket.deutsche-boerse.com/cash-de/Get-Listed/List-Products/Aktien/regulierter-market/prime-standard/Listingprozess-Regulierter-Markt-Prime-Standard-4345296?frag=4345154"
+    }
+  ],
+  "synthetic_positives": [
+    {
+      "label": "each expanded 0",
+      "body": "DE000000000",
+      "expanded_body": "1314000000000",
+      "value": "DE0000000009"
+    },
+    {
+      "label": "each expanded 1",
+      "body": "DE111111111",
+      "expanded_body": "1314111111111",
+      "value": "DE1111111115"
+    },
+    {
+      "label": "each expanded 2",
+      "body": "DE222222222",
+      "expanded_body": "1314222222222",
+      "value": "DE2222222221"
+    },
+    {
+      "label": "each expanded 3",
+      "body": "DE333333333",
+      "expanded_body": "1314333333333",
+      "value": "DE3333333337"
+    },
+    {
+      "label": "each expanded 4",
+      "body": "DE444444444",
+      "expanded_body": "1314444444444",
+      "value": "DE4444444443"
+    },
+    {
+      "label": "each expanded 5",
+      "body": "DE555555555",
+      "expanded_body": "1314555555555",
+      "value": "DE5555555554"
+    },
+    {
+      "label": "each expanded 6",
+      "body": "DE666666666",
+      "expanded_body": "1314666666666",
+      "value": "DE6666666660"
+    },
+    {
+      "label": "each expanded 7",
+      "body": "DE777777777",
+      "expanded_body": "1314777777777",
+      "value": "DE7777777776"
+    },
+    {
+      "label": "each expanded 8",
+      "body": "DE888888888",
+      "expanded_body": "1314888888888",
+      "value": "DE8888888882"
+    },
+    {
+      "label": "each expanded 9",
+      "body": "DE999999999",
+      "expanded_body": "1314999999999",
+      "value": "DE9999999998"
+    },
+    {
+      "label": "each expanded A",
+      "body": "DEAAAAAAAAA",
+      "expanded_body": "1314101010101010101010",
+      "value": "DEAAAAAAAAA5"
+    },
+    {
+      "label": "each expanded B",
+      "body": "DEBBBBBBBBB",
+      "expanded_body": "1314111111111111111111",
+      "value": "DEBBBBBBBBB7"
+    },
+    {
+      "label": "each expanded C",
+      "body": "DECCCCCCCCC",
+      "expanded_body": "1314121212121212121212",
+      "value": "DECCCCCCCCC9"
+    },
+    {
+      "label": "each expanded D",
+      "body": "DEDDDDDDDDD",
+      "expanded_body": "1314131313131313131313",
+      "value": "DEDDDDDDDDD1"
+    },
+    {
+      "label": "each expanded E",
+      "body": "DEEEEEEEEEE",
+      "expanded_body": "1314141414141414141414",
+      "value": "DEEEEEEEEEE3"
+    },
+    {
+      "label": "each expanded F",
+      "body": "DEFFFFFFFFF",
+      "expanded_body": "1314151515151515151515",
+      "value": "DEFFFFFFFFF6"
+    },
+    {
+      "label": "each expanded G",
+      "body": "DEGGGGGGGGG",
+      "expanded_body": "1314161616161616161616",
+      "value": "DEGGGGGGGGG8"
+    },
+    {
+      "label": "each expanded H",
+      "body": "DEHHHHHHHHH",
+      "expanded_body": "1314171717171717171717",
+      "value": "DEHHHHHHHHH0"
+    },
+    {
+      "label": "each expanded I",
+      "body": "DEIIIIIIIII",
+      "expanded_body": "1314181818181818181818",
+      "value": "DEIIIIIIIII2"
+    },
+    {
+      "label": "each expanded J",
+      "body": "DEJJJJJJJJJ",
+      "expanded_body": "1314191919191919191919",
+      "value": "DEJJJJJJJJJ4"
+    },
+    {
+      "label": "each expanded K",
+      "body": "DEKKKKKKKKK",
+      "expanded_body": "1314202020202020202020",
+      "value": "DEKKKKKKKKK6"
+    },
+    {
+      "label": "each expanded L",
+      "body": "DELLLLLLLLL",
+      "expanded_body": "1314212121212121212121",
+      "value": "DELLLLLLLLL8"
+    },
+    {
+      "label": "each expanded M",
+      "body": "DEMMMMMMMMM",
+      "expanded_body": "1314222222222222222222",
+      "value": "DEMMMMMMMMM0"
+    },
+    {
+      "label": "each expanded N",
+      "body": "DENNNNNNNNN",
+      "expanded_body": "1314232323232323232323",
+      "value": "DENNNNNNNNN2"
+    },
+    {
+      "label": "each expanded O",
+      "body": "DEOOOOOOOOO",
+      "expanded_body": "1314242424242424242424",
+      "value": "DEOOOOOOOOO4"
+    },
+    {
+      "label": "each expanded P",
+      "body": "DEPPPPPPPPP",
+      "expanded_body": "1314252525252525252525",
+      "value": "DEPPPPPPPPP7"
+    },
+    {
+      "label": "each expanded Q",
+      "body": "DEQQQQQQQQQ",
+      "expanded_body": "1314262626262626262626",
+      "value": "DEQQQQQQQQQ9"
+    },
+    {
+      "label": "each expanded R",
+      "body": "DERRRRRRRRR",
+      "expanded_body": "1314272727272727272727",
+      "value": "DERRRRRRRRR1"
+    },
+    {
+      "label": "each expanded S",
+      "body": "DESSSSSSSSS",
+      "expanded_body": "1314282828282828282828",
+      "value": "DESSSSSSSSS3"
+    },
+    {
+      "label": "each expanded T",
+      "body": "DETTTTTTTTT",
+      "expanded_body": "1314292929292929292929",
+      "value": "DETTTTTTTTT5"
+    },
+    {
+      "label": "each expanded U",
+      "body": "DEUUUUUUUUU",
+      "expanded_body": "1314303030303030303030",
+      "value": "DEUUUUUUUUU7"
+    },
+    {
+      "label": "each expanded V",
+      "body": "DEVVVVVVVVV",
+      "expanded_body": "1314313131313131313131",
+      "value": "DEVVVVVVVVV9"
+    },
+    {
+      "label": "each expanded W",
+      "body": "DEWWWWWWWWW",
+      "expanded_body": "1314323232323232323232",
+      "value": "DEWWWWWWWWW1"
+    },
+    {
+      "label": "each expanded X",
+      "body": "DEXXXXXXXXX",
+      "expanded_body": "1314333333333333333333",
+      "value": "DEXXXXXXXXX3"
+    },
+    {
+      "label": "each expanded Y",
+      "body": "DEYYYYYYYYY",
+      "expanded_body": "1314343434343434343434",
+      "value": "DEYYYYYYYYY5"
+    },
+    {
+      "label": "each expanded Z",
+      "body": "DEZZZZZZZZZ",
+      "expanded_body": "1314353535353535353535",
+      "value": "DEZZZZZZZZZ8"
+    },
+    {
+      "label": "leading zero numeric national part",
+      "body": "DE000123456",
+      "expanded_body": "1314000123456",
+      "value": "DE0001234565"
+    },
+    {
+      "label": "alternating letters and digits",
+      "body": "FR0A1B2C3D4",
+      "expanded_body": "15270101112123134",
+      "value": "FR0A1B2C3D42"
+    },
+    {
+      "label": "full alphabetic NSIN",
+      "body": "USABCDEFGHI",
+      "expanded_body": "3028101112131415161718",
+      "value": "USABCDEFGHI3"
+    },
+    {
+      "label": "no universal CUSIP control",
+      "body": "US000000001",
+      "expanded_body": "3028000000001",
+      "value": "US0000000010"
+    },
+    {
+      "label": "no universal SEDOL control",
+      "body": "GB000000001",
+      "expanded_body": "1611000000001",
+      "value": "GB0000000017"
+    },
+    {
+      "label": "no universal German padding restriction",
+      "body": "DE987654321",
+      "expanded_body": "1314987654321",
+      "value": "DE9876543216"
+    }
+  ],
+  "controls": [
+    {
+      "control": 0,
+      "value": "DE0000000090"
+    },
+    {
+      "control": 1,
+      "value": "DE0000000041"
+    },
+    {
+      "control": 2,
+      "value": "DE0000000082"
+    },
+    {
+      "control": 3,
+      "value": "DE0000000033"
+    },
+    {
+      "control": 4,
+      "value": "DE0000000074"
+    },
+    {
+      "control": 5,
+      "value": "DE0000000025"
+    },
+    {
+      "control": 6,
+      "value": "DE0000000066"
+    },
+    {
+      "control": 7,
+      "value": "DE0000000017"
+    },
+    {
+      "control": 8,
+      "value": "DE0000000058"
+    },
+    {
+      "control": 9,
+      "value": "DE0000000009"
+    }
+  ],
+  "approved_prefixes": [
+    {
+      "prefix": "AD",
+      "value": "AD0A1B2C3D43"
+    },
+    {
+      "prefix": "AE",
+      "value": "AE0A1B2C3D42"
+    },
+    {
+      "prefix": "AF",
+      "value": "AF0A1B2C3D41"
+    },
+    {
+      "prefix": "AG",
+      "value": "AG0A1B2C3D40"
+    },
+    {
+      "prefix": "AI",
+      "value": "AI0A1B2C3D48"
+    },
+    {
+      "prefix": "AL",
+      "value": "AL0A1B2C3D43"
+    },
+    {
+      "prefix": "AM",
+      "value": "AM0A1B2C3D42"
+    },
+    {
+      "prefix": "AN",
+      "value": "AN0A1B2C3D41"
+    },
+    {
+      "prefix": "AO",
+      "value": "AO0A1B2C3D40"
+    },
+    {
+      "prefix": "AQ",
+      "value": "AQ0A1B2C3D48"
+    },
+    {
+      "prefix": "AR",
+      "value": "AR0A1B2C3D47"
+    },
+    {
+      "prefix": "AS",
+      "value": "AS0A1B2C3D46"
+    },
+    {
+      "prefix": "AT",
+      "value": "AT0A1B2C3D45"
+    },
+    {
+      "prefix": "AU",
+      "value": "AU0A1B2C3D42"
+    },
+    {
+      "prefix": "AW",
+      "value": "AW0A1B2C3D40"
+    },
+    {
+      "prefix": "AX",
+      "value": "AX0A1B2C3D49"
+    },
+    {
+      "prefix": "AZ",
+      "value": "AZ0A1B2C3D47"
+    },
+    {
+      "prefix": "BA",
+      "value": "BA0A1B2C3D45"
+    },
+    {
+      "prefix": "BB",
+      "value": "BB0A1B2C3D44"
+    },
+    {
+      "prefix": "BD",
+      "value": "BD0A1B2C3D42"
+    },
+    {
+      "prefix": "BE",
+      "value": "BE0A1B2C3D41"
+    },
+    {
+      "prefix": "BF",
+      "value": "BF0A1B2C3D40"
+    },
+    {
+      "prefix": "BG",
+      "value": "BG0A1B2C3D49"
+    },
+    {
+      "prefix": "BH",
+      "value": "BH0A1B2C3D48"
+    },
+    {
+      "prefix": "BI",
+      "value": "BI0A1B2C3D47"
+    },
+    {
+      "prefix": "BJ",
+      "value": "BJ0A1B2C3D46"
+    },
+    {
+      "prefix": "BL",
+      "value": "BL0A1B2C3D42"
+    },
+    {
+      "prefix": "BM",
+      "value": "BM0A1B2C3D41"
+    },
+    {
+      "prefix": "BN",
+      "value": "BN0A1B2C3D40"
+    },
+    {
+      "prefix": "BO",
+      "value": "BO0A1B2C3D49"
+    },
+    {
+      "prefix": "BQ",
+      "value": "BQ0A1B2C3D47"
+    },
+    {
+      "prefix": "BR",
+      "value": "BR0A1B2C3D46"
+    },
+    {
+      "prefix": "BS",
+      "value": "BS0A1B2C3D45"
+    },
+    {
+      "prefix": "BT",
+      "value": "BT0A1B2C3D44"
+    },
+    {
+      "prefix": "BV",
+      "value": "BV0A1B2C3D40"
+    },
+    {
+      "prefix": "BW",
+      "value": "BW0A1B2C3D49"
+    },
+    {
+      "prefix": "BY",
+      "value": "BY0A1B2C3D47"
+    },
+    {
+      "prefix": "BZ",
+      "value": "BZ0A1B2C3D46"
+    },
+    {
+      "prefix": "CA",
+      "value": "CA0A1B2C3D44"
+    },
+    {
+      "prefix": "CC",
+      "value": "CC0A1B2C3D42"
+    },
+    {
+      "prefix": "CD",
+      "value": "CD0A1B2C3D41"
+    },
+    {
+      "prefix": "CF",
+      "value": "CF0A1B2C3D49"
+    },
+    {
+      "prefix": "CG",
+      "value": "CG0A1B2C3D48"
+    },
+    {
+      "prefix": "CH",
+      "value": "CH0A1B2C3D47"
+    },
+    {
+      "prefix": "CI",
+      "value": "CI0A1B2C3D46"
+    },
+    {
+      "prefix": "CK",
+      "value": "CK0A1B2C3D42"
+    },
+    {
+      "prefix": "CL",
+      "value": "CL0A1B2C3D41"
+    },
+    {
+      "prefix": "CM",
+      "value": "CM0A1B2C3D40"
+    },
+    {
+      "prefix": "CN",
+      "value": "CN0A1B2C3D49"
+    },
+    {
+      "prefix": "CO",
+      "value": "CO0A1B2C3D48"
+    },
+    {
+      "prefix": "CR",
+      "value": "CR0A1B2C3D45"
+    },
+    {
+      "prefix": "CS",
+      "value": "CS0A1B2C3D44"
+    },
+    {
+      "prefix": "CU",
+      "value": "CU0A1B2C3D40"
+    },
+    {
+      "prefix": "CV",
+      "value": "CV0A1B2C3D49"
+    },
+    {
+      "prefix": "CW",
+      "value": "CW0A1B2C3D48"
+    },
+    {
+      "prefix": "CX",
+      "value": "CX0A1B2C3D47"
+    },
+    {
+      "prefix": "CY",
+      "value": "CY0A1B2C3D46"
+    },
+    {
+      "prefix": "CZ",
+      "value": "CZ0A1B2C3D45"
+    },
+    {
+      "prefix": "DE",
+      "value": "DE0A1B2C3D49"
+    },
+    {
+      "prefix": "DJ",
+      "value": "DJ0A1B2C3D44"
+    },
+    {
+      "prefix": "DK",
+      "value": "DK0A1B2C3D41"
+    },
+    {
+      "prefix": "DM",
+      "value": "DM0A1B2C3D49"
+    },
+    {
+      "prefix": "DO",
+      "value": "DO0A1B2C3D47"
+    },
+    {
+      "prefix": "DZ",
+      "value": "DZ0A1B2C3D44"
+    },
+    {
+      "prefix": "EC",
+      "value": "EC0A1B2C3D40"
+    },
+    {
+      "prefix": "EE",
+      "value": "EE0A1B2C3D48"
+    },
+    {
+      "prefix": "EG",
+      "value": "EG0A1B2C3D46"
+    },
+    {
+      "prefix": "EH",
+      "value": "EH0A1B2C3D45"
+    },
+    {
+      "prefix": "ER",
+      "value": "ER0A1B2C3D43"
+    },
+    {
+      "prefix": "ES",
+      "value": "ES0A1B2C3D42"
+    },
+    {
+      "prefix": "ET",
+      "value": "ET0A1B2C3D41"
+    },
+    {
+      "prefix": "EU",
+      "value": "EU0A1B2C3D48"
+    },
+    {
+      "prefix": "EZ",
+      "value": "EZ0A1B2C3D43"
+    },
+    {
+      "prefix": "FI",
+      "value": "FI0A1B2C3D43"
+    },
+    {
+      "prefix": "FJ",
+      "value": "FJ0A1B2C3D42"
+    },
+    {
+      "prefix": "FK",
+      "value": "FK0A1B2C3D49"
+    },
+    {
+      "prefix": "FM",
+      "value": "FM0A1B2C3D47"
+    },
+    {
+      "prefix": "FO",
+      "value": "FO0A1B2C3D45"
+    },
+    {
+      "prefix": "FR",
+      "value": "FR0A1B2C3D42"
+    },
+    {
+      "prefix": "GA",
+      "value": "GA0A1B2C3D40"
+    },
+    {
+      "prefix": "GB",
+      "value": "GB0A1B2C3D49"
+    },
+    {
+      "prefix": "GD",
+      "value": "GD0A1B2C3D47"
+    },
+    {
+      "prefix": "GE",
+      "value": "GE0A1B2C3D46"
+    },
+    {
+      "prefix": "GF",
+      "value": "GF0A1B2C3D45"
+    },
+    {
+      "prefix": "GG",
+      "value": "GG0A1B2C3D44"
+    },
+    {
+      "prefix": "GH",
+      "value": "GH0A1B2C3D43"
+    },
+    {
+      "prefix": "GI",
+      "value": "GI0A1B2C3D42"
+    },
+    {
+      "prefix": "GL",
+      "value": "GL0A1B2C3D47"
+    },
+    {
+      "prefix": "GM",
+      "value": "GM0A1B2C3D46"
+    },
+    {
+      "prefix": "GN",
+      "value": "GN0A1B2C3D45"
+    },
+    {
+      "prefix": "GP",
+      "value": "GP0A1B2C3D43"
+    },
+    {
+      "prefix": "GQ",
+      "value": "GQ0A1B2C3D42"
+    },
+    {
+      "prefix": "GR",
+      "value": "GR0A1B2C3D41"
+    },
+    {
+      "prefix": "GS",
+      "value": "GS0A1B2C3D40"
+    },
+    {
+      "prefix": "GT",
+      "value": "GT0A1B2C3D49"
+    },
+    {
+      "prefix": "GU",
+      "value": "GU0A1B2C3D46"
+    },
+    {
+      "prefix": "GW",
+      "value": "GW0A1B2C3D44"
+    },
+    {
+      "prefix": "GY",
+      "value": "GY0A1B2C3D42"
+    },
+    {
+      "prefix": "HK",
+      "value": "HK0A1B2C3D47"
+    },
+    {
+      "prefix": "HM",
+      "value": "HM0A1B2C3D45"
+    },
+    {
+      "prefix": "HN",
+      "value": "HN0A1B2C3D44"
+    },
+    {
+      "prefix": "HR",
+      "value": "HR0A1B2C3D40"
+    },
+    {
+      "prefix": "HT",
+      "value": "HT0A1B2C3D48"
+    },
+    {
+      "prefix": "HU",
+      "value": "HU0A1B2C3D45"
+    },
+    {
+      "prefix": "ID",
+      "value": "ID0A1B2C3D45"
+    },
+    {
+      "prefix": "IE",
+      "value": "IE0A1B2C3D44"
+    },
+    {
+      "prefix": "IL",
+      "value": "IL0A1B2C3D45"
+    },
+    {
+      "prefix": "IM",
+      "value": "IM0A1B2C3D44"
+    },
+    {
+      "prefix": "IN",
+      "value": "IN0A1B2C3D43"
+    },
+    {
+      "prefix": "IO",
+      "value": "IO0A1B2C3D42"
+    },
+    {
+      "prefix": "IQ",
+      "value": "IQ0A1B2C3D40"
+    },
+    {
+      "prefix": "IR",
+      "value": "IR0A1B2C3D49"
+    },
+    {
+      "prefix": "IS",
+      "value": "IS0A1B2C3D48"
+    },
+    {
+      "prefix": "IT",
+      "value": "IT0A1B2C3D47"
+    },
+    {
+      "prefix": "JE",
+      "value": "JE0A1B2C3D43"
+    },
+    {
+      "prefix": "JM",
+      "value": "JM0A1B2C3D43"
+    },
+    {
+      "prefix": "JO",
+      "value": "JO0A1B2C3D41"
+    },
+    {
+      "prefix": "JP",
+      "value": "JP0A1B2C3D40"
+    },
+    {
+      "prefix": "KE",
+      "value": "KE0A1B2C3D40"
+    },
+    {
+      "prefix": "KG",
+      "value": "KG0A1B2C3D48"
+    },
+    {
+      "prefix": "KH",
+      "value": "KH0A1B2C3D47"
+    },
+    {
+      "prefix": "KI",
+      "value": "KI0A1B2C3D46"
+    },
+    {
+      "prefix": "KM",
+      "value": "KM0A1B2C3D40"
+    },
+    {
+      "prefix": "KN",
+      "value": "KN0A1B2C3D49"
+    },
+    {
+      "prefix": "KP",
+      "value": "KP0A1B2C3D47"
+    },
+    {
+      "prefix": "KR",
+      "value": "KR0A1B2C3D45"
+    },
+    {
+      "prefix": "KW",
+      "value": "KW0A1B2C3D48"
+    },
+    {
+      "prefix": "KY",
+      "value": "KY0A1B2C3D46"
+    },
+    {
+      "prefix": "KZ",
+      "value": "KZ0A1B2C3D45"
+    },
+    {
+      "prefix": "LA",
+      "value": "LA0A1B2C3D43"
+    },
+    {
+      "prefix": "LB",
+      "value": "LB0A1B2C3D42"
+    },
+    {
+      "prefix": "LC",
+      "value": "LC0A1B2C3D41"
+    },
+    {
+      "prefix": "LI",
+      "value": "LI0A1B2C3D45"
+    },
+    {
+      "prefix": "LK",
+      "value": "LK0A1B2C3D41"
+    },
+    {
+      "prefix": "LR",
+      "value": "LR0A1B2C3D44"
+    },
+    {
+      "prefix": "LS",
+      "value": "LS0A1B2C3D43"
+    },
+    {
+      "prefix": "LT",
+      "value": "LT0A1B2C3D42"
+    },
+    {
+      "prefix": "LU",
+      "value": "LU0A1B2C3D49"
+    },
+    {
+      "prefix": "LV",
+      "value": "LV0A1B2C3D48"
+    },
+    {
+      "prefix": "LY",
+      "value": "LY0A1B2C3D45"
+    },
+    {
+      "prefix": "MA",
+      "value": "MA0A1B2C3D42"
+    },
+    {
+      "prefix": "MC",
+      "value": "MC0A1B2C3D40"
+    },
+    {
+      "prefix": "MD",
+      "value": "MD0A1B2C3D49"
+    },
+    {
+      "prefix": "ME",
+      "value": "ME0A1B2C3D48"
+    },
+    {
+      "prefix": "MF",
+      "value": "MF0A1B2C3D47"
+    },
+    {
+      "prefix": "MG",
+      "value": "MG0A1B2C3D46"
+    },
+    {
+      "prefix": "MH",
+      "value": "MH0A1B2C3D45"
+    },
+    {
+      "prefix": "MK",
+      "value": "MK0A1B2C3D40"
+    },
+    {
+      "prefix": "ML",
+      "value": "ML0A1B2C3D49"
+    },
+    {
+      "prefix": "MM",
+      "value": "MM0A1B2C3D48"
+    },
+    {
+      "prefix": "MN",
+      "value": "MN0A1B2C3D47"
+    },
+    {
+      "prefix": "MO",
+      "value": "MO0A1B2C3D46"
+    },
+    {
+      "prefix": "MP",
+      "value": "MP0A1B2C3D45"
+    },
+    {
+      "prefix": "MQ",
+      "value": "MQ0A1B2C3D44"
+    },
+    {
+      "prefix": "MR",
+      "value": "MR0A1B2C3D43"
+    },
+    {
+      "prefix": "MS",
+      "value": "MS0A1B2C3D42"
+    },
+    {
+      "prefix": "MT",
+      "value": "MT0A1B2C3D41"
+    },
+    {
+      "prefix": "MU",
+      "value": "MU0A1B2C3D48"
+    },
+    {
+      "prefix": "MV",
+      "value": "MV0A1B2C3D47"
+    },
+    {
+      "prefix": "MW",
+      "value": "MW0A1B2C3D46"
+    },
+    {
+      "prefix": "MX",
+      "value": "MX0A1B2C3D45"
+    },
+    {
+      "prefix": "MY",
+      "value": "MY0A1B2C3D44"
+    },
+    {
+      "prefix": "MZ",
+      "value": "MZ0A1B2C3D43"
+    },
+    {
+      "prefix": "NA",
+      "value": "NA0A1B2C3D41"
+    },
+    {
+      "prefix": "NC",
+      "value": "NC0A1B2C3D49"
+    },
+    {
+      "prefix": "NE",
+      "value": "NE0A1B2C3D47"
+    },
+    {
+      "prefix": "NF",
+      "value": "NF0A1B2C3D46"
+    },
+    {
+      "prefix": "NG",
+      "value": "NG0A1B2C3D45"
+    },
+    {
+      "prefix": "NI",
+      "value": "NI0A1B2C3D43"
+    },
+    {
+      "prefix": "NL",
+      "value": "NL0A1B2C3D48"
+    },
+    {
+      "prefix": "NO",
+      "value": "NO0A1B2C3D45"
+    },
+    {
+      "prefix": "NP",
+      "value": "NP0A1B2C3D44"
+    },
+    {
+      "prefix": "NQ",
+      "value": "NQ0A1B2C3D43"
+    },
+    {
+      "prefix": "NR",
+      "value": "NR0A1B2C3D42"
+    },
+    {
+      "prefix": "NU",
+      "value": "NU0A1B2C3D47"
+    },
+    {
+      "prefix": "NZ",
+      "value": "NZ0A1B2C3D42"
+    },
+    {
+      "prefix": "OM",
+      "value": "OM0A1B2C3D46"
+    },
+    {
+      "prefix": "PA",
+      "value": "PA0A1B2C3D49"
+    },
+    {
+      "prefix": "PE",
+      "value": "PE0A1B2C3D45"
+    },
+    {
+      "prefix": "PF",
+      "value": "PF0A1B2C3D44"
+    },
+    {
+      "prefix": "PG",
+      "value": "PG0A1B2C3D43"
+    },
+    {
+      "prefix": "PH",
+      "value": "PH0A1B2C3D42"
+    },
+    {
+      "prefix": "PK",
+      "value": "PK0A1B2C3D47"
+    },
+    {
+      "prefix": "PL",
+      "value": "PL0A1B2C3D46"
+    },
+    {
+      "prefix": "PM",
+      "value": "PM0A1B2C3D45"
+    },
+    {
+      "prefix": "PN",
+      "value": "PN0A1B2C3D44"
+    },
+    {
+      "prefix": "PR",
+      "value": "PR0A1B2C3D40"
+    },
+    {
+      "prefix": "PS",
+      "value": "PS0A1B2C3D49"
+    },
+    {
+      "prefix": "PT",
+      "value": "PT0A1B2C3D48"
+    },
+    {
+      "prefix": "PW",
+      "value": "PW0A1B2C3D43"
+    },
+    {
+      "prefix": "PY",
+      "value": "PY0A1B2C3D41"
+    },
+    {
+      "prefix": "QA",
+      "value": "QA0A1B2C3D48"
+    },
+    {
+      "prefix": "RE",
+      "value": "RE0A1B2C3D43"
+    },
+    {
+      "prefix": "RO",
+      "value": "RO0A1B2C3D41"
+    },
+    {
+      "prefix": "RS",
+      "value": "RS0A1B2C3D47"
+    },
+    {
+      "prefix": "RU",
+      "value": "RU0A1B2C3D43"
+    },
+    {
+      "prefix": "RW",
+      "value": "RW0A1B2C3D41"
+    },
+    {
+      "prefix": "SA",
+      "value": "SA0A1B2C3D46"
+    },
+    {
+      "prefix": "SB",
+      "value": "SB0A1B2C3D45"
+    },
+    {
+      "prefix": "SC",
+      "value": "SC0A1B2C3D44"
+    },
+    {
+      "prefix": "SD",
+      "value": "SD0A1B2C3D43"
+    },
+    {
+      "prefix": "SE",
+      "value": "SE0A1B2C3D42"
+    },
+    {
+      "prefix": "SG",
+      "value": "SG0A1B2C3D40"
+    },
+    {
+      "prefix": "SH",
+      "value": "SH0A1B2C3D49"
+    },
+    {
+      "prefix": "SI",
+      "value": "SI0A1B2C3D48"
+    },
+    {
+      "prefix": "SJ",
+      "value": "SJ0A1B2C3D47"
+    },
+    {
+      "prefix": "SK",
+      "value": "SK0A1B2C3D44"
+    },
+    {
+      "prefix": "SL",
+      "value": "SL0A1B2C3D43"
+    },
+    {
+      "prefix": "SM",
+      "value": "SM0A1B2C3D42"
+    },
+    {
+      "prefix": "SN",
+      "value": "SN0A1B2C3D41"
+    },
+    {
+      "prefix": "SO",
+      "value": "SO0A1B2C3D40"
+    },
+    {
+      "prefix": "SR",
+      "value": "SR0A1B2C3D47"
+    },
+    {
+      "prefix": "SS",
+      "value": "SS0A1B2C3D46"
+    },
+    {
+      "prefix": "ST",
+      "value": "ST0A1B2C3D45"
+    },
+    {
+      "prefix": "SV",
+      "value": "SV0A1B2C3D41"
+    },
+    {
+      "prefix": "SX",
+      "value": "SX0A1B2C3D49"
+    },
+    {
+      "prefix": "SY",
+      "value": "SY0A1B2C3D48"
+    },
+    {
+      "prefix": "SZ",
+      "value": "SZ0A1B2C3D47"
+    },
+    {
+      "prefix": "TC",
+      "value": "TC0A1B2C3D43"
+    },
+    {
+      "prefix": "TD",
+      "value": "TD0A1B2C3D42"
+    },
+    {
+      "prefix": "TF",
+      "value": "TF0A1B2C3D40"
+    },
+    {
+      "prefix": "TG",
+      "value": "TG0A1B2C3D49"
+    },
+    {
+      "prefix": "TH",
+      "value": "TH0A1B2C3D48"
+    },
+    {
+      "prefix": "TJ",
+      "value": "TJ0A1B2C3D46"
+    },
+    {
+      "prefix": "TK",
+      "value": "TK0A1B2C3D43"
+    },
+    {
+      "prefix": "TL",
+      "value": "TL0A1B2C3D42"
+    },
+    {
+      "prefix": "TM",
+      "value": "TM0A1B2C3D41"
+    },
+    {
+      "prefix": "TN",
+      "value": "TN0A1B2C3D40"
+    },
+    {
+      "prefix": "TO",
+      "value": "TO0A1B2C3D49"
+    },
+    {
+      "prefix": "TR",
+      "value": "TR0A1B2C3D46"
+    },
+    {
+      "prefix": "TT",
+      "value": "TT0A1B2C3D44"
+    },
+    {
+      "prefix": "TV",
+      "value": "TV0A1B2C3D40"
+    },
+    {
+      "prefix": "TW",
+      "value": "TW0A1B2C3D49"
+    },
+    {
+      "prefix": "TZ",
+      "value": "TZ0A1B2C3D46"
+    },
+    {
+      "prefix": "UA",
+      "value": "UA0A1B2C3D42"
+    },
+    {
+      "prefix": "UG",
+      "value": "UG0A1B2C3D46"
+    },
+    {
+      "prefix": "UM",
+      "value": "UM0A1B2C3D48"
+    },
+    {
+      "prefix": "US",
+      "value": "US0A1B2C3D42"
+    },
+    {
+      "prefix": "UY",
+      "value": "UY0A1B2C3D44"
+    },
+    {
+      "prefix": "UZ",
+      "value": "UZ0A1B2C3D43"
+    },
+    {
+      "prefix": "VA",
+      "value": "VA0A1B2C3D41"
+    },
+    {
+      "prefix": "VC",
+      "value": "VC0A1B2C3D49"
+    },
+    {
+      "prefix": "VE",
+      "value": "VE0A1B2C3D47"
+    },
+    {
+      "prefix": "VG",
+      "value": "VG0A1B2C3D45"
+    },
+    {
+      "prefix": "VI",
+      "value": "VI0A1B2C3D43"
+    },
+    {
+      "prefix": "VN",
+      "value": "VN0A1B2C3D46"
+    },
+    {
+      "prefix": "VU",
+      "value": "VU0A1B2C3D47"
+    },
+    {
+      "prefix": "WF",
+      "value": "WF0A1B2C3D45"
+    },
+    {
+      "prefix": "WS",
+      "value": "WS0A1B2C3D40"
+    },
+    {
+      "prefix": "XA",
+      "value": "XA0A1B2C3D49"
+    },
+    {
+      "prefix": "XB",
+      "value": "XB0A1B2C3D48"
+    },
+    {
+      "prefix": "XC",
+      "value": "XC0A1B2C3D47"
+    },
+    {
+      "prefix": "XD",
+      "value": "XD0A1B2C3D46"
+    },
+    {
+      "prefix": "XK",
+      "value": "XK0A1B2C3D47"
+    },
+    {
+      "prefix": "XS",
+      "value": "XS0A1B2C3D49"
+    },
+    {
+      "prefix": "XT",
+      "value": "XT0A1B2C3D48"
+    },
+    {
+      "prefix": "YE",
+      "value": "YE0A1B2C3D44"
+    },
+    {
+      "prefix": "YT",
+      "value": "YT0A1B2C3D47"
+    },
+    {
+      "prefix": "YU",
+      "value": "YU0A1B2C3D44"
+    },
+    {
+      "prefix": "ZA",
+      "value": "ZA0A1B2C3D47"
+    },
+    {
+      "prefix": "ZM",
+      "value": "ZM0A1B2C3D43"
+    },
+    {
+      "prefix": "ZR",
+      "value": "ZR0A1B2C3D48"
+    },
+    {
+      "prefix": "ZW",
+      "value": "ZW0A1B2C3D41"
+    }
+  ],
+  "unqualified_prefixes": [
+    {
+      "prefix": "AA",
+      "value": "AA0A1B2C3D46"
+    },
+    {
+      "prefix": "AB",
+      "value": "AB0A1B2C3D45"
+    },
+    {
+      "prefix": "AC",
+      "value": "AC0A1B2C3D44"
+    },
+    {
+      "prefix": "AH",
+      "value": "AH0A1B2C3D49"
+    },
+    {
+      "prefix": "AJ",
+      "value": "AJ0A1B2C3D47"
+    },
+    {
+      "prefix": "AK",
+      "value": "AK0A1B2C3D44"
+    },
+    {
+      "prefix": "AP",
+      "value": "AP0A1B2C3D49"
+    },
+    {
+      "prefix": "AV",
+      "value": "AV0A1B2C3D41"
+    },
+    {
+      "prefix": "AY",
+      "value": "AY0A1B2C3D48"
+    },
+    {
+      "prefix": "BC",
+      "value": "BC0A1B2C3D43"
+    },
+    {
+      "prefix": "BK",
+      "value": "BK0A1B2C3D43"
+    },
+    {
+      "prefix": "BP",
+      "value": "BP0A1B2C3D48"
+    },
+    {
+      "prefix": "BU",
+      "value": "BU0A1B2C3D41"
+    },
+    {
+      "prefix": "BX",
+      "value": "BX0A1B2C3D48"
+    },
+    {
+      "prefix": "CB",
+      "value": "CB0A1B2C3D43"
+    },
+    {
+      "prefix": "CE",
+      "value": "CE0A1B2C3D40"
+    },
+    {
+      "prefix": "CJ",
+      "value": "CJ0A1B2C3D45"
+    },
+    {
+      "prefix": "CP",
+      "value": "CP0A1B2C3D47"
+    },
+    {
+      "prefix": "CQ",
+      "value": "CQ0A1B2C3D46"
+    },
+    {
+      "prefix": "CT",
+      "value": "CT0A1B2C3D43"
+    },
+    {
+      "prefix": "DA",
+      "value": "DA0A1B2C3D43"
+    },
+    {
+      "prefix": "DB",
+      "value": "DB0A1B2C3D42"
+    },
+    {
+      "prefix": "DC",
+      "value": "DC0A1B2C3D41"
+    },
+    {
+      "prefix": "DD",
+      "value": "DD0A1B2C3D40"
+    },
+    {
+      "prefix": "DF",
+      "value": "DF0A1B2C3D48"
+    },
+    {
+      "prefix": "DG",
+      "value": "DG0A1B2C3D47"
+    },
+    {
+      "prefix": "DH",
+      "value": "DH0A1B2C3D46"
+    },
+    {
+      "prefix": "DI",
+      "value": "DI0A1B2C3D45"
+    },
+    {
+      "prefix": "DL",
+      "value": "DL0A1B2C3D40"
+    },
+    {
+      "prefix": "DN",
+      "value": "DN0A1B2C3D48"
+    },
+    {
+      "prefix": "DP",
+      "value": "DP0A1B2C3D46"
+    },
+    {
+      "prefix": "DQ",
+      "value": "DQ0A1B2C3D45"
+    },
+    {
+      "prefix": "DR",
+      "value": "DR0A1B2C3D44"
+    },
+    {
+      "prefix": "DS",
+      "value": "DS0A1B2C3D43"
+    },
+    {
+      "prefix": "DT",
+      "value": "DT0A1B2C3D42"
+    },
+    {
+      "prefix": "DU",
+      "value": "DU0A1B2C3D49"
+    },
+    {
+      "prefix": "DV",
+      "value": "DV0A1B2C3D48"
+    },
+    {
+      "prefix": "DW",
+      "value": "DW0A1B2C3D47"
+    },
+    {
+      "prefix": "DX",
+      "value": "DX0A1B2C3D46"
+    },
+    {
+      "prefix": "DY",
+      "value": "DY0A1B2C3D45"
+    },
+    {
+      "prefix": "EA",
+      "value": "EA0A1B2C3D42"
+    },
+    {
+      "prefix": "EB",
+      "value": "EB0A1B2C3D41"
+    },
+    {
+      "prefix": "ED",
+      "value": "ED0A1B2C3D49"
+    },
+    {
+      "prefix": "EF",
+      "value": "EF0A1B2C3D47"
+    },
+    {
+      "prefix": "EI",
+      "value": "EI0A1B2C3D44"
+    },
+    {
+      "prefix": "EJ",
+      "value": "EJ0A1B2C3D43"
+    },
+    {
+      "prefix": "EK",
+      "value": "EK0A1B2C3D40"
+    },
+    {
+      "prefix": "EL",
+      "value": "EL0A1B2C3D49"
+    },
+    {
+      "prefix": "EM",
+      "value": "EM0A1B2C3D48"
+    },
+    {
+      "prefix": "EN",
+      "value": "EN0A1B2C3D47"
+    },
+    {
+      "prefix": "EO",
+      "value": "EO0A1B2C3D46"
+    },
+    {
+      "prefix": "EP",
+      "value": "EP0A1B2C3D45"
+    },
+    {
+      "prefix": "EQ",
+      "value": "EQ0A1B2C3D44"
+    },
+    {
+      "prefix": "EV",
+      "value": "EV0A1B2C3D47"
+    },
+    {
+      "prefix": "EW",
+      "value": "EW0A1B2C3D46"
+    },
+    {
+      "prefix": "EX",
+      "value": "EX0A1B2C3D45"
+    },
+    {
+      "prefix": "EY",
+      "value": "EY0A1B2C3D44"
+    },
+    {
+      "prefix": "FA",
+      "value": "FA0A1B2C3D41"
+    },
+    {
+      "prefix": "FB",
+      "value": "FB0A1B2C3D40"
+    },
+    {
+      "prefix": "FC",
+      "value": "FC0A1B2C3D49"
+    },
+    {
+      "prefix": "FD",
+      "value": "FD0A1B2C3D48"
+    },
+    {
+      "prefix": "FE",
+      "value": "FE0A1B2C3D47"
+    },
+    {
+      "prefix": "FF",
+      "value": "FF0A1B2C3D46"
+    },
+    {
+      "prefix": "FG",
+      "value": "FG0A1B2C3D45"
+    },
+    {
+      "prefix": "FH",
+      "value": "FH0A1B2C3D44"
+    },
+    {
+      "prefix": "FL",
+      "value": "FL0A1B2C3D48"
+    },
+    {
+      "prefix": "FN",
+      "value": "FN0A1B2C3D46"
+    },
+    {
+      "prefix": "FP",
+      "value": "FP0A1B2C3D44"
+    },
+    {
+      "prefix": "FQ",
+      "value": "FQ0A1B2C3D43"
+    },
+    {
+      "prefix": "FS",
+      "value": "FS0A1B2C3D41"
+    },
+    {
+      "prefix": "FT",
+      "value": "FT0A1B2C3D40"
+    },
+    {
+      "prefix": "FU",
+      "value": "FU0A1B2C3D47"
+    },
+    {
+      "prefix": "FV",
+      "value": "FV0A1B2C3D46"
+    },
+    {
+      "prefix": "FW",
+      "value": "FW0A1B2C3D45"
+    },
+    {
+      "prefix": "FX",
+      "value": "FX0A1B2C3D44"
+    },
+    {
+      "prefix": "FY",
+      "value": "FY0A1B2C3D43"
+    },
+    {
+      "prefix": "FZ",
+      "value": "FZ0A1B2C3D42"
+    },
+    {
+      "prefix": "GC",
+      "value": "GC0A1B2C3D48"
+    },
+    {
+      "prefix": "GJ",
+      "value": "GJ0A1B2C3D41"
+    },
+    {
+      "prefix": "GK",
+      "value": "GK0A1B2C3D48"
+    },
+    {
+      "prefix": "GO",
+      "value": "GO0A1B2C3D44"
+    },
+    {
+      "prefix": "GV",
+      "value": "GV0A1B2C3D45"
+    },
+    {
+      "prefix": "GX",
+      "value": "GX0A1B2C3D43"
+    },
+    {
+      "prefix": "GZ",
+      "value": "GZ0A1B2C3D41"
+    },
+    {
+      "prefix": "HA",
+      "value": "HA0A1B2C3D49"
+    },
+    {
+      "prefix": "HB",
+      "value": "HB0A1B2C3D48"
+    },
+    {
+      "prefix": "HC",
+      "value": "HC0A1B2C3D47"
+    },
+    {
+      "prefix": "HD",
+      "value": "HD0A1B2C3D46"
+    },
+    {
+      "prefix": "HE",
+      "value": "HE0A1B2C3D45"
+    },
+    {
+      "prefix": "HF",
+      "value": "HF0A1B2C3D44"
+    },
+    {
+      "prefix": "HG",
+      "value": "HG0A1B2C3D43"
+    },
+    {
+      "prefix": "HH",
+      "value": "HH0A1B2C3D42"
+    },
+    {
+      "prefix": "HI",
+      "value": "HI0A1B2C3D41"
+    },
+    {
+      "prefix": "HJ",
+      "value": "HJ0A1B2C3D40"
+    },
+    {
+      "prefix": "HL",
+      "value": "HL0A1B2C3D46"
+    },
+    {
+      "prefix": "HO",
+      "value": "HO0A1B2C3D43"
+    },
+    {
+      "prefix": "HP",
+      "value": "HP0A1B2C3D42"
+    },
+    {
+      "prefix": "HQ",
+      "value": "HQ0A1B2C3D41"
+    },
+    {
+      "prefix": "HS",
+      "value": "HS0A1B2C3D49"
+    },
+    {
+      "prefix": "HV",
+      "value": "HV0A1B2C3D44"
+    },
+    {
+      "prefix": "HW",
+      "value": "HW0A1B2C3D43"
+    },
+    {
+      "prefix": "HX",
+      "value": "HX0A1B2C3D42"
+    },
+    {
+      "prefix": "HY",
+      "value": "HY0A1B2C3D41"
+    },
+    {
+      "prefix": "HZ",
+      "value": "HZ0A1B2C3D40"
+    },
+    {
+      "prefix": "IA",
+      "value": "IA0A1B2C3D48"
+    },
+    {
+      "prefix": "IB",
+      "value": "IB0A1B2C3D47"
+    },
+    {
+      "prefix": "IC",
+      "value": "IC0A1B2C3D46"
+    },
+    {
+      "prefix": "IF",
+      "value": "IF0A1B2C3D43"
+    },
+    {
+      "prefix": "IG",
+      "value": "IG0A1B2C3D42"
+    },
+    {
+      "prefix": "IH",
+      "value": "IH0A1B2C3D41"
+    },
+    {
+      "prefix": "II",
+      "value": "II0A1B2C3D40"
+    },
+    {
+      "prefix": "IJ",
+      "value": "IJ0A1B2C3D49"
+    },
+    {
+      "prefix": "IK",
+      "value": "IK0A1B2C3D46"
+    },
+    {
+      "prefix": "IP",
+      "value": "IP0A1B2C3D41"
+    },
+    {
+      "prefix": "IU",
+      "value": "IU0A1B2C3D44"
+    },
+    {
+      "prefix": "IV",
+      "value": "IV0A1B2C3D43"
+    },
+    {
+      "prefix": "IW",
+      "value": "IW0A1B2C3D42"
+    },
+    {
+      "prefix": "IX",
+      "value": "IX0A1B2C3D41"
+    },
+    {
+      "prefix": "IY",
+      "value": "IY0A1B2C3D40"
+    },
+    {
+      "prefix": "IZ",
+      "value": "IZ0A1B2C3D49"
+    },
+    {
+      "prefix": "JA",
+      "value": "JA0A1B2C3D47"
+    },
+    {
+      "prefix": "JB",
+      "value": "JB0A1B2C3D46"
+    },
+    {
+      "prefix": "JC",
+      "value": "JC0A1B2C3D45"
+    },
+    {
+      "prefix": "JD",
+      "value": "JD0A1B2C3D44"
+    },
+    {
+      "prefix": "JF",
+      "value": "JF0A1B2C3D42"
+    },
+    {
+      "prefix": "JG",
+      "value": "JG0A1B2C3D41"
+    },
+    {
+      "prefix": "JH",
+      "value": "JH0A1B2C3D40"
+    },
+    {
+      "prefix": "JI",
+      "value": "JI0A1B2C3D49"
+    },
+    {
+      "prefix": "JJ",
+      "value": "JJ0A1B2C3D48"
+    },
+    {
+      "prefix": "JK",
+      "value": "JK0A1B2C3D45"
+    },
+    {
+      "prefix": "JL",
+      "value": "JL0A1B2C3D44"
+    },
+    {
+      "prefix": "JN",
+      "value": "JN0A1B2C3D42"
+    },
+    {
+      "prefix": "JQ",
+      "value": "JQ0A1B2C3D49"
+    },
+    {
+      "prefix": "JR",
+      "value": "JR0A1B2C3D48"
+    },
+    {
+      "prefix": "JS",
+      "value": "JS0A1B2C3D47"
+    },
+    {
+      "prefix": "JT",
+      "value": "JT0A1B2C3D46"
+    },
+    {
+      "prefix": "JU",
+      "value": "JU0A1B2C3D43"
+    },
+    {
+      "prefix": "JV",
+      "value": "JV0A1B2C3D42"
+    },
+    {
+      "prefix": "JW",
+      "value": "JW0A1B2C3D41"
+    },
+    {
+      "prefix": "JX",
+      "value": "JX0A1B2C3D40"
+    },
+    {
+      "prefix": "JY",
+      "value": "JY0A1B2C3D49"
+    },
+    {
+      "prefix": "JZ",
+      "value": "JZ0A1B2C3D48"
+    },
+    {
+      "prefix": "KA",
+      "value": "KA0A1B2C3D44"
+    },
+    {
+      "prefix": "KB",
+      "value": "KB0A1B2C3D43"
+    },
+    {
+      "prefix": "KC",
+      "value": "KC0A1B2C3D42"
+    },
+    {
+      "prefix": "KD",
+      "value": "KD0A1B2C3D41"
+    },
+    {
+      "prefix": "KF",
+      "value": "KF0A1B2C3D49"
+    },
+    {
+      "prefix": "KJ",
+      "value": "KJ0A1B2C3D45"
+    },
+    {
+      "prefix": "KK",
+      "value": "KK0A1B2C3D42"
+    },
+    {
+      "prefix": "KL",
+      "value": "KL0A1B2C3D41"
+    },
+    {
+      "prefix": "KO",
+      "value": "KO0A1B2C3D48"
+    },
+    {
+      "prefix": "KQ",
+      "value": "KQ0A1B2C3D46"
+    },
+    {
+      "prefix": "KS",
+      "value": "KS0A1B2C3D44"
+    },
+    {
+      "prefix": "KT",
+      "value": "KT0A1B2C3D43"
+    },
+    {
+      "prefix": "KU",
+      "value": "KU0A1B2C3D40"
+    },
+    {
+      "prefix": "KV",
+      "value": "KV0A1B2C3D49"
+    },
+    {
+      "prefix": "KX",
+      "value": "KX0A1B2C3D47"
+    },
+    {
+      "prefix": "LD",
+      "value": "LD0A1B2C3D40"
+    },
+    {
+      "prefix": "LE",
+      "value": "LE0A1B2C3D49"
+    },
+    {
+      "prefix": "LF",
+      "value": "LF0A1B2C3D48"
+    },
+    {
+      "prefix": "LG",
+      "value": "LG0A1B2C3D47"
+    },
+    {
+      "prefix": "LH",
+      "value": "LH0A1B2C3D46"
+    },
+    {
+      "prefix": "LJ",
+      "value": "LJ0A1B2C3D44"
+    },
+    {
+      "prefix": "LL",
+      "value": "LL0A1B2C3D40"
+    },
+    {
+      "prefix": "LM",
+      "value": "LM0A1B2C3D49"
+    },
+    {
+      "prefix": "LN",
+      "value": "LN0A1B2C3D48"
+    },
+    {
+      "prefix": "LO",
+      "value": "LO0A1B2C3D47"
+    },
+    {
+      "prefix": "LP",
+      "value": "LP0A1B2C3D46"
+    },
+    {
+      "prefix": "LQ",
+      "value": "LQ0A1B2C3D45"
+    },
+    {
+      "prefix": "LW",
+      "value": "LW0A1B2C3D47"
+    },
+    {
+      "prefix": "LX",
+      "value": "LX0A1B2C3D46"
+    },
+    {
+      "prefix": "LZ",
+      "value": "LZ0A1B2C3D44"
+    },
+    {
+      "prefix": "MB",
+      "value": "MB0A1B2C3D41"
+    },
+    {
+      "prefix": "MI",
+      "value": "MI0A1B2C3D44"
+    },
+    {
+      "prefix": "MJ",
+      "value": "MJ0A1B2C3D43"
+    },
+    {
+      "prefix": "NB",
+      "value": "NB0A1B2C3D40"
+    },
+    {
+      "prefix": "ND",
+      "value": "ND0A1B2C3D48"
+    },
+    {
+      "prefix": "NH",
+      "value": "NH0A1B2C3D44"
+    },
+    {
+      "prefix": "NJ",
+      "value": "NJ0A1B2C3D42"
+    },
+    {
+      "prefix": "NK",
+      "value": "NK0A1B2C3D49"
+    },
+    {
+      "prefix": "NM",
+      "value": "NM0A1B2C3D47"
+    },
+    {
+      "prefix": "NN",
+      "value": "NN0A1B2C3D46"
+    },
+    {
+      "prefix": "NS",
+      "value": "NS0A1B2C3D41"
+    },
+    {
+      "prefix": "NT",
+      "value": "NT0A1B2C3D40"
+    },
+    {
+      "prefix": "NV",
+      "value": "NV0A1B2C3D46"
+    },
+    {
+      "prefix": "NW",
+      "value": "NW0A1B2C3D45"
+    },
+    {
+      "prefix": "NX",
+      "value": "NX0A1B2C3D44"
+    },
+    {
+      "prefix": "NY",
+      "value": "NY0A1B2C3D43"
+    },
+    {
+      "prefix": "OA",
+      "value": "OA0A1B2C3D40"
+    },
+    {
+      "prefix": "OB",
+      "value": "OB0A1B2C3D49"
+    },
+    {
+      "prefix": "OC",
+      "value": "OC0A1B2C3D48"
+    },
+    {
+      "prefix": "OD",
+      "value": "OD0A1B2C3D47"
+    },
+    {
+      "prefix": "OE",
+      "value": "OE0A1B2C3D46"
+    },
+    {
+      "prefix": "OF",
+      "value": "OF0A1B2C3D45"
+    },
+    {
+      "prefix": "OG",
+      "value": "OG0A1B2C3D44"
+    },
+    {
+      "prefix": "OH",
+      "value": "OH0A1B2C3D43"
+    },
+    {
+      "prefix": "OI",
+      "value": "OI0A1B2C3D42"
+    },
+    {
+      "prefix": "OJ",
+      "value": "OJ0A1B2C3D41"
+    },
+    {
+      "prefix": "OK",
+      "value": "OK0A1B2C3D48"
+    },
+    {
+      "prefix": "OL",
+      "value": "OL0A1B2C3D47"
+    },
+    {
+      "prefix": "ON",
+      "value": "ON0A1B2C3D45"
+    },
+    {
+      "prefix": "OO",
+      "value": "OO0A1B2C3D44"
+    },
+    {
+      "prefix": "OP",
+      "value": "OP0A1B2C3D43"
+    },
+    {
+      "prefix": "OQ",
+      "value": "OQ0A1B2C3D42"
+    },
+    {
+      "prefix": "OR",
+      "value": "OR0A1B2C3D41"
+    },
+    {
+      "prefix": "OS",
+      "value": "OS0A1B2C3D40"
+    },
+    {
+      "prefix": "OT",
+      "value": "OT0A1B2C3D49"
+    },
+    {
+      "prefix": "OU",
+      "value": "OU0A1B2C3D46"
+    },
+    {
+      "prefix": "OV",
+      "value": "OV0A1B2C3D45"
+    },
+    {
+      "prefix": "OW",
+      "value": "OW0A1B2C3D44"
+    },
+    {
+      "prefix": "OX",
+      "value": "OX0A1B2C3D43"
+    },
+    {
+      "prefix": "OY",
+      "value": "OY0A1B2C3D42"
+    },
+    {
+      "prefix": "OZ",
+      "value": "OZ0A1B2C3D41"
+    },
+    {
+      "prefix": "PB",
+      "value": "PB0A1B2C3D48"
+    },
+    {
+      "prefix": "PC",
+      "value": "PC0A1B2C3D47"
+    },
+    {
+      "prefix": "PD",
+      "value": "PD0A1B2C3D46"
+    },
+    {
+      "prefix": "PI",
+      "value": "PI0A1B2C3D41"
+    },
+    {
+      "prefix": "PJ",
+      "value": "PJ0A1B2C3D40"
+    },
+    {
+      "prefix": "PO",
+      "value": "PO0A1B2C3D43"
+    },
+    {
+      "prefix": "PP",
+      "value": "PP0A1B2C3D42"
+    },
+    {
+      "prefix": "PQ",
+      "value": "PQ0A1B2C3D41"
+    },
+    {
+      "prefix": "PU",
+      "value": "PU0A1B2C3D45"
+    },
+    {
+      "prefix": "PV",
+      "value": "PV0A1B2C3D44"
+    },
+    {
+      "prefix": "PX",
+      "value": "PX0A1B2C3D42"
+    },
+    {
+      "prefix": "PZ",
+      "value": "PZ0A1B2C3D40"
+    },
+    {
+      "prefix": "QB",
+      "value": "QB0A1B2C3D47"
+    },
+    {
+      "prefix": "QC",
+      "value": "QC0A1B2C3D46"
+    },
+    {
+      "prefix": "QD",
+      "value": "QD0A1B2C3D45"
+    },
+    {
+      "prefix": "QE",
+      "value": "QE0A1B2C3D44"
+    },
+    {
+      "prefix": "QF",
+      "value": "QF0A1B2C3D43"
+    },
+    {
+      "prefix": "QG",
+      "value": "QG0A1B2C3D42"
+    },
+    {
+      "prefix": "QH",
+      "value": "QH0A1B2C3D41"
+    },
+    {
+      "prefix": "QI",
+      "value": "QI0A1B2C3D40"
+    },
+    {
+      "prefix": "QJ",
+      "value": "QJ0A1B2C3D49"
+    },
+    {
+      "prefix": "QK",
+      "value": "QK0A1B2C3D46"
+    },
+    {
+      "prefix": "QL",
+      "value": "QL0A1B2C3D45"
+    },
+    {
+      "prefix": "QM",
+      "value": "QM0A1B2C3D44"
+    },
+    {
+      "prefix": "QN",
+      "value": "QN0A1B2C3D43"
+    },
+    {
+      "prefix": "QO",
+      "value": "QO0A1B2C3D42"
+    },
+    {
+      "prefix": "QP",
+      "value": "QP0A1B2C3D41"
+    },
+    {
+      "prefix": "QQ",
+      "value": "QQ0A1B2C3D40"
+    },
+    {
+      "prefix": "QR",
+      "value": "QR0A1B2C3D49"
+    },
+    {
+      "prefix": "QS",
+      "value": "QS0A1B2C3D48"
+    },
+    {
+      "prefix": "QT",
+      "value": "QT0A1B2C3D47"
+    },
+    {
+      "prefix": "QU",
+      "value": "QU0A1B2C3D44"
+    },
+    {
+      "prefix": "QV",
+      "value": "QV0A1B2C3D43"
+    },
+    {
+      "prefix": "QW",
+      "value": "QW0A1B2C3D42"
+    },
+    {
+      "prefix": "QX",
+      "value": "QX0A1B2C3D41"
+    },
+    {
+      "prefix": "QY",
+      "value": "QY0A1B2C3D40"
+    },
+    {
+      "prefix": "QZ",
+      "value": "QZ0A1B2C3D49"
+    },
+    {
+      "prefix": "RA",
+      "value": "RA0A1B2C3D47"
+    },
+    {
+      "prefix": "RB",
+      "value": "RB0A1B2C3D46"
+    },
+    {
+      "prefix": "RC",
+      "value": "RC0A1B2C3D45"
+    },
+    {
+      "prefix": "RD",
+      "value": "RD0A1B2C3D44"
+    },
+    {
+      "prefix": "RF",
+      "value": "RF0A1B2C3D42"
+    },
+    {
+      "prefix": "RG",
+      "value": "RG0A1B2C3D41"
+    },
+    {
+      "prefix": "RH",
+      "value": "RH0A1B2C3D40"
+    },
+    {
+      "prefix": "RI",
+      "value": "RI0A1B2C3D49"
+    },
+    {
+      "prefix": "RJ",
+      "value": "RJ0A1B2C3D48"
+    },
+    {
+      "prefix": "RK",
+      "value": "RK0A1B2C3D45"
+    },
+    {
+      "prefix": "RL",
+      "value": "RL0A1B2C3D44"
+    },
+    {
+      "prefix": "RM",
+      "value": "RM0A1B2C3D43"
+    },
+    {
+      "prefix": "RN",
+      "value": "RN0A1B2C3D42"
+    },
+    {
+      "prefix": "RP",
+      "value": "RP0A1B2C3D40"
+    },
+    {
+      "prefix": "RQ",
+      "value": "RQ0A1B2C3D49"
+    },
+    {
+      "prefix": "RR",
+      "value": "RR0A1B2C3D48"
+    },
+    {
+      "prefix": "RT",
+      "value": "RT0A1B2C3D46"
+    },
+    {
+      "prefix": "RV",
+      "value": "RV0A1B2C3D42"
+    },
+    {
+      "prefix": "RX",
+      "value": "RX0A1B2C3D40"
+    },
+    {
+      "prefix": "RY",
+      "value": "RY0A1B2C3D49"
+    },
+    {
+      "prefix": "RZ",
+      "value": "RZ0A1B2C3D48"
+    },
+    {
+      "prefix": "SF",
+      "value": "SF0A1B2C3D41"
+    },
+    {
+      "prefix": "SP",
+      "value": "SP0A1B2C3D49"
+    },
+    {
+      "prefix": "SQ",
+      "value": "SQ0A1B2C3D48"
+    },
+    {
+      "prefix": "SU",
+      "value": "SU0A1B2C3D42"
+    },
+    {
+      "prefix": "SW",
+      "value": "SW0A1B2C3D40"
+    },
+    {
+      "prefix": "TA",
+      "value": "TA0A1B2C3D45"
+    },
+    {
+      "prefix": "TB",
+      "value": "TB0A1B2C3D44"
+    },
+    {
+      "prefix": "TE",
+      "value": "TE0A1B2C3D41"
+    },
+    {
+      "prefix": "TI",
+      "value": "TI0A1B2C3D47"
+    },
+    {
+      "prefix": "TP",
+      "value": "TP0A1B2C3D48"
+    },
+    {
+      "prefix": "TQ",
+      "value": "TQ0A1B2C3D47"
+    },
+    {
+      "prefix": "TS",
+      "value": "TS0A1B2C3D45"
+    },
+    {
+      "prefix": "TU",
+      "value": "TU0A1B2C3D41"
+    },
+    {
+      "prefix": "TX",
+      "value": "TX0A1B2C3D48"
+    },
+    {
+      "prefix": "TY",
+      "value": "TY0A1B2C3D47"
+    },
+    {
+      "prefix": "UB",
+      "value": "UB0A1B2C3D41"
+    },
+    {
+      "prefix": "UC",
+      "value": "UC0A1B2C3D40"
+    },
+    {
+      "prefix": "UD",
+      "value": "UD0A1B2C3D49"
+    },
+    {
+      "prefix": "UE",
+      "value": "UE0A1B2C3D48"
+    },
+    {
+      "prefix": "UF",
+      "value": "UF0A1B2C3D47"
+    },
+    {
+      "prefix": "UH",
+      "value": "UH0A1B2C3D45"
+    },
+    {
+      "prefix": "UI",
+      "value": "UI0A1B2C3D44"
+    },
+    {
+      "prefix": "UJ",
+      "value": "UJ0A1B2C3D43"
+    },
+    {
+      "prefix": "UK",
+      "value": "UK0A1B2C3D40"
+    },
+    {
+      "prefix": "UL",
+      "value": "UL0A1B2C3D49"
+    },
+    {
+      "prefix": "UN",
+      "value": "UN0A1B2C3D47"
+    },
+    {
+      "prefix": "UO",
+      "value": "UO0A1B2C3D46"
+    },
+    {
+      "prefix": "UP",
+      "value": "UP0A1B2C3D45"
+    },
+    {
+      "prefix": "UQ",
+      "value": "UQ0A1B2C3D44"
+    },
+    {
+      "prefix": "UR",
+      "value": "UR0A1B2C3D43"
+    },
+    {
+      "prefix": "UT",
+      "value": "UT0A1B2C3D41"
+    },
+    {
+      "prefix": "UU",
+      "value": "UU0A1B2C3D48"
+    },
+    {
+      "prefix": "UV",
+      "value": "UV0A1B2C3D47"
+    },
+    {
+      "prefix": "UW",
+      "value": "UW0A1B2C3D46"
+    },
+    {
+      "prefix": "UX",
+      "value": "UX0A1B2C3D45"
+    },
+    {
+      "prefix": "VB",
+      "value": "VB0A1B2C3D40"
+    },
+    {
+      "prefix": "VD",
+      "value": "VD0A1B2C3D48"
+    },
+    {
+      "prefix": "VF",
+      "value": "VF0A1B2C3D46"
+    },
+    {
+      "prefix": "VH",
+      "value": "VH0A1B2C3D44"
+    },
+    {
+      "prefix": "VJ",
+      "value": "VJ0A1B2C3D42"
+    },
+    {
+      "prefix": "VK",
+      "value": "VK0A1B2C3D49"
+    },
+    {
+      "prefix": "VL",
+      "value": "VL0A1B2C3D48"
+    },
+    {
+      "prefix": "VM",
+      "value": "VM0A1B2C3D47"
+    },
+    {
+      "prefix": "VO",
+      "value": "VO0A1B2C3D45"
+    },
+    {
+      "prefix": "VP",
+      "value": "VP0A1B2C3D44"
+    },
+    {
+      "prefix": "VQ",
+      "value": "VQ0A1B2C3D43"
+    },
+    {
+      "prefix": "VR",
+      "value": "VR0A1B2C3D42"
+    },
+    {
+      "prefix": "VS",
+      "value": "VS0A1B2C3D41"
+    },
+    {
+      "prefix": "VT",
+      "value": "VT0A1B2C3D40"
+    },
+    {
+      "prefix": "VV",
+      "value": "VV0A1B2C3D46"
+    },
+    {
+      "prefix": "VW",
+      "value": "VW0A1B2C3D45"
+    },
+    {
+      "prefix": "VX",
+      "value": "VX0A1B2C3D44"
+    },
+    {
+      "prefix": "VY",
+      "value": "VY0A1B2C3D43"
+    },
+    {
+      "prefix": "VZ",
+      "value": "VZ0A1B2C3D42"
+    },
+    {
+      "prefix": "WA",
+      "value": "WA0A1B2C3D40"
+    },
+    {
+      "prefix": "WB",
+      "value": "WB0A1B2C3D49"
+    },
+    {
+      "prefix": "WC",
+      "value": "WC0A1B2C3D48"
+    },
+    {
+      "prefix": "WD",
+      "value": "WD0A1B2C3D47"
+    },
+    {
+      "prefix": "WE",
+      "value": "WE0A1B2C3D46"
+    },
+    {
+      "prefix": "WG",
+      "value": "WG0A1B2C3D44"
+    },
+    {
+      "prefix": "WH",
+      "value": "WH0A1B2C3D43"
+    },
+    {
+      "prefix": "WI",
+      "value": "WI0A1B2C3D42"
+    },
+    {
+      "prefix": "WJ",
+      "value": "WJ0A1B2C3D41"
+    },
+    {
+      "prefix": "WK",
+      "value": "WK0A1B2C3D48"
+    },
+    {
+      "prefix": "WL",
+      "value": "WL0A1B2C3D47"
+    },
+    {
+      "prefix": "WM",
+      "value": "WM0A1B2C3D46"
+    },
+    {
+      "prefix": "WN",
+      "value": "WN0A1B2C3D45"
+    },
+    {
+      "prefix": "WO",
+      "value": "WO0A1B2C3D44"
+    },
+    {
+      "prefix": "WP",
+      "value": "WP0A1B2C3D43"
+    },
+    {
+      "prefix": "WQ",
+      "value": "WQ0A1B2C3D42"
+    },
+    {
+      "prefix": "WR",
+      "value": "WR0A1B2C3D41"
+    },
+    {
+      "prefix": "WT",
+      "value": "WT0A1B2C3D49"
+    },
+    {
+      "prefix": "WU",
+      "value": "WU0A1B2C3D46"
+    },
+    {
+      "prefix": "WV",
+      "value": "WV0A1B2C3D45"
+    },
+    {
+      "prefix": "WW",
+      "value": "WW0A1B2C3D44"
+    },
+    {
+      "prefix": "WX",
+      "value": "WX0A1B2C3D43"
+    },
+    {
+      "prefix": "WY",
+      "value": "WY0A1B2C3D42"
+    },
+    {
+      "prefix": "WZ",
+      "value": "WZ0A1B2C3D41"
+    },
+    {
+      "prefix": "XE",
+      "value": "XE0A1B2C3D45"
+    },
+    {
+      "prefix": "XF",
+      "value": "XF0A1B2C3D44"
+    },
+    {
+      "prefix": "XG",
+      "value": "XG0A1B2C3D43"
+    },
+    {
+      "prefix": "XH",
+      "value": "XH0A1B2C3D42"
+    },
+    {
+      "prefix": "XI",
+      "value": "XI0A1B2C3D41"
+    },
+    {
+      "prefix": "XJ",
+      "value": "XJ0A1B2C3D40"
+    },
+    {
+      "prefix": "XL",
+      "value": "XL0A1B2C3D46"
+    },
+    {
+      "prefix": "XM",
+      "value": "XM0A1B2C3D45"
+    },
+    {
+      "prefix": "XN",
+      "value": "XN0A1B2C3D44"
+    },
+    {
+      "prefix": "XO",
+      "value": "XO0A1B2C3D43"
+    },
+    {
+      "prefix": "XP",
+      "value": "XP0A1B2C3D42"
+    },
+    {
+      "prefix": "XQ",
+      "value": "XQ0A1B2C3D41"
+    },
+    {
+      "prefix": "XR",
+      "value": "XR0A1B2C3D40"
+    },
+    {
+      "prefix": "XU",
+      "value": "XU0A1B2C3D45"
+    },
+    {
+      "prefix": "XV",
+      "value": "XV0A1B2C3D44"
+    },
+    {
+      "prefix": "XW",
+      "value": "XW0A1B2C3D43"
+    },
+    {
+      "prefix": "XX",
+      "value": "XX0A1B2C3D42"
+    },
+    {
+      "prefix": "XY",
+      "value": "XY0A1B2C3D41"
+    },
+    {
+      "prefix": "XZ",
+      "value": "XZ0A1B2C3D40"
+    },
+    {
+      "prefix": "YA",
+      "value": "YA0A1B2C3D48"
+    },
+    {
+      "prefix": "YB",
+      "value": "YB0A1B2C3D47"
+    },
+    {
+      "prefix": "YC",
+      "value": "YC0A1B2C3D46"
+    },
+    {
+      "prefix": "YD",
+      "value": "YD0A1B2C3D45"
+    },
+    {
+      "prefix": "YF",
+      "value": "YF0A1B2C3D43"
+    },
+    {
+      "prefix": "YG",
+      "value": "YG0A1B2C3D42"
+    },
+    {
+      "prefix": "YH",
+      "value": "YH0A1B2C3D41"
+    },
+    {
+      "prefix": "YI",
+      "value": "YI0A1B2C3D40"
+    },
+    {
+      "prefix": "YJ",
+      "value": "YJ0A1B2C3D49"
+    },
+    {
+      "prefix": "YK",
+      "value": "YK0A1B2C3D46"
+    },
+    {
+      "prefix": "YL",
+      "value": "YL0A1B2C3D45"
+    },
+    {
+      "prefix": "YM",
+      "value": "YM0A1B2C3D44"
+    },
+    {
+      "prefix": "YN",
+      "value": "YN0A1B2C3D43"
+    },
+    {
+      "prefix": "YO",
+      "value": "YO0A1B2C3D42"
+    },
+    {
+      "prefix": "YP",
+      "value": "YP0A1B2C3D41"
+    },
+    {
+      "prefix": "YQ",
+      "value": "YQ0A1B2C3D40"
+    },
+    {
+      "prefix": "YR",
+      "value": "YR0A1B2C3D49"
+    },
+    {
+      "prefix": "YS",
+      "value": "YS0A1B2C3D48"
+    },
+    {
+      "prefix": "YV",
+      "value": "YV0A1B2C3D43"
+    },
+    {
+      "prefix": "YW",
+      "value": "YW0A1B2C3D42"
+    },
+    {
+      "prefix": "YX",
+      "value": "YX0A1B2C3D41"
+    },
+    {
+      "prefix": "YY",
+      "value": "YY0A1B2C3D40"
+    },
+    {
+      "prefix": "YZ",
+      "value": "YZ0A1B2C3D49"
+    },
+    {
+      "prefix": "ZB",
+      "value": "ZB0A1B2C3D46"
+    },
+    {
+      "prefix": "ZC",
+      "value": "ZC0A1B2C3D45"
+    },
+    {
+      "prefix": "ZD",
+      "value": "ZD0A1B2C3D44"
+    },
+    {
+      "prefix": "ZE",
+      "value": "ZE0A1B2C3D43"
+    },
+    {
+      "prefix": "ZF",
+      "value": "ZF0A1B2C3D42"
+    },
+    {
+      "prefix": "ZG",
+      "value": "ZG0A1B2C3D41"
+    },
+    {
+      "prefix": "ZH",
+      "value": "ZH0A1B2C3D40"
+    },
+    {
+      "prefix": "ZI",
+      "value": "ZI0A1B2C3D49"
+    },
+    {
+      "prefix": "ZJ",
+      "value": "ZJ0A1B2C3D48"
+    },
+    {
+      "prefix": "ZK",
+      "value": "ZK0A1B2C3D45"
+    },
+    {
+      "prefix": "ZL",
+      "value": "ZL0A1B2C3D44"
+    },
+    {
+      "prefix": "ZN",
+      "value": "ZN0A1B2C3D42"
+    },
+    {
+      "prefix": "ZO",
+      "value": "ZO0A1B2C3D41"
+    },
+    {
+      "prefix": "ZP",
+      "value": "ZP0A1B2C3D40"
+    },
+    {
+      "prefix": "ZQ",
+      "value": "ZQ0A1B2C3D49"
+    },
+    {
+      "prefix": "ZS",
+      "value": "ZS0A1B2C3D47"
+    },
+    {
+      "prefix": "ZT",
+      "value": "ZT0A1B2C3D46"
+    },
+    {
+      "prefix": "ZU",
+      "value": "ZU0A1B2C3D43"
+    },
+    {
+      "prefix": "ZV",
+      "value": "ZV0A1B2C3D42"
+    },
+    {
+      "prefix": "ZX",
+      "value": "ZX0A1B2C3D40"
+    },
+    {
+      "prefix": "ZY",
+      "value": "ZY0A1B2C3D49"
+    },
+    {
+      "prefix": "ZZ",
+      "value": "ZZ0A1B2C3D48"
+    }
+  ]
+}

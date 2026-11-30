@@ -1,0 +1,72 @@
+{
+  "identifier": "Stdnum\\Global\\Isin",
+  "country": null,
+  "scheme": "global",
+  "expectation": "issued",
+  "source": {
+    "authority": "Deutsche Börse, BASF and LVMH public instrument/issuer publications",
+    "endpoint": "Individual attributed source URLs in evidence; no directory or bulk database",
+    "retrieved": "2026-11-09T16:48:37.570880Z",
+    "source_version": "Four bounded public pages, observed 2026-11-09",
+    "licence": "Minimal public factual observations; publisher content is not relicensed",
+    "attribution": "Instrument facts attributed individually to Deutsche Börse, BASF and LVMH. No source text, images, prices, ownership or bulk database copied.",
+    "modifications": "Reduced to ISIN, published instrument name/type, source version, URL and retrieval UTC; no current trading/status claim.",
+    "personal_data": "Public security instruments only; no customer accounts, natural-person records or generated identifiers."
+  },
+  "values": [
+    "US0378331005",
+    "DE000BAY0017",
+    "DE000BASF111",
+    "FR0000121014"
+  ],
+  "evidence": {
+    "US0378331005": {
+      "authority": "isin-public-instrument",
+      "publisher": "Deutsche Börse",
+      "source_url": "https://live.deutsche-boerse.com/equity/apple-inc",
+      "retrieved": "2026-11-09T16:48:37.568716Z",
+      "instrument": {
+        "isin": "US0378331005",
+        "name": "Apple Inc.",
+        "type": "Equity",
+        "source_version": "Public instrument page; no displayed publication date"
+      }
+    },
+    "DE000BAY0017": {
+      "authority": "isin-public-instrument",
+      "publisher": "Deutsche Börse",
+      "source_url": "https://live.deutsche-boerse.com/equity/bayer-ag",
+      "retrieved": "2026-11-09T16:48:37.570880Z",
+      "instrument": {
+        "isin": "DE000BAY0017",
+        "name": "Bayer AG",
+        "type": "Equity",
+        "source_version": "Public instrument page; no displayed publication date"
+      }
+    },
+    "DE000BASF111": {
+      "authority": "isin-public-instrument",
+      "publisher": "BASF",
+      "source_url": "https://www.basf.com/global/en/investors/calendar-and-publications/service-for-shareholders/faq/share-and-dividend",
+      "retrieved": "2026-11-09T16:48:36.653717Z",
+      "instrument": {
+        "isin": "DE000BASF111",
+        "name": "BASF",
+        "type": "share",
+        "source_version": "Last Update May 6, 2026"
+      }
+    },
+    "FR0000121014": {
+      "authority": "isin-public-instrument",
+      "publisher": "LVMH",
+      "source_url": "https://www.lvmh.com/en/investors/frequently-asked-questions",
+      "retrieved": "2026-11-09T16:48:36.690022Z",
+      "instrument": {
+        "isin": "FR0000121014",
+        "name": "LVMH",
+        "type": "share",
+        "source_version": "Public issuer FAQ; no displayed publication date"
+      }
+    }
+  }
+}

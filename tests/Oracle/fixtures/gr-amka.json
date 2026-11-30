@@ -1,0 +1,19 @@
+[
+  { "input": "01013021512", "valid": true, "note": "1930-01-01, serial 2151. Algorithm-constructed (Luhn check 2). Agrees with oracle." },
+  { "input": "15038512347", "valid": true, "note": "1985-03-15. Algorithm-constructed. Agrees with oracle." },
+  { "input": "29028000114", "valid": true, "note": "1980-02-29 leap day. Agrees with oracle." },
+  { "input": "31129900226", "valid": true, "note": "1999-12-31. Agrees with oracle." },
+  { "input": "01071500332", "valid": true, "note": "01-07-15, resolves as 1915 (century ambiguous). Agrees with oracle." },
+
+  { "input": "01013021513", "valid": false, "reason": "invalid_checksum", "note": "Bad Luhn (should end 2). Oracle: InvalidChecksum. Agrees." },
+
+  { "input": "0101302151", "valid": false, "reason": "invalid_length", "note": "10 digits. Oracle: InvalidLength. Agrees." },
+  { "input": "010130215120", "valid": false, "reason": "invalid_length", "note": "12 digits. Oracle: InvalidLength. Agrees." },
+
+  { "input": "0101302151X", "valid": false, "reason": "invalid_format", "note": "Non-digit. Oracle: InvalidFormat. Agrees." },
+
+  { "input": "29027900116", "valid": false, "reason": "invalid_date", "note": "29 Feb of a non-leap year (1979/2079). DIVERGENCE: oracle reports InvalidComponent, we report InvalidDate (same verdict: invalid). Luhn-valid, so the date is the sole defect." },
+  { "input": "30028500111", "valid": false, "reason": "invalid_date", "note": "30 Feb. DIVERGENCE: oracle InvalidComponent vs our InvalidDate." },
+  { "input": "00139900112", "valid": false, "reason": "invalid_date", "note": "Month 00. DIVERGENCE: oracle InvalidComponent vs our InvalidDate." },
+  { "input": "32018500119", "valid": false, "reason": "invalid_date", "note": "Day 32. DIVERGENCE: oracle InvalidComponent vs our InvalidDate." }
+]

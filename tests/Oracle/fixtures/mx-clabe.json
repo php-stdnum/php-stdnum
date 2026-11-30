@@ -1,0 +1,183 @@
+[
+  {
+    "input": "002180032240946700",
+    "valid": true,
+    "note": "Banxico Circular12/2018 Annex4 published specimen"
+  },
+  {
+    "input": "000000000000000000",
+    "valid": true
+  },
+  {
+    "input": "000000000000000013",
+    "valid": true
+  },
+  {
+    "input": "000000000000000026",
+    "valid": true
+  },
+  {
+    "input": "000000000000000039",
+    "valid": true
+  },
+  {
+    "input": "000000000000000042",
+    "valid": true
+  },
+  {
+    "input": "000000000000000055",
+    "valid": true
+  },
+  {
+    "input": "000000000000000068",
+    "valid": true
+  },
+  {
+    "input": "000000000000000071",
+    "valid": true
+  },
+  {
+    "input": "000000000000000084",
+    "valid": true
+  },
+  {
+    "input": "000000000000000097",
+    "valid": true
+  },
+  {
+    "input": "000000000000000000",
+    "valid": true
+  },
+  {
+    "input": "000000000000000013",
+    "valid": true
+  },
+  {
+    "input": "000001000000000012",
+    "valid": true
+  },
+  {
+    "input": "999999999999999995",
+    "valid": true
+  },
+  {
+    "input": "000000000000000001",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000014",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000027",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000030",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000043",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000056",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000069",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000072",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000085",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "000000000000000098",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": " ",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": " 002180032240946700",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "002180032240946700 ",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "002 180 03224094670 0",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "002-180-03224094670-0",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "MX002180032240946700",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "\uff1002180032240946700",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "\u066002180032240946700",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "002180032240946700\n",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "0",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "00218003224094670",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "0002180032240946700",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "valid": false,
+    "reason": "input_too_large"
+  }
+]

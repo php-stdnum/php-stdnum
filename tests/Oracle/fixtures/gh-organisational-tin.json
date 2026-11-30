@@ -1,0 +1,1702 @@
+[
+    {
+        "input": "C0000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "C0099999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "C00Z000000X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "C0000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "c00a000000x",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "G0000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "G0099999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "G00Z000000X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "G0000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "g00a000000x",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Q0000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "Q0099999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Q00Z000000X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Q0000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "q00a000000x",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "V0099999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V00Z000000X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "v00a000000x",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "v0200000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0200000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V020000000X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0300000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Q00ABCDEFGH",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "error": "ValueError"
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "C9A0000000X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "H0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "I0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "K0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "N0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "O0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "P0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "R0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "S0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "T0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "U0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "W0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Y0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z0000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "10000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "20000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "40000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "50000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "60000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "70000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "80000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "90000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "GHA-000000000-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "GH-00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "C00-00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "-V0200000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V-0200000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0-200000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V02-00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V020-0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0200-000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V02000-00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V020000-0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0200000-000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V02000000-00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V020000000-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0200000000-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " V0200000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0200000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0200000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0200000000​",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V\u0000200000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V020000000９",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "\tV0200000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/gh.md#gh-organisational-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "gh.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

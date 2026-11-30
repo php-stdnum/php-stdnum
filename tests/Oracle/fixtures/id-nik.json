@@ -1,0 +1,155 @@
+[
+    {
+        "input": "3276055708900001",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3276051708900001",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3276055708900002",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9999999999999999",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "note": "BPS missing-value sentinel. Deliberate structural false positive, never an issuance example.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3276055708900000",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "327605570890001",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "327605-570890-0001",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": " 3276055708900001",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-nik-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.nik",
+                "available": true,
+                "valid": true
+            }
+        }
+    }
+]

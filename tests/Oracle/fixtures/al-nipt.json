@@ -1,0 +1,1542 @@
+[
+    {
+        "input": "J12345678N",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999A",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "B00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999B",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "C00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999C",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "D00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999D",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "E00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999E",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "F00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999F",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "G00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999G",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "H00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999H",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "I00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999I",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999J",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "K00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999K",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999L",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999M",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "N00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999N",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "O00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999O",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "P00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999P",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Q00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999Q",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "R00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999R",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "S00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999S",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "T00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999T",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "U00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999U",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999V",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "W00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999W",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Y00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999Y",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z00000000Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M99999999Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " J12345678N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J12345678N\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J12345678N\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J1-2345678N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０12345678N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "JJ0000000N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J0J000000N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J00J00000N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J000J0000N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J0000J000N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J00000J00N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J000000J0N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J0000000JN",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "012345678N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J123456780",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "j12345678N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J12345678n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J 12345678N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Ј12345678N",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "K",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J1234567N",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J123456789N",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/al.md#al-nipt-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "al.nipt",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

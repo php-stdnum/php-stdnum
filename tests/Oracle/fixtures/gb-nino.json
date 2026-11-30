@@ -1,0 +1,183 @@
+[
+  {
+    "input": "AB123456A",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AB000000D",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "OA123456A",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "PY123456B",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "PZ999999C",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AO123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AB123456E",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "QQ123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "DA123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "FA123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "IA123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "QA123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "UA123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "VA123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AD123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AF123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AI123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AQ123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AU123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AV123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "BG123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "GB123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "KN123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "NK123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "NT123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "TN123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "ZZ123456A",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AB12345A",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AB1234567A",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AB12345!A",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "AB１２３４５６A",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  }
+]

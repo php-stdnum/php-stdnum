@@ -1,0 +1,94 @@
+[
+    {
+        "input": "53668586H",
+        "valid": true,
+        "note": "Algorithm-constructed DNI (leading digit), mod-23 control over the first 8 digits. Oracle VALID."
+    },
+    {
+        "input": "12345678Z",
+        "valid": true,
+        "note": "Synthetic DNI; mod-23 control. Oracle VALID."
+    },
+    {
+        "input": "X5596531X",
+        "valid": true,
+        "note": "Algorithm-constructed NIE (X -> 0 then mod-23). Oracle VALID."
+    },
+    {
+        "input": "X2592751F",
+        "valid": true,
+        "note": "Algorithm-constructed NIE. Oracle VALID."
+    },
+    {
+        "input": "M1234567L",
+        "valid": true,
+        "note": "Sequential-digit special personal NIF (M), mod-23 over the middle 7 digits. Oracle VALID."
+    },
+    {
+        "input": "B60637865",
+        "valid": true,
+        "note": "Algorithm-constructed CIF with a digit control (Luhn over the middle 7). Oracle VALID."
+    },
+    {
+        "input": "J21544895",
+        "valid": true,
+        "note": "Algorithm-constructed CIF (organisation letter J) with a digit control. Oracle VALID."
+    },
+    {
+        "input": "Q4670743F",
+        "valid": true,
+        "note": "Algorithm-constructed CIF with a LETTER control F (the same Luhn digit presented as a letter). Oracle VALID."
+    },
+    {
+        "input": "A9892720E",
+        "valid": true,
+        "note": "CIF accept-either: the letter form E of the same body whose digit form is A98927205 (control digit 5). Algorithm-constructed. Oracle VALID."
+    },
+    {
+        "input": "ESB60637865",
+        "valid": true,
+        "note": "Leading ES prefix stripped -> B60637865. Oracle VALID."
+    },
+    {
+        "input": "53668586Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "The DNI anchor with a wrong control letter (Z for H). Oracle INVALID (checksum)."
+    },
+    {
+        "input": "B60637866",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "The CIF anchor with its control digit 5 -> 6. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "J21544896",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "The J-letter CIF with its control digit 5 -> 6. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "1234567Z",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "8 characters. Oracle INVALID (length)."
+    },
+    {
+        "input": "O1234567L",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "O is not a valid leading character (not a digit, not X/Y/Z/K/L/M, not a CIF org letter). Oracle INVALID (format)."
+    },
+    {
+        "input": "1234567AZ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit in the middle seven. Oracle INVALID (format)."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Empty. Oracle INVALID (format)."
+    }
+]

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Italian, Luxembourgish, Norwegian and Swiss identifiers">
+            <directory>IT</directory>
+            <directory>LU</directory>
+            <directory>NO</directory>
+            <directory>CH</directory>
+            <file>Detection/CorroborationTest.php</file>
+            <file>EU/NationalVatDoubledPrefixTest.php</file>
+            <file>EU/VatSeparatorInvarianceTest.php</file>
+            <file>Faker/Arithmetic/FakerTest.php</file>
+            <file>Faker/BoundedRegistration/RegistrationTest.php</file>
+            <file>Faker/ItCodiceFiscaleFakerTest.php</file>
+            <file>Faker/LtLuVatFakerTest.php</file>
+            <file>Faker/LuLegalMatriculeFakerTest.php</file>
+            <file>Faker/LuMatriculeFakerTest.php</file>
+            <file>Geographic/FormationTest.php</file>
+            <file>Integration/NorwegianPersonIdentifiersTest.php</file>
+            <file>Integration/NorwegianVatTest.php</file>
+            <file>Integration/SwissUidTest.php</file>
+            <file>Integration/SwissVatTest.php</file>
+            <file>Oracle/ChQrReferenceCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/ItCfCorpusTest.php</file>
+            <file>Oracle/ItIvaCorpusTest.php</file>
+            <file>Oracle/LuMatriculeCorpusTest.php</file>
+            <file>Oracle/LuVatCorpusTest.php</file>
+            <file>Oracle/NoPersonalCorpusTest.php</file>
+            <file>Postal/EuropeanAndNewZealandProfilesTest.php</file>
+            <file>Postal/NationalNumericProfilesTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/IT</directory>
+            <directory>../src/LU</directory>
+            <directory>../src/NO</directory>
+            <directory>../src/CH</directory>
+        </include>
+    </source>
+</phpunit>

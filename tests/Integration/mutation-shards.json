@@ -1,0 +1,279 @@
+[
+  {
+    "shard": 1,
+    "paths": [
+      "src/Registry/Provenance.php"
+    ]
+  },
+  {
+    "shard": 2,
+    "paths": [
+      "src/Registry/UnsupportedIdentifiers.php"
+    ],
+    "mutators": "--mutator=SetRemoval"
+  },
+  {
+    "shard": 3,
+    "paths": [
+      "src/Registry/UnsupportedIdentifiers.php"
+    ],
+    "mutators": "--except=SetRemoval"
+  },
+  {
+    "shard": 4,
+    "paths": [
+      "src/Registry/OracleDivergence.php",
+      "src/Registry/InventoryDoc.php",
+      "src/Registry/ManifestGenerator.php",
+      "src/Registry/FakerQualityGenerator.php",
+      "src/Registry/ProvenanceDoc.php",
+      "src/Registry/Registry.php"
+    ]
+  },
+  {
+    "shard": 5,
+    "paths": [
+      "src/RO"
+    ]
+  },
+  {
+    "shard": 6,
+    "paths": [
+      "src/BE",
+      "src/SE",
+      "src/AU"
+    ]
+  },
+  {
+    "shard": 7,
+    "paths": [
+      "src/IT",
+      "src/LU",
+      "src/NO",
+      "src/CH"
+    ]
+  },
+  {
+    "shard": 8,
+    "paths": [
+      "src/Algorithm",
+      "src/Support"
+    ]
+  },
+  {
+    "shard": 9,
+    "paths": [
+      "src/PL",
+      "src/CZ",
+      "src/BG",
+      "src/US",
+      "src/GB",
+      "src/CA",
+      "src/MX",
+      "src/AR",
+      "src/BR",
+      "src/IN",
+      "src/JP",
+      "src/MD",
+      "src/UA",
+      "src/RS",
+      "src/LI",
+      "src/AL",
+      "src/BA",
+      "src/ME",
+      "src/BY",
+      "src/RU",
+      "src/TR",
+      "src/GE",
+      "src/AD",
+      "src/SM",
+      "src/AM",
+      "src/AZ",
+      "src/KZ",
+      "src/UZ",
+      "src/CN",
+      "src/KR",
+      "src/PH",
+      "src/PK",
+      "src/NG",
+      "src/VN",
+      "src/ZA",
+      "src/CO",
+      "src/MY",
+      "src/TH",
+      "src/SG",
+      "src/NZ",
+      "src/TW",
+      "src/CL",
+      "src/IR",
+      "src/PE",
+      "src/QA",
+      "src/ID",
+      "src/HK",
+      "src/BD",
+      "src/IL",
+      "src/IS",
+      "src/KE",
+      "src/LK",
+      "src/UY",
+      "src/AE",
+      "src/ET",
+      "src/CR",
+      "src/DO",
+      "src/DZ",
+      "src/EC",
+      "src/EG",
+      "src/GH",
+      "src/GT",
+      "src/MA",
+      "src/PY",
+      "src/SA",
+      "src/VE",
+      "src/FO",
+      "src/MK",
+      "src/MU",
+      "src/MZ",
+      "src/SV",
+      "src/CU",
+      "src/GN",
+      "src/TN",
+      "src/SN",
+      "src/NP",
+      "src/AO",
+      "src/BH",
+      "src/BO",
+      "src/TZ",
+      "src/AF",
+      "src/JM",
+      "src/SC",
+      "src/TT",
+      "src/FJ",
+      "src/BB",
+      "src/BZ",
+      "src/CW",
+      "src/AW",
+      "src/AI",
+      "src/GD",
+      "src/CK",
+      "src/ZM",
+      "src/HT",
+      "src/CI",
+      "src/BS",
+      "src/LA",
+      "src/AG",
+      "src/LB",
+      "src/OM",
+      "src/WS",
+      "src/GY",
+      "src/DM",
+      "src/KH",
+      "src/TJ",
+      "src/YE",
+      "src/BF",
+      "src/KM",
+      "src/TV",
+      "src/XK",
+      "src/GW",
+      "src/HN",
+      "src/BM",
+      "src/BN",
+      "src/BT",
+      "src/CD",
+      "src/CV",
+      "src/DJ",
+      "src/IQ",
+      "src/JO",
+      "src/KG",
+      "src/KI",
+      "src/KN",
+      "src/KW",
+      "src/KY",
+      "src/LC",
+      "src/LR",
+      "src/LS",
+      "src/MG",
+      "src/MM",
+      "src/MN",
+      "src/MS",
+      "src/MV",
+      "src/MW",
+      "src/NA",
+      "src/NE",
+      "src/NI",
+      "src/NR",
+      "src/NU",
+      "src/PG",
+      "src/PS",
+      "src/SD",
+      "src/SZ",
+      "src/TL",
+      "src/TM",
+      "src/UG",
+      "src/VC",
+      "src/VG"
+    ]
+  },
+  {
+    "shard": 10,
+    "paths": [
+      "src/LV",
+      "src/ES",
+      "src/LT",
+      "src/FR"
+    ]
+  },
+  {
+    "shard": 11,
+    "paths": [
+      "src/HU",
+      "src/FI",
+      "src/IE",
+      "src/GR"
+    ]
+  },
+  {
+    "shard": 12,
+    "paths": [
+      "src/DE",
+      "src/Detection",
+      "src/SK",
+      "src/DK",
+      "src/SI"
+    ]
+  },
+  {
+    "shard": 13,
+    "paths": [
+      "src/EE",
+      "src/NL",
+      "src/AT",
+      "src/MT",
+      "src/Vies",
+      "src/EU",
+      "src/CY",
+      "src/PT",
+      "src/HR",
+      "src/Contract",
+      "src/Verification",
+      "src/Attribute",
+      "src/Integration",
+      "src/Laravel",
+      "src/Symfony",
+      "src/Doctrine",
+      "src/FakerPHP",
+      "src/GenericInvalidReason.php",
+      "src/InputRejection.php",
+      "src/InvalidNumberException.php",
+      "src/Iso.php",
+      "src/Kind.php",
+      "src/MissingResourceException.php",
+      "src/Region.php",
+      "src/Scheme.php",
+      "src/Global",
+      "src/Stdnum.php",
+      "src/TravelDocument",
+      "src/Postal",
+      "src/Gs1"
+    ]
+  }
+]

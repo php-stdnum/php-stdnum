@@ -1,0 +1,72 @@
+[
+    {
+        "input": "70000000011",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor, office 001 (inside the oracle's accepted range); Luhn + 11-digit structure. Oracle VALID (agree). VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "12345670017",
+        "valid": true,
+        "note": "Published anchor, office 001. Oracle VALID."
+    },
+    {
+        "input": "99999999990",
+        "valid": true,
+        "note": "Office 999 — a special code the oracle also accepts. Oracle VALID."
+    },
+    {
+        "input": "IT70000000011",
+        "valid": true,
+        "note": "Intracommunity IT prefix stripped -> 70000000011 (clean() strips IT); office 001, inside the oracle's accepted range. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "70-000-000-011",
+        "valid": true,
+        "note": "Separators stripped -> 70000000011; office 001, inside the oracle's accepted range. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "00115865008",
+        "valid": true,
+        "note": "DIVERGENCE: office 500 outside the oracle's range. The range is UNSOURCED — D.M. 23/12/1976 defines the office code only abstractly, no Agenzia enumeration exists, the oracle's set is folklore. We accept (Luhn + 11-digit structure); existence deferred to VIES (Vat and online verification)."
+    },
+    {
+        "input": "10000000009",
+        "valid": true,
+        "note": "DIVERGENCE: office 000. 'No province 000' is a two-step inference (decree + ISTAT), not an explicit sourced rule, and non-province special codes leave the valid-set incomplete — so we do not reject it (Vat and online verification); existence deferred to VIES. Oracle rejects invalid_component."
+    },
+    {
+        "input": "00000000000",
+        "valid": true,
+        "note": "DIVERGENCE: zero taxpayer id (matricola 0000000 + office 000). 'Matricola starts at 1' is an inference from the decree's sequential numbering, not an explicit rule — so we accept (Luhn digit 0 is valid); existence deferred to VIES (Vat and online verification). Oracle rejects invalid_format."
+    },
+    {
+        "input": "00115860950",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Bad Luhn check digit. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "12345670018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Bad Luhn check digit (good = ...017). Oracle INVALID (checksum)."
+    },
+    {
+        "input": "0011586095",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "10 digits. Oracle INVALID (length)."
+    },
+    {
+        "input": "700000000110",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "12 digits. Oracle INVALID (length)."
+    },
+    {
+        "input": "0011586095X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit character. Oracle INVALID (format)."
+    }
+]

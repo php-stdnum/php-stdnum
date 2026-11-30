@@ -1,0 +1,3728 @@
+[
+    {
+        "input": "AF0123450ABCDE",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "af0123450abcde",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AF0123450ABCDEC",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AF 01 23 45 0A BC DE",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "293608736500703710",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "29360 87365 0070 3710",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2936087365007037100",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "urn:3gpp2:meid:A04B0D56-02A7E3",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "URN:3GPP2:MEID:af012345-0abcde",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000C",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000D",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000E",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000C",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000D",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000E",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B00000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000000A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000000C",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000000D",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000000E",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B0000000000000F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C00000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C0000000000000A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C0000000000000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C0000000000000C",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C0000000000000D",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C0000000000000E",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C0000000000000F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D00000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000000A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000000C",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000000D",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000000E",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D0000000000000F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E00000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000000A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000000C",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000000D",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000000E",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E0000000000000F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000000A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000000C",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000000D",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000000E",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F0000000000000F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF0",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF3",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF4",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF5",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF7",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFF9",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFFA",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFFB",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFFC",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFFD",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFFE",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FFFFFFFFFFFFFFF",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "99000000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000010",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "990000000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "97000000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000014",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "970000000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "98000000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000012",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "980000000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "429496729516777215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "268435456000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "429496729616777215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "429496729516777216",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "35000000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "350000000000002",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "96000000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9900000000000A",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9A000000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2936087365007037101",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AF0123450ABCDEF",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "99000000000001A",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AF0123450ABCDG",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " AF0123450ABCDE",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AF012345-0ABCDE",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "29360 87365 070 03710",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "urn:3gpp2:meid:A04B0D5602A7E3",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "urn:3gpp2:meid:A04B0D56-02A7E3C",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "urn:3gpp:imei:A04B0D56-02A7E3",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A0000000F000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-meid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "meid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

@@ -1,0 +1,73 @@
+{
+    "identifier": "Stdnum\\GB\\Vat",
+    "country": "GB",
+    "expectation": "issued",
+    "source": {
+        "authority": "HM Revenue & Customs (HMRC), public Check a UK VAT number service",
+        "endpoint": "https://www.tax.service.gov.uk/check-vat-number/enter-vat-details",
+        "method": "public HTML form; unverified search; no requester VAT or authentication",
+        "attribution": "Contains minimal factual observations from HM Revenue & Customs and Companies House, with retrieval times recorded per observation. Crown copyright acknowledged. Corporate publisher URLs are discovery attribution only.",
+        "reuse_basis": "Three isolated public corporate VAT/holder facts and matching Companies House identity/form facts; minimal factual extraction, no substantial register extract, page prose, logos or personal records. HMRC service footer offers OGL v3.0 except where otherwise stated; no blanket licence for corporate publisher content or the VAT register is asserted.",
+        "modifications": "Retained only VAT number, registered corporate name, result heading, retrieval/display times, public URLs, Companies House number/name/type and response digests. Addresses, session state and all other response fields discarded.",
+        "personal_data": "Three public/private limited companies only; no sole traders, officers, addresses, roles, requester VAT or personal records.",
+        "retrieved": "2026-11-08T15:01:36.083863Z"
+    },
+    "values": [
+        "GB220430231",
+        "GB232457280",
+        "GB243170002"
+    ],
+    "evidence": {
+        "GB220430231": {
+            "authority": "hmrc-public-vat",
+            "source_url": "https://www.tax.service.gov.uk/check-vat-number/known",
+            "retrieved": "2026-11-08T15:01:34.036635Z",
+            "hmrc": {
+                "vat_number": "220430231",
+                "registered_name": "TESCO PLC",
+                "checked_at_display": "Search completed on 8 November 2026 at 2:58pm (GMT).",
+                "company_number": "00445790",
+                "company_name": "TESCO PLC",
+                "company_type": "Public limited Company",
+                "company_url": "https://find-and-update.company-information.service.gov.uk/company/00445790",
+                "company_retrieved": "2026-11-08T15:01:33.452510Z",
+                "valid": true,
+                "observed_at": "2026-11-08T15:01:34.036635Z"
+            }
+        },
+        "GB232457280": {
+            "authority": "hmrc-public-vat",
+            "source_url": "https://www.tax.service.gov.uk/check-vat-number/known",
+            "retrieved": "2026-11-08T15:01:35.099285Z",
+            "hmrc": {
+                "vat_number": "232457280",
+                "registered_name": "JOHN LEWIS PLC",
+                "checked_at_display": "Search completed on 8 November 2026 at 3:00pm (GMT).",
+                "company_number": "00233462",
+                "company_name": "JOHN LEWIS PLC",
+                "company_type": "Public limited Company",
+                "company_url": "https://find-and-update.company-information.service.gov.uk/company/00233462",
+                "company_retrieved": "2026-11-08T15:01:34.648621Z",
+                "valid": true,
+                "observed_at": "2026-11-08T15:01:35.099285Z"
+            }
+        },
+        "GB243170002": {
+            "authority": "hmrc-public-vat",
+            "source_url": "https://www.tax.service.gov.uk/check-vat-number/known",
+            "retrieved": "2026-11-08T15:01:36.083863Z",
+            "hmrc": {
+                "vat_number": "243170002",
+                "registered_name": "ROYAL MAIL GROUP LTD",
+                "checked_at_display": "Search completed on 8 November 2026 at 3:00pm (GMT).",
+                "company_number": "04138203",
+                "company_name": "ROYAL MAIL GROUP LIMITED",
+                "company_type": "Private limited Company",
+                "company_url": "https://find-and-update.company-information.service.gov.uk/company/04138203",
+                "company_retrieved": "2026-11-08T15:01:35.775019Z",
+                "valid": true,
+                "observed_at": "2026-11-08T15:01:36.083863Z"
+            }
+        }
+    }
+}

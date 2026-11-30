@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Shared contracts, verification and framework integrations">
+            <directory>FakerPHP</directory>
+            <directory>Verification</directory>
+            <file>Contract/ExceptionFactoryTest.php</file>
+            <file>Contract/ReasonTaxonomyTest.php</file>
+            <file>Detection/DetectClockSeamTest.php</file>
+            <file>Detection/ScopeTest.php</file>
+            <file>Integration/AdapterBoundariesTest.php</file>
+            <file>Integration/AdapterConfigurationTest.php</file>
+            <file>Integration/CodecTest.php</file>
+            <file>Integration/DoctrineConversionTest.php</file>
+            <file>Integration/DoctrineGeneratorTest.php</file>
+            <file>Integration/EoriTest.php</file>
+            <file>Integration/GlobalDoiTest.php</file>
+            <file>Integration/LaravelValidationTest.php</file>
+            <file>Integration/PaymentCardPanSecurityTest.php</file>
+            <file>Integration/PresenterTest.php</file>
+            <file>Integration/SerializerRegistrationTest.php</file>
+            <file>Integration/SymfonyDoctrineTest.php</file>
+            <file>Integration/SymfonyFormTest.php</file>
+            <file>Integration/SymfonySerializerTest.php</file>
+            <file>Integration/SymfonyValidationTest.php</file>
+            <file>Registry/GlobalSchemeTest.php</file>
+            <file>Registry/IdentifierResolutionTest.php</file>
+            <file>Unit/ExceptionRedactionSweepTest.php</file>
+            <file>Unit/MultiKindTest.php</file>
+            <file>Unit/RegionTest.php</file>
+            <file>Unit/Support/BundledDataTest.php</file>
+            <file>Vies/PolicyReadPathTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/Contract</directory>
+            <directory>../src/Verification</directory>
+            <directory>../src/Attribute</directory>
+            <directory>../src/Integration</directory>
+            <directory>../src/Laravel</directory>
+            <directory>../src/Symfony</directory>
+            <directory>../src/Doctrine</directory>
+            <directory>../src/FakerPHP</directory>
+            <file>../src/GenericInvalidReason.php</file>
+            <file>../src/InputRejection.php</file>
+            <file>../src/InvalidNumberException.php</file>
+            <file>../src/Iso.php</file>
+            <file>../src/Kind.php</file>
+            <file>../src/MissingResourceException.php</file>
+            <file>../src/Region.php</file>
+            <file>../src/Scheme.php</file>
+            <file>../src/Stdnum.php</file>
+        </include>
+    </source>
+</phpunit>

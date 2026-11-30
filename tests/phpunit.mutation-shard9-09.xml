@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Southeastern Europe and Ukraine">
+            <directory>AL</directory>
+            <directory>BA</directory>
+            <directory>MD</directory>
+            <directory>ME</directory>
+            <directory>MK</directory>
+            <directory>RS</directory>
+            <directory>UA</directory>
+            <directory>XK</directory>
+            <file>Faker/Arithmetic/FakerTest.php</file>
+            <file>Faker/BoundedArithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/LinkedFields/FakerTest.php</file>
+            <file>Faker/NativeProfiles/FakerTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PaymentReferencesTest.php</file>
+            <file>Integration/PostalRoutingTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/AsianAndEasternEuropeanRoutesTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/AL</directory>
+            <directory>../src/BA</directory>
+            <directory>../src/ME</directory>
+            <directory>../src/RS</directory>
+            <directory>../src/MD</directory>
+            <directory>../src/UA</directory>
+            <directory>../src/MK</directory>
+            <directory>../src/XK</directory>
+        </include>
+    </source>
+</phpunit>

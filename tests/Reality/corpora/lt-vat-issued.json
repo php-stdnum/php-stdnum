@@ -1,0 +1,38 @@
+{
+    "identifier": "Stdnum\\LT\\Vat",
+    "country": "LT",
+    "expectation": "issued",
+    "source": {
+        "authority": "EU VIES (European Commission facade over each member state VAT register)",
+        "endpoint": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/LT/vat/{number}",
+        "fetched": "2026-07-20",
+        "method": "Company VAT numbers published by the companies themselves or by directories carrying Registru centras / VMI data, each individually confirmed isValid:true by live EU VIES on the fetch date. Numbers VIES did not confirm were dropped rather than kept, so every value here is a registration the issuing member state vouched for.",
+        "personal_data": "Nine-digit codes are legal-entity registrations (companies and state-owned utilities). Twelve-digit LT codes may belong to natural persons and are excluded; sole-proprietor firms are excluded as well.",
+        "second_pass_checksum_examples": "100538411 (LIETUVOS GELEZINKELIAI, AB -- the national railway operator), 205458414 (VILNIAUS VANDENYS, UAB -- Vilnius water utility) and 582324414 (UAB \"EDVAIDAS\") all produce a first-pass remainder of 10 and require the second checksum pass. VIES confirmed all three on the observation date.",
+        "pvm_index_observations": "All 21 of these live registrations carry penultimate digit 1, the PVM index -- 21/21, independent of an earlier 0-of-25,192 census over VMI's register. This is the reality evidence for the rejecting rule on the PVM index.",
+        "adjudication": "Each value was confirmed by EU VIES (European Commission facade over each member state VAT register) as a live registration on the fetch date, by the method recorded above; the validator must therefore accept all of them, and a rejection is a false negative in the rule that caused it. No further inference is drawn: an authority saying a number is registered says nothing about numbers it does not list."
+    },
+    "values": [
+        "100538411",
+        "106488917",
+        "107783219",
+        "205458414",
+        "212154314",
+        "212155811",
+        "219227811",
+        "230335113",
+        "237153113",
+        "244468515",
+        "246655314",
+        "336631515",
+        "338189113",
+        "480300113",
+        "582324414",
+        "616217716",
+        "664517219",
+        "669200219",
+        "730575113",
+        "802407515",
+        "837094610"
+    ]
+}

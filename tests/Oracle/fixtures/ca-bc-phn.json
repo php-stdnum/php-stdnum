@@ -1,0 +1,4322 @@
+[
+    {
+        "input": "9698658215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0009123947241",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9698 658 215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0009698658215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9900000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9900000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9900000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9010000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9010000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9090000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9090000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9001000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9009000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9009000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000100007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000100009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000900009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000010002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000090009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000001003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000001009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000009008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000009009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000101",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000102",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000103",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000104",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000105",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000106",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000107",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000108",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000109",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000900",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000902",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000903",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000904",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000905",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000906",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000907",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000908",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000909",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000018",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000091",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000092",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000093",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000094",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000095",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000096",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000097",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000098",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000099",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0008698658215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8698 658 215",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "969865821",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "09698658215",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "009698658215",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009698658215",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1009698658215",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "969 865 8215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9698-658-215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9698  658 215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9698 658 21X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0009698 658 215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9698 658 215 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9698\t658 215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "X698658215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9X98658215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "96X8658215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "969X658215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9698X58215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "96986X8215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "969865X215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9698658X15",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "96986582X5",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "969865821X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 9698658215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9698658215 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9698658215\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9\u000098658215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "969865821０",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9698/658215",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-bc-phn-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ca.bc_phn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.bc_bhn",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

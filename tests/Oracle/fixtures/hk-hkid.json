@@ -1,0 +1,257 @@
+[
+    {
+        "input": "D899336",
+        "valid": true,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "D899336(6)",
+        "valid": true,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A123456(A)",
+        "valid": true,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "a1234567",
+        "valid": true,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AA000000",
+        "valid": true,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "zZ000000(a)",
+        "valid": true,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "AA0000000",
+        "valid": true,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A123456B",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A123456(11)",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "ABC123456",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A12345",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A123456()",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A123456A)",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A123456\n",
+        "valid": false,
+        "source_reference": "docs/reference/hk.md#hk-hkid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "hk.hkid",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

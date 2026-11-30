@@ -1,0 +1,193 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Illuminate\Container\Container;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\Facade;
+use Illuminate\Translation\FileLoader;
+use Illuminate\Translation\Translator;
+use Illuminate\Validation\Factory;
+use Stdnum\Integration\IdentifierCodec;
+use Stdnum\Laravel\Rules\IdentifierRule;
+use Stdnum\Laravel\StdnumServiceProvider;
+use Stdnum\Registry\Registry;
+use Stdnum\RO\Cnp\Cnp;
+use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
+
+function genericLaravel(string $locale = 'en'): Factory
+{
+    $container = new Container();
+    Container::setInstance($container);
+    Facade::clearResolvedInstances();
+    Facade::setFacadeApplication($container);
+    $translator = new Translator(new FileLoader(new Filesystem(), __DIR__), $locale);
+    $container->instance('translator', $translator);
+    $factory = new Factory($translator, $container);
+    $container->instance('validator', $factory);
+    (new StdnumServiceProvider($container))->boot();
+
+    return $factory;
+}
+
+afterEach(function (): void {
+    Facade::clearResolvedInstances();
+    Facade::setFacadeApplication(null);
+    Container::setInstance(null);
+});
+
+it('uses the real Laravel rule contract with safe native reasons', function (): void {
+    $factory = genericLaravel();
+    $rule = IdentifierRule::for('ro.cnp', now: new DateTimeImmutable('2026-06-15 UTC'));
+    expect($factory->make(['id' => '1850327414665'], ['id' => $rule])->passes())->toBeTrue()
+        ->and($factory->make(['id' => '1850314011233'], ['id' => $rule])->errors()->first('id'))
+        ->toBe('The id has an invalid checksum.')
+        ->and($rule->failureCode('1850314011233'))->toBe('invalid_checksum')
+        ->and($rule->failureCode(1850327414665))->toBe('invalid_type')
+        ->and($rule->failureCode(Cnp::parse('1850327414665')))->toBeNull();
+});
+
+it('registers the generic extension and message replacer on the actual factory', function (): void {
+    $factory = genericLaravel();
+    $extensions = (new ReflectionProperty($factory, 'extensions'))->getValue($factory);
+    $replacers = (new ReflectionProperty($factory, 'replacers'))->getValue($factory);
+    expect($extensions)->toHaveKey('stdnum')
+        ->and($replacers)->toHaveKey('stdnum');
+});
+
+it('protects wildcard request keys in retained outcomes', function (): void {
+    $factory = genericLaravel();
+    $privateKey = 'synthetic-private-request-key';
+    $validator = $factory->make(['ids' => [$privateKey => 'bad']], ['ids.*' => 'stdnum:ro.vat']);
+    expect($validator->fails())->toBeTrue();
+    $extension = (new ReflectionProperty($factory, 'extensions'))->getValue($factory)['stdnum'];
+    $bridge = (new ReflectionFunction($extension))->getClosureThis();
+    $outcomes = (new ReflectionProperty($bridge, 'outcomes'))->getValue($bridge);
+    expect(json_encode($outcomes[$validator], JSON_THROW_ON_ERROR))->not->toContain($privateKey);
+});
+
+it('protects wildcard request keys in callback traces', function (): void {
+    $factory = genericLaravel();
+    $privateKey = 'synthetic-private-request-key';
+    $previous = ini_set('zend.exception_ignore_args', '0');
+    $seen = 0;
+    try {
+        $factory->make(['ids' => [$privateKey => 'bad']], ['ids.*' => 'stdnum:ro.unknown'])->passes();
+        $this->fail('Unknown selector must remain a configuration failure.');
+    } catch (InvalidArgumentException $exception) {
+        foreach ($exception->getTrace() as $frame) {
+            if (($frame['class'] ?? null) === \Stdnum\Laravel\Validation\DeclarativeRule::class && $frame['function'] === 'validate') {
+                $seen++;
+                expect($frame['args'][0])->toBeInstanceOf(SensitiveParameterValue::class);
+            }
+        }
+        expect($seen)->toBe(1);
+    } finally {
+        ini_set('zend.exception_ignore_args', $previous);
+    }
+});
+
+it('forwards the clock and revalidates temporal objects under the selected policy', function (array $row): void {
+    $before = (new DateTimeImmutable($row['birth'].' UTC'))->modify('-1 day');
+    $codec = new IdentifierCodec($row['class'], now: IdentifierSamples::now());
+    $object = $codec->parse($row['value']);
+    $rule = IdentifierRule::for($row['class'], now: $before);
+    expect($rule->failureCode($row['value']))->not->toBeNull()
+        ->and($rule->failureCode($object))->not->toBeNull()
+        ->and(IdentifierRule::for($row['class'], now: IdentifierSamples::now())->failureCode($row['value']))->toBeNull();
+})->with(fn (): array => array_map(static fn (array $row): array => [$row], IdentifierSamples::temporal()));
+
+it('accepts the native exceptional formats and options without country adapter maps', function (array $row): void {
+    expect(IdentifierRule::for($row['class'], options: $row['options'], now: IdentifierSamples::now())->failureCode($row['value']))->toBeNull();
+})->with(fn (): array => array_map(static fn (array $row): array => [$row], IdentifierSamples::exceptional()));
+
+it('preserves application catalogue precedence and deterministic language fallbacks', function (): void {
+    $factory = genericLaravel('ro');
+    $translator = Container::getInstance()->make('translator');
+    $translator->addLines(['validation.stdnum' => 'Application :attribute.'], 'ro');
+    expect($factory->make(['id' => 'bad'], ['id' => 'stdnum:ro.vat'])->errors()->first('id'))->toBe('Application id.');
+    $translator->addLines(['validation.custom.id.stdnum' => 'Field :attribute.'], 'ro');
+    expect($factory->make(['id' => 'bad'], ['id' => 'stdnum:ro.vat'])->errors()->first('id'))->toBe('Field id.');
+    $translator->addLines(['validation.types.ro.cnp.invalid_checksum' => 'Type override :attribute.'], 'ro', 'stdnum');
+    expect($factory->make(['id' => '1850314011233'], ['id' => IdentifierRule::for('ro.cnp')])->errors()->first('id'))->toBe('Type override id.');
+    $fallback = genericLaravel('unavailable_locale');
+    expect($fallback->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'])->errors()->first('id'))->toBe('The id has an invalid checksum.');
+});
+
+it('preserves declarative presence behavior and custom message precedence', function (): void {
+    $factory = genericLaravel();
+    foreach ([[], ['id' => null], ['id' => '']] as $data) {
+        expect($factory->make($data, ['id' => 'nullable|stdnum:ro.vat'])->passes())->toBeTrue()
+            ->and($factory->make($data, ['id' => 'required|stdnum:ro.vat'])->passes())->toBeFalse();
+    }
+    expect($factory->make([], ['id' => 'sometimes|stdnum:ro.vat'])->passes())->toBeTrue()
+        ->and($factory->make(['id' => []], ['id' => 'stdnum:ro.vat'])->passes())->toBeFalse()
+        ->and($factory->make(['id' => 'bad'], ['id' => 'stdnum:ro.vat'], ['id.stdnum' => 'Custom :attribute.'])->errors()->first('id'))->toBe('Custom id.');
+});
+
+it('keeps reasons separate across fields, repeated validation and validators', function (): void {
+    $factory = genericLaravel('ro');
+    $a = $factory->make(['a' => '1850314011233', 'b' => []], ['a' => 'stdnum:ro.cnp', 'b' => 'stdnum:ro.cnp']);
+    expect($a->errors()->first('a'))->toBe('Câmpul a are o cifră de control incorectă.')
+        ->and($a->errors()->first('b'))->toBe('Câmpul b trebuie să fie un șir de caractere sau un identificator de tipul cerut.');
+    $a->setData(['a' => [], 'b' => '1850314011233']);
+    expect($a->fails())->toBeTrue();
+    expect($a->errors()->first('a'))->toContain('șir de caractere')
+        ->and($a->errors()->first('b'))->toContain('cifră de control')
+        ->and($factory->make(['a' => '1850327414665'], ['a' => 'stdnum:ro.cnp'])->passes())->toBeTrue();
+});
+
+it('rejects declarative option languages and unsafe configuration', function (string $rule): void {
+    genericLaravel()->make(['id' => 'bad'], ['id' => $rule])->passes();
+})->with(['stdnum', 'stdnum:ro.cnp,now', 'stdnum:DateTime', 'stdnum:ro.cui'])->throws(InvalidArgumentException::class);
+
+it('validates every registered type through both real Laravel pathways', function (string $class, array $sample): void {
+    $factory = genericLaravel();
+    $id = Registry::idFor($class);
+    $object = (new IdentifierCodec($id, now: IdentifierSamples::now()))->parse($sample['valid']);
+    foreach ([IdentifierRule::for($id, now: IdentifierSamples::now()), 'stdnum:'.$id] as $rule) {
+        foreach ([$sample['valid'], $sample['normalized'], $object] as $value) {
+            expect($factory->make(['id' => $value], ['id' => [$rule]])->passes())->toBeTrue();
+        }
+        foreach ([$sample['invalid'], 1, false, ['value' => $sample['valid']], new stdClass(), new class () implements Stringable {
+            public function __toString(): string
+            {
+                return '1850327414665';
+            }
+        }] as $value) {
+            expect($factory->make(['id' => $value], ['id' => [$rule]])->fails())->toBeTrue();
+        }
+    }
+})->with(fn (): array => array_map(static fn (string $class, array $sample): array => [$class, $sample], array_keys(IdentifierSamples::all()), array_values(IdentifierSamples::all())));
+
+it('keeps the specific reason for request keys containing dots or asterisks', function (): void {
+    $factory = genericLaravel();
+    $invalid = 'DE44000000010000000002';
+    foreach (['k1', 'a.b', 'a*b', 'a.b*c'] as $key) {
+        $data = ['items' => [$key => ['iban' => $invalid], 'valid' => ['iban' => 'DE83314159260002718281']]];
+        $declarative = $factory->make($data, ['items.*.iban' => 'stdnum:global.iban']);
+        $object = $factory->make($data, ['items.*.iban' => [IdentifierRule::for('global.iban')]]);
+        expect($declarative->errors()->all())->toBe(["The items.$key.iban has an invalid checksum."])
+            ->and($object->errors()->all())->toBe($declarative->errors()->all());
+    }
+    expect($factory->make(['items' => ['a.b' => ['iban' => 'DE89']]], ['items.*.iban' => 'stdnum:global.iban'])->errors()->first())
+        ->toBe('The items.a.b.iban has an invalid length.');
+});
+
+it('formats translated reason text with Laravel wildcard positions and attribute case', function (): void {
+    $factory = genericLaravel('ro');
+    $factory->getTranslator()->addLines([
+        'validation.types.ro.vat.invalid_format' => ':Attribute # :position (:index)',
+    ], 'ro', 'stdnum');
+    $data = ['items' => [['id' => '?'], ['id' => '?']]];
+    $rule = ['items.*.id' => 'stdnum:ro.vat'];
+    $labels = ['items.*.id' => 'field :position'];
+    expect($factory->make($data, $rule, [], $labels)->errors()->first('items.1.id'))
+        ->toBe('Field 2 # 2 (1)')
+        ->and($factory->make($data, $rule, ['items.*.id.stdnum' => 'Custom :position'], $labels)->errors()->first('items.1.id'))
+        ->toBe('Custom 2');
+});

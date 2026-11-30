@@ -1,0 +1,2022 @@
+[
+    {
+        "input": "A00000016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1A0000016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "10A000016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100A00016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000A0016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "10000A016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000A16",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000A6",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "10000001A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "+100000016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 100000016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "100000016\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000016\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０００００００００",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "10 0000016",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "10000001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000160",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1-0000-001-6",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000001",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000002",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000003",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000004",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000005",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000006",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000007",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000008",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000009",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999990",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999991",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999992",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999993",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999994",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "099999995",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999996",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999997",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999998",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "099999999",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000001",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000002",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000003",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000004",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000005",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000006",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000007",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000008",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "100000009",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000016",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "100000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000020",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000021",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000022",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000023",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000024",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "100000025",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000026",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000027",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000028",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "100000029",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010101",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "101010102",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010103",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010104",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010105",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010106",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010107",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010108",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "101010109",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999980",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999981",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999982",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999983",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999984",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999985",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999986",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999987",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999999988",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999989",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999990",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999991",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999992",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999993",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999994",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999995",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999999996",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999997",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999998",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/rs.md#rs-pib-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "rs.pib",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

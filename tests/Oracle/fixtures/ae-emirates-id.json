@@ -1,0 +1,850 @@
+[
+    {
+        "input": "784000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-0000-0000000-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78400000000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "799999999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "X84000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7X4000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78X000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784X00000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7840X0000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78400X000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000X00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7840000X0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78400000X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7840000000X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78400000000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7840000000000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 784000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7-84000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78400000000000０",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78400000000000٠",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784000000000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "77777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-9999-0000000-9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "999-0000-9999999-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-1945-1234567-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "78-40000-0000000-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-000-00000000-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-0000-000000-00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-0000-00000000-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784–0000–0000000–0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784 0000 0000000 0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-0000-0000000-0\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0784-0000-0000000-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-0000-0000000-00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "784-0000-0000000--0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ae.md#ae-emirates-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

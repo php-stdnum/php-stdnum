@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Detection and German, Slovak, Danish and Slovenian identifiers">
+            <directory>DE</directory>
+            <directory>DK</directory>
+            <directory>SI</directory>
+            <directory>SK</directory>
+            <file>Detection/CandidateListTest.php</file>
+            <file>Detection/CorroborationTest.php</file>
+            <file>Detection/DetectClockSeamTest.php</file>
+            <file>Detection/DetectorTest.php</file>
+            <file>Detection/GlobalIsinAmbiguityTest.php</file>
+            <file>Detection/GlobalLeiAmbiguityTest.php</file>
+            <file>Detection/HostileInputTest.php</file>
+            <file>Detection/MxClabeAmbiguityTest.php</file>
+            <file>Detection/ScopeTest.php</file>
+            <file>EU/NationalVatDoubledPrefixTest.php</file>
+            <file>EU/VatSeparatorInvarianceTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/DeIdNrFakerTest.php</file>
+            <file>Faker/DkCprFakerTest.php</file>
+            <file>Faker/DkPtSiVatFakerTest.php</file>
+            <file>Faker/EuVatFakerTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/NationalVatFakerTest.php</file>
+            <file>Faker/NativeProfiles/FakerTest.php</file>
+            <file>Faker/SiEmsoFakerTest.php</file>
+            <file>Faker/SkRcFakerTest.php</file>
+            <file>Faker/SkVatFakerTest.php</file>
+            <file>Integration/CentralEuropeanCompanyIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PaymentReferencesTest.php</file>
+            <file>Integration/ReferenceCodesTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/DeIdNrCorpusTest.php</file>
+            <file>Oracle/DeVatCorpusTest.php</file>
+            <file>Oracle/DeWknCorpusTest.php</file>
+            <file>Oracle/DkCprCorpusTest.php</file>
+            <file>Oracle/DkVatCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Oracle/SiEmsoCorpusTest.php</file>
+            <file>Oracle/SiVatCorpusTest.php</file>
+            <file>Oracle/SkRcCorpusTest.php</file>
+            <file>Oracle/SkVatCorpusTest.php</file>
+            <file>Postal/EuropeanAndNewZealandProfilesTest.php</file>
+            <file>Registry/UnsupportedIdentifierClassTest.php</file>
+            <file>Unit/ExceptionRedactionSweepTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/DE</directory>
+            <directory>../src/Detection</directory>
+            <directory>../src/SK</directory>
+            <directory>../src/DK</directory>
+            <directory>../src/SI</directory>
+        </include>
+    </source>
+</phpunit>

@@ -1,0 +1,113 @@
+[
+  {
+    "input": "T12345678",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "T12-3456-78",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "t12-3456-78",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "T01234567",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "T00000000",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "T00000001",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "T09999999",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "T99999999",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "T12345679",
+    "valid": true,
+    "note": "CRA FAQ/T4013/T3APP lexical illustration or independently composed format boundary. Format only; no issuance, control or allocation claim."
+  },
+  {
+    "input": "",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "12345678",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "X12345678",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T1234567",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T123456789",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T12-345-678",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T123-456-78",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T12 3456 78",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T１２３４５６７８",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  },
+  {
+    "input": "T1234\u00005678",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent fixed-token, ASCII width or chosen presentation grammar negative; no checksum rule."
+  }
+]

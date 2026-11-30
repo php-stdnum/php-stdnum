@@ -1,0 +1,21 @@
+{
+    "identifier": "Stdnum\\JP\\InvoiceRegistrationNumber",
+    "country": "JP",
+    "expectation": "issued",
+    "source": {
+        "authority": "National Tax Agency of Japan, registrations published by the City of Ishioka Finance Division",
+        "endpoint": "https://www.city.ishioka.lg.jp/shigoto_sangyo_machi/shikoto_sangyo/ishioka_invoice.html",
+        "fetched": "2026-11-27",
+        "source_version": "Ishioka notice P-10071, updated 1 August 2023 for the qualified invoice system effective 1 October 2023.",
+        "response_sha256": "79053df1e67e801817e3dacb756c2ac3d138f2e0aa671f369f2e757c0b798bb6",
+        "method": "Read the registration-number column for the city general account and the municipal waterworks serving the former Yasato district, in that order. The city reports registering each account as a qualified invoice issuer.",
+        "attribution": "City of Ishioka Finance Division, qualified invoice issuer registration notice.",
+        "reuse_basis": "Two isolated public municipal registration facts. The selection and metadata are ours. Rights in the municipal publication remain with its publisher.",
+        "personal_data": "Both registrations belong to a municipal authority. Only institutional numbers are retained.",
+        "limitations": "The notice documents these municipal registrations. Individual registration bodies and current registration or cancellation status were not verified."
+    },
+    "values": [
+        "T2000020082058",
+        "T6800020001585"
+    ]
+}

@@ -1,0 +1,51 @@
+[
+    {
+        "input": "31000009",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; weighted mod-11 check computed by the algorithm. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "DK31000009",
+        "valid": true,
+        "note": "Leading DK prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "10000009",
+        "valid": true,
+        "note": "Synthetic: check digit solved from the weighted mod-11 sum. Oracle VALID (agree)."
+    },
+    {
+        "input": "93479477",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "9347947A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "9347947",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "00000019",
+        "valid": true,
+        "note": "DIVERGENCE: a leading-zero number passing the mod-11 check. The primary source (Erhvervsstyrelsen: leading digits are an information-free sequential number) states no non-zero-leading rule, so we accept and defer existence to VIES. python-stdnum rejects it invalid_format via an unsourced leading-zero guard (DK VAT (CVR)), consistent with the Dutch/Belgian all-zero posture (NL VAT (btw-id), BE VAT (ondernemingsnummer))."
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "note": "DIVERGENCE: the all-zero number (a leading-zero special case; (0..0)·weights = 0 mod 11). Accepted like NL/BE; python-stdnum rejects it invalid_format (DK VAT (CVR))."
+    },
+    {
+        "input": "03479477",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "DIVERGENCE (reason only, both reject): a leading-zero number that also fails the mod-11 check. We reach the checksum stage (no leading-zero format guard) and report invalid_checksum; python-stdnum stops earlier at invalid_format (DK VAT (CVR))."
+    }
+]

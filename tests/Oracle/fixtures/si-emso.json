@@ -1,0 +1,22 @@
+[
+  { "input": "0101006500499", "valid": true, "note": "2006-01-01 (YYY=006 -> 2000s), region 50, serial 049 (male). Algorithm-constructed. python-stdnum si/emso VALID." },
+  { "input": "1506970501236", "valid": true, "note": "1970-06-15 (YYY=970 -> 1900s), male. si/emso VALID." },
+  { "input": "2003005506006", "valid": true, "note": "2005-03-20 (YYY=005 -> 2000s), female (SSS=600). si/emso VALID." },
+  { "input": "1010850501008", "valid": true, "note": "1850-10-10 (YYY=850 -> 1800s), male. si/emso VALID." },
+  { "input": "2902004001231", "valid": true, "note": "2004-02-29 (leap-year boundary). si/emso VALID." },
+  { "input": "1001939010017", "valid": true, "note": "ZPIZ Priloga 6 (Modul 11) worked example A: 1939-01-10, Sigma=114, 114 mod 11 = 4, K = 11-4 = 7. si/emso VALID." },
+  { "input": "2001939010010", "valid": true, "note": "ZPIZ Priloga 6 (Modul 11) worked example B: 1939-01-20, Sigma=121, 121 mod 11 = 0, K = 0. si/emso VALID." },
+
+  { "input": "1506970501235", "valid": false, "reason": "invalid_checksum", "note": "Valid date, wrong weighted mod-11 check (good = 6). si/emso InvalidChecksum." },
+  { "input": "0101990500020", "valid": false, "reason": "invalid_checksum", "note": "DIVERGENCE (verdict): remainder-1 seam (1990-01-01, Sigma=89, 89 mod 11 = 1). ZPIZ Priloga 6: 'Ce je ostanek pri delitvi enak 1, je stevilka napacna' -> no such EMSO is ever issued, so we reject. python-stdnum si/emso ACCEPTS it (its '-total % 11 % 10' maps remainder 1 -> K=0); the shared-lineage oracle is blind to this by construction." },
+
+  { "input": "150697050123", "valid": false, "reason": "invalid_length", "note": "12 digits. si/emso InvalidLength." },
+  { "input": "15069705012366", "valid": false, "reason": "invalid_length", "note": "14 digits. si/emso InvalidLength." },
+
+  { "input": "150697050123X", "valid": false, "reason": "invalid_format", "note": "13 chars, non-digit. si/emso InvalidFormat." },
+
+  { "input": "3104006500499", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): April 31 is not a calendar date. We report invalid_date (via Support\\BirthDate); python-stdnum InvalidComponent. Same verdict." },
+  { "input": "2902190001238", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): 1900-02-29 (YYY=900 -> 1900, not a leap year). We report invalid_date; python-stdnum InvalidComponent. Same verdict." },
+
+  { "input": "0101030500009", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): YYY=030 -> 2030-01-01, future vs now=2026-06-15. We reject via future-birth-date rule; python-stdnum si/emso ACCEPTS (it never future-checks)." }
+]

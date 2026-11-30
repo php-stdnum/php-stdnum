@@ -1,0 +1,25 @@
+[
+  { "input": "55030148659", "valid": true, "note": "Algorithm-constructed anchor, 1955-03-01, serial 486, sex digit 5 (male), check 9. Replaces a value copied from Polish Wikipedia. python-stdnum agrees VALID." },
+  { "input": "55030172850", "valid": true, "note": "Algorithm-constructed anchor, 1955-03-01, serial 728, sex digit 5, the sum%10==0 -> check 0 wrap. Replaces a value copied from Polish Wikipedia. python-stdnum VALID." },
+  { "input": "02070803628", "valid": true, "note": "Published anchor (gov.pl official), 1902-07-08. python-stdnum VALID." },
+  { "input": "85031401534", "valid": true, "note": "1900s band (month 03), 1985-03-14. python-stdnum VALID." },
+  { "input": "05231808427", "valid": true, "note": "2000s band (month 23 = +20), 2005-03-18. python-stdnum VALID." },
+  { "input": "75922811609", "valid": true, "note": "1800s band (month 92 = +80), 1875-12-28. python-stdnum VALID." },
+  { "input": "85031400830", "valid": true, "note": "Checksum edge: sum%10==0 -> check digit 0. Decodes 1985-03-14. python-stdnum VALID." },
+  { "input": "00222901536", "valid": true, "note": "Century leap rule: 2000-02-29 valid (2000 is a leap year). python-stdnum VALID." },
+
+  { "input": "10410212711", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE: 2100s band decodes to 2110-01-02, future vs now=2026-06-15. python-stdnum accepts (VALID, no future check); we reject per future-birth-date rule. Signal, not a failure." },
+  { "input": "30621520366", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE: 2200s band decodes to 2230-02-15, future. python-stdnum accepts (VALID); we reject per future-birth-date rule." },
+
+  { "input": "85131401537", "valid": false, "reason": "invalid_date", "note": "Month-offset seam: encoded month 13 (band 0, real month 13). Rejected on all oracles." },
+  { "input": "85201401537", "valid": false, "reason": "invalid_date", "note": "Month-offset seam: encoded month 20 (band 1, real month 0). Rejected." },
+  { "input": "85531401539", "valid": false, "reason": "invalid_date", "note": "Month-offset seam: encoded month 53 (band 2, real month 13). Rejected." },
+  { "input": "85931401531", "valid": false, "reason": "invalid_date", "note": "Month-offset seam: encoded month 93 (band 4, real month 13). Rejected." },
+  { "input": "85023001533", "valid": false, "reason": "invalid_date", "note": "Impossible calendar date 02-30. Rejected on all oracles." },
+  { "input": "00022901530", "valid": false, "reason": "invalid_date", "note": "Century leap rule: 1900-02-29 invalid (1900 is not a leap year). Rejected." },
+
+  { "input": "85031401535", "valid": false, "reason": "invalid_checksum", "note": "Valid structure and date, wrong final check digit (good = ...534). Rejected." },
+  { "input": "5503014865", "valid": false, "reason": "invalid_length", "note": "Length -1 (10 digits). Rejected." },
+  { "input": "550301486590", "valid": false, "reason": "invalid_length", "note": "Length +1 (12 digits). Rejected." },
+  { "input": "550301011x3", "valid": false, "reason": "invalid_format", "note": "11 characters but contains a non-digit. Rejected." }
+]

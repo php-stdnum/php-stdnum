@@ -1,0 +1,57 @@
+[
+    {
+        "input": "70000015",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor (700000 mod 89 = 15). Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "LU70000015",
+        "valid": true,
+        "note": "Leading LU prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "10000053",
+        "valid": true,
+        "note": "Synthetic (mod-89 check computed by the algorithm: 100000 mod 89 = 53). Oracle VALID (agree)."
+    },
+    {
+        "input": "12345613",
+        "valid": true,
+        "note": "Synthetic (123456 mod 89 = 13). Oracle VALID (agree)."
+    },
+    {
+        "input": "20027424",
+        "valid": true,
+        "note": "Synthetic (200274 mod 89 = 24). Oracle VALID (agree)."
+    },
+    {
+        "input": "30240291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digits. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "10000054",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digits. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "3024029",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "700000150",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Nine digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "3024029A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

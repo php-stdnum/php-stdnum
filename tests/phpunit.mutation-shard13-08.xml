@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="GS1 element strings, travel documents and postal codes">
+            <directory>Gs1</directory>
+            <directory>TravelDocument</directory>
+            <directory>Postal</directory>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/Gs1</directory>
+            <directory>../src/TravelDocument</directory>
+            <directory>../src/Postal</directory>
+        </include>
+    </source>
+</phpunit>

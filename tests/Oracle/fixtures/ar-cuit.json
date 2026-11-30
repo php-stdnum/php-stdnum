@@ -1,0 +1,249 @@
+[
+    {
+        "input": "20160000024",
+        "valid": true,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "23160000139",
+        "valid": true,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "30160000011",
+        "valid": true,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "30-16000001-1",
+        "valid": true,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "20-16000002-4",
+        "valid": true,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "30160000012",
+        "valid": true,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00-00000000-0",
+        "valid": true,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3016000001",
+        "valid": false,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "301600000110",
+        "valid": false,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30.16000001.1",
+        "valid": false,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30-160000011",
+        "valid": false,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "30-1600000X-1",
+        "valid": false,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "３０１６０００００１１",
+        "valid": false,
+        "source_reference": "docs/reference/ar.md#ar-cuit-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ar.cuit",
+                "available": true,
+                "valid": true
+            }
+        }
+    }
+]

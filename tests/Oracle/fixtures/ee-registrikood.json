@@ -1,0 +1,704 @@
+[
+  {
+    "input": "00000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "00000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "00000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "10000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "10000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "10000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "20000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "20000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "20000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "30000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "30000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "30000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "40000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "40000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "40000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "50000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "50000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "50000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "60000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "60000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "60000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "70000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "80000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "80000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "80000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "90000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "90000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "90000000",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000310",
+    "valid": true,
+    "note": "RIK own agency registry code, official Contacts page; bounded published institutional identity, no registry query.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      }
+    }
+  },
+  {
+    "input": "70000311",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000311",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000311",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000312",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000312",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000312",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000313",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000313",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000313",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000314",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000314",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000314",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000315",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000315",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000315",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000316",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000316",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000316",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000317",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000317",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000317",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000318",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000318",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000318",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "70000319",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "70000319",
+        "validated": null,
+        "error": "InvalidChecksum"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "70000319",
+        "validated": null,
+        "error": "InvalidChecksum"
+      }
+    }
+  },
+  {
+    "input": "60000008",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "60000008",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "60000008",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "60000000",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "60000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "60000000",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "60000009",
+    "valid": true,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "60000009",
+        "validated": null,
+        "error": "InvalidComponent"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "60000009",
+        "validated": null,
+        "error": "InvalidComponent"
+      }
+    }
+  },
+  {
+    "input": "70 000310",
+    "valid": false,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "reason": "invalid_format",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      }
+    }
+  },
+  {
+    "input": "7000031-0",
+    "valid": false,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "reason": "invalid_format",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "7000031-0",
+        "validated": null,
+        "error": "InvalidFormat"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      }
+    }
+  },
+  {
+    "input": "7000/0310",
+    "valid": false,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "reason": "invalid_format",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "7000/0310",
+        "validated": null,
+        "error": "InvalidFormat"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      }
+    }
+  },
+  {
+    "input": "EE70000310",
+    "valid": false,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "reason": "invalid_format",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "EE70000310",
+        "validated": null,
+        "error": "InvalidFormat"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "EE70000310",
+        "validated": null,
+        "error": "InvalidLength"
+      }
+    }
+  },
+  {
+    "input": " 70000310",
+    "valid": false,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "reason": "invalid_format",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": true,
+        "compact": "70000310",
+        "validated": "70000310",
+        "error": null
+      }
+    }
+  },
+  {
+    "input": "7000031",
+    "valid": false,
+    "note": "Eight-digit RIK/OECD identity; deliberate no-control/prefix rejection policy. Other numeric probes are synthetic, never assigned-identity claims.",
+    "source_reference": "docs/reference/ee.md#ee-registrikood-provenance",
+    "reason": "invalid_length",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "available": true,
+        "valid": false,
+        "compact": "7000031",
+        "validated": null,
+        "error": "InvalidLength"
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": true,
+        "valid": false,
+        "compact": "7000031",
+        "validated": null,
+        "error": "InvalidLength"
+      }
+    }
+  }
+]

@@ -1,0 +1,461 @@
+[
+    {
+        "input": "123456789RT0001",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "123456789 RT 0001",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "123456789RT9999",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "123456789 RT 9999",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "012345678RT0001",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "000000000RT0000",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "999999999RT9999",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "123456789RT0042",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "123456789RT0000",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "100000009RT0100",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "012345678rt0001",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "012345678 Rt 0001",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "012345678 rT 0001",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": " \t\n\r\u000b\f012345678rt0001\f\u000b\r\n\t ",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": " \t\n\r\u000b\f012345678 RT 0001\f\u000b\r\n\t ",
+        "valid": true,
+        "note": "Independently frozen complete BN9+RT+reference4 format. No checksum, allocation, holder, current registration or ordinary/simplified status claim."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": " \t\n\r\u000b\f",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RP0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RC0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RR0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RZ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RM0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789TT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789R0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "1234567890001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678RP001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "RT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "RT 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT00001",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT1",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678RT0001",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "1234567890RT0001",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "0RT0001",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678RT001",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT 000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678 RT 0001",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT 1",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RTABCD",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT00A1",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "12345A789RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678RT00A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "CA123456789RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "CA 123456789 RT 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "RT9999",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789R T0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789  RT 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT  0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123 456 789 RT 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT 00 01",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789\tRT\t0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789\nRT\n0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789\rRT\r0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789\u000bRT\u000b0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789\fRT\f0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789-RT-0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789/RT/0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789.RT.0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "+123456789RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678e0RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT0001 GST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT00010000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT00\u00001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "\u0000123456789RT0001\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "１２３４５６７８９RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "١٢٣٤٥٦٧٨٩RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT０００１",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789ＲＴ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": " 123456789RT0001 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": " 123456789RT0001 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT​0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    },
+    {
+        "input": "\u001c123456789RT0001\u001c",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independently frozen complete-account envelope or numeric-width boundary. No generated identifier was submitted to CRA."
+    }
+]

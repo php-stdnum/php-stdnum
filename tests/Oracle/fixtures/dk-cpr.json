@@ -1,0 +1,20 @@
+[
+  { "input": "2110620578", "valid": true, "note": "1962-10-21 (7th digit 0 -> 1900s), synthetic sequence 0578. python-stdnum dk/cpr VALID." },
+  { "input": "2110625578", "valid": true, "note": "1862-10-21 (7th digit 5, YY=62>=58 -> 1800s). VALID." },
+  { "input": "0101374000", "valid": true, "note": "1937-01-01 (7th digit 4, YY=37>=37 -> 1900s). VALID." },
+  { "input": "0101009000", "valid": true, "note": "2000-01-01 (7th digit 9, YY=00<=36 -> 2000s). VALID." },
+  { "input": "2902160001", "valid": true, "note": "1916-02-29 (leap). VALID." },
+
+  { "input": "0101000001", "valid": true, "note": "mod-11 checksum = 10 (non-zero) yet VALID: the mod-11 is NOT enforced (abandoned 2007). Enforcing it would false-negative post-2007 CPRs. dk/cpr VALID." },
+  { "input": "0101990002", "valid": true, "note": "mod-11 checksum = 1 (non-zero) yet VALID: mod-11 not enforced. dk/cpr VALID." },
+
+  { "input": "211062557", "valid": false, "reason": "invalid_length", "note": "9 digits. dk/cpr InvalidLength." },
+  { "input": "21106255780", "valid": false, "reason": "invalid_length", "note": "11 digits. InvalidLength." },
+
+  { "input": "211062557X", "valid": false, "reason": "invalid_format", "note": "Non-digit. dk/cpr InvalidFormat." },
+
+  { "input": "5110625578", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): day 51 is not a calendar date. We report invalid_date (via Support\\BirthDate, as CNP/PESEL); python-stdnum InvalidComponent. Same verdict." },
+  { "input": "2113625578", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): month 13 is not a calendar date. We report invalid_date; python-stdnum InvalidComponent. Same verdict." },
+  { "input": "2902000001", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): 1900-02-29 is not a leap day. We report invalid_date; python-stdnum InvalidComponent. Same verdict." },
+  { "input": "0101304000", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): resolves to 2030-01-01, future vs now=2026-06-15. Both reject (python-stdnum too: 'this person has not been born yet'); it labels it InvalidComponent, we invalid_date. Same verdict." }
+]

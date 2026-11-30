@@ -1,0 +1,740 @@
+[
+    {
+        "input": "7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "04",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0.000.042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "123.042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000.042-B",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000042-B",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000042B",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "042-A",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "09-X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000.000.042-A",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000.000.042-B",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000.000.042-D",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000.000.042-M",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000.000.042-Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000.000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000-A",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0.000.000-B",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000042 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "4.2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1.23",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1111.000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1..042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": ".042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4.002.",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42-3",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42-AB",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42b",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42-b",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "B42",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42–B",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42-B\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０42",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "42--B",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/py.md#py-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "py.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,521 @@
+[
+    {
+        "input": "03178471",
+        "valid": true,
+        "note": "https://www.issn.org/understanding-the-issn/what-is-an-issn/; Official format illustration; also Manual/LoC workedcontrol120=>1"
+    },
+    {
+        "input": "ISSN 0317-8471",
+        "valid": true,
+        "note": "Same official illustration with exact marker and four-four hyphen."
+    },
+    {
+        "input": "1050124X",
+        "valid": true,
+        "note": "https://www.issn.org/understanding-the-issn/what-is-an-issn/; Official format illustration; terminalX"
+    },
+    {
+        "input": "ISSN 1050-124X",
+        "valid": true,
+        "note": "Same official illustration with exact marker and four-four hyphen."
+    },
+    {
+        "input": "1092003X",
+        "valid": true,
+        "note": "https://xwiki.issn.org/wiki/manual/download/ManualDocumentation/PDFexport/marc/WebHome/manual-en-marc.pdf; December2024 edition compiled2026-11-04 §2.2 printedexample"
+    },
+    {
+        "input": "ISSN 1092-003X",
+        "valid": true,
+        "note": "Same official illustration with exact marker and four-four hyphen."
+    },
+    {
+        "input": "21623546",
+        "valid": true,
+        "note": "https://xwiki.issn.org/wiki/manual/download/ManualDocumentation/PDFexport/marc/WebHome/manual-en-marc.pdf; December2024 edition compiled2026-11-04 §2.2 numericexample"
+    },
+    {
+        "input": "ISSN 2162-3546",
+        "valid": true,
+        "note": "Same official illustration with exact marker and four-four hyphen."
+    },
+    {
+        "input": "15487180",
+        "valid": true,
+        "note": "https://xwiki.issn.org/wiki/manual/download/ManualDocumentation/PDFexport/marc/WebHome/manual-en-marc.pdf; December2024 edition compiled2026-11-04 §2.2 numericexample; terminalzero"
+    },
+    {
+        "input": "ISSN 1548-7180",
+        "valid": true,
+        "note": "Same official illustration with exact marker and four-four hyphen."
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000001",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000051",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000052",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000132",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000133",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000043",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000044",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000094",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000095",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000035",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000036",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000086",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000087",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000027",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000028",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000078",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000079",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000019",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000006X",
+        "valid": true,
+        "note": "Independent pre-code MOD11 construction; no assignment inference."
+    },
+    {
+        "input": "00000060",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "10000003",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "30000009",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "7000000X",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "90000005",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "01000004",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "03000001",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "07000006",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "09000003",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00100005",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00300004",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00700002",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00900001",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00010006",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00030007",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00070009",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "0009000X",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00001007",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "0000300X",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00007005",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00009008",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000108",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000302",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000701",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000906",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000019",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000035",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000078",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000094",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "11111119",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "01111116",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00111112",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00011118",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00001112",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000116",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000019",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "90000005",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "99999994",
+        "valid": true,
+        "note": "Independent arithmetic body; allocation/cluster status not inferred."
+    },
+    {
+        "input": "1050124x",
+        "valid": true,
+        "note": "Terminal lowercase ASCIIx tolerance is library normalization policy."
+    },
+    {
+        "input": "1050-124x",
+        "valid": true,
+        "note": "Terminal lowercase ASCIIx tolerance is library normalization policy."
+    },
+    {
+        "input": "ISSN 1050-124x",
+        "valid": true,
+        "note": "Terminal lowercase ASCIIx tolerance is library normalization policy."
+    },
+    {
+        "input": "X0000000",
+        "valid": false,
+        "note": "X is restricted to final control position.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0X000000",
+        "valid": false,
+        "note": "X is restricted to final control position.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00X00000",
+        "valid": false,
+        "note": "X is restricted to final control position.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000X0000",
+        "valid": false,
+        "note": "X is restricted to final control position.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0000X000",
+        "valid": false,
+        "note": "X is restricted to final control position.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "00000X00",
+        "valid": false,
+        "note": "X is restricted to final control position.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000X0",
+        "valid": false,
+        "note": "X is restricted to final control position.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISSN  0317-8471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "issn 0317-8471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISSN-L 0317-8471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISSN-H 0317-8471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "031 78471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0317.8471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0317--8471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "031-78471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0317-847",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "０3178471",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "1050124Χ",
+        "valid": false,
+        "note": "Outside exact ASCII grammar and qualified separators.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0317847",
+        "valid": false,
+        "note": "Wrong ISSN native width; GTIN13 is distinct.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "003178471",
+        "valid": false,
+        "note": "Wrong ISSN native width; GTIN13 is distinct.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "9770174736005",
+        "valid": false,
+        "note": "Wrong ISSN native width; GTIN13 is distinct.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "0174736X",
+        "valid": false,
+        "note": "Exact GS1 article illustration (modified2024-08-28) has ISSN sum118/remainder8; requiredcontrol3.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "01747363",
+        "valid": true,
+        "note": "Independent arithmetic correction, explicitly not an official assignment observation."
+    }
+]

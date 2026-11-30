@@ -1,0 +1,20 @@
+{
+    "identifier": "Stdnum\\BA\\Vat",
+    "country": "BA",
+    "expectation": "issued",
+    "source": {
+        "authority": "JP BH POŠTA d.o.o. Sarajevo",
+        "endpoint": "https://www.posta.ba/wp-content/uploads/2024/02/ponistenje-nabavka-sredstava-za-rad-na-salteru.pdf",
+        "retrieved": "2026-11-25T13:03:52.906497Z",
+        "source_version": "Management decision of 22 February 2024, first-page corporate letterhead.",
+        "response_sha256": "afc7acd5960251e4ee62f8f773e30de904c7a920242a601df806315c64da1ded",
+        "method": "Read the PDV br. field next to the separately labelled 13-digit Identifikacioni br. on the state-owned postal operator’s own letterhead.",
+        "attribution": "JP BH POŠTA d.o.o. Sarajevo",
+        "reuse_basis": "Isolated public corporate registration facts with attribution. The publication remains outside the distributed package.",
+        "personal_data": "One incorporated legal entity. The fixture contains no natural-person identifier, name or address.",
+        "limitations": "Evidence of the published registration at the stated date. No current status check was made."
+    },
+    "values": [
+        "200682210005"
+    ]
+}

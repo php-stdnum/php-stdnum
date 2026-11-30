@@ -1,0 +1,47 @@
+[
+    {
+        "input": "U12345675",
+        "valid": true,
+        "note": "Synthetic anchor (BMF check-digit algorithm; U + 8 digits). Oracle VALID (agree)."
+    },
+    {
+        "input": "ATU12345675",
+        "valid": true,
+        "note": "Leading AT prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "U10223006",
+        "valid": true,
+        "note": "Bundesministerium für Finanzen sample: «Information über die Konstruktionsregeln der Umsatzsteuer-Identifikationsnummern (UID)», Stand November 2020, section «AT – Österreichische UID», «Sample: U10223006» (check digit 6). Oracle VALID (agree)."
+    },
+    {
+        "input": "U85936586",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Algorithm-constructed: the synthetic U85936587 with its check digit 7 -> 6. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "U8593658X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit in the identifier. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "X85936587",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Leading letter is not U. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "U",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Bare U: in-alphabet (U + digits) but one character, too short. Character class before length, so InvalidLength (Validation and typed failures). Oracle INVALID (agree)."
+    },
+    {
+        "input": "U123456750",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "U + nine digits. Oracle INVALID (length) (agree)."
+    }
+]

@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+namespace Stdnum\EU;
+
+enum OssFormat
+{
+    case Raw;
+    case Masked;
+}

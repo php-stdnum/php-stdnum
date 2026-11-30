@@ -1,0 +1,53 @@
+[
+  {
+    "input": "0110138202011100377664",
+    "valid": true,
+    "note": "BCRA A2741 sectionIII1.3.2 published illustrative CBU"
+  },
+  {
+    "input": "0010000700000000000000",
+    "valid": true,
+    "note": "Synthetic shape and controls only"
+  },
+  {
+    "input": "9999999199999999999993",
+    "valid": true,
+    "note": "Synthetic shape and controls only"
+  },
+  {
+    "input": "0110138302011100377664",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "0110138202011100377665",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "0009999001234567890126",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Synthetic virtual-marker form; CVU is a separate identity"
+  },
+  {
+    "input": "01101382 02011100377664",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "011013820201110037766",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "00110138202011100377664",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "valid": false,
+    "reason": "input_too_large"
+  }
+]

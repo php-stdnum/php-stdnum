@@ -1,0 +1,1042 @@
+[
+    {
+        "input": "00000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000017",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00900070",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "99999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000017-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000017-2",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-3",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-4",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-6",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-8",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-A",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-B",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-J",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-K",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017A",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017B",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017J",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017K",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000A0017",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000001X-4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000017--4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-44",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000001-7",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000170-1",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-k",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017k",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017BK",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017 4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017 - 4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017/4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017-４",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000０17",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000017-4\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "\u000000000017",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000017\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 00000017",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000017 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": " 00000017-4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/pe.md#pe-cui-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "pe.cui",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

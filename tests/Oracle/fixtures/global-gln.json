@@ -1,0 +1,802 @@
+[
+    {
+        "input": "9521234500018",
+        "valid": true,
+        "note": "https://ref.gs1.org/standards/genspecs/26.0.0/ 1.4.2 p70; illustration, not registry evidence."
+    },
+    {
+        "input": "5412345678908",
+        "valid": true,
+        "note": "https://ref.gs1.org/standards/genspecs/26.0.0/ 2.6.6 figure2-9 p170; illustration, not registry evidence."
+    },
+    {
+        "input": "3898765432108",
+        "valid": true,
+        "note": "https://ref.gs1.org/standards/genspecs/26.0.0/ 5.11.2 figure5-54 p393; illustration, not registry evidence."
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000001",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000031",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000032",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000062",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000063",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000093",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000094",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000024",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000025",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000055",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000056",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000086",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000087",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000017",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000018",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000048",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000049",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000079",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000070",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "1000000000009",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "1000000000000",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "2000000000008",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "2000000000009",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "5000000000005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "5000000000006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9000000000001",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "9000000000002",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0100000000007",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0100000000008",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0200000000004",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0200000000005",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0500000000005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0500000000006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0900000000003",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0900000000004",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0010000000009",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0010000000000",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0020000000008",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0020000000009",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0050000000005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0050000000006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0090000000001",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0090000000002",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0001000000007",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0001000000008",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0002000000004",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0002000000005",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0005000000005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0005000000006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0009000000003",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0009000000004",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000100000009",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000100000000",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000200000008",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000200000009",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000500000005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000500000006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000900000001",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000900000002",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000010000007",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000010000008",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000020000004",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000020000005",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000050000005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000050000006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000090000003",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000090000004",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000001000009",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000001000000",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000002000008",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000002000009",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000005000005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000005000006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000009000001",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000009000002",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000100007",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000100008",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000200004",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000200005",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000500005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000500006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000900003",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000900004",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000010009",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000010000",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000020008",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000020009",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000050005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000050006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000090001",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000090002",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000001007",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000001008",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000002004",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000002005",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000005005",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000005006",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000009003",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000009004",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000109",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000100",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000208",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000209",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000505",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000506",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000901",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000902",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000017",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000018",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000024",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000025",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000055",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000056",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000093",
+        "valid": true,
+        "note": "Independent source-first whole-code sum/control search; GS1v26.0 section7.9.1; synthetic, no assignment claim."
+    },
+    {
+        "input": "0000000000094",
+        "valid": false,
+        "note": "One changed decimal control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "0614141000005",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "2000000000008",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "9520000000004",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "9990000000005",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "0123456789012",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "9999999999994",
+        "valid": true,
+        "note": "Independent structural sample; no licensed prefix or registry-existence claim."
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "note": "Wrong native width; no implicit GS1 representation conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "note": "Wrong native width; no implicit GS1 representation conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "00000000000000",
+        "valid": false,
+        "note": "Wrong native width; no implicit GS1 representation conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "000000000000000000",
+        "valid": false,
+        "note": "Wrong native width; no implicit GS1 representation conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0 000000000000",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0-000000000000",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000000000A",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000000000０",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000000000٠",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": " 0000000000000",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "(414)0000000000000",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "]C14140000000000000",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://id.gs1.org/414/0000000000000",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "urn:epc:id:gln:0.0",
+        "valid": false,
+        "note": "Outside bare ASCII decimal syntax; wrappers are separate representations.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "4140000000000000",
+        "valid": false,
+        "note": "Unparenthesized AI is still outside the native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "                                                                                                                                 0000000000000",
+        "valid": false,
+        "note": "Original input exceeds existing128byte safety contract.",
+        "reason": "input_too_large"
+    }
+]

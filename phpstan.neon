@@ -1,0 +1,32 @@
+includes:
+    - phpstan-clock.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+        # Include the executable differential comparison tools.
+        - tests/Oracle/FixtureCorpusRunner.php
+        - tests/Oracle/live-differential.php
+        # Include authority corpus loaders and probes.
+        - tests/Reality/RealityCorpus.php
+        - tests/Reality/GleifEvidence.php
+        - tests/Reality/RealityGate.php
+        - tests/Reality/RealityHttp.php
+        - tests/Reality/RealityVerdict.php
+        - tests/Reality/ViesProbe.php
+        - tests/Reality/VatRealityRouting.php
+        - tests/Reality/KboProbe.php
+        - tests/Reality/VmiRegister.php
+        - tests/Reality/IrishVatHarvest.php
+    excludePaths:
+        # The Laravel and Symfony adapters extend framework base classes that
+        # ship only as `suggest`/dev dependencies (illuminate/*, symfony/*).
+        # Static analysis from the host application — where those packages are
+        # first-class — is authoritative. See docs/development/architecture.md.
+        - src/RO/Cnp/Laravel
+        - src/RO/Cnp/Symfony
+        - src/Laravel
+        - src/Symfony
+        - src/Doctrine/Types
+    tmpDir: build/phpstan

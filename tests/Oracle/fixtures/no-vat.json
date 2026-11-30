@@ -1,0 +1,134 @@
+[
+  {
+    "input": "123456785MVA",
+    "valid": true,
+    "note": "Reconstructed Brreg worked-table arithmetic or independently constructed modern MVA context; no external oracle or issuance claim."
+  },
+  {
+    "input": "000000019MVA",
+    "valid": true,
+    "note": "Reconstructed Brreg worked-table arithmetic or independently constructed modern MVA context; no external oracle or issuance claim."
+  },
+  {
+    "input": "100000040MVA",
+    "valid": true,
+    "note": "Reconstructed Brreg worked-table arithmetic or independently constructed modern MVA context; no external oracle or issuance claim."
+  },
+  {
+    "input": "000000000MVA",
+    "valid": true,
+    "note": "Reconstructed Brreg worked-table arithmetic or independently constructed modern MVA context; no external oracle or issuance claim."
+  },
+  {
+    "input": "no 123 456 785 mva",
+    "valid": true,
+    "note": "Reconstructed Brreg worked-table arithmetic or independently constructed modern MVA context; no external oracle or issuance claim."
+  },
+  {
+    "input": "NO 000 000 019 MVA (VAT)",
+    "valid": true,
+    "note": "Reconstructed Brreg worked-table arithmetic or independently constructed modern MVA context; no external oracle or issuance claim."
+  },
+  {
+    "input": "123456785",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "NO123456785",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "123456785VAT",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "123456785MVA(VAT",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "MVA",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "12345678MVA",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "123456784MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000130MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000131MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000132MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000133MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000134MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000135MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000136MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000137MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000138MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  },
+  {
+    "input": "100000139MVA",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "Independent source/design boundary; checksum residue-one body sum12 cannot have a decimal control. No external oracle verdict claimed."
+  }
+]

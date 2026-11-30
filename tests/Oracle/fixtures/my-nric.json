@@ -1,0 +1,268 @@
+[
+    {
+        "input": "770625-01-5324",
+        "valid": true,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "830913135679",
+        "valid": true,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000229-00-0000",
+        "valid": true,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "040229829999",
+        "valid": true,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "991231710000",
+        "valid": true,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000101999999",
+        "valid": true,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "010229000000",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000230000000",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "001301000000",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "77062501-5324",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "77062501532",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7706250153240",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "77062501532X",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "770625015324\n",
+        "valid": false,
+        "source_reference": "docs/reference/my.md#my-nric-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "my.nric",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "my.nric",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="East Asia">
+            <directory>CN</directory>
+            <directory>HK</directory>
+            <directory>JP</directory>
+            <directory>KR</directory>
+            <directory>MN</directory>
+            <directory>TW</directory>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Faker/NativeProfiles/FakerTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/IdentifierSamplesTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/AsianPostalProfilesTest.php</file>
+            <file>Postal/NationalNumericProfilesTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/CN</directory>
+            <directory>../src/JP</directory>
+            <directory>../src/KR</directory>
+            <directory>../src/TW</directory>
+            <directory>../src/HK</directory>
+            <directory>../src/MN</directory>
+        </include>
+    </source>
+</phpunit>

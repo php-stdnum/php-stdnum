@@ -1,0 +1,22 @@
+{
+    "identifier": "Stdnum\\BH\\Vat",
+    "country": "BH",
+    "expectation": "issued",
+    "source": {
+        "authority": "National Bureau for Revenue, published by National Finance House B.S.C. (Closed)",
+        "endpoint": "https://www.nfh.com.bh/MediaHandler/GenericHandler/Documents/VAT_Certificate20.pdf",
+        "retrieved": "2026-11-25T13:00:18.765628Z",
+        "source_version": "Group certificate effective 1 July 2020 and updated 23 November 2020, first two pages.",
+        "response_sha256": "5af7f8db1dad52d8eb6aeb2bd314e221dd41299d36c222cd3d352eb2a336a1e1",
+        "method": "Read the VAT Account Number for the corporate representative and VAT Group Account Number on page 1, then the VAT Account Number for the corporate member National Finance House Auto Mall S.P.C. on page 2.",
+        "attribution": "National Bureau for Revenue, published by National Finance House B.S.C. (Closed)",
+        "reuse_basis": "Isolated public corporate registration facts with attribution. The publication remains outside the distributed package.",
+        "personal_data": "Only a company representative, corporate group and incorporated member. The fixture contains no natural-person identifier, name or address.",
+        "limitations": "Evidence of the published registration at the stated date. No current status check was made."
+    },
+    "values": [
+        "200000825600002",
+        "210000825600002",
+        "220003181300002"
+    ]
+}

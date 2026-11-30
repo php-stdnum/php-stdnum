@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Southern South America">
+            <directory>AR</directory>
+            <directory>BR</directory>
+            <directory>CL</directory>
+            <directory>PY</directory>
+            <directory>UY</directory>
+            <file>Detection/DetectorTest.php</file>
+            <file>Detection/MxClabeAmbiguityTest.php</file>
+            <file>Faker/BoundedArithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Integration/ArCbuTest.php</file>
+            <file>Integration/ArCvuTest.php</file>
+            <file>Integration/BrazilianIdentifiersTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/GlobalLeiTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PaymentReferencesTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/ArCbuCorpusTest.php</file>
+            <file>Oracle/ArCvuCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/AmericanAndInternationalProfilesTest.php</file>
+            <file>Postal/LatinAmericanPostalRoutingTest.php</file>
+            <file>Postal/NationalNumericProfilesTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/AR</directory>
+            <directory>../src/BR</directory>
+            <directory>../src/CL</directory>
+            <directory>../src/UY</directory>
+            <directory>../src/PY</directory>
+        </include>
+    </source>
+</phpunit>

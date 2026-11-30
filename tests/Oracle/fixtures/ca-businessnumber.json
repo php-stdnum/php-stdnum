@@ -1,0 +1,236 @@
+[
+    {
+        "input": "123456789",
+        "valid": true,
+        "note": "Independent frozen nine-digit BN format example. No checksum, assignment, business identity, account existence or registration status is asserted."
+    },
+    {
+        "input": "012345678",
+        "valid": true,
+        "note": "Independent frozen nine-digit BN format example. No checksum, assignment, business identity, account existence or registration status is asserted."
+    },
+    {
+        "input": "000000000",
+        "valid": true,
+        "note": "Independent frozen nine-digit BN format example. No checksum, assignment, business identity, account existence or registration status is asserted."
+    },
+    {
+        "input": "999999999",
+        "valid": true,
+        "note": "Independent frozen nine-digit BN format example. No checksum, assignment, business identity, account existence or registration status is asserted."
+    },
+    {
+        "input": "100000009",
+        "valid": true,
+        "note": "Independent frozen nine-digit BN format example. No checksum, assignment, business identity, account existence or registration status is asserted."
+    },
+    {
+        "input": " \t\n\r\u000b\f012345678\f\u000b\r\n\t ",
+        "valid": true,
+        "note": "Independent frozen nine-digit BN format example. No checksum, assignment, business identity, account existence or registration status is asserted."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": " \t\n\r\u000b\f",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "1234567890",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "01234567",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "CA123456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789 RT 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RP0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123456789RC0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123 456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123 456 789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123-456-789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123\t456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123\n456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123\r456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123\u000b456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123\f456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "１２３４５６７８９",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "١٢٣٤٥٦٧٨٩",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678９",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "1234\u000056789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "\u0000123456789\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": " 123456789 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": " 123456789 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "​123456789​",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "\u001c123456789\u001c",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "+123456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678.9",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123,456,789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "123/456/789",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "ABC",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    },
+    {
+        "input": "12345678e0",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Independent frozen BN ASCII-character or width boundary. No program account is converted and no constructed identifier was submitted to CRA."
+    }
+]

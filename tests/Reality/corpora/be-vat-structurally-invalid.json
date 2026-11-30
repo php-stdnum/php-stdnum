@@ -1,0 +1,19 @@
+{
+    "identifier": "Stdnum\\BE\\Vat",
+    "country": "BE",
+    "expectation": "structurally_invalid",
+    "source": {
+        "authority": "Kruispuntbank van Ondernemingen / Banque-Carrefour des Entreprises (KBO/BCE)",
+        "endpoint": "https://kbopub.economie.fgov.be/kbopub-m/enterprise/{number}?lang=nl",
+        "fetched": "2026-07-20",
+        "method": "Each value returned ONGELDIG (structurally invalid). Each has a same-body companion returning NIET TOEGEWEZEN (well-formed, unallocated), which the library must and does accept: 0314590497, 0314590202, 0314590301.",
+        "personal_data": "Enterprise numbers are public business registrations. None of these is allocated to any entity.",
+        "note": "KBO is the only authority in this harness that separates malformed from unallocated, so it is the only source able to evidence a FALSE POSITIVE. These three are the seams where (body + control) mod 97 == 0 has two solutions in a two-digit control field: body mod 97 in {0, 95, 96} admits the impossible controls 00, 99, 98. A review found the 00 seam; 99 and 98 are the same defect at the other end of the wrap.",
+        "adjudication": "Each value was reported MALFORMED (not merely unallocated) by Kruispuntbank van Ondernemingen / Banque-Carrefour des Entreprises (KBO/BCE), which is the only kind of negative that can evidence a false positive; the validator must therefore reject all of them."
+    },
+    "values": [
+        "0314590400",
+        "0314590299",
+        "0314590398"
+    ]
+}

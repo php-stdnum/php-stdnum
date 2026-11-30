@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "js_version": "1.16.0",
+  "js_commit": "c9b0b954ba054297733b887f875b4fefd9f8b38b",
+  "archive_sha256": "46e3d9674de46058f19e260b0bb90ec7605857c4937d6a43fa1a1f88831c664c",
+  "transitive_files": 11,
+  "php": {
+    "runtime": "8.4.27",
+    "source_sha256": "ac6dc62a3d21d88731b8a6afa1f66ee338c4b6175ef2a447d33b6600065a8b84"
+  },
+  "js": {
+    "runtime": "v24.22.2",
+    "source_sha256": "ceeaa610c526045fca2bee6c31f75f484069c5ff7aeae646348b7ad6ba4ec0b2"
+  },
+  "observations": [
+    {
+      "input": "E00007734",
+      "php": true,
+      "js": true
+    },
+    {
+      "input": "123456789",
+      "php": true,
+      "js": true
+    },
+    {
+      "input": "B9876543",
+      "php": true,
+      "js": false
+    },
+    {
+      "input": "A0000000",
+      "php": true,
+      "js": false
+    },
+    {
+      "input": "A00000000",
+      "php": true,
+      "js": true
+    },
+    {
+      "input": "Z99999999",
+      "php": true,
+      "js": true
+    },
+    {
+      "input": "C00000000",
+      "php": true,
+      "js": true
+    },
+    {
+      "input": "000000000",
+      "php": true,
+      "js": true
+    },
+    {
+      "input": " A12345678",
+      "php": false,
+      "js": true
+    },
+    {
+      "input": "a12345678",
+      "php": false,
+      "js": true
+    },
+    {
+      "input": "A12-345678",
+      "php": false,
+      "js": true
+    },
+    {
+      "input": "A12.345678",
+      "php": false,
+      "js": true
+    },
+    {
+      "input": "A12/345678",
+      "php": false,
+      "js": true
+    },
+    {
+      "input": "A12,345678",
+      "php": false,
+      "js": true
+    },
+    {
+      "input": "A１２３４５６７８",
+      "php": false,
+      "js": true
+    },
+    {
+      "input": "12345678",
+      "php": false,
+      "js": false
+    },
+    {
+      "input": "AA1234567",
+      "php": false,
+      "js": false
+    },
+    {
+      "input": "A123456789",
+      "php": false,
+      "js": false
+    },
+    {
+      "input": "",
+      "php": false,
+      "js": false
+    },
+    {
+      "input": "A1234567<",
+      "php": false,
+      "js": false
+    }
+  ],
+  "differences": 9
+}

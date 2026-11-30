@@ -1,0 +1,1378 @@
+[
+    {
+        "input": "G000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GA00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GX00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GZ00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G090000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G0A0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G0X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G0Z0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G009000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G00A000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G00X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G00Z000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000900",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000A00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000Z00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000090",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G0000A0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G0000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G0000Z0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G00000A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G00000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G00000Z",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " G000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G00000<",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G-000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "a000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "０000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G/000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G.000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "HA00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "HX00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "HZ00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H090000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H0A0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H0X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H0Z0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H009000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H00A000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H00X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H00Z000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000900",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000A00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000Z00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000090",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H0000A0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H0000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H0000Z0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H00000A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H00000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H00000Z",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " H000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H00000<",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H-000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H/000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H.000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "input_too_large",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "?????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+        "valid": false,
+        "reason": "input_too_large",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GG000042",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G000042<<1",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/sa.md#sa-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

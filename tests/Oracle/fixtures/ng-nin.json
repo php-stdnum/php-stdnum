@@ -1,0 +1,303 @@
+[
+    {
+        "input": "00000000000",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000000001",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "01234567890",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "11111111111",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "99999999999",
+        "valid": true,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０１２３４５６７８９０",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000000X",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000\n",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 00000000000",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000-0000-0000",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000 00000",
+        "valid": false,
+        "source_reference": "docs/reference/ng.md#ng-nin-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ng.nid",
+                "available": true,
+                "valid": true
+            }
+        }
+    }
+]

@@ -1,0 +1,115 @@
+[
+    {
+        "input": "A",
+        "valid": true,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification"
+    },
+    {
+        "input": "01",
+        "valid": true,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification"
+    },
+    {
+        "input": "01.1",
+        "valid": true,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification"
+    },
+    {
+        "input": "01.11",
+        "valid": true,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification"
+    },
+    {
+        "input": "47.91",
+        "valid": true,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification"
+    },
+    {
+        "input": "99.00",
+        "valid": true,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification"
+    },
+    {
+        "input": "47.12",
+        "valid": true,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification"
+    },
+    {
+        "input": "47.19",
+        "valid": false,
+        "python_2_2": false,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "04",
+        "valid": false,
+        "python_2_2": false,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "00.00",
+        "valid": false,
+        "python_2_2": false,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "47.999",
+        "valid": false,
+        "python_2_2": false,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "0111",
+        "valid": false,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "a",
+        "valid": false,
+        "python_2_2": false,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "01.11 ",
+        "valid": false,
+        "python_2_2": true,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "G 47.91",
+        "valid": false,
+        "python_2_2": false,
+        "revision": "2.1",
+        "source_reference": "docs/reference/eu.md#eu-nace-classification",
+        "reason": "invalid_format"
+    }
+]

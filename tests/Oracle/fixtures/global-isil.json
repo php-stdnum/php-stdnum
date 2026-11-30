@@ -1,0 +1,848 @@
+[
+    {
+        "input": "FI-Ht",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FI-HT",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ISIL FI-Ht",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ISIL fi-HT",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AT-UBW-002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "KR-00011000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ISIL kr-00011000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "OCLC-Ab0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "z9A-a/:0-Z",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1-X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9x7q-00000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "eUr-/",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ab-a",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FI-Qx07",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "DE-a:b/c-d",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1-A",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "4A5-Ab",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "CODe-a/BcD:0-1Ef",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "DE-000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ABCDE-unit",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "KR-0001100000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "KR-0001100000000A",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "KR-000110000000010",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "DE-00011000000001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234-000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ISIL ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "-a",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1-code",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12-Ab",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ß-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ÅÅ-X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AB-ö",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AB-A\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "DE––X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A:B-c",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A/B-c",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GB- A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ISIL  GB-x",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "isil GB-X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ISIL ISIL DE-x",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "fi_Qx07",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "fi-Qx07 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "de-0.1",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1-A\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-isil-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "isil",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

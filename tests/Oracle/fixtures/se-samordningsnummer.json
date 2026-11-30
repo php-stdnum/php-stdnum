@@ -1,0 +1,26 @@
+[
+  { "input": "7010632391", "valid": true, "note": "Skatteverket's published example (SKV 707): 1970-10-03, day field 63, individnummer 239, check 1. python-stdnum has NO samordningsnummer validator (its se/personnummer rejects all coordination numbers), so this corpus is spec-derived (SFS 2022:1697 + SKV 707), not a python differential." },
+  { "input": "8803800013", "valid": true, "note": "1988-03-20, day field 80. Algorithm-constructed (Luhn over the +60 day)." },
+  { "input": "7001912349", "valid": true, "note": "1970-01-31, day field 91 (max). Luhn over the +60 day." },
+  { "input": "0002890184", "valid": true, "note": "2000-02-29 leap day, day field 89." },
+  { "input": "2506610126", "valid": true, "note": "2025-06-01, day field 61 (min). Most-recent-non-future century (YY=25 -> 2025)." },
+  { "input": "701063-2391", "valid": true, "note": "Dashed short form -> 1970." },
+  { "input": "880380+0013", "valid": true, "note": "Plus marker: person aged 100+, one century older -> 1888." },
+  { "input": "198803800013", "valid": true, "note": "Explicit 12-digit long form -> 1988." },
+
+  { "input": "8803800014", "valid": false, "reason": "invalid_checksum", "note": "Valid structure and in-band day, wrong Luhn (good = 3)." },
+  { "input": "7010632390", "valid": false, "reason": "invalid_checksum", "note": "Published example with a flipped check digit." },
+
+  { "input": "880380001", "valid": false, "reason": "invalid_length", "note": "9 digits." },
+  { "input": "19880380001301", "valid": false, "reason": "invalid_length", "note": "14 digits." },
+
+  { "input": "8803800X13", "valid": false, "reason": "invalid_format", "note": "Non-digit body." },
+  { "input": "880380*0013", "valid": false, "reason": "invalid_format", "note": "Wrong separator." },
+
+  { "input": "8803208472", "valid": false, "reason": "invalid_component", "note": "Day field 20 — an ordinary personnummer (the personnummer corpus's valid vector), not a samordningsnummer. Disjoint by the day band (SE samordningsnummer (coordination number))." },
+  { "input": "8803600017", "valid": true, "reason": null, "note": "Day field 60 = real day 00, an administrative form. Skatteverket's Navet contract gives the samordningsnummer domain as MM = 00-12, DD = 60-91, and 38 rows of its own published test corpus carry a day of 00 (Coordination-number date and personnummer limits)." },
+  { "input": "8803920013", "valid": false, "reason": "invalid_component", "note": "Day field 92 — just above the band." },
+
+  { "input": "8802910011", "valid": true, "reason": null, "note": "31 February — in range but not a calendar date. Navet publishes field ranges only; 24 rows of the official test corpus are impossible day-in-month combinations, so requiring a real Gregorian date was unsourced strictness (Coordination-number date and personnummer limits)." },
+  { "input": "202701611234", "valid": false, "reason": "invalid_date", "note": "Explicit 12-digit long form for 2027-01-01, future vs now=2026-06-15 -> future-birth-date rule. A value that IS a calendar date is judged as one and never falls back to the administrative year comparison." }
+]

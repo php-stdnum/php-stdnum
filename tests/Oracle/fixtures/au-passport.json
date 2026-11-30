@@ -1,0 +1,122 @@
+[
+    {
+        "input": "PA1234567",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "A0000000",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "Z9999999",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "D0123456",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "AA0000000",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "ZZ9999999",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "PA0000000",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "PO0000001",
+        "valid": true,
+        "reason": null,
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "pa1234567",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "PA123456A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "AAA123456",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": " PA1234567",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "PA123-4567",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "PA123456<",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "ＰA1234567",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "A",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "PA1234",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    },
+    {
+        "input": "PA12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Published passport example or constructed boundary for this country. No holder, allocation or external-oracle verdict."
+    }
+]

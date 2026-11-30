@@ -1,0 +1,76 @@
+# Identifier API and algorithms
+
+[Validation](#validation) · [Reading a value](#reading-a-value) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives)
+
+The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions and adapters retain their documented legacy calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [Release policy](../development/releasing.md)
+
+## Legacy Romanian CNP functions
+
+Composer autoloads the functions in `Stdnum\RO\Cnp\Functions`. Each accepts the CNP as a string and an optional `?DateTimeImmutable $now = null` for validation. For resident numbers with an ambiguous century, the date and age follow the same inference as `Cnp`.
+
+| Function | Result |
+| --- | --- |
+| `isValidCnp($value, $now)` | Boolean validity. |
+| `extractBirthDate($value, $now)` | Birth date as a `DateTimeImmutable`, or null for invalid input. |
+| `extractGender($value, $now)` | A `Stdnum\RO\Cnp\Enum\Gender` case, or null for invalid input. |
+| `calculateAge($value, $now)` | Age in whole years at the reference time, or null for invalid input. |
+| `calculateAgeAt($value, $at, $now)` | Age in whole years at the required `DateTimeImmutable $at`. Returns zero before birth and null for input invalid at `$now`. |
+
+```php
+use Stdnum\RO\Cnp\Cnp;
+use function Stdnum\RO\Cnp\Functions\calculateAgeAt;
+use function Stdnum\RO\Cnp\Functions\isValidCnp;
+
+$now = new DateTimeImmutable('2026-06-15 UTC');
+$value = Cnp::fake(seed: 42, now: $now)->value();
+isValidCnp($value, $now);              // true
+calculateAgeAt($value, $now, $now);    // 55
+```
+
+## Validation
+
+Select the class for the issuing register and field. Pass the input as a string to preserve significant zeros. Constructor and static method options are specific to the identifier. The [identifier inventory](../../IDENTIFIERS.md) gives selectors, classes and capabilities.
+
+Scalar validation examines at most 128 bytes of the original input, including separators and whitespace. Above that bound, `check()` returns `InputRejection::TooLarge` (`input_too_large`), `tryParse()` returns null, `isValid()` returns false, and detection returns no candidates. A resource refusal leaves the identifier’s validity undecided. Structured interfaces document their own limits.
+
+| Call on the selected class | Return on success | Return on failure |
+| --- | --- | --- |
+| `new Type($input)`, `Type::parse($input)` | Validated immutable object | Throws the type’s exception |
+| `Type::tryParse($input)` | Validated object | `null` |
+| `Type::isValid($input)` | `true` | `false` |
+| `Type::check($input)` | `null` | An enum implementing `Stdnum\Contract\InvalidReason` |
+
+Catch `Stdnum\InvalidNumberException` to handle a failure across types. Its `$reason` carries the same failure classification as `check()`. The generic reasons cover format, length, checksum, date, component and a recognized identifier class outside the selected validator’s scope. Some types distinguish more cases. For example, Romanian CNP has a specific reason for an abolished sector. A reason describes the first failed check in the scheme’s documented order. [Romanian CNP](ro.md#ro-cnp-provenance)
+
+## Reading a value
+
+| Operation | Contract |
+| --- | --- |
+| `value()` | Stored text for this type. Reading it can disclose a sensitive identifier. |
+| `compact()` | Canonical text. Each scheme defines which separators, prefixes, case and zeros are significant. |
+| `format()`, `format(TypeFormat::…)` | Default or explicitly selected presentation. The format enum belongs to the type. |
+| String conversion and JSON | Canonical text for registered value objects. Select an explicit masked format or presentation when displaying sensitive data. |
+| Type-specific getters | Offer documented components such as a country prefix, date field or check digit. The source record states which facts can be inferred. |
+| `fake(...)` on a `Fakeable` class | A locally valid object from that generator’s declared domain. Optional named constraints vary by type. |
+
+For code that crosses an application boundary, select the presentation explicitly. The shared presenter and storage contracts are documented in the [serialization guide](../guide/serialization.md). For seeds, clock-sensitive types and generation guarantees, see [native generation](../guide/generation.md).
+
+## Registry and detection
+
+`Stdnum\Registry\Registry::resolve($selector)` accepts a stable selector such as `global.isbn13` or the registered class name. It returns the registry entry and throws `InvalidArgumentException` for an unknown or malformed selector. `Registry::idFor($class)` returns the stable selector for an exact registered class.
+
+`Stdnum\Detection\Detector::detect()` is also available through the static facade `Stdnum\Stdnum::detect()`. Supply the input and a `Scope`, with an optional reference instant. Use `Scope::country()`, `region()`, `kind()`, `of($kind, $region)` or `global()` when you know the context. `everything()` opts into a broad scan.
+
+The iterable `CandidateList` exposes `all()`, `top()`, `best()`, `isEmpty()` and `isAmbiguous()`. Each candidate carries its class name as `$id`, its matched purpose when applicable, and the structural checks that passed. These can include a checksum, embedded date, region table or cross-field check. Equal confidence is ordered by class name for display. A tie for first place, an empty result or a broad scan spanning jurisdictions yields `null` from `best()`. [Scoped detection example](../guide/usage.md)
+
+## Checksum primitives
+
+The classes in `Stdnum\Algorithm` implement arithmetic shared by several validators. Use a scheme’s validator for a complete number. Its source record identifies the issuing field, the accepted representation, the components checked and any limits on the covered issuance periods.
+
+| Class | Operation |
+| --- | --- |
+| `Luhn` | `isValid()` checks a complete decimal string. `checkDigit()` computes its terminal digit from a payload. |
+| `Verhoeff` | Validates or constructs a decimal control using the Verhoeff tables. |
+| `Iso7064Mod11_10` | Validates or constructs the decimal ISO 7064 MOD 11,10 control. |
+| `Iso7064Mod97_10` | Expands letters to decimal values and checks remainder one. `checkDigits()` produces the canonical two-character control. The caller supplies fields in the order required by the scheme. |
+| `Weighted` | `sum($digits, $weights)` returns the sum over the weighted positions. The identifier determines how to reduce the sum and handle exceptional residues. |

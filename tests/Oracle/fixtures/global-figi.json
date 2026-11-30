@@ -1,0 +1,99 @@
+[
+  {
+    "input": "BBG000BLNQ16",
+    "valid": true,
+    "note": "OMG worked arithmetic or OpenFIGI published example; no current-status claim."
+  },
+  {
+    "input": "NRG92C84SB39",
+    "valid": true,
+    "note": "OMG worked arithmetic or OpenFIGI published example; no current-status claim."
+  },
+  {
+    "input": "KKG000000M81",
+    "valid": true,
+    "note": "OMG worked arithmetic or OpenFIGI published example; no current-status claim."
+  },
+  {
+    "input": "BBG006FCL7J4",
+    "valid": true,
+    "note": "OMG worked arithmetic or OpenFIGI published example; no current-status claim."
+  },
+  {
+    "input": "KKG000006F26",
+    "valid": true,
+    "note": "OMG worked arithmetic or OpenFIGI published example; no current-status claim."
+  },
+  {
+    "input": "BSG000000000",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent correct-control construction with a forbidden OMG prefix."
+  },
+  {
+    "input": "BMG000000003",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent correct-control construction with a forbidden OMG prefix."
+  },
+  {
+    "input": "GGG000000001",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent correct-control construction with a forbidden OMG prefix."
+  },
+  {
+    "input": "GBG000000002",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent correct-control construction with a forbidden OMG prefix."
+  },
+  {
+    "input": "GHG000000009",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent correct-control construction with a forbidden OMG prefix."
+  },
+  {
+    "input": "KYG000000007",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent correct-control construction with a forbidden OMG prefix."
+  },
+  {
+    "input": "VGG000000004",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Independent correct-control construction with a forbidden OMG prefix."
+  },
+  {
+    "input": "YYGZZZZZZZZ2",
+    "valid": true,
+    "note": "Independent synthetic Y-prefix or zero-control boundary; no assignment claim."
+  },
+  {
+    "input": "BBG000000070",
+    "valid": true,
+    "note": "Independent synthetic Y-prefix or zero-control boundary; no assignment claim."
+  },
+  {
+    "input": "BBG000BLNQ10",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "BBG000BLNQ1",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "bbg000blnq16",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "BBG000BLNQA6",
+    "valid": false,
+    "reason": "invalid_format"
+  }
+]

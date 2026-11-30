@@ -1,0 +1,380 @@
+[
+    {
+        "input": "123 45",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11181",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "120 35",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "20701",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "98999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "32000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "48999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "49000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "99999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01234",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000 00",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2345",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12 345",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123  45",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-45",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "SE-123 45",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123 45 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "１２３４５",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/se.md#se-postnummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "se.postnummer",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

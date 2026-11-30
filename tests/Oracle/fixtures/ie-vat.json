@@ -1,0 +1,98 @@
+[
+    {
+        "input": "1234567T",
+        "valid": true,
+        "note": "OECD Ireland TIN official example — new system, 7 digits + check letter. Oracle VALID (agree)."
+    },
+    {
+        "input": "1497955KA",
+        "valid": true,
+        "note": "OECD Ireland TIN official example — new system, 7 digits + check letter + trailing letter (pins the 9x trailing term). Oracle VALID (agree)."
+    },
+    {
+        "input": "IE6238994G",
+        "valid": true,
+        "note": "Algorithm-constructed; IE prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "6238994PA",
+        "valid": true,
+        "note": "Algorithm-constructed 2013 format (7 digits + 2 letters, A weighted into the check). Oracle VALID (agree)."
+    },
+    {
+        "input": "4F00451E",
+        "valid": true,
+        "note": "Algorithm-constructed old-style number (letter in second position; check letter E over 0 + positions 3-7 + position 1). Oracle VALID (agree)."
+    },
+    {
+        "input": "4F00451EA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DIVERGENCE (verdict): the old-style number 4F00451E with an extra 9th letter. Old style is exactly 8 chars (Revenue VIES Traders Manual 4.8: 'six digits and two letters'); the old branch never validated position 9, so this chimera was a false positive. We reject as invalid_format; python-stdnum ie/vat ACCEPTS it."
+    },
+    {
+        "input": "0+00000W",
+        "valid": true,
+        "note": "Old-style number with a + symbol in second position — accepted permissively (library-corroborated, primary-unsourced, IE VAT). Algorithm-constructed. Oracle VALID (agree)."
+    },
+    {
+        "input": "6238994F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check letter (good = G). Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "4?00451F",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "'?' is not a valid second-position character. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "1234567TX",
+        "valid": true,
+        "note": "DIVERGENCE (verdict): X suffix. Revenue's ROS VIES schema notes publish the Tradernumber domain as [0-9]{7,8}[A-Wa-w][A-ITWXZa-itwxz ]?, so X is a permitted suffix; python-stdnum runs the suffix through the 23-letter CHECK alphabet and rejects it at format. Accepted here on structure alone -- no authority publishes what X contributes to the check letter, so none is computed and corroborations() is [] (Irish VAT suffixes)."
+    },
+    {
+        "input": "123456",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Six characters. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "1234567FA",
+        "valid": true,
+        "note": "AUTHORITY EXAMPLE. Revenue ROS VIES schema notes, 26/06/2012 change log, «Sample Numbers: New Format: 1234567FA». AGREE with python-stdnum."
+    },
+    {
+        "input": "1234577IA",
+        "valid": true,
+        "note": "AUTHORITY EXAMPLE. DG TAXUD FS-TIN v7.00 Table 21 (Ireland) worked sample: 1*9 + 1*8 + 2*7 + 3*6 + 4*5 + 5*4 + 7*3 + 7*2 = 124; 124 MOD 23 = 9 = I. AGREE."
+    },
+    {
+        "input": "1234567TW",
+        "valid": true,
+        "note": "AUTHORITY EXAMPLE. FS-TIN Table 21 worked sample; W in position 9 is «allocated a numeric value of 0». AGREE."
+    },
+    {
+        "input": "1234577WW",
+        "valid": true,
+        "note": "AUTHORITY EXAMPLE. FS-TIN Table 21 worked sample. AGREE."
+    },
+    {
+        "input": "6238994GZ",
+        "valid": true,
+        "note": "DIVERGENCE (verdict): Z suffix, same mechanism as 1234567TX. Revenue publishes Z; python-stdnum rejects at format. Accepted on structure, corroborations() is [] (Irish VAT suffixes)."
+    },
+    {
+        "input": "1234567RJ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DIVERGENCE (verdict): J suffix. python-stdnum ACCEPTS it -- it validates the suffix against the 23-letter check alphabet, which contains J. Revenue's published suffix class [A-ITWXZ] does not, and DG TAXUD's C9 rule ([A-I] or W) is narrower still, so J is rejected here (Irish VAT suffixes). The Irish corpus contains no suffixed value, so this rejecting rule is untested against issued numbers."
+    },
+    {
+        "input": "1234567FY",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Y suffix -- absent from BOTH Revenue's [A-ITWXZ] and DG TAXUD's C9 rule, so it is not admitted. AGREE with python-stdnum, which also rejects it (Y is not in its check alphabet either)."
+    }
+]

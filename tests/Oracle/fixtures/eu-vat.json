@@ -1,0 +1,94 @@
+[
+    {
+        "input": "IT70000000011",
+        "valid": true,
+        "note": "Dispatches to Stdnum\\IT\\PartitaIva (office 001). Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "DE135792460",
+        "valid": true,
+        "note": "Dispatches to Stdnum\\DE\\Vat. Oracle VALID (agree)."
+    },
+    {
+        "input": "IT 70000000011",
+        "valid": true,
+        "note": "Separator normalized -> IT70000000011 (office 001). Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "de135792460",
+        "valid": true,
+        "note": "Lower-case prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "IT00115860950",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "National (IT) Luhn failure, propagated. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "DE135792461",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "National (DE) Mod 11,10 failure, propagated. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "IT0011586095X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "National (IT) non-digit, propagated. Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "EL123456783",
+        "valid": true,
+        "note": "GR has now landed: countryFor('EL')->GR routes EL... to Stdnum\\GR\\Vat and validates (the EL->GR VAT-prefix quirk). Oracle VALID (agree)."
+    },
+    {
+        "input": "LU70000015",
+        "valid": true,
+        "note": "LU has now landed: the dispatcher routes LU... to Stdnum\\LU\\Vat and validates. Oracle VALID (agree)."
+    },
+    {
+        "input": "EU372000000",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "DIVERGENCE (deliberate): the EU/One-Stop-Shop pseudo-scheme is unsupported and the self-prefix is refused. Oracle VALID (has an eu/OSS module)."
+    },
+    {
+        "input": "DK31000009",
+        "valid": true,
+        "note": "DK has now landed: the dispatcher routes DK... to Stdnum\\DK\\Vat and validates. Oracle VALID (agree)."
+    },
+    {
+        "input": "HU71000000",
+        "valid": true,
+        "note": "HU has now landed: the dispatcher routes HU... to Stdnum\\HU\\Vat and validates. Oracle VALID (agree)."
+    },
+    {
+        "input": "FR73700000003",
+        "valid": true,
+        "note": "FR has now landed: the dispatcher routes FR... to Stdnum\\FR\\Vat and validates. Oracle VALID (agree)."
+    },
+    {
+        "input": "BE0700000005",
+        "valid": true,
+        "note": "BE has now landed: the dispatcher routes BE... to Stdnum\\BE\\Vat and validates. Oracle VALID (agree)."
+    },
+    {
+        "input": "ZZ123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "ZZ is not an ISO country. Oracle INVALID (component) (agree)."
+    },
+    {
+        "input": "135792460",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Bare national number, no two-letter prefix -> invalid_format (finer than the oracle's invalid_component). Both REJECT (validity agrees)."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Empty -> invalid_format. Oracle INVALID (component). Both REJECT (validity agrees)."
+    }
+]

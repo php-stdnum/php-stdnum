@@ -1,0 +1,26 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Stdnum\Registry\ManifestGenerator;
+
+$autoload = __DIR__.'/../vendor/autoload.php';
+if (! is_file($autoload)) {
+    fwrite(STDERR, "Dependencies not installed. Run `composer install` first.\n");
+    exit(1);
+}
+
+require $autoload;
+
+$root = dirname(__DIR__);
+$count = (new ManifestGenerator())->write(
+    $root.'/src',
+    $root.'/resources/registry/manifest.generated.php',
+);
+
+fwrite(STDOUT, sprintf("Registry manifest generated: %d number type(s).\n", $count));

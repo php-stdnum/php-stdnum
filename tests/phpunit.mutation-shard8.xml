@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Algorithms and shared support">
+            <directory>Unit/Algorithm</directory>
+            <directory>Unit/Support</directory>
+            <file>AD/Passport/PassportTest.php</file>
+            <file>AR/Cbu/ChecksumTest.php</file>
+            <file>AR/Cbu/NativeTest.php</file>
+            <file>AT/Vat/VatTest.php</file>
+            <file>BG/Egn/EgnTest.php</file>
+            <file>BG/Vat/VatTest.php</file>
+            <file>CA/Sin/LuhnOrientationTest.php</file>
+            <file>EE/Isikukood/ChecksumTest.php</file>
+            <file>EU/VatSeparatorInvarianceTest.php</file>
+            <file>IE/Vat/VatTest.php</file>
+            <file>LT/AsmensKodas/AsmensKodasTest.php</file>
+            <file>LV/PersonasKods/PersonasKodsTest.php</file>
+            <file>LV/Vat/VatTest.php</file>
+            <file>PL/Pesel/FakerTest.php</file>
+            <file>RO/Cnp/FakerTest.php</file>
+            <file>SE/Personnummer/PersonnummerTest.php</file>
+            <file>SE/Samordningsnummer/SamordningsnummerTest.php</file>
+            <file>Unit/ExceptionRedactionSweepTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+            <file>Unit/MaskSweepTest.php</file>
+            <file>Unit/RandomTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <!-- The other 14 scheduled files have reviewed core results. See docs/development/testing.md#mutation-testing. -->
+            <file>../src/Algorithm/Iso7064Mod11_10.php</file>
+            <file>../src/Algorithm/Luhn.php</file>
+            <file>../src/Algorithm/Verhoeff.php</file>
+            <file>../src/Support/BundledData.php</file>
+            <file>../src/Support/DecimalString.php</file>
+            <file>../src/Support/Fake.php</file>
+            <file>../src/Support/IrishReferenceCheck.php</file>
+            <file>../src/Support/Mask.php</file>
+            <file>../src/Support/Random.php</file>
+            <file>../src/Support/SwedishIdentityNumber.php</file>
+            <file>../src/Support/functions.php</file>
+        </include>
+    </source>
+</phpunit>

@@ -1,0 +1,135 @@
+[
+    {
+        "input": "AAPR630321HDFLRC09",
+        "valid": true,
+        "source_reference": "docs/reference/mx.md#mx-curp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "mx.curp",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "mx.curp",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "SABC560626MDFLRN09",
+        "valid": true,
+        "source_reference": "docs/reference/mx.md#mx-curp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAA000101MVZLLNA1",
+        "valid": true,
+        "source_reference": "docs/reference/mx.md#mx-curp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAPR631321HDFLRC09",
+        "valid": false,
+        "source_reference": "docs/reference/mx.md#mx-curp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAPR630229HDFLRC09",
+        "valid": false,
+        "source_reference": "docs/reference/mx.md#mx-curp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAPR630321HZZLRC09",
+        "valid": false,
+        "source_reference": "docs/reference/mx.md#mx-curp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "APR630321HDFLRC09",
+        "valid": false,
+        "source_reference": "docs/reference/mx.md#mx-curp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "mx.curp",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

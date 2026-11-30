@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Middle East">
+            <directory>AE</directory>
+            <directory>BH</directory>
+            <directory>IL</directory>
+            <directory>IQ</directory>
+            <directory>IR</directory>
+            <directory>JO</directory>
+            <directory>KW</directory>
+            <directory>LB</directory>
+            <directory>OM</directory>
+            <directory>QA</directory>
+            <directory>SA</directory>
+            <directory>YE</directory>
+            <file>Faker/BoundedArithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedLexical/FakerTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/IdentifierSamplesTest.php</file>
+            <file>Integration/IndiaMexicoIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/AsianPostalProfilesTest.php</file>
+            <file>Postal/NationalPostalFieldsTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/IL</directory>
+            <directory>../src/IR</directory>
+            <directory>../src/QA</directory>
+            <directory>../src/AE</directory>
+            <directory>../src/SA</directory>
+            <directory>../src/OM</directory>
+            <directory>../src/IQ</directory>
+            <directory>../src/JO</directory>
+            <directory>../src/LB</directory>
+            <directory>../src/YE</directory>
+            <directory>../src/BH</directory>
+            <directory>../src/KW</directory>
+            <directory>../src/PS</directory>
+        </include>
+    </source>
+</phpunit>

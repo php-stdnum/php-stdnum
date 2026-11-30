@@ -1,0 +1,28 @@
+{
+  "identifier": "Stdnum\\FI\\Ytunnus",
+  "country": "FI",
+  "expectation": "issued",
+  "source": {
+    "authority": "Verohallinto (Finnish Tax Administration)",
+    "endpoint": "https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/payments/making-payments-from-other-countries/",
+    "retrieved": "2026-11-12T16:35:33.858286Z",
+    "source_version": "Making payments from other countries, page last updated11/24/2025; own government-body Business ID explicitly named.",
+    "licence": "Minimal public identifier fact with attribution; no source prose or bulk register relicensed.",
+    "attribution": "Finnish Tax Administration / Verohallinto, own official payment-information page.",
+    "modifications": "Retained only the government-body identifier, authority, source URL/date and retrieval UTC; no status or taxpayer inference.",
+    "personal_data": "Government agency only; no natural persons, sole traders, addresses or financial account data."
+  },
+  "values": [
+    "0245458-3"
+  ],
+  "observations": {
+    "0245458-3": {
+      "authority": "vero-public",
+      "source_url": "https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/payments/making-payments-from-other-countries/",
+      "retrieved": "2026-11-12T16:35:33.858286Z",
+      "name": "Verohallinto",
+      "source_version": "Making payments from other countries, page last updated11/24/2025; own government-body Business ID explicitly named.",
+      "limitations": "One current authority-published positive; not a historical census, universal issuance proof or registration-status oracle."
+    }
+  }
+}

@@ -1,0 +1,1748 @@
+[
+    {
+        "input": "VA0750485684",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "S00000004795",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "S01156337039",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VA1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "BA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VB1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "CA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VC1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "D01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "DA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VD1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "E01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "EA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VE1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VF1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "G01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VG1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "H01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "HA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VH1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "I01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "IA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VI1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "J01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "JA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VJ1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "K01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "KA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VK1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "L01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "LA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VL1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "M01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "MA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VM1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "N01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "NA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VN1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "O01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "OA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VO1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "PA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VP1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Q01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "QA0123456789",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VQ1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "R01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "RA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VR1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "S01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "SA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VS1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "T01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "TA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VT1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "U01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "UA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VU1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "V01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VV1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "W01234567890",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "WA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VW1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "X01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "XA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VX1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Y01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "YA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VY1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z01234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZA0123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VZ1234567890",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VA075048568\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VA07504856_4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ⅤA0750485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VA0７50485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "va0750485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Va0750485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1A0750485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "V1A750485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VAT750485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "V 0750485684",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "485684",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "VA075048568",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "V075048568",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "S000000047950",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eu.md#eu-banknote-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.banknote",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

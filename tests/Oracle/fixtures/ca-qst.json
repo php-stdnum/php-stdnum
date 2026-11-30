@@ -1,0 +1,1622 @@
+[
+    {
+        "input": "1234567890TQ0001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890 TQ0001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890\nTQ0001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890\r\nTQ0001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000001TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "111111111",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000002TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "222222222",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000003TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "333333333",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000004TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "444444444",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000005TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "555555555",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000006TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "666666666",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000007TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "777777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000008TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "888888888",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000009TQ0007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1122334455TQ0009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR00000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR99999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 9876 5432",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9999999999TQ9999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890TQ001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890TQ00001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123456789TQ0001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "01234567890TQ0001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR0000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123456789RT0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890NR0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890AB0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890tq0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890Tq0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890TQ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890\nTQ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890\rTQ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890\tTQ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890  TQ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12 3456 7890\nTQ 0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 1234567890TQ0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567890TQ0001\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "nr00000007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "N R00000007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 00000007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR0000 0007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 0007 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR-0000-0007",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "NR 0000 00０7",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345678９",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345678\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ca.md#ca-qst-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ca.qst",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,52 @@
+[
+    {
+        "input": "70000000004",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; ISO 7064 Mod 11,10 valid. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "HR70000000004",
+        "valid": true,
+        "note": "Leading HR prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "12345678903",
+        "valid": true,
+        "note": "Synthetic: check digit solved from ISO 7064 Mod 11,10 over base 1234567890. Oracle VALID (agree)."
+    },
+    {
+        "input": "00000000001",
+        "valid": true,
+        "note": "Leading-zero OIB (ten randomly chosen digits, no positional constraint — Narodne novine NN 1/09). Oracle VALID (agree)."
+    },
+    {
+        "input": "40756293286",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "12345678900",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Base 1234567890 with the wrong check digit (correct is 3). Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "4075629328",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Ten digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "700000000041",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Twelve digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "4075629328A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

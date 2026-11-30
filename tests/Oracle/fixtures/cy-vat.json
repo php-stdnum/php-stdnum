@@ -1,0 +1,62 @@
+[
+    {
+        "input": "00112233T",
+        "valid": true,
+        "note": "Synthetic anchor (mod-26 check letter computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "CY-00112233T",
+        "valid": true,
+        "note": "Leading CY prefix and separator normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "00000000E",
+        "valid": true,
+        "note": "Synthetic (mod-26 check letter computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "18260022B",
+        "valid": true,
+        "note": "Synthetic. Oracle VALID (agree)."
+    },
+    {
+        "input": "30245618R",
+        "valid": true,
+        "note": "Synthetic. Oracle VALID (agree)."
+    },
+    {
+        "input": "69999999K",
+        "valid": true,
+        "note": "Post-2023 TFA range (leading 6, from 60000000). Synthetic high body; same classic mod-26 letter. Oracle VALID (agree) — python-stdnum cy/vat accepts it, no <60000000 rule."
+    },
+    {
+        "input": "18260021Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check letter. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "182600210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Trailing digit where a check letter is expected. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "1826002A",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Eight characters (seven digits + a letter). Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "182600211A",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Ten characters. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "1826A021A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit among the leading eight. Oracle INVALID (format) (agree)."
+    }
+]

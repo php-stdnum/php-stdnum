@@ -1,0 +1,434 @@
+[
+    {
+        "input": "7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "77",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "77777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000049",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "C12345",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "B12345",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "IE12345",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1.2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "+4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "-4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "17 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 17",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\u06f1\u06f2\u06f3",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000\u00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\uff11\uff12",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "99999999",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ie.md#ie-cro-company-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

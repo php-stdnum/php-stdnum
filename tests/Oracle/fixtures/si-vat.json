@@ -1,0 +1,58 @@
+[
+    {
+        "input": "30000009",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; check digit computed by the algorithm. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "SI30000009",
+        "valid": true,
+        "note": "Leading SI prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "40000001",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic; check digit computed by the algorithm. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "10000020",
+        "valid": true,
+        "note": "Remainder-1 boundary: base 1000002 has Σ (8..2)·d mod 11 == 1, so the check digit is 0 (davčna convention, not the inverted EMŠO one). Oracle VALID (agree)."
+    },
+    {
+        "input": "73554810",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "10000070",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Remainder-0 boundary: base 1000007 has Σ mod 11 == 0, so no check digit was ever issued for it — rejected. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "7355481",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits (non-zero-leading). Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "300000099",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Nine digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "01234567",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Leading zero — FURS states the first digit cannot be 0 (SOURCED). Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "7355481A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

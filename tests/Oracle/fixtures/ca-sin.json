@@ -1,0 +1,587 @@
+[
+    {
+        "input": "100000090",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000041",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000082",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000033",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000074",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000025",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000066",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000017",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000058",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "100000009",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "123456782",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "193456787",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "000000018",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "012345674",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "812345676",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "912345675",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "999999998",
+        "valid": true,
+        "note": "Independent pre-code synthetic Luhn illustration, with first-eight weights 1,2,1,2,1,2,1,2 and decimal digit sums. Broad structural prefixes include 0/8/9; no actual assignment, holder, status or external-oracle execution is asserted."
+    },
+    {
+        "input": "123456782",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "123-456-782",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "123 456 782",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": " \t\n\r\u000b\f123-456-782\f\u000b\r\n\t ",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "000000018",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "000-000-018",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "000 000 018",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "012 345 674",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "812-345-676",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "912 345 675",
+        "valid": true,
+        "note": "Frozen 3-3-3 hyphen/space SIN presentation with bounded outer ASCII whitespace as explicit library tolerance. Significant zeros are preserved; no identity or issuance inference."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "\t\n\r\u000b\f",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "SIN123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "CA123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "CAN123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123-456 782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123 456-782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123--456-782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123  456 782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456-782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123-456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "12-345-6782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "1234-56-782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123-456-78",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123-456-7820",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123 456 78",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123 456 7820",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "1 2 3 4 5 6 7 8 2",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123.456.782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123/456/782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "-123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "+123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456782-",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "12345678Z",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "１２３４５６７８２",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "١٢٣٤٥٦٧٨٢",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123–456–782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123—456—782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123−456−782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123‑456‑782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123﹣456﹣782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123\t456\t782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123\n456\n782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123\r456\r782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123\u000b456\u000b782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123\f456\f782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "\u0000123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456782\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123\u0000456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123\u001c456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": " 123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456782 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123 456 782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123 456 782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "﻿123456782",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "T12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456789RP0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "1234567820",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "00000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "12345678901",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "000-000-000",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "000 000 000",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456780",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456781",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "193456789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123456786",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "100000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "100000099",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "012345679",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "812345672",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "912345670",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123-456-781",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "123 456 781",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent ASCII/grouping/width/component/control boundary. The all-zero administrative missing-number placeholder is refused separately from arithmetic; no measured third-party-oracle result or existence query is claimed."
+    },
+    {
+        "input": "                                                                                                                        123456782",
+        "valid": false,
+        "reason": "input_too_large",
+        "note": "Original 128-byte input bound precedes trimming and every structural rule."
+    }
+]

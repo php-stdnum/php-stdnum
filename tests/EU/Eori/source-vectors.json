@@ -1,0 +1,80 @@
+{
+  "official": [
+    {
+      "value": "PL1234567890ABCDE",
+      "source": "https://taxation-customs.ec.europa.eu/document/download/bbe4c653-3b6d-4bed-932c-61bb77711384_en?filename=EN_EORI+Guidance+document.pdf",
+      "section": "Annex I, D.E.1, printed p32",
+      "qualification": "Published illustrative EORI, not proof of allocation"
+    },
+    {
+      "value": "CZT0530123456789",
+      "source": "https://taxation-customs.ec.europa.eu/document/download/bbe4c653-3b6d-4bed-932c-61bb77711384_en?filename=EN_EORI+Guidance+document.pdf",
+      "section": "Annex I, D.E.1, printed p33",
+      "qualification": "Published illustrative TIR-holder EORI, not proof of allocation"
+    },
+    {
+      "value": "GB123456789000",
+      "source": "https://www.gov.uk/guidance/economic-operators-registration-and-identification-eori/introduction",
+      "section": "Background and objective, updated10September2025",
+      "qualification": "Published illustrative GB EORI, not proof of allocation"
+    },
+    {
+      "value": "FI1234567-8",
+      "source": "https://valtioneuvosto.fi/en/-/2912305/eori-number-needed-when-declaring-imports",
+      "section": "Finnish Customs press release3July2023, exampleEORI formation paragraph",
+      "qualification": "Official illustrative EORI with mandatory retained hyphen, independently corroborated by Finnish Customs24August2023 release; no assignment assertion",
+      "corroboration_source": "https://valtioneuvosto.fi/en/-//162752825/importer-check-if-your-business-id-is-also-an-eori-number-and-be-prepared-that-the-eori-number-application-service-may-be-busy"
+    }
+  ],
+  "constructed": [
+    {
+      "value": "XI123456789000",
+      "basis": "HMRC introduction: XI contains same numbers as GB, changed prefix; constructed from HMRC example, not an independently published XI example"
+    },
+    {
+      "value": "GB123456789000123",
+      "basis": "HMRC live checker accepts GB followed by12or15 numbers; synthetic15digit boundary, not an allocated or published15digit example"
+    },
+    {
+      "value": "RO0000000000000",
+      "basis": "RO Art12 permits CNP-derived identity; lexical-only synthetic zeros, no CNP correctness assertion"
+    },
+    {
+      "value": "ROUS000TEST",
+      "basis": "RO Art12(1)(c-d) foreign-person countryprefix+identifier; synthetic example, no foreign identifier validity assertion"
+    },
+    {
+      "value": "ROTUS000000000001",
+      "basis": "RO Art12(3): T+foreign2lettercountry+3digitassociation+1..9holdercharacters; synthetic, no TIR authorization assertion"
+    }
+  ],
+  "eu_prefixes": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+  ]
+}

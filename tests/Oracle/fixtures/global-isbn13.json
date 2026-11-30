@@ -1,0 +1,459 @@
+[
+    {
+        "input": "9789295055124",
+        "valid": true,
+        "note": "https://www.isbn-international.org/content/isbn-users-manual/29?lang=en; UsersManual7,2018,AppendixA1.1 worked ISBN control126+4"
+    },
+    {
+        "input": "9780000000040",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000041",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000071",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000072",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000002",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000003",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000033",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000034",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000064",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000065",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000095",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000096",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000026",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000027",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000057",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000058",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000088",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000089",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9780000000019",
+        "valid": true,
+        "note": "Independent pre-code arithmetic construction; no allocation or title claim."
+    },
+    {
+        "input": "9780000000010",
+        "valid": false,
+        "note": "One independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "9781000000009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9783000000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9787000000001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9789000000005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780100000001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780300000009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780700000005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780900000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780010000009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780030000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780070000001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780090000005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780001000001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780003000009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780007000005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780009000003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000100009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000300003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000700001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000900005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000010001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000030009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000070005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000090003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000001009",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000003003",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000007001",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000009005",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000101",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000309",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000705",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000903",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000019",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000033",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000071",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9780000000095",
+        "valid": true,
+        "note": "Independent positional construction; no allocated-publisher claim."
+    },
+    {
+        "input": "9 7 8 0 0 0 0 0 0 0 0 0 2",
+        "valid": true,
+        "note": "Single ASCII separators ignored lexically; boundaries not verified."
+    },
+    {
+        "input": "9-7-8-0-0-0-0-0-0-0-0-0-2",
+        "valid": true,
+        "note": "Single ASCII separators ignored lexically; boundaries not verified."
+    },
+    {
+        "input": "9-780 000000002",
+        "valid": true,
+        "note": "Single ASCII separators ignored lexically; boundaries not verified."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Malformed ASCII text or wrong selected native width.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "97800000000020",
+        "valid": false,
+        "note": "Malformed ASCII text or wrong selected native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "978000000000",
+        "valid": false,
+        "note": "Malformed ASCII text or wrong selected native width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "ISBN 9780000000002",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "97--80000000002",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "97  80000000002",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "978000000000０",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "978000000000Χ",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "97.80000000002",
+        "valid": false,
+        "note": "Outside explicitly supported ASCII alphabet/separator grammar.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "9790123456785",
+        "valid": false,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "9791123456782",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9792123456789",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9793123456786",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9794123456783",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9795123456780",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9796123456787",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9797123456784",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9798123456781",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "9799123456788",
+        "valid": true,
+        "note": "9790 is ISMN; other groups are structurally accepted without allocation qualification."
+    },
+    {
+        "input": "0001234567895",
+        "valid": false,
+        "note": "A correct GTIN13 control does not establish the ISBN namespace.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "1231234567895",
+        "valid": false,
+        "note": "A correct GTIN13 control does not establish the ISBN namespace.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "4001234567891",
+        "valid": false,
+        "note": "A correct GTIN13 control does not establish the ISBN namespace.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "9771234567898",
+        "valid": false,
+        "note": "A correct GTIN13 control does not establish the ISBN namespace.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "9801234567892",
+        "valid": false,
+        "note": "A correct GTIN13 control does not establish the ISBN namespace.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "9991234567890",
+        "valid": false,
+        "note": "A correct GTIN13 control does not establish the ISBN namespace.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "9790260000438",
+        "valid": false,
+        "note": "US ISMN Agency worked example; correct control and separately identified ISMN namespace.",
+        "reason": "invalid_component"
+    }
+]

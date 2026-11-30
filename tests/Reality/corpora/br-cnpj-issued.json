@@ -1,0 +1,20 @@
+{
+    "identifier": "Stdnum\\BR\\Cnpj",
+    "country": "BR",
+    "expectation": "issued",
+    "source": {
+        "authority": "Receita Federal do Brasil (RFB)",
+        "endpoint": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/julho/receita-federal-gera-o-primeiro-cnpj-em-formato-alfanumerico",
+        "retrieved": "2026-11-12T20:29:41.161816Z",
+        "source_version": "RFB announcement31July2026,12:15",
+        "response_sha256": "0678dabca87b57d398c5770066b625b73016230bed823f35bd3117704048b905",
+        "method": "Single expressly published first alphanumeric CNPJ, read without a registration request.",
+        "attribution": "Receita Federal do Brasil, announcement of the first alphanumeric CNPJ.",
+        "reuse_basis": "Minimal public company identifier fact with attribution; no source prose or bulk database redistributed.",
+        "personal_data": "Published Banco do Brasil corporate establishment only; no natural persons, officers, addresses or contact data.",
+        "limitations": "One published issued positive; no complete issued corpus, assignment/status lookup or universal false-negative claim."
+    },
+    "values": [
+        "00.000.000/E08G-12"
+    ]
+}

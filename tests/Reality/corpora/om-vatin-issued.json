@@ -1,0 +1,23 @@
+{
+    "identifier": "Stdnum\\OM\\Vatin",
+    "country": "OM",
+    "expectation": "issued",
+    "source": {
+        "authority": "Oman Tax Authority, Bank Muscat SAOG and Sohar International Bank SAOG",
+        "endpoint": "https://www.meethaq.om/en/about/Documents/VAT.pdf",
+        "second_document": "https://www.sib.om/vat",
+        "fetched": "2026-11-27",
+        "source_version": "Bank Muscat VAT Registration Certificate issued 8 July 2026, registration effective 16 April 2021. Sohar International publishes its VATIN on its corporate VAT page.",
+        "first_document_sha256": "ef50f526bf41accb8edf4918817cc26b67ed71014939e6fc4d97789916941f5b",
+        "second_document_sha256": "fba58d394a5559ad4d1e2117c9d3fc852d48cf8982808ee391f80eac8e5096cb",
+        "method": "Read the VATIN expressly assigned on Bank Muscat’s Tax Authority certificate. Read the VAT Identification Number beside the legal entity on Sohar International’s own page. Values follow source order.",
+        "attribution": "Oman Tax Authority, certificate published by Bank Muscat via Meethaq. Sohar International Bank SAOG, corporate VAT notice.",
+        "reuse_basis": "Two individually published corporate registration facts. The selection and metadata are ours. Rights in the certificate and bank publications remain with their publishers.",
+        "personal_data": "Both holders are incorporated banks. Only their VATINs are retained.",
+        "limitations": "The certificate documents historical issuance. The terminal-X VATIN is holder-published. These observations establish both national spellings, with no current status query or inference about control weights."
+    },
+    "values": [
+        "OM1100012379",
+        "OM110000378X"
+    ]
+}

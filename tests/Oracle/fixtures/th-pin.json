@@ -1,0 +1,334 @@
+[
+    {
+        "input": "1100101245299",
+        "valid": true,
+        "note": "Compact Ministry of Culture fictional civil-register example (Thai civil-registration personal identification number).",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1 1001 01245 29 9",
+        "valid": true,
+        "note": "Ministry of Culture explicitly fictional spaced illustration.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1-1001-01245-29-9",
+        "valid": true,
+        "note": "Same example in the DOPA diagram layout.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1-2345-67890-12-1",
+        "valid": true,
+        "note": "Thammasat worked arithmetic example, remainder zero.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0123400000000",
+        "valid": true,
+        "note": "Synthetic leading zero status-record case.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9999999999999",
+        "valid": true,
+        "note": "Synthetic boundary, allocation and checksum are outside this structural contract.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "note": "Synthetic lower boundary, no allocation claim.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1100101245294",
+        "valid": true,
+        "note": "Synthetic alternative closing digit for the ministry fictional body.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "110010124529",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Twelve numeric positions.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "11001012452990",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Fourteen numeric positions.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1-1001-01245-29 9",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Mixed groups.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1 1001 01245 29-9",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Final dash only.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "11-001-01245-29-9",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Misplaced group.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1 1001 01245  29 9",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Doubled space.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "110010124529A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Nondecimal final position.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "๑๑๐๐๑๐๑๒๔๕๒๙๙",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Thai numeral glyphs outside the canonical interchange spelling.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1 1001 01245 29 9\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Trailing LF.",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "th.pin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "th.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

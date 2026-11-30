@@ -1,0 +1,928 @@
+{
+  "schema_version": 1,
+  "identity": "global.sedol",
+  "source": "https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/sedol-masterfile-service-and-technical-guide.pdf",
+  "official_positive": [
+    "B1F3M59",
+    "B1H54P7",
+    "B123456"
+  ],
+  "official_negative": [
+    "B1H54P6"
+  ],
+  "positions": [
+    {
+      "position": 0,
+      "character": "B",
+      "value": "B123456"
+    },
+    {
+      "position": 0,
+      "character": "C",
+      "value": "C123455"
+    },
+    {
+      "position": 0,
+      "character": "D",
+      "value": "D123454"
+    },
+    {
+      "position": 0,
+      "character": "F",
+      "value": "F123452"
+    },
+    {
+      "position": 0,
+      "character": "G",
+      "value": "G123451"
+    },
+    {
+      "position": 0,
+      "character": "H",
+      "value": "H123450"
+    },
+    {
+      "position": 0,
+      "character": "J",
+      "value": "J123458"
+    },
+    {
+      "position": 0,
+      "character": "K",
+      "value": "K123457"
+    },
+    {
+      "position": 0,
+      "character": "L",
+      "value": "L123456"
+    },
+    {
+      "position": 0,
+      "character": "M",
+      "value": "M123455"
+    },
+    {
+      "position": 0,
+      "character": "N",
+      "value": "N123454"
+    },
+    {
+      "position": 0,
+      "character": "P",
+      "value": "P123452"
+    },
+    {
+      "position": 0,
+      "character": "Q",
+      "value": "Q123451"
+    },
+    {
+      "position": 0,
+      "character": "R",
+      "value": "R123450"
+    },
+    {
+      "position": 0,
+      "character": "S",
+      "value": "S123459"
+    },
+    {
+      "position": 0,
+      "character": "T",
+      "value": "T123458"
+    },
+    {
+      "position": 0,
+      "character": "V",
+      "value": "V123456"
+    },
+    {
+      "position": 0,
+      "character": "W",
+      "value": "W123455"
+    },
+    {
+      "position": 0,
+      "character": "X",
+      "value": "X123454"
+    },
+    {
+      "position": 0,
+      "character": "Y",
+      "value": "Y123453"
+    },
+    {
+      "position": 0,
+      "character": "Z",
+      "value": "Z123452"
+    },
+    {
+      "position": 1,
+      "character": "0",
+      "value": "B023459"
+    },
+    {
+      "position": 1,
+      "character": "1",
+      "value": "B123456"
+    },
+    {
+      "position": 1,
+      "character": "2",
+      "value": "B223453"
+    },
+    {
+      "position": 1,
+      "character": "3",
+      "value": "B323450"
+    },
+    {
+      "position": 1,
+      "character": "4",
+      "value": "B423457"
+    },
+    {
+      "position": 1,
+      "character": "5",
+      "value": "B523454"
+    },
+    {
+      "position": 1,
+      "character": "6",
+      "value": "B623451"
+    },
+    {
+      "position": 1,
+      "character": "7",
+      "value": "B723458"
+    },
+    {
+      "position": 1,
+      "character": "8",
+      "value": "B823455"
+    },
+    {
+      "position": 1,
+      "character": "9",
+      "value": "B923452"
+    },
+    {
+      "position": 1,
+      "character": "B",
+      "value": "BB23456"
+    },
+    {
+      "position": 1,
+      "character": "C",
+      "value": "BC23453"
+    },
+    {
+      "position": 1,
+      "character": "D",
+      "value": "BD23450"
+    },
+    {
+      "position": 1,
+      "character": "F",
+      "value": "BF23454"
+    },
+    {
+      "position": 1,
+      "character": "G",
+      "value": "BG23451"
+    },
+    {
+      "position": 1,
+      "character": "H",
+      "value": "BH23458"
+    },
+    {
+      "position": 1,
+      "character": "J",
+      "value": "BJ23452"
+    },
+    {
+      "position": 1,
+      "character": "K",
+      "value": "BK23459"
+    },
+    {
+      "position": 1,
+      "character": "L",
+      "value": "BL23456"
+    },
+    {
+      "position": 1,
+      "character": "M",
+      "value": "BM23453"
+    },
+    {
+      "position": 1,
+      "character": "N",
+      "value": "BN23450"
+    },
+    {
+      "position": 1,
+      "character": "P",
+      "value": "BP23454"
+    },
+    {
+      "position": 1,
+      "character": "Q",
+      "value": "BQ23451"
+    },
+    {
+      "position": 1,
+      "character": "R",
+      "value": "BR23458"
+    },
+    {
+      "position": 1,
+      "character": "S",
+      "value": "BS23455"
+    },
+    {
+      "position": 1,
+      "character": "T",
+      "value": "BT23452"
+    },
+    {
+      "position": 1,
+      "character": "V",
+      "value": "BV23456"
+    },
+    {
+      "position": 1,
+      "character": "W",
+      "value": "BW23453"
+    },
+    {
+      "position": 1,
+      "character": "X",
+      "value": "BX23450"
+    },
+    {
+      "position": 1,
+      "character": "Y",
+      "value": "BY23457"
+    },
+    {
+      "position": 1,
+      "character": "Z",
+      "value": "BZ23454"
+    },
+    {
+      "position": 2,
+      "character": "0",
+      "value": "B103458"
+    },
+    {
+      "position": 2,
+      "character": "1",
+      "value": "B113457"
+    },
+    {
+      "position": 2,
+      "character": "2",
+      "value": "B123456"
+    },
+    {
+      "position": 2,
+      "character": "3",
+      "value": "B133455"
+    },
+    {
+      "position": 2,
+      "character": "4",
+      "value": "B143454"
+    },
+    {
+      "position": 2,
+      "character": "5",
+      "value": "B153453"
+    },
+    {
+      "position": 2,
+      "character": "6",
+      "value": "B163452"
+    },
+    {
+      "position": 2,
+      "character": "7",
+      "value": "B173451"
+    },
+    {
+      "position": 2,
+      "character": "8",
+      "value": "B183450"
+    },
+    {
+      "position": 2,
+      "character": "9",
+      "value": "B193459"
+    },
+    {
+      "position": 2,
+      "character": "B",
+      "value": "B1B3457"
+    },
+    {
+      "position": 2,
+      "character": "C",
+      "value": "B1C3456"
+    },
+    {
+      "position": 2,
+      "character": "D",
+      "value": "B1D3455"
+    },
+    {
+      "position": 2,
+      "character": "F",
+      "value": "B1F3453"
+    },
+    {
+      "position": 2,
+      "character": "G",
+      "value": "B1G3452"
+    },
+    {
+      "position": 2,
+      "character": "H",
+      "value": "B1H3451"
+    },
+    {
+      "position": 2,
+      "character": "J",
+      "value": "B1J3459"
+    },
+    {
+      "position": 2,
+      "character": "K",
+      "value": "B1K3458"
+    },
+    {
+      "position": 2,
+      "character": "L",
+      "value": "B1L3457"
+    },
+    {
+      "position": 2,
+      "character": "M",
+      "value": "B1M3456"
+    },
+    {
+      "position": 2,
+      "character": "N",
+      "value": "B1N3455"
+    },
+    {
+      "position": 2,
+      "character": "P",
+      "value": "B1P3453"
+    },
+    {
+      "position": 2,
+      "character": "Q",
+      "value": "B1Q3452"
+    },
+    {
+      "position": 2,
+      "character": "R",
+      "value": "B1R3451"
+    },
+    {
+      "position": 2,
+      "character": "S",
+      "value": "B1S3450"
+    },
+    {
+      "position": 2,
+      "character": "T",
+      "value": "B1T3459"
+    },
+    {
+      "position": 2,
+      "character": "V",
+      "value": "B1V3457"
+    },
+    {
+      "position": 2,
+      "character": "W",
+      "value": "B1W3456"
+    },
+    {
+      "position": 2,
+      "character": "X",
+      "value": "B1X3455"
+    },
+    {
+      "position": 2,
+      "character": "Y",
+      "value": "B1Y3454"
+    },
+    {
+      "position": 2,
+      "character": "Z",
+      "value": "B1Z3453"
+    },
+    {
+      "position": 3,
+      "character": "0",
+      "value": "B120457"
+    },
+    {
+      "position": 3,
+      "character": "1",
+      "value": "B121450"
+    },
+    {
+      "position": 3,
+      "character": "2",
+      "value": "B122453"
+    },
+    {
+      "position": 3,
+      "character": "3",
+      "value": "B123456"
+    },
+    {
+      "position": 3,
+      "character": "4",
+      "value": "B124459"
+    },
+    {
+      "position": 3,
+      "character": "5",
+      "value": "B125452"
+    },
+    {
+      "position": 3,
+      "character": "6",
+      "value": "B126455"
+    },
+    {
+      "position": 3,
+      "character": "7",
+      "value": "B127458"
+    },
+    {
+      "position": 3,
+      "character": "8",
+      "value": "B128451"
+    },
+    {
+      "position": 3,
+      "character": "9",
+      "value": "B129454"
+    },
+    {
+      "position": 3,
+      "character": "B",
+      "value": "B12B450"
+    },
+    {
+      "position": 3,
+      "character": "C",
+      "value": "B12C453"
+    },
+    {
+      "position": 3,
+      "character": "D",
+      "value": "B12D456"
+    },
+    {
+      "position": 3,
+      "character": "F",
+      "value": "B12F452"
+    },
+    {
+      "position": 3,
+      "character": "G",
+      "value": "B12G455"
+    },
+    {
+      "position": 3,
+      "character": "H",
+      "value": "B12H458"
+    },
+    {
+      "position": 3,
+      "character": "J",
+      "value": "B12J454"
+    },
+    {
+      "position": 3,
+      "character": "K",
+      "value": "B12K457"
+    },
+    {
+      "position": 3,
+      "character": "L",
+      "value": "B12L450"
+    },
+    {
+      "position": 3,
+      "character": "M",
+      "value": "B12M453"
+    },
+    {
+      "position": 3,
+      "character": "N",
+      "value": "B12N456"
+    },
+    {
+      "position": 3,
+      "character": "P",
+      "value": "B12P452"
+    },
+    {
+      "position": 3,
+      "character": "Q",
+      "value": "B12Q455"
+    },
+    {
+      "position": 3,
+      "character": "R",
+      "value": "B12R458"
+    },
+    {
+      "position": 3,
+      "character": "S",
+      "value": "B12S451"
+    },
+    {
+      "position": 3,
+      "character": "T",
+      "value": "B12T454"
+    },
+    {
+      "position": 3,
+      "character": "V",
+      "value": "B12V450"
+    },
+    {
+      "position": 3,
+      "character": "W",
+      "value": "B12W453"
+    },
+    {
+      "position": 3,
+      "character": "X",
+      "value": "B12X456"
+    },
+    {
+      "position": 3,
+      "character": "Y",
+      "value": "B12Y459"
+    },
+    {
+      "position": 3,
+      "character": "Z",
+      "value": "B12Z452"
+    },
+    {
+      "position": 4,
+      "character": "0",
+      "value": "B123058"
+    },
+    {
+      "position": 4,
+      "character": "1",
+      "value": "B123155"
+    },
+    {
+      "position": 4,
+      "character": "2",
+      "value": "B123252"
+    },
+    {
+      "position": 4,
+      "character": "3",
+      "value": "B123359"
+    },
+    {
+      "position": 4,
+      "character": "4",
+      "value": "B123456"
+    },
+    {
+      "position": 4,
+      "character": "5",
+      "value": "B123553"
+    },
+    {
+      "position": 4,
+      "character": "6",
+      "value": "B123650"
+    },
+    {
+      "position": 4,
+      "character": "7",
+      "value": "B123757"
+    },
+    {
+      "position": 4,
+      "character": "8",
+      "value": "B123854"
+    },
+    {
+      "position": 4,
+      "character": "9",
+      "value": "B123951"
+    },
+    {
+      "position": 4,
+      "character": "B",
+      "value": "B123B55"
+    },
+    {
+      "position": 4,
+      "character": "C",
+      "value": "B123C52"
+    },
+    {
+      "position": 4,
+      "character": "D",
+      "value": "B123D59"
+    },
+    {
+      "position": 4,
+      "character": "F",
+      "value": "B123F53"
+    },
+    {
+      "position": 4,
+      "character": "G",
+      "value": "B123G50"
+    },
+    {
+      "position": 4,
+      "character": "H",
+      "value": "B123H57"
+    },
+    {
+      "position": 4,
+      "character": "J",
+      "value": "B123J51"
+    },
+    {
+      "position": 4,
+      "character": "K",
+      "value": "B123K58"
+    },
+    {
+      "position": 4,
+      "character": "L",
+      "value": "B123L55"
+    },
+    {
+      "position": 4,
+      "character": "M",
+      "value": "B123M52"
+    },
+    {
+      "position": 4,
+      "character": "N",
+      "value": "B123N59"
+    },
+    {
+      "position": 4,
+      "character": "P",
+      "value": "B123P53"
+    },
+    {
+      "position": 4,
+      "character": "Q",
+      "value": "B123Q50"
+    },
+    {
+      "position": 4,
+      "character": "R",
+      "value": "B123R57"
+    },
+    {
+      "position": 4,
+      "character": "S",
+      "value": "B123S54"
+    },
+    {
+      "position": 4,
+      "character": "T",
+      "value": "B123T51"
+    },
+    {
+      "position": 4,
+      "character": "V",
+      "value": "B123V55"
+    },
+    {
+      "position": 4,
+      "character": "W",
+      "value": "B123W52"
+    },
+    {
+      "position": 4,
+      "character": "X",
+      "value": "B123X59"
+    },
+    {
+      "position": 4,
+      "character": "Y",
+      "value": "B123Y56"
+    },
+    {
+      "position": 4,
+      "character": "Z",
+      "value": "B123Z53"
+    },
+    {
+      "position": 5,
+      "character": "0",
+      "value": "B123401"
+    },
+    {
+      "position": 5,
+      "character": "1",
+      "value": "B123412"
+    },
+    {
+      "position": 5,
+      "character": "2",
+      "value": "B123423"
+    },
+    {
+      "position": 5,
+      "character": "3",
+      "value": "B123434"
+    },
+    {
+      "position": 5,
+      "character": "4",
+      "value": "B123445"
+    },
+    {
+      "position": 5,
+      "character": "5",
+      "value": "B123456"
+    },
+    {
+      "position": 5,
+      "character": "6",
+      "value": "B123467"
+    },
+    {
+      "position": 5,
+      "character": "7",
+      "value": "B123478"
+    },
+    {
+      "position": 5,
+      "character": "8",
+      "value": "B123489"
+    },
+    {
+      "position": 5,
+      "character": "9",
+      "value": "B123490"
+    },
+    {
+      "position": 5,
+      "character": "B",
+      "value": "B1234B2"
+    },
+    {
+      "position": 5,
+      "character": "C",
+      "value": "B1234C3"
+    },
+    {
+      "position": 5,
+      "character": "D",
+      "value": "B1234D4"
+    },
+    {
+      "position": 5,
+      "character": "F",
+      "value": "B1234F6"
+    },
+    {
+      "position": 5,
+      "character": "G",
+      "value": "B1234G7"
+    },
+    {
+      "position": 5,
+      "character": "H",
+      "value": "B1234H8"
+    },
+    {
+      "position": 5,
+      "character": "J",
+      "value": "B1234J0"
+    },
+    {
+      "position": 5,
+      "character": "K",
+      "value": "B1234K1"
+    },
+    {
+      "position": 5,
+      "character": "L",
+      "value": "B1234L2"
+    },
+    {
+      "position": 5,
+      "character": "M",
+      "value": "B1234M3"
+    },
+    {
+      "position": 5,
+      "character": "N",
+      "value": "B1234N4"
+    },
+    {
+      "position": 5,
+      "character": "P",
+      "value": "B1234P6"
+    },
+    {
+      "position": 5,
+      "character": "Q",
+      "value": "B1234Q7"
+    },
+    {
+      "position": 5,
+      "character": "R",
+      "value": "B1234R8"
+    },
+    {
+      "position": 5,
+      "character": "S",
+      "value": "B1234S9"
+    },
+    {
+      "position": 5,
+      "character": "T",
+      "value": "B1234T0"
+    },
+    {
+      "position": 5,
+      "character": "V",
+      "value": "B1234V2"
+    },
+    {
+      "position": 5,
+      "character": "W",
+      "value": "B1234W3"
+    },
+    {
+      "position": 5,
+      "character": "X",
+      "value": "B1234X4"
+    },
+    {
+      "position": 5,
+      "character": "Y",
+      "value": "B1234Y5"
+    },
+    {
+      "position": 5,
+      "character": "Z",
+      "value": "B1234Z6"
+    }
+  ],
+  "controls": [
+    "B000010",
+    "B000021",
+    "B000032",
+    "B000043",
+    "B000054",
+    "B000065",
+    "B000076",
+    "B000087",
+    "B000098",
+    "B000009"
+  ],
+  "legacy": [
+    "0012340",
+    "1012349",
+    "2012348",
+    "3012347",
+    "4012346",
+    "5012345",
+    "6012344",
+    "7012343",
+    "8012342",
+    "9012341",
+    "0000000",
+    "9999994",
+    "0000011"
+  ],
+  "edges": [
+    "B000009",
+    "ZZZZZZ0",
+    "BZZZZZ4",
+    "Z000005"
+  ]
+}

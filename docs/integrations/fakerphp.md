@@ -1,0 +1,37 @@
+# FakerPHP
+
+Use the provider to call php-stdnum's native identifier generators through a FakerPHP generator. A canonical selector such as `global.isbn10` picks the same class as the native PHP call. If all you need is a standalone fixture, call the native generator directly. [Native generation](../guide/generation.md)
+
+## Install and register
+
+In an application with php-stdnum installed, add FakerPHP as a development dependency. Versions 1.24.0 and 1.24.1 are tested.
+
+```sh
+composer require --dev fakerphp/faker
+```
+
+```php
+use Faker\Factory;
+use Stdnum\FakerPHP\IdentifierProvider;
+use Stdnum\Global\Imo;
+
+$now = new DateTimeImmutable('2026-06-15T00:00:00Z');
+$native = Imo::fake(seed: 42, now: $now);
+
+$faker = Factory::create('en_US');
+$faker->addProvider(new IdentifierProvider());
+$shipNumber = $faker->stdnumIdentifier('global.imo', seed: 42, now: $now);
+var_dump($shipNumber->compact() === $native->compact()); // bool(true)
+```
+
+## Select a generator
+
+`stdnumIdentifier($selector, ?int $seed = null, ?DateTimeImmutable $now = null)` returns a native `Fakeable` object. Use the exact canonical selector from the inventory. Unknown IDs, case variants, class names, non-string selectors and validator-only types raise a redacted `InvalidArgumentException` before a random draw. Native generation errors propagate. Type-specific options are available on the native method. For instance, the `eu.vat` formatter uses the native German default. [Selector inventory](../../IDENTIFIERS.md) · [Generation domains](../reference/faker-quality.md#registered-generation-domains)
+
+An explicit seed preserves PHP's global MT state. Omitting it, or passing null, consumes one global draw per successful call, even for a fixed-value generator. FakerPHP's `seed()` affects that same stream. Pass a fixed `now` for date-dependent fixtures. FakerPHP locale selection has no effect on the chosen identifier type.
+
+## Provider precedence and privacy
+
+Register the provider on each generator that uses it. FakerPHP gives the most recently added provider precedence and clears its resolved-formatter cache when a provider is added. Re-adding this provider restores its formatter. Unrelated formatters and existing callbacks retain their behavior. Laravel factories and locale-specific generators can be separate instances. [Laravel factory registration](laravel.md#fakerphp-in-eloquent-factories)
+
+Generated objects use the same canonical string, JSON and native serialization as parsed objects. Select a mask explicitly for display. FakerPHP’s `unique()` tracks repeats within its generator. Generated values can coincide with issued identifiers. [Presentation and persistence](../guide/serialization.md)

@@ -1,0 +1,20 @@
+[
+  { "input": "16117512867", "valid": true, "note": "Old form 1975-11-16, checksum-valid. python-stdnum lv/pvn agrees." },
+  { "input": "16117510001", "valid": true, "note": "Old form, 1975 birth date. lv/pvn agrees." },
+  { "input": "32729407152", "valid": true, "note": "New 3[2-9] form, no birth date, no check digit. lv/pvn agrees (its 11th digit happens to satisfy the legacy checksum)." },
+  { "input": "32729407150", "valid": true, "note": "DIVERGENCE (docs/reference/lv.md#lv-personas-kods-provenance): new form whose 11th digit is random per statute Art. 6(2) — VALID (no check digit). python-stdnum lv/pvn wrongly reports InvalidChecksum." },
+  { "input": "38000000000", "valid": true, "note": "DIVERGENCE (docs/reference/lv.md#lv-personas-kods-provenance): a '38' adoption-prefix new code — VALID. python-stdnum lv/pvn hardcodes '32' and wrongly reports InvalidComponent." },
+
+  { "input": "16117512866", "valid": false, "reason": "invalid_checksum", "note": "Old form with a wrong check digit (7->6). lv/pvn agrees (checksum)." },
+
+  { "input": "16137512867", "valid": false, "reason": "invalid_date", "note": "Old form, month 13 — not a real calendar date. DIVERGENCE: lv/pvn reports InvalidComponent; the personal-ID class uses InvalidDate uniformly." },
+  { "input": "01019920005", "valid": false, "reason": "invalid_date", "note": "Old form decoding to 2099-01-01 — future vs now=2026-06-15 (future-birth-date rule, Privacy and disclosure). python-stdnum accepts it (unfixed future-check TODO)." },
+  { "input": "52000000000", "valid": false, "reason": "invalid_component", "note": "A legal-entity code (leading 52 = impossible day) — not a personas kods at all, so rejected as InvalidComponent (aligned with the sibling lv/pvn, which reports the impossible date as InvalidComponent; it accepts the value only because it also validates the legal form)." },
+  { "input": "01017530001", "valid": false, "reason": "invalid_component", "note": "Old form with a seventh digit of 3 — outside the century-marker domain {0,1,2} (0->1800s,1->1900s,2->2000s), so InvalidComponent, not a future InvalidDate. lv/pvn decodes it to a 2100s date instead (no such marker check)." },
+
+  { "input": "1611751286", "valid": false, "reason": "invalid_length", "note": "Ten digits." },
+  { "input": "161175128670", "valid": false, "reason": "invalid_length", "note": "Twelve digits." },
+
+  { "input": "1611751286A", "valid": false, "reason": "invalid_format", "note": "Non-digit." },
+  { "input": "", "valid": false, "reason": "invalid_format", "note": "Empty string." }
+]

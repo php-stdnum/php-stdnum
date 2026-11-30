@@ -1,0 +1,20 @@
+[
+  { "input": "36805287350", "valid": true, "note": "1968-05-28, male (leading 3 -> 1900s), serial 735. Algorithm-constructed. ee/ik VALID." },
+  { "input": "18512310016", "valid": true, "note": "1885-12-31, male (leading 1 -> 1800s). ee/ik VALID." },
+  { "input": "46805287351", "valid": true, "note": "1968-05-28, female (leading 4 -> 1900s). ee/ik VALID." },
+  { "input": "50506150025", "valid": true, "note": "2005-06-15, male (leading 5 -> 2000s). ee/ik VALID." },
+
+  { "input": "36805287359", "valid": false, "reason": "invalid_checksum", "note": "Valid date, wrong two-pass mod-11 check (good = 0). ee/ik InvalidChecksum." },
+
+  { "input": "3680528735", "valid": false, "reason": "invalid_length", "note": "10 digits. ee/ik InvalidLength." },
+  { "input": "368052873500", "valid": false, "reason": "invalid_length", "note": "12 digits. ee/ik InvalidLength." },
+
+  { "input": "3680528735X", "valid": false, "reason": "invalid_format", "note": "Non-digit. ee/ik InvalidFormat." },
+
+  { "input": "00001010004", "valid": false, "reason": "invalid_component", "note": "Leading digit 0 names no century. We report invalid_component; ee/ik InvalidComponent. Agree." },
+  { "input": "90001010000", "valid": false, "reason": "invalid_component", "note": "Leading digit 9: Estonia has no serial range, so InvalidComponent (both). NB: python-stdnum accepts this as a Lithuanian asmens kodas (its lt/asmens copies the ILTU 9-led form); this library rejects it there too — see lt-asmens.json." },
+
+  { "input": "34002300007", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): 1940-02-30 is not a calendar date. We report invalid_date (via Support\\BirthDate); python-stdnum InvalidComponent. Same verdict." },
+
+  { "input": "70001010008", "valid": false, "reason": "invalid_component", "note": "DIVERGENCE (verdict): a leading 7 names no century — the regulation in force (RT I, 19.11.2025, 3, § 4) defines the first digit for 1-6 only (docs/reference/ee.md#ee-isikukood-provenance); python-stdnum reads it as the 2100s and accepts." }
+]

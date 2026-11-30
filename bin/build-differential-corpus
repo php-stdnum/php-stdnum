@@ -1,0 +1,191 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+/*
+ * Build the differential corpus.
+ *
+ * The builder is committed with the tool that uses it: a corpus produced by a
+ * script that is not kept cannot be rebuilt, so nobody could reproduce the
+ * population a reported zero was measured over.
+ *
+ * It is fully DETERMINISTIC -- no RNG anywhere -- and derived from the tree: test
+ * string literals, the reality corpora of real issued numbers, the oracle
+ * fixtures, then a systematic single-character mutation sweep over a fixed 1-in-25
+ * slice, the 128-byte InputBound seam, specific authority specimens with their
+ * neighbourhoods, and the probe corpora of tests/Differential/corpora/.
+ *
+ * Because it is derived from the tree, `bin/differential` builds it ONCE from the
+ * head arm and feeds the same array to both sides. A corpus rebuilt per arm would
+ * make the inputs a function of the tree under test, which is a differential
+ * comparing two different questions.
+ *
+ * usage: bin/build-differential-corpus [<repo-root> [<out.json>]]
+ */
+
+$root = rtrim($argv[1] ?? dirname(__DIR__), '/');
+$out = $argv[2] ?? $root.'/var/differential-corpus.json';
+if (! is_dir(dirname($out))) {
+    mkdir(dirname($out), 0o777, true);
+}
+
+$values = [];
+$add = static function (string $v) use (&$values): void {
+    if ($v === '' || strlen($v) > 4096) {
+        return;
+    }
+    $values[$v] = true;
+};
+
+// 1. Every single- or double-quoted string literal in every tests/**/*.php that
+//    looks like an identifier candidate (letters/digits/separators only).
+$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/tests', FilesystemIterator::SKIP_DOTS));
+foreach ($it as $file) {
+    if ($file->getExtension() !== 'php') {
+        continue;
+    }
+    $code = (string) file_get_contents($file->getPathname());
+    foreach (token_get_all($code) as $tok) {
+        if (is_array($tok) && $tok[0] === T_CONSTANT_ENCAPSED_STRING) {
+            $lit = substr($tok[1], 1, -1);
+            if (preg_match('/^[A-Za-z0-9 .,\/+*\-]{1,40}$/', $lit) === 1) {
+                $add($lit);
+            }
+        }
+    }
+}
+
+// 2. Every value in every reality corpus (real issued numbers).
+foreach (glob($root.'/tests/Reality/corpora/*.json') ?: [] as $path) {
+    $json = json_decode((string) file_get_contents($path), true);
+    if (! is_array($json)) {
+        continue;
+    }
+    $walk = static function (mixed $node) use (&$walk, $add): void {
+        if (is_string($node)) {
+            $add($node);
+
+            return;
+        }
+        if (is_array($node)) {
+            foreach ($node as $child) {
+                $walk($child);
+            }
+        }
+    };
+    $walk($json['values'] ?? []);
+}
+
+// 3. Every fixture input in the oracle fixtures.
+foreach (glob($root.'/tests/Oracle/fixtures/*.json') ?: [] as $path) {
+    $json = json_decode((string) file_get_contents($path), true);
+    if (! is_array($json)) {
+        continue;
+    }
+    array_walk_recursive($json, static function (mixed $v, string|int $k) use ($add): void {
+        if ($k === 'input' && is_string($v)) {
+            $add($v);
+        }
+    });
+}
+
+$seeds = array_map('strval', array_keys($values));
+
+// 4. Systematic single-character mutations over a deterministic slice of the
+//    seed set: every position, a fixed replacement alphabet. This is what turns
+//    a few thousand seeds into a few hundred thousand verdict observations.
+$alphabet = str_split('0123456789ABWXYZ+*- ');
+sort($seeds);
+foreach ($seeds as $i => $seed) {
+    if ($i % 25 !== 0 || strlen($seed) > 16) {   // deterministic 1-in-25 slice, bounded width
+        continue;
+    }
+    // JSON strings carry Unicode. Replacing a byte inside a multibyte character
+    // creates an unencodable partial sequence and invalidates the entire corpus.
+    $characters = preg_split('//u', $seed, -1, PREG_SPLIT_NO_EMPTY);
+    if ($characters === false) {
+        throw new RuntimeException('A source seed is not a UTF-8 string.');
+    }
+    foreach ($characters as $position => $original) {
+        foreach ($alphabet as $replacement) {
+            if ($original !== $replacement) {
+                $changed = $characters;
+                $changed[$position] = $replacement;
+                $add(implode('', $changed));
+            }
+        }
+    }
+    // length +-1 at both ends
+    $add(implode('', array_slice($characters, 1)));
+    $add(implode('', array_slice($characters, 0, -1)));
+    $add('0'.$seed);
+    $add($seed.'0');
+}
+
+// 5. The InputBound seam, explicitly: every real seed presented at, just below
+//    and just above the 128-byte bound, by left- and right-padding. This is the
+//    population a change to the bound moves, so it must be dense here.
+foreach (array_slice($seeds, 0, 400) as $seed) {
+    foreach ([120, 126, 127, 128, 129, 130, 200] as $width) {
+        $pad = $width - strlen($seed);
+        if ($pad < 1) {
+            continue;
+        }
+        $add(str_repeat(' ', $pad).$seed);
+        $add($seed.str_repeat(' ', $pad));
+        $add(str_repeat('0', $pad).$seed);
+    }
+}
+$add(str_repeat('7', 129));
+$add(str_repeat('7', 128));
+$add(str_repeat('7', 127));
+
+// 6. Two authority specimens, plus their neighbourhood.
+foreach ([
+    '2004567890', 'SK2004567890', '123456789', 'SK123456789', '12345678', 'SK12345678',
+    '1234567FX', '1234567AZ', 'IE1234567FX', '6238994GX', '6238994GZ', '6238994G',
+    '6238994GA', '6238994GW', '1234567TX', '1234567T', '1497955KA', '4F00451E',
+] as $v) {
+    $add($v);
+}
+// every letter in every suffix position for the IE new-system body, both bodies
+foreach (['1234567', '6238994', '4731100', '4749148', '6420143'] as $body) {
+    foreach (str_split('ABCDEFGHIJKLMNOPQRSTUVWXYZ') as $check) {
+        $add($body.$check);
+        foreach (str_split('ABCDEFGHIJKLMNOPQRSTUVWXYZ ') as $suffix) {
+            $add($body.$check.$suffix);
+        }
+    }
+}
+// every 8-, 9- and 10-digit SK-shaped body around the published example
+foreach (['2004567890', '1122334455', '0000000000'] as $base) {
+    for ($len = 7; $len <= 12; $len++) {
+        $add(substr(str_pad($base, 12, '0'), 0, $len));
+    }
+}
+
+// 7. Every value of every probe corpus in tests/Differential/corpora/: inputs written
+//    for one change of a rule, so that the change is measured, not just asserted
+//    (each corpus says what it covers and is built by the script beside it).
+foreach (glob($root.'/tests/Differential/corpora/*.json') ?: [] as $path) {
+    $json = json_decode((string) file_get_contents($path), true);
+    foreach (is_array($json) && is_array($json['values'] ?? null) ? $json['values'] : [] as $v) {
+        if (is_string($v)) {
+            $add($v);
+        }
+    }
+}
+
+$final = array_map('strval', array_keys($values));
+sort($final);
+$json = json_encode($final, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+if (file_put_contents($out, $json) !== strlen($json)) {
+    fwrite(STDERR, "could not write the corpus to {$out}\n");
+    exit(1);
+}
+fwrite(STDERR, sprintf("corpus: %d distinct inputs -> %s\n", count($final), $out));

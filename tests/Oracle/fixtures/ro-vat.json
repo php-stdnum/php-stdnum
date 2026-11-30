@@ -1,0 +1,58 @@
+[
+    {
+        "input": "11111110",
+        "valid": true,
+        "note": "Synthetic 8-digit CIF/CUI, exercises the 10->0 rule (raw remainder 10 -> check 0). Oracle VALID."
+    },
+    {
+        "input": "RO11111110",
+        "valid": true,
+        "note": "Leading RO (VAT) prefix stripped -> 11111110. Oracle VALID."
+    },
+    {
+        "input": "19",
+        "valid": true,
+        "note": "Minimum-length (2-digit) CIF/CUI, check digit by the algorithm. Oracle VALID."
+    },
+    {
+        "input": "2999999980",
+        "valid": true,
+        "note": "Maximum-length (10-digit) CIF/CUI. Oracle VALID."
+    },
+    {
+        "input": "11111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Synthetic negative; wrong check digit (correct is 0). Oracle INVALID (checksum)."
+    },
+    {
+        "input": "0185472",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Leading zero. Oracle INVALID (format)."
+    },
+    {
+        "input": "O123",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format)."
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "1 digit (below the 2-digit minimum). Oracle INVALID (length)."
+    },
+    {
+        "input": "12345678901",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "11 digits (above the 10-digit maximum). Oracle INVALID (length)."
+    },
+    {
+        "input": "1630615127181",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DIVERGENCE (deliberate): a 13-digit CNP. We reject it as not-a-VAT-number (a CNP is a personal tax identifier; no CNP appears in VIES — python-stdnum issue 231, Romanian contributor). python-stdnum's ro/cf conflates the two and accepts it via its CNP branch; we do not (RO VAT (CIF/CUI)). The CNP is a separate number type (Stdnum\\RO\\Cnp\\Cnp)."
+    }
+]

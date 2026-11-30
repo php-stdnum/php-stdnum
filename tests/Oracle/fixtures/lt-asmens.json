@@ -1,0 +1,21 @@
+[
+  { "input": "33309240064", "valid": true, "note": "The OECD Lithuania TIN sheet's own sample (Section I: «In Lithuania the TIN equals the Lithuanian personal code»; Section II, natural persons: «Syntax: Sample 33309240064»). 1933-09-24, male (leading 3 -> 1900s). python-stdnum lt/asmens VALID." },
+  { "input": "36805287350", "valid": true, "note": "1968-05-28, male. Identical scheme to EE (lt/asmens imports calc_check_digit + get_birth_date from ee/ik). VALID." },
+  { "input": "50506150025", "valid": true, "note": "2005-06-15, male (leading 5 -> 2000s). VALID." },
+  { "input": "90001010000", "valid": false, "reason": "unsupported_identifier_class", "note": "DIVERGENCE (verdict): leading 9 is the separately-defined ILTU foreigner code, not an asmens kodas; its check-digit rule is not primary-sourced, so we refuse it as a declared unsupported class (out of scope, not malformed; since Validation and typed failures every public path reports that same reason). python-stdnum lt/asmens copies the ILTU form and ACCEPTS (skips the date, checks only the digit)." },
+  { "input": "99912310997", "valid": false, "reason": "unsupported_identifier_class", "note": "DIVERGENCE (verdict): leading 9 ILTU code with an impossible \"99-12-31\" body. We refuse it as a declared unsupported class before any date/checksum check; python-stdnum ACCEPTS (never checks the date for a 9-led value)." },
+
+  { "input": "33309240061", "valid": false, "reason": "invalid_checksum", "note": "The OECD sample 33309240064 with its check digit 4 -> 1: valid date, wrong two-pass mod-11 check. lt/asmens InvalidChecksum." },
+  { "input": "90001010001", "valid": false, "reason": "unsupported_identifier_class", "note": "DIVERGENCE (reason): leading 9 ILTU code with a wrong EE-style check digit. We refuse it as a declared unsupported class before the checksum ever runs; python-stdnum ACCEPTS the ILTU form and reports InvalidChecksum. Same verdict (invalid), finer/earlier reason." },
+
+  { "input": "3330924006", "valid": false, "reason": "invalid_length", "note": "10 digits. lt/asmens InvalidLength." },
+  { "input": "333092400644", "valid": false, "reason": "invalid_length", "note": "12 digits. InvalidLength." },
+
+  { "input": "3330924006X", "valid": false, "reason": "invalid_format", "note": "Non-digit. lt/asmens InvalidFormat." },
+
+  { "input": "00001010004", "valid": false, "reason": "invalid_component", "note": "Leading digit 0 names no century (and is not the 9 serial). We report invalid_component; lt/asmens InvalidComponent. Agree." },
+
+  { "input": "34002300007", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): 1940-02-30 is not a calendar date. We report invalid_date (via Support\\BirthDate); python-stdnum InvalidComponent. Same verdict." },
+
+  { "input": "70001010008", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): leading 7 -> 2100s (as python-stdnum reads it; no Lithuanian legal act lists the first digit's values, the open first-digit evidence gap), resolves to 2100-01-01, future vs now=2026-06-15. We reject via future-birth-date rule; python-stdnum lt/asmens ACCEPTS (it never future-checks)." }
+]

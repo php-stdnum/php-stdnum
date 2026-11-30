@@ -1,0 +1,17 @@
+# Bahamas
+
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+
+<a id="bs-passport-provenance"></a>
+
+## Bahamian ordinary passport number, electronic ER series
+
+`bs.passport` · `Stdnum\BS\Passport`
+
+**PARTIAL / FORMAT_ONLY.** `bs.passport` supports the ER family depicted in the Passport Office’s electronic renewal materials. It preserves uppercase ER and seven ASCII digits, including initial zeros. The **LEXICAL_ONLY** Faker fixes ER and draws the seven digits independently.
+
+**SOURCED for identity and class.** The Minister responsible for passports may issue “an ordinary passport to any citizen of The Bahamas” under verification(c). The Ministry of Foreign Affairs operates renewal services through the Passport Office. The High Commission describes the polycarbonate electronic issue launched in January 2017. The renewal guide published in 2019 illustrates the personal data page of a Bahamian ePassport. It names both passport number and National Insurance Board number as separate inputs. Electronic application IDs are separate tracking references. [Passport Rules](https://www.immigration.gov.bs/wp-content/uploads/2016/02/PassportRules_1.pdf), [High Commission on the 2017 launch](https://www.bahamashclondon.net/bahamas-government-launches-new-polycarbonate-e-passport-system/), [Ministry renewal guidance](https://mofa.gov.bs/passportrenewal/), [Passport Office online guide, p. 14](https://cdn.bahamas.gov.bs/tenant/tenanttgotb/documents/All%20Documents/DTaDGettingStartedOnlineServices2020-11-1-20240123172422.pdf).
+
+**CORROBORATED for the ER family and lexical Faker** (`bs-passport-ordinary-series`). The Ministry’s specimen labels the visual field “Passport No / Passeport N°” and displays ER and seven zeros. Its type PR and state BHS occupy separate fields. The adjacent perforation is a different visual marking. The MRZ repeats the passport field before an additional check digit. The zeros belong to a sample. Independently, the Bahamian Supreme Court identifies a copy of a Bahamian passport photograph page in a court record, with ER, a leading zero and six further digits. Danske Bank’s receiving instruction names “Bahamas Passport Number” and gives `XX9999999`. Together these establish the witnessed prefix and seven variable decimal positions for lexical construction. Fixtures and Faker use synthetic spellings. [Ministry biodata specimen](https://mofa.gov.bs/wp-content/uploads/2019/11/BAHAMAS-PASSPORT-SAMPLE.jpg), [Supreme Court ruling, para. 7(i)–(iii)](https://courts.bs/wp-content/uploads/2024/10/S.-Thompson-vs.-Registrar-General-of-the-Bahamas-et.al_.-Ruling.pdf), [receiving format, p. 1](https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf).
+
+**UNSOURCED** for additional prefixes, complete current or handwritten-book coverage, exact ER introduction/retirement, diplomatic and official numbers, serial ranges, separators and a national checksum. The court also refers to a passport bearing AA and six digits without establishing its generation or ordinary class. A generic two-letter rule would admit other series without evidence. The bounded profile can reject genuine out-of-family books and accept unissued or unrelated ER serials. No holder-level reality check was made. String conversion and JSON return canonical text. Select the masked format for display. Typed framework fields support editing and persistence. Issuance, uniqueness, authenticity and travel status remain outside the contract.

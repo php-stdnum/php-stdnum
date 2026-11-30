@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+namespace Stdnum\MG;
+
+use DateTimeImmutable;
+use JsonSerializable;
+use Stdnum\Attribute\NumberType;
+use Stdnum\Contract\Detectable;
+use Stdnum\Contract\Fakeable;
+use Stdnum\Contract\Formattable;
+use Stdnum\Iso;
+use Stdnum\Kind;
+use Stdnum\Postal\Internal\NumericPostalCode;
+use Stdnum\Postal\PostalFormat;
+use Stdnum\Postal\PostalValue;
+use Stdnum\Support\Fake;
+use Stringable;
+
+/**
+ * Malagasy postal code. Structural validation and lexical generation (docs/reference/mg.md#mg-code-postal-provenance).
+ *
+ * @link https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mdgEn.pdf
+ */
+#[NumberType(iso: Iso::MG, kind: Kind::PostalRouting, name: 'Malagasy postal code', localName: 'Code postal', id: 'mg.code_postal')]
+final readonly class CodePostal implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+{
+    use PostalValue;
+
+    public function __construct(#[\SensitiveParameter] string $value)
+    {
+        $this->value = NumericPostalCode::digits($value, 3, InvalidCodePostalException::class);
+    }
+
+    public static function fake(
+        #[\SensitiveParameter] ?int $seed = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+    ): static {
+        return new static(sprintf('%03d', Fake::rng($seed)->nextInt(500, 599)));
+    }
+
+    public function format(#[\SensitiveParameter] PostalFormat $format = PostalFormat::Raw): string
+    {
+        return NumericPostalCode::format($this->value, $format);
+    }
+}

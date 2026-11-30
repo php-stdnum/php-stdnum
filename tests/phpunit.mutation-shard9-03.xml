@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="United Kingdom and smaller European jurisdictions">
+            <directory>AD</directory>
+            <directory>FO</directory>
+            <directory>GB</directory>
+            <directory>IS</directory>
+            <directory>LI</directory>
+            <directory>SM</directory>
+            <file>Detection/DetectorTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedLexical/FakerTest.php</file>
+            <file>Faker/BoundedRegistration/RegistrationTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Geographic/FormationTest.php</file>
+            <file>Geographic/RegistrationTest.php</file>
+            <file>Integration/BrazilianIdentifiersTest.php</file>
+            <file>Integration/BritishVatTest.php</file>
+            <file>Integration/CompanyNumberTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/GlobalLeiTest.php</file>
+            <file>Integration/IndiaMexicoIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PaymentReferencesTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Integration/UtrTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/FaroesePostnummarTest.php</file>
+            <file>Postal/FourthPriorityGroupTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/GB</directory>
+            <directory>../src/LI</directory>
+            <directory>../src/AD</directory>
+            <directory>../src/SM</directory>
+            <directory>../src/FO</directory>
+            <directory>../src/IS</directory>
+        </include>
+    </source>
+</phpunit>

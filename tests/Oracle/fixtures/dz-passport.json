@@ -1,0 +1,2486 @@
+[
+    {
+        "input": "0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0A00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0Z00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0090000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00A0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00Z0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0009000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000A000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000Z000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000900",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000A00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000Z00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000090",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000A0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000Z0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000Z",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000<",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0-000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "a000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0/000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0.000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "90000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "09000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0A000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0Z000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00A00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00Z00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00090000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000A0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000Z0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000A000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000Z000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000A00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000Z00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000090",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000A0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000Z0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000Z",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000<",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0-0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "a0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0/0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0.0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "900000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "A00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "090000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0A0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0X0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0Z0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "009000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00A000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00Z000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000A00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000Z00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000090000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000A0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000Z0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000009000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000A000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000Z000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000900",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000A00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000Z00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000090",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000A0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000Z0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000000A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000Z",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000<",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0-00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "a00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0/00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0.00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "input_too_large",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "?????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+        "valid": false,
+        "reason": "input_too_large",
+        "source_reference": "docs/reference/dz.md#dz-passport-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "dz.passport",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,80 @@
+[
+    {
+        "input": "000099998B57",
+        "valid": true,
+        "note": "Government worked example; valid via ISO 7064 Mod 97,10 over 'NL'+number (its identifier fails the elfproof). Oracle VALID."
+    },
+    {
+        "input": "NL000099998B57",
+        "valid": true,
+        "note": "Leading NL prefix stripped -> 000099998B57. Oracle VALID."
+    },
+    {
+        "input": "001216120B01",
+        "valid": true,
+        "note": "Old RSIN/BSN form; valid via the Dutch 11-test (elfproof), NOT Mod 97,10. Algorithm-constructed. Oracle VALID."
+    },
+    {
+        "input": "097637951B41",
+        "valid": true,
+        "note": "New form valid since 2020 (Mod 97,10 only; the elfproof fails). Algorithm-constructed; VIES-unregistered when screened (2026-10-26). Oracle VALID."
+    },
+    {
+        "input": "123456789B13",
+        "valid": true,
+        "note": "Synthetic: Mod 97,10 check (the identifier is not a valid BSN, so the elfproof fails). Oracle VALID."
+    },
+    {
+        "input": "123456789B90",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Sequential digits; fails both the 11-test and Mod 97,10. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "999999999B01",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Fails both checks. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "808110350B01",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Fails both checks. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "123456789B130",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "13 characters. Oracle INVALID (length)."
+    },
+    {
+        "input": "12345678AB13",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit in the 9-digit identifier. Oracle INVALID (format)."
+    },
+    {
+        "input": "123456789013",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "No 'B' at position 10. Oracle INVALID (format)."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Empty. Oracle INVALID (format)."
+    },
+    {
+        "input": "000000000B00",
+        "valid": true,
+        "note": "DIVERGENCE: all-zero identifier + subnumber. The 11-test passes (0 ≡ 0 mod 11) and we do not enforce the unsourced 'identifier/subnumber must be nonzero' issuance convention; oracle rejects invalid_format (int(number[:9]) <= 0). The Belastingdienst publishes no such format rule (existence is VIES-only), so we accept structurally and defer existence to VIES (Vat and online verification, NL VAT (btw-id))."
+    },
+    {
+        "input": "1216120B01",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DIVERGENCE: leading zero omitted from the 9-digit identifier (10 chars). We require the canonical 12-character VAT form -> invalid_length, exactly as DE requires all nine digits; oracle zero-pads the BSN block (the BSN's 8-or-9-digit convention) and accepts as 001216120B01. We enforce the VAT's fixed 12-character structure and add no zero-padding leniency (Vat and online verification, NL VAT (btw-id))."
+    }
+]

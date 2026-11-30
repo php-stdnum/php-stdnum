@@ -1,0 +1,170 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+namespace Stdnum\CN;
+
+use DateTimeImmutable;
+use InvalidArgumentException;
+use JsonSerializable;
+use LogicException;
+use SensitiveParameterValue;
+use Stdnum\Algorithm\Weighted;
+use Stdnum\Attribute\NumberType;
+use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\Detectable;
+use Stdnum\Contract\Fakeable;
+use Stdnum\Contract\Formattable;
+use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Iso;
+use Stdnum\Kind;
+use Stdnum\Support\BirthDate;
+use Stdnum\Support\Fake;
+use Stdnum\Support\InputBound;
+use Stdnum\Support\Mask;
+use Stdnum\Support\SerializesDatedIdentifier;
+use Stringable;
+
+/** Mainland Chinese citizen identification number in the historical and current spellings (docs/reference/cn.md#cn-ric-provenance). */
+#[NumberType(iso: Iso::CN, kind: Kind::Person, name: 'Chinese Resident Identity Card number', localName: '公民身份号码', abbreviation: 'RIC', additionalKinds: [Kind::Tax], id: 'cn.ric')]
+final readonly class Ric implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+{
+    use SerializesDatedIdentifier;
+
+    private SensitiveParameterValue $number;
+
+    public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
+    {
+        $today = Fake::today($now);
+        $first = new DateTimeImmutable('1800-01-01 UTC');
+        if ($today < $first) {
+            throw new InvalidArgumentException('The synthetic birth-date range starts on 1800-01-01.');
+        }
+        $last = min($today, new DateTimeImmutable('2099-12-31 UTC'));
+        $rng = Fake::rng($seed);
+        $offset = $rng->nextInt(0, (int) $first->diff($last)->days);
+        $date = $first->modify(sprintf('%d days', $offset));
+        $body = sprintf('110105%s%03d', $date->format('Ymd'), $rng->nextInt(1, 999));
+
+        return new self($body.self::control($body), $today);
+    }
+
+    public function __construct(#[\SensitiveParameter] string $value, #[\SensitiveParameter] ?DateTimeImmutable $now = null)
+    {
+        if (InputBound::exceeds($value)) {
+            throw InvalidRicException::inputTooLarge($value);
+        }
+        if (preg_match('/\A[0-9]+X?\z/D', $value) !== 1) {
+            throw InvalidRicException::invalidFormat($value);
+        }
+        $length = strlen($value);
+        if ($length === 15) {
+            if (! ctype_digit($value)) {
+                throw InvalidRicException::invalidFormat($value);
+            }
+            // A representative 400-year cycle tests possible YYMMDD dates without assigning a century.
+            if (! checkdate((int) substr($value, 8, 2), (int) substr($value, 10, 2), 2000 + (int) substr($value, 6, 2))) {
+                throw InvalidRicException::invalidDate($value);
+            }
+        } elseif ($length === 18) {
+            if (! BirthDate::check((int) substr($value, 6, 4), (int) substr($value, 10, 2), (int) substr($value, 12, 2), $now)->isValid()) {
+                throw InvalidRicException::invalidDate($value);
+            }
+            if ($value[17] !== self::control($value)) {
+                throw InvalidRicException::invalidChecksum($value);
+            }
+        } else {
+            throw InvalidRicException::invalidLength($value);
+        }
+        $this->validationDay = $now === null ? null : date_format($now, 'X-m-d');
+        $this->number = new SensitiveParameterValue($value);
+    }
+
+    private static function control(#[\SensitiveParameter] string $body): string
+    {
+        $sum = Weighted::sum($body, [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]);
+
+        return '10X98765432'[$sum % 11];
+    }
+
+    public static function parse(#[\SensitiveParameter] string $value, #[\SensitiveParameter] ?DateTimeImmutable $now = null): self
+    {
+        return new self($value, $now);
+    }
+
+    public static function tryParse(#[\SensitiveParameter] string $value, #[\SensitiveParameter] ?DateTimeImmutable $now = null): ?self
+    {
+        try {
+            return new self($value, $now);
+        } catch (InvalidRicException) {
+            return null;
+        }
+    }
+
+    public static function isValid(#[\SensitiveParameter] string $value, #[\SensitiveParameter] ?DateTimeImmutable $now = null): bool
+    {
+        return self::tryParse($value, $now) !== null;
+    }
+
+    public static function check(#[\SensitiveParameter] string $value, #[\SensitiveParameter] ?DateTimeImmutable $now = null): ?InvalidReason
+    {
+        try {
+            new self($value, $now);
+
+            return null;
+        } catch (InvalidRicException $exception) {
+            return $exception->reason;
+        }
+    }
+
+    /** @return list<Corroboration> */
+    public static function corroboration(): array
+    {
+        // The unchecked fifteen-digit form shares this type-level detection contract.
+        return [];
+    }
+
+    public function value(): string
+    {
+        $value = $this->number->getValue();
+        if (! is_string($value)) {
+            throw new LogicException('RIC has no canonical text.');
+        }
+
+        return $value;
+    }
+
+    public function compact(): string
+    {
+        return $this->value();
+    }
+
+    public function format(#[\SensitiveParameter] RicFormat $format = RicFormat::Raw): string
+    {
+        return match ($format) {
+            RicFormat::Raw => $this->value(),
+            RicFormat::Masked => Mask::window($this->value()),
+        };
+    }
+
+    public function jsonSerialize(): string
+    {
+        return $this->format();
+    }
+
+    public function __toString(): string
+    {
+        return $this->format();
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+}

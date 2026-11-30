@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="bootstrap.php" colors="true" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Doctrine applications">
+            <file>../DoctrineConversionTest.php</file>
+            <file>DbalSuite.php</file>
+            <file>ApplicationSuite.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

@@ -1,0 +1,53 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+// Reviewed per-ID policies plus actual Registry/reflection produce this inventory.
+// --check is read-only and refuses missing/stale artifacts or incomplete inputs.
+
+use Stdnum\Registry\FakerQualityGenerator;
+
+$root = dirname(__DIR__);
+$autoload = $root.'/vendor/autoload.php';
+if (! is_file($autoload)) {
+    fwrite(STDERR, "Dependencies not installed. Run composer install first.\n");
+    exit(1);
+}
+require $autoload;
+
+try {
+    $generator = new FakerQualityGenerator();
+    $guidePath = $root.'/docs/reference/faker-quality.md';
+    $guide = @file_get_contents($guidePath);
+    if ($guide === false) {
+        throw new RuntimeException('Cannot read Faker quality guide.');
+    }
+    $start = strpos($guide, FakerQualityGenerator::GUIDE_BEGIN);
+    $end = strpos($guide, FakerQualityGenerator::GUIDE_END);
+    if ($start === false || $end === false || $end <= $start) {
+        throw new RuntimeException('Faker quality guide markers are missing or invalid.');
+    }
+    $guide = substr($guide, 0, $start + strlen(FakerQualityGenerator::GUIDE_BEGIN))."\n\n".$generator->renderGuide()."\n\n".substr($guide, $end);
+    $artifacts = [$root.'/resources/registry/faker-quality.generated.json' => $generator->render(), $guidePath => $guide];
+    $check = in_array('--check', $argv, true);
+    foreach ($artifacts as $path => $expected) {
+        $actual = @file_get_contents($path);
+        if ($check && $actual !== $expected) {
+            throw new RuntimeException('Faker quality artifact is missing or stale: '.basename($path));
+        }
+        if (! $check && $actual !== $expected) {
+            if (@file_put_contents($path, $expected) !== strlen($expected) || @file_get_contents($path) !== $expected) {
+                throw new RuntimeException('Cannot write/read back Faker quality artifact: '.basename($path));
+            }
+        }
+    }
+    fwrite(STDOUT, $check ? "Faker quality inventory is up to date.\n" : "Faker quality inventory generated and read back.\n");
+} catch (Throwable $error) {
+    fwrite(STDERR, $error->getMessage()."\n");
+    exit(1);
+}

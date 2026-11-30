@@ -1,0 +1,35 @@
+{
+    "name": "php-stdnum/laravel-integration-fixture",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo_sqlite": "*",
+        "php-stdnum/php-stdnum": "dev-local",
+        "laravel/framework": "^12.0"
+    },
+    "require-dev": {
+        "brianium/paratest": "^7.8",
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../..",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "php-stdnum/php-stdnum": "dev-local"
+                }
+            }
+        }
+    ],
+    "config": {
+        "allow-plugins": {},
+        "process-timeout": 0
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "description": "Isolated real Laravel HTTP, FormRequest, API Resource and SQLite Eloquent application fixture."
+}

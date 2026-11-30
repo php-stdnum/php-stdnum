@@ -1,0 +1,87 @@
+[
+    {
+        "input": "1122334455",
+        "valid": true,
+        "note": "Synthetic anchor (a whole-number mod-11 IČ DPH). AGREE."
+    },
+    {
+        "input": "SK1122334455",
+        "valid": true,
+        "note": "Leading SK prefix normalized. AGREE."
+    },
+    {
+        "input": "1111111111",
+        "valid": true,
+        "note": "Official Slovak ID-card/passport SPECIMEN birth number (OECD/AEOI): divisible by 11. AGREE (python accepts it as a valid RČ; we accept it as mod-11 — same verdict)."
+    },
+    {
+        "input": "7103194175",
+        "valid": true,
+        "note": "A number that is also a valid Slovak RČ (1971-03-19). We accept it purely because its whole value is divisible by 11 — there is no separate RČ path. python-stdnum accepts it via rc.is_valid. Same verdict."
+    },
+    {
+        "input": "5085248698",
+        "valid": true,
+        "note": "DIVERGENCE (verdict): not divisible by 11. python-stdnum sk/dph REJECTS on the mod-11; we enforce no check rule at all (Slovak VAT syntax and control scope -- the authority's own printed example 2004567890 fails that modulus), so ten digits is valid."
+    },
+    {
+        "input": "8501010090",
+        "valid": true,
+        "note": "AGREEMENT (same verdict, different reasons): whole % 11 = 1. python-stdnum accepts it via rc.is_valid's retired mod-10 exception; we accept it because the IC DPH has no check digit (Slovak VAT syntax and control scope). Same verdict, opposite reasoning -- and unlike before, the Czech remainder-10 exception is NOT what is being honoured here (pinned in tests/SK/Vat/VatTest.php, VALID_DIVERGENT)."
+    },
+    {
+        "input": "508524869",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Nine digits. Finan\u010dn\u00e1 spr\u00e1va writes the I\u010c DPH as SK and exactly ten digits (kv_dph_2025.xsd SK\\d{10}; its VAT forms) and every I\u010c DPH in its registers has ten, so nine is rejected. AGREE (python-stdnum requires ten). Was accepted on e-kasa's SK[0-9]{8,10} until 2026-10-27 (Slovak VAT syntax and control scope)."
+    },
+    {
+        "input": "11223344550",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Eleven digits. AGREE (invalid_length)."
+    },
+    {
+        "input": "508524869A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. AGREE (invalid_format)."
+    },
+    {
+        "input": "0000000011",
+        "valid": true,
+        "note": "DIVERGENCE (verdict): divisible by 11 (11 = 11·1) but leading-zero. python-stdnum rejects invalid_format via a non-zero-first-digit gate that is [UNSOURCED] (the Finančná správa structure table states no such rule for SK), so we accept and defer existence to VIES (SK VAT / Vat and online verification)."
+    },
+    {
+        "input": "1100000000",
+        "valid": true,
+        "note": "DIVERGENCE (verdict): divisible by 11 (= 11·100000000) but its third digit is 0. python-stdnum rejects invalid_format via a third-digit ∈ {2,3,4,7,8,9} gate that is [UNSOURCED] (the two reference libraries disagree on which position it applies to), so we accept and defer to VIES (SK VAT)."
+    },
+    {
+        "input": "0000000010",
+        "valid": true,
+        "note": "DIVERGENCE (verdict): leading zero and not divisible by 11. python-stdnum rejects at invalid_format via its unsourced leading-zero gate; we enforce neither that gate nor a modulus (SK VAT, Slovak VAT syntax and control scope)."
+    },
+    {
+        "input": "2004567890",
+        "valid": true,
+        "note": "AUTHORITY EXAMPLE. Financna sprava SR e-kasa 3.3.12.8 prints «Priklad: SK2004567890» for the IcDph field. DIVERGENCE (verdict): 2004567890 mod 11 = 6, so python-stdnum sk/dph REJECTS the authority's own specimen; we accept it (Slovak VAT syntax and control scope). Field-syntax specimen, not an allocation assertion -- deliberately NOT in tests/Reality/corpora/sk-vat-issued.json."
+    },
+    {
+        "input": "SK2004567890",
+        "valid": true,
+        "note": "The authority example with its published SK prefix, normalized. DIVERGENCE (verdict), same reason as above."
+    },
+    {
+        "input": "12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Eight digits: not the issuer's SK and ten digits (kv_dph_2025.xsd). AGREE (python-stdnum requires ten). Was accepted on e-kasa's SK[0-9]{8,10} until 2026-10-27 (Slovak VAT syntax and control scope)."
+    },
+    {
+        "input": "1234567",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits. AGREE (invalid_length)."
+    }
+]

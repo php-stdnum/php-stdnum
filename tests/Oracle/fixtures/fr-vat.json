@@ -1,0 +1,72 @@
+[
+    {
+        "input": "73700000003",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; numeric key 73 over the Luhn-valid SIREN 700000003. Oracle VALID. Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "62720000009",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; numeric key 62 over the Luhn-valid SIREN 720000009. Oracle VALID. Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "FR73700000003",
+        "valid": true,
+        "note": "Leading FR prefix stripped -> 73700000003. Oracle VALID. Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "15000000001",
+        "valid": true,
+        "note": "Monaco: 000-prefixed pseudo-SIREN exempt from Luhn (valid n° TVA, not a Luhn-valid SIREN); numeric key 15 correct. Oracle VALID."
+    },
+    {
+        "input": "0B730000007",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic; alphanumeric (new-style) key over a Luhn-valid SIREN, computed to satisfy the oracle key formula. Oracle VALID (agree). VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "0K740000005",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic; alphanumeric key (digit + letter) over a Luhn-valid SIREN, computed to satisfy the oracle key formula. Oracle VALID (agree). VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "24895598514",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong numeric key. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "55696232421",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "A one-digit SIREN mutation (last digit bumped) of a valid numeric-key number: the SIREN fails the Luhn check and the numeric key no longer verifies. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "5569623242",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "10 characters. Oracle INVALID (length)."
+    },
+    {
+        "input": "4@700000003",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-alphanumeric character in the key. Oracle INVALID (format)."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Empty. Oracle INVALID (format)."
+    },
+    {
+        "input": "AA383474814",
+        "valid": true,
+        "note": "DIVERGENCE: alphanumeric key over a Luhn-valid SIREN (383474814). We accept on structure + SIREN Luhn alone — the new-style letter-key algorithm is unsourced (no key computation is published; the numeric formula is corroborated, FR VAT (n° TVA)), so key correctness is deferred to VIES; oracle rejects invalid_checksum via its reverse-engineered formula. A documented residual false positive (Vat and online verification, FR VAT (n° TVA))."
+    },
+    {
+        "input": "IO285101119",
+        "valid": true,
+        "note": "DIVERGENCE: an I/O key over a Luhn-valid SIREN (285101119). We do not enforce the unsourced I/O key-letter exclusion, so the letter key is accepted structurally and deferred to VIES; oracle rejects invalid_format (I and O excluded from its key alphabet). A documented residual false positive (Vat and online verification, FR VAT (n° TVA))."
+    }
+]

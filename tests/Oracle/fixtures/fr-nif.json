@@ -1,0 +1,1602 @@
+[
+    {
+        "input": "X023217600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3X23217600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30X3217600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "302X217600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3023X17600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30232X7600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "302321X600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3023217X00053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30232176X0053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "302321760X053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3023217600X53",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30232176000X3",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "302321760005X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 3023217600053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3023217600053\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3023217600053\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０００００００００００００",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "302321760005",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30232176000531",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30 23 217 600 053",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3023217600019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000009009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000009010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000009511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000009999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000010010",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000010011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000010511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000010999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000099099",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000099100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000099511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000099999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000100100",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000100101",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000100511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000100999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000510000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000510510",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000510511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000510999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000511000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000511001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000511511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000511999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000001084",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1000000001085",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000001511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000001999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2147483648016",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "2147483648017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2147483648511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2147483648999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3023217600053",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3023217600054",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3023217600511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3023217600999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3999999999331",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3999999999332",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3999999999511",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000001333",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000001416",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000001499",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000001071",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000000001154",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000001237",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30-23-217-600-053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "30 23 217600 053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "302 32 176 00 053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "30  23 217 600 053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "30 23 217 600 053",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3023217600053P",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fr.md#fr-nif-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "fr.nif",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,3355 @@
+[
+    {
+        "input": "AD76462140788TJPK725KAFY",
+        "valid": true,
+        "note": "AD synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AD77462140788TJPK725KAFY",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "AD changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AD52462140788TJPK725KAF",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AD short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AD69462140788TJPK725KAFY0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AD long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AD05A62140788TJPK725KAFY",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AD wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AD284621A0788TJPK725KAFY",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AD wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AE706618034822267357205",
+        "valid": true,
+        "note": "AE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AE716618034822267357205",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "AE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AE19661803482226735720",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AE3666180348222673572050",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AE61A618034822267357205",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AE41661A034822267357205",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AE wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AL7342177992CDRN0DABYV18ULUV",
+        "valid": true,
+        "note": "AL synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AL7442177992CDRN0DABYV18ULUV",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "AL changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AL0842177992CDRN0DABYV18ULU",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AL short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AL6142177992CDRN0DABYV18ULUV0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AL long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AL84A2177992CDRN0DABYV18ULUV",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AL wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AT551390074357394337",
+        "valid": true,
+        "note": "AT synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AT561390074357394337",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "AT changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AT60139007435739433",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AT short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AT9713900743573943370",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AT long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AT81A390074357394337",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AT wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AT3913900A4357394337",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AT wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AZ96WHXVWHSDB0S368MVQOKZO9UL",
+        "valid": true,
+        "note": "AZ synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AZ97WHXVWHSDB0S368MVQOKZO9UL",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "AZ changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AZ27WHXVWHSDB0S368MVQOKZO9U",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AZ short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AZ87WHXVWHSDB0S368MVQOKZO9UL0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "AZ long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "AZ540HXVWHSDB0S368MVQOKZO9UL",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "AZ wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA472264403519317655",
+        "valid": true,
+        "note": "BA synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA482264403519317655",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "BA changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA97226440351931765",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BA short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA7022644035193176550",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BA long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA27A264403519317655",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BA wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA49226A403519317655",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BA wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA61226440A519317655",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BA wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BA5722644035193176A5",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BA wrong BBAN class at 15; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BE45104784334746",
+        "valid": true,
+        "note": "BE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BE46104784334746",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "BE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BE7910478433474",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BE611047843347460",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BE91A04784334746",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BE58104A84334746",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BE wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BE161047843347A6",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BE wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BG39ZLLT03619009WXYM83",
+        "valid": true,
+        "note": "BG synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BG40ZLLT03619009WXYM83",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "BG changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BG94ZLLT03619009WXYM8",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BG short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BG55ZLLT03619009WXYM830",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BG long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BG070LLT03619009WXYM83",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BG wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BG18ZLLTA3619009WXYM83",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BG wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BG64ZLLT0361A009WXYM83",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BG wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BH73ALFF80GA0HP8IIJVCE",
+        "valid": true,
+        "note": "BH synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BH74ALFF80GA0HP8IIJVCE",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "BH changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BH51ALFF80GA0HP8IIJVC",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BH short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BH34ALFF80GA0HP8IIJVCE0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BH long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BH340LFF80GA0HP8IIJVCE",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BH wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI1729629999217214907732688",
+        "valid": true,
+        "note": "BI synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI1829629999217214907732688",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "BI changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI322962999921721490773268",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BI short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI83296299992172149077326880",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BI long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI49A9629999217214907732688",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BI wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI4029629A99217214907732688",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BI wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI862962999921A214907732688",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BI wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BI72296299992172149077326A8",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BI wrong BBAN class at 22; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BR092V22NHGM897156170537945W4",
+        "valid": true,
+        "note": "BR synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BR102V22NHGM897156170537945W4",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "BR changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BR642V22NHGM897156170537945W",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BR short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BR522V22NHGM897156170537945W40",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BR long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BR962V22NHGMA97156170537945W4",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BR wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BR242V22NHGM89715A170537945W4",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BR wrong BBAN class at 14; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BY04YTBS9435JWWKTDJ71B93CNFP",
+        "valid": true,
+        "note": "BY synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BY05YTBS9435JWWKTDJ71B93CNFP",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "BY changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BY93YTBS9435JWWKTDJ71B93CNF",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BY short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BY94YTBS9435JWWKTDJ71B93CNFP0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "BY long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BY53YTBSA435JWWKTDJ71B93CNFP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "BY wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CH1442116KVFS3WWLDP9K",
+        "valid": true,
+        "note": "CH synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CH1542116KVFS3WWLDP9K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "CH changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CH4742116KVFS3WWLDP9",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CH short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CH1042116KVFS3WWLDP9K0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CH long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CH36A2116KVFS3WWLDP9K",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "CH wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CR72909600810302520870",
+        "valid": true,
+        "note": "CR synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CR73909600810302520870",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "CR changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CR3290960081030252087",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CR short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CR849096008103025208700",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CR long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CR16A09600810302520870",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "CR wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CR979096A0810302520870",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "CR wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CY0336701771M12HQEG15E9IQXCO",
+        "valid": true,
+        "note": "CY synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CY0436701771M12HQEG15E9IQXCO",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "CY changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CY1336701771M12HQEG15E9IQXC",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CY short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CY6836701771M12HQEG15E9IQXCO0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CY long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CY45A6701771M12HQEG15E9IQXCO",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "CY wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CY15367A1771M12HQEG15E9IQXCO",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "CY wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CZ6750474821667666397999",
+        "valid": true,
+        "note": "CZ synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CZ6850474821667666397999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "CZ changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CZ735047482166766639799",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CZ short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CZ56504748216676663979990",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "CZ long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CZ03A0474821667666397999",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "CZ wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "CZ565047A821667666397999",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "CZ wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE07401814727825685140",
+        "valid": true,
+        "note": "DE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE08401814727825685140",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "DE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE0440181472782568514",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE374018147278256851400",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE59A01814727825685140",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE1840181472A825685140",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DE wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ5266730795182788611783357",
+        "valid": true,
+        "note": "DJ synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ5366730795182788611783357",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "DJ changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ436673079518278861178335",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DJ short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ40667307951827886117833570",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DJ long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ68A6730795182788611783357",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DJ wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ5466730A95182788611783357",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DJ wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ636673079518A788611783357",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DJ wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DJ28667307951827886117833A7",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DJ wrong BBAN class at 22; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DK2275345329781247",
+        "valid": true,
+        "note": "DK synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DK2375345329781247",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "DK changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DK477534532978124",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DK short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DK58753453297812470",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DK long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DK68A5345329781247",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DK wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DK967534A329781247",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DK wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DK297534532978124A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DK wrong BBAN class at 14; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DO27EUZH18136873445861162802",
+        "valid": true,
+        "note": "DO synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DO28EUZH18136873445861162802",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "DO changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DO62EUZH1813687344586116280",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DO short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DO22EUZH181368734458611628020",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DO long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DO92EUZHA8136873445861162802",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "DO wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EE475525395218958769",
+        "valid": true,
+        "note": "EE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EE485525395218958769",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "EE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EE63552539521895876",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "EE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EE3355253952189587690",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "EE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EE83A525395218958769",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "EE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EE5455A5395218958769",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "EE wrong BBAN class at 3; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EG703806124451434498418868266",
+        "valid": true,
+        "note": "EG synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EG713806124451434498418868266",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "EG changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EG13380612445143449841886826",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "EG short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EG2638061244514344984188682660",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "EG long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EG57A806124451434498418868266",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "EG wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EG293806A24451434498418868266",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "EG wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "EG2138061244A1434498418868266",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "EG wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES6766338717942743504772",
+        "valid": true,
+        "note": "ES synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES6866338717942743504772",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "ES changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES186633871794274350477",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "ES short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES29663387179427435047720",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "ES long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES74A6338717942743504772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ES wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES796633A717942743504772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ES wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES8066338717A42743504772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ES wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES63663387179A2743504772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ES wrong BBAN class at 10; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ES746633871794A743504772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ES wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FI2147970647751255",
+        "valid": true,
+        "note": "FI synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FI2247970647751255",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "FI changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FI214797064775125",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FI short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FI59479706477512550",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FI long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FI16A7970647751255",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FI wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FI44479A0647751255",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FI wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FK46UN548607082273",
+        "valid": true,
+        "note": "FK synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FK47UN548607082273",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "FK changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FK03UN54860708227",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FK short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FK72UN5486070822730",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FK long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FK050N548607082273",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FK wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FK38UNA48607082273",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FK wrong BBAN class at 3; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FO3974348137130977",
+        "valid": true,
+        "note": "FO synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FO4074348137130977",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "FO changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FO127434813713097",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FO short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FO13743481371309770",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FO long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FO85A4348137130977",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FO wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FO797434A137130977",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FO wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FO817434813713097A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FO wrong BBAN class at 14; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FR024801862780NMMVK3UJLH837",
+        "valid": true,
+        "note": "FR synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FR034801862780NMMVK3UJLH837",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "FR changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FR394801862780NMMVK3UJLH83",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FR short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FR154801862780NMMVK3UJLH8370",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "FR long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FR42A801862780NMMVK3UJLH837",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FR wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FR6948018A2780NMMVK3UJLH837",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FR wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "FR354801862780NMMVK3UJLH8A7",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "FR wrong BBAN class at 22; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GB14XCZJ26355462650066",
+        "valid": true,
+        "note": "GB synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GB15XCZJ26355462650066",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "GB changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GB92XCZJ2635546265006",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GB short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GB75XCZJ263554626500660",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GB long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GB670CZJ26355462650066",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GB wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GB43XCZJA6355462650066",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GB wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GB62XCZJ263554A2650066",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GB wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GE64UM4724230454924523",
+        "valid": true,
+        "note": "GE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GE65UM4724230454924523",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "GE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GE42UM472423045492452",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GE74UM47242304549245230",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GE830M4724230454924523",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GE69UMA724230454924523",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GE wrong BBAN class at 3; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GI52FUQHO4TRZY943GRDFQ0",
+        "valid": true,
+        "note": "GI synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GI53FUQHO4TRZY943GRDFQ0",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "GI changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GI51FUQHO4TRZY943GRDFQ",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GI short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GI62FUQHO4TRZY943GRDFQ00",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GI long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GI490UQHO4TRZY943GRDFQ0",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GI wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GL0633689027466340",
+        "valid": true,
+        "note": "GL synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GL0733689027466340",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "GL changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GL483368902746634",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GL short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GL71336890274663400",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GL long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GL81A3689027466340",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GL wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GL893368A027466340",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GL wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GL923368902746634A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GL wrong BBAN class at 14; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GR317328649RBVFF65GZ7J0NL16",
+        "valid": true,
+        "note": "GR synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GR327328649RBVFF65GZ7J0NL16",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "GR changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GR027328649RBVFF65GZ7J0NL1",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GR short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GR957328649RBVFF65GZ7J0NL160",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GR long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GR37A328649RBVFF65GZ7J0NL16",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GR wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GR84732A649RBVFF65GZ7J0NL16",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "GR wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GT53QZWOTMDUVNP1LPWBUEZFV55T",
+        "valid": true,
+        "note": "GT synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GT54QZWOTMDUVNP1LPWBUEZFV55T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "GT changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GT93QZWOTMDUVNP1LPWBUEZFV55",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GT short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "GT78QZWOTMDUVNP1LPWBUEZFV55T0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "GT long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HN75LARW12620293182685383388",
+        "valid": true,
+        "note": "HN synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HN76LARW12620293182685383388",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "HN changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HN63LARW1262029318268538338",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "HN short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HN23LARW126202931826853833880",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "HN long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HN950ARW12620293182685383388",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HN wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HN43LARWA2620293182685383388",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HN wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HR7395832128662201774",
+        "valid": true,
+        "note": "HR synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HR7495832128662201774",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "HR changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HR809583212866220177",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "HR short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HR14958321286622017740",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "HR long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HR48A5832128662201774",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HR wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HR809583212A662201774",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HR wrong BBAN class at 8; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU41281571682818249078941560",
+        "valid": true,
+        "note": "HU synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU42281571682818249078941560",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "HU changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU8728157168281824907894156",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "HU short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU662815716828182490789415600",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "HU long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU70A81571682818249078941560",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HU wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU44281A71682818249078941560",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HU wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU882815716A2818249078941560",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HU wrong BBAN class at 8; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU6428157168A818249078941560",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HU wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "HU8728157168281824907894156A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "HU wrong BBAN class at 24; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IE25NFNP16318879012404",
+        "valid": true,
+        "note": "IE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IE26NFNP16318879012404",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "IE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IE44NFNP1631887901240",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IE40NFNP163188790124040",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IE590FNP16318879012404",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IE45NFNPA6318879012404",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IE wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IE37NFNP163188A9012404",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IE wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IL237851070257139342128",
+        "valid": true,
+        "note": "IL synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IL247851070257139342128",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "IL changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IL26785107025713934212",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IL short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IL1578510702571393421280",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IL long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IL89A851070257139342128",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IL wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IL61785A070257139342128",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IL wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IL40785107A257139342128",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IL wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IQ77APJD099966086510189",
+        "valid": true,
+        "note": "IQ synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IQ78APJD099966086510189",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "IQ changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IQ40APJD09996608651018",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IQ short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IQ11APJD0999660865101890",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IQ long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IQ730PJD099966086510189",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IQ wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IQ69APJDA99966086510189",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IQ wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IQ32APJD099A66086510189",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IQ wrong BBAN class at 8; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS899810035229537245426353",
+        "valid": true,
+        "note": "IS synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS909810035229537245426353",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "IS changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS39981003522953724542635",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IS short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS8898100352295372454263530",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IS long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS70A810035229537245426353",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IS wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS669810A35229537245426353",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IS wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS84981003A229537245426353",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IS wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IS52981003522953A245426353",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IS wrong BBAN class at 13; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IT88T743274086725P98SBJNUIT",
+        "valid": true,
+        "note": "IT synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IT89T743274086725P98SBJNUIT",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "IT changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IT28T743274086725P98SBJNUI",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IT short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IT08T743274086725P98SBJNUIT0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "IT long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IT040743274086725P98SBJNUIT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IT wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IT10TA43274086725P98SBJNUIT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IT wrong BBAN class at 2; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "IT77T74327A086725P98SBJNUIT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "IT wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "JO19MCAE1403RGC96PBX220HPUQKXO",
+        "valid": true,
+        "note": "JO synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "JO20MCAE1403RGC96PBX220HPUQKXO",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "JO changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "JO61MCAE1403RGC96PBX220HPUQKX",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "JO short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "JO40MCAE1403RGC96PBX220HPUQKXO0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "JO long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "JO750CAE1403RGC96PBX220HPUQKXO",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "JO wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "JO72MCAEA403RGC96PBX220HPUQKXO",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "JO wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KW61OWFYG6LW5N5M0LH01Q0OQFCGMP",
+        "valid": true,
+        "note": "KW synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KW62OWFYG6LW5N5M0LH01Q0OQFCGMP",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "KW changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KW62OWFYG6LW5N5M0LH01Q0OQFCGM",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "KW short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KW78OWFYG6LW5N5M0LH01Q0OQFCGMP0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "KW long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KW150WFYG6LW5N5M0LH01Q0OQFCGMP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "KW wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KZ562894P73NKEETPY8Q",
+        "valid": true,
+        "note": "KZ synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KZ572894P73NKEETPY8Q",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "KZ changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KZ312894P73NKEETPY8",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "KZ short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KZ122894P73NKEETPY8Q0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "KZ long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "KZ55A894P73NKEETPY8Q",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "KZ wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LB108222IOFMSUJZF74GV9AAUC5Y",
+        "valid": true,
+        "note": "LB synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LB118222IOFMSUJZF74GV9AAUC5Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "LB changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LB658222IOFMSUJZF74GV9AAUC5",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LB short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LB528222IOFMSUJZF74GV9AAUC5Y0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LB long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LB23A222IOFMSUJZF74GV9AAUC5Y",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LB wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LC67OUDRSTA5I11MWHHFWUOE2WV0GAJW",
+        "valid": true,
+        "note": "LC synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LC68OUDRSTA5I11MWHHFWUOE2WV0GAJW",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "LC changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LC64OUDRSTA5I11MWHHFWUOE2WV0GAJ",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LC short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LC67OUDRSTA5I11MWHHFWUOE2WV0GAJW0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LC long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LC860UDRSTA5I11MWHHFWUOE2WV0GAJW",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LC wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LI2509420S5J3CXQOB18O",
+        "valid": true,
+        "note": "LI synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LI2609420S5J3CXQOB18O",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "LI changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LI6309420S5J3CXQOB18",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LI short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LI0309420S5J3CXQOB18O0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LI long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LI48A9420S5J3CXQOB18O",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LI wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LT488750828420084644",
+        "valid": true,
+        "note": "LT synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LT498750828420084644",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "LT changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LT30875082842008464",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LT short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LT4587508284200846440",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LT long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LT43A750828420084644",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LT wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LT0287508A8420084644",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LT wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LU1049797FVJC4DL3PMQ",
+        "valid": true,
+        "note": "LU synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LU1149797FVJC4DL3PMQ",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "LU changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LU5249797FVJC4DL3PM",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LU short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LU8049797FVJC4DL3PMQ0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LU long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LU82A9797FVJC4DL3PMQ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LU wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LV63MFXBM4COOR5LW2I2R",
+        "valid": true,
+        "note": "LV synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LV64MFXBM4COOR5LW2I2R",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "LV changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LV12MFXBM4COOR5LW2I2",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LV short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LV55MFXBM4COOR5LW2I2R0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LV long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LV150FXBM4COOR5LW2I2R",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LV wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LY10410858240295118594818",
+        "valid": true,
+        "note": "LY synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LY11410858240295118594818",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "LY changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LY7241085824029511859481",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LY short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LY914108582402951185948180",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "LY long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LY18A10858240295118594818",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LY wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LY83410A58240295118594818",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LY wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LY94410858A40295118594818",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "LY wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MC115589819257FQ3J4XTAK7W94",
+        "valid": true,
+        "note": "MC synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MC125589819257FQ3J4XTAK7W94",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "MC changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MC355589819257FQ3J4XTAK7W9",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MC short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MC735589819257FQ3J4XTAK7W940",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MC long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MC79A589819257FQ3J4XTAK7W94",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MC wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MC0955898A9257FQ3J4XTAK7W94",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MC wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MC445589819257FQ3J4XTAK7WA4",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MC wrong BBAN class at 22; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MD30OY9ARQMN3Y1K1FI0IXK0",
+        "valid": true,
+        "note": "MD synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MD31OY9ARQMN3Y1K1FI0IXK0",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "MD changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MD04OY9ARQMN3Y1K1FI0IXK",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MD short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MD96OY9ARQMN3Y1K1FI0IXK00",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MD long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ME91811977534338555680",
+        "valid": true,
+        "note": "ME synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ME92811977534338555680",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "ME changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ME8581197753433855568",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "ME short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ME548119775343385556800",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "ME long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ME76A11977534338555680",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ME wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ME55811A77534338555680",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ME wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ME398119775343385556A0",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ME wrong BBAN class at 17; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MK808374G9T4ZZ0IH53",
+        "valid": true,
+        "note": "MK synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MK818374G9T4ZZ0IH53",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "MK changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MK378374G9T4ZZ0IH5",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MK short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MK098374G9T4ZZ0IH530",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MK long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MK18A374G9T4ZZ0IH53",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MK wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MK928374G9T4ZZ0IHA3",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MK wrong BBAN class at 14; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MN405975267501451077",
+        "valid": true,
+        "note": "MN synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MN415975267501451077",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "MN changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MN26597526750145107",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MN short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MN7859752675014510770",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MN long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MN76A975267501451077",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MN wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MN325975A67501451077",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MN wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR3212151064945116053255925",
+        "valid": true,
+        "note": "MR synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR3312151064945116053255925",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "MR changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR091215106494511605325592",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MR short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR09121510649451160532559250",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MR long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR68A2151064945116053255925",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MR wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR6112151A64945116053255925",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MR wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR681215106494A116053255925",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MR wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MR44121510649451160532559A5",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MR wrong BBAN class at 22; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MT19VDRL96413ZA2DFN9L2XSN5KS40O",
+        "valid": true,
+        "note": "MT synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MT20VDRL96413ZA2DFN9L2XSN5KS40O",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "MT changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MT33VDRL96413ZA2DFN9L2XSN5KS40",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MT short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MT30VDRL96413ZA2DFN9L2XSN5KS40O0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MT long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MT450DRL96413ZA2DFN9L2XSN5KS40O",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MT wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MT02VDRLA6413ZA2DFN9L2XSN5KS40O",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MT wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU95IMCF6824952801550897416HKP",
+        "valid": true,
+        "note": "MU synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU96IMCF6824952801550897416HKP",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "MU changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU33IMCF6824952801550897416HK",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MU short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU41IMCF6824952801550897416HKP0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "MU long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU720MCF6824952801550897416HKP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MU wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU95IMCFA824952801550897416HKP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MU wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU18IMCF68A4952801550897416HKP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MU wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU22IMCF6824A52801550897416HKP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MU wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU26IMCF6824952801550897A16HKP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MU wrong BBAN class at 21; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU97IMCF68249528015508974160KP",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "MU wrong BBAN class at 24; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NI15USTX29814321363990015221",
+        "valid": true,
+        "note": "NI synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NI16USTX29814321363990015221",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "NI changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NI03USTX2981432136399001522",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "NI short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NI65USTX298143213639900152210",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "NI long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NI020STX29814321363990015221",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NI wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NI51USTXA9814321363990015221",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NI wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NL58VTIB9196271611",
+        "valid": true,
+        "note": "NL synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NL59VTIB9196271611",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "NL changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NL38VTIB919627161",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "NL short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NL91VTIB91962716110",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "NL long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NL570TIB9196271611",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NL wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NL86VTIBA196271611",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NL wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NO9216559626342",
+        "valid": true,
+        "note": "NO synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NO9316559626342",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "NO changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NO361655962634",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "NO short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NO27165596263420",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "NO long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NO19A6559626342",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NO wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NO081655A626342",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NO wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "NO061655962634A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "NO wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "OM13139E5LGOTZQTO2N2RE5",
+        "valid": true,
+        "note": "OM synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "OM14139E5LGOTZQTO2N2RE5",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "OM changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "OM82139E5LGOTZQTO2N2RE",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "OM short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "OM40139E5LGOTZQTO2N2RE50",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "OM long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "OM19A39E5LGOTZQTO2N2RE5",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "OM wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PK87VQODATW7Z5DUR4DIC0OJ",
+        "valid": true,
+        "note": "PK synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PK88VQODATW7Z5DUR4DIC0OJ",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "PK changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PK43VQODATW7Z5DUR4DIC0O",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PK short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PK31VQODATW7Z5DUR4DIC0OJ0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PK long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PK950QODATW7Z5DUR4DIC0OJ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PK wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PL82822928204510137663571503",
+        "valid": true,
+        "note": "PL synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PL83822928204510137663571503",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "PL changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PL4982292820451013766357150",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PL short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PL088229282045101376635715030",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PL long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PL65A22928204510137663571503",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PL wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PL4682292820A510137663571503",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PL wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PS82HPYJ18ZTLEL3UQ4I8PB0Z9Z9I",
+        "valid": true,
+        "note": "PS synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PS83HPYJ18ZTLEL3UQ4I8PB0Z9Z9I",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "PS changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PS81HPYJ18ZTLEL3UQ4I8PB0Z9Z9",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PS short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PS03HPYJ18ZTLEL3UQ4I8PB0Z9Z9I0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PS long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PS440PYJ18ZTLEL3UQ4I8PB0Z9Z9I",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PS wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT37716312754129212280412",
+        "valid": true,
+        "note": "PT synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT38716312754129212280412",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "PT changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT5971631275412921228041",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PT short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT657163127541292122804120",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "PT long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT41A16312754129212280412",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PT wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT977163A2754129212280412",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PT wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT7171631275A129212280412",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PT wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "PT667163127541292122804A2",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "PT wrong BBAN class at 20; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "QA18XQRYABMNK97CPT98MKQZNM7FZ",
+        "valid": true,
+        "note": "QA synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "QA19XQRYABMNK97CPT98MKQZNM7FZ",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "QA changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "QA81XQRYABMNK97CPT98MKQZNM7F",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "QA short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "QA25XQRYABMNK97CPT98MKQZNM7FZ0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "QA long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "QA760QRYABMNK97CPT98MKQZNM7FZ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "QA wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RO15GEHCTW43I06B9PUJ2ZWL",
+        "valid": true,
+        "note": "RO synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RO16GEHCTW43I06B9PUJ2ZWL",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "RO changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RO17GEHCTW43I06B9PUJ2ZW",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "RO short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RO66GEHCTW43I06B9PUJ2ZWL0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "RO long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RO800EHCTW43I06B9PUJ2ZWL",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "RO wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RS56353078512905728642",
+        "valid": true,
+        "note": "RS synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RS57353078512905728642",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "RS changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RS2835307851290572864",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "RS short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RS023530785129057286420",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "RS long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RS52A53078512905728642",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "RS wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RS65353A78512905728642",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "RS wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RS523530785129057286A2",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "RS wrong BBAN class at 17; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RU5890988769019921LIMNA75O5T10FPM",
+        "valid": true,
+        "note": "RU synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RU5990988769019921LIMNA75O5T10FPM",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "RU changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RU9390988769019921LIMNA75O5T10FP",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "RU short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RU7690988769019921LIMNA75O5T10FPM0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "RU long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RU15A0988769019921LIMNA75O5T10FPM",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "RU wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RU57909887690A9921LIMNA75O5T10FPM",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "RU wrong BBAN class at 10; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SA77512KQTTS7XAU6XP8RF73",
+        "valid": true,
+        "note": "SA synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SA78512KQTTS7XAU6XP8RF73",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SA changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SA83512KQTTS7XAU6XP8RF7",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SA short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SA98512KQTTS7XAU6XP8RF730",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SA long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SA78A12KQTTS7XAU6XP8RF73",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SA wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC27LDYG50102221362366614457ZQS",
+        "valid": true,
+        "note": "SC synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC28LDYG50102221362366614457ZQS",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SC changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC05LDYG50102221362366614457ZQ",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SC short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC40LDYG50102221362366614457ZQS0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SC long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC820DYG50102221362366614457ZQS",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SC wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC30LDYGA0102221362366614457ZQS",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SC wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC49LDYG50A02221362366614457ZQS",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SC wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC91LDYG5010A221362366614457ZQS",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SC wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SC27LDYG501022213623666144570QS",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SC wrong BBAN class at 25; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SD1590607948212951",
+        "valid": true,
+        "note": "SD synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SD1690607948212951",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SD changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SD739060794821295",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SD short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SD44906079482129510",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SD long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SD95A0607948212951",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SD wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SD3890A07948212951",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SD wrong BBAN class at 3; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SE8246998424345421765868",
+        "valid": true,
+        "note": "SE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SE8346998424345421765868",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SE284699842434542176586",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SE62469984243454217658680",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SE44A6998424345421765868",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SE70469A8424345421765868",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SE wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SE124699842434542176586A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SE wrong BBAN class at 20; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SI10534068508342027",
+        "valid": true,
+        "note": "SI synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SI11534068508342027",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SI changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SI1753406850834202",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SI short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SI325340685083420270",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SI long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SI33A34068508342027",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SI wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SI0353406A508342027",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SI wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SI685340685083420A7",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SI wrong BBAN class at 14; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SK0559165967808497400772",
+        "valid": true,
+        "note": "SK synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SK0659165967808497400772",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SK changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SK175916596780849740077",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SK short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SK36591659678084974007720",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SK long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SK38A9165967808497400772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SK wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SK725916A967808497400772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SK wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SK345916596780A497400772",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SK wrong BBAN class at 11; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SM58J0746094719D24S9AHC2RTI",
+        "valid": true,
+        "note": "SM synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SM59J0746094719D24S9AHC2RTI",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SM changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SM67J0746094719D24S9AHC2RT",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SM short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SM38J0746094719D24S9AHC2RTI0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SM long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SM1300746094719D24S9AHC2RTI",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SM wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SM11JA746094719D24S9AHC2RTI",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SM wrong BBAN class at 2; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SM67J07460A4719D24S9AHC2RTI",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SM wrong BBAN class at 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SO196298738379853650006",
+        "valid": true,
+        "note": "SO synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SO206298738379853650006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SO changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SO96629873837985365000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SO short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SO9062987383798536500060",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SO long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SO10A298738379853650006",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SO wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SO066298A38379853650006",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SO wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SO366298738A79853650006",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SO wrong BBAN class at 8; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST29874572440517202027196",
+        "valid": true,
+        "note": "ST synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST30874572440517202027196",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "ST changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST3587457244051720202719",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "ST short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST348745724405172020271960",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "ST long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST64A74572440517202027196",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ST wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST578745A2440517202027196",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ST wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST0887457244A517202027196",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ST wrong BBAN class at 9; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "ST068745724405172020271A6",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "ST wrong BBAN class at 20; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SV88LAMX76450454477564547195",
+        "valid": true,
+        "note": "SV synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SV89LAMX76450454477564547195",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "SV changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SV91LAMX7645045447756454719",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SV short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SV96LAMX764504544775645471950",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "SV long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SV110AMX76450454477564547195",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SV wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "SV23LAMXA6450454477564547195",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "SV wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TL950075702495556883041",
+        "valid": true,
+        "note": "TL synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TL960075702495556883041",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "TL changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TL61007570249555688304",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "TL short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TL7400757024955568830410",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "TL long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TL24A075702495556883041",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TL wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TL11007A702495556883041",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TL wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TL7500757024955568830A1",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TL wrong BBAN class at 18; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN8653144772294112507833",
+        "valid": true,
+        "note": "TN synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN8753144772294112507833",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "TN changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN315314477229411250783",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "TN short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN38531447722941125078330",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "TN long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN22A3144772294112507833",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TN wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN8553A44772294112507833",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TN wrong BBAN class at 3; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN4053144A72294112507833",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TN wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TN56531447722941125078A3",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TN wrong BBAN class at 19; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TR75279055925FCWKDYWSWZUU8",
+        "valid": true,
+        "note": "TR synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TR76279055925FCWKDYWSWZUU8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "TR changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TR52279055925FCWKDYWSWZUU",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "TR short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TR36279055925FCWKDYWSWZUU80",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "TR long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TR41A79055925FCWKDYWSWZUU8",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TR wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "TR9227905A925FCWKDYWSWZUU8",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "TR wrong BBAN class at 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "UA46502103DVIXRVTXIU4QAW85KSS",
+        "valid": true,
+        "note": "UA synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "UA47502103DVIXRVTXIU4QAW85KSS",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "UA changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "UA68502103DVIXRVTXIU4QAW85KS",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "UA short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "UA47502103DVIXRVTXIU4QAW85KSS0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "UA long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "UA80A02103DVIXRVTXIU4QAW85KSS",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "UA wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VA55561226953962093224",
+        "valid": true,
+        "note": "VA synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VA56561226953962093224",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "VA changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VA9856122695396209322",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "VA short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VA245612269539620932240",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "VA long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VA66A61226953962093224",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "VA wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VA89561A26953962093224",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "VA wrong BBAN class at 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VG35BAUA5774520727686354",
+        "valid": true,
+        "note": "VG synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VG36BAUA5774520727686354",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "VG changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VG41BAUA577452072768635",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "VG short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VG83BAUA57745207276863540",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "VG long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VG880AUA5774520727686354",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "VG wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "VG09BAUAA774520727686354",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "VG wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "XK567981698663412776",
+        "valid": true,
+        "note": "XK synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "XK577981698663412776",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "XK changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "XK70798169866341277",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "XK short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "XK7879816986634127760",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "XK long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "XK97A981698663412776",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "XK wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "XK057981A98663412776",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "XK wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "XK8279816986634127A6",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "XK wrong BBAN class at 15; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "YE33CZJD5592RAOSMBPFV7POZN4MCE",
+        "valid": true,
+        "note": "YE synthetic profile control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "YE34CZJD5592RAOSMBPFV7POZN4MCE",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "YE changed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "YE35CZJD5592RAOSMBPFV7POZN4MC",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "YE short BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "YE58CZJD5592RAOSMBPFV7POZN4MCE0",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "YE long BBAN with recomputed control; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "YE940ZJD5592RAOSMBPFV7POZN4MCE",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "YE wrong BBAN class at 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "YE90CZJDA592RAOSMBPFV7POZN4MCE",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "YE wrong BBAN class at 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE02000000000000000030",
+        "valid": true,
+        "note": "canonical seam 02; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE99000000000000000030",
+        "valid": true,
+        "note": "congruent validation seam 99; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE98000000000000000048",
+        "valid": true,
+        "note": "canonical seam 98; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE01000000000000000048",
+        "valid": true,
+        "note": "congruent validation seam 01; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE97000000000000000066",
+        "valid": true,
+        "note": "canonical seam 97; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE00000000000000000066",
+        "valid": true,
+        "note": "congruent validation seam 00; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE36000000000000000000",
+        "valid": true,
+        "note": "synthetic boundary 0; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "DE44000000010000000001",
+        "valid": true,
+        "note": "synthetic boundary 1; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RO65AAAA0000000000000000",
+        "valid": true,
+        "note": "synthetic boundary 2; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RO67ZZZZ0123456789ABCDEF",
+        "valid": true,
+        "note": "synthetic boundary 3; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "BR15A1B2C3D400000000000000000",
+        "valid": true,
+        "note": "synthetic boundary 4; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "RU9699999999999999999999999999999",
+        "valid": true,
+        "note": "synthetic boundary 5; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "LC12ZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "valid": true,
+        "note": "synthetic boundary 6; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    },
+    {
+        "input": "MU23AAAA0000000000000000000ZZZ",
+        "valid": true,
+        "note": "synthetic boundary 7; synthetic control constructed from the Release 103 profile. International MOD97 and BBAN lexical structure only; no domestic control or account claim."
+    }
+]

@@ -1,0 +1,722 @@
+[
+    {
+        "input": "9872023VH5797S0001WX",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13077A018000390000FP",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023 VH5797S 0001 WX",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13 077 A 018 00039 0000 FP",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000AB0000Z0000WX",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000ab0000z0000wx",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1S00000M0100000000AB",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AA00-00ABC00000000ÑÑ",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000000--",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023VH5797S0001AA",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000AB0000Z0000ñj",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\t",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "--",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": ".",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "１２３４５６",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023VH5797S0001WX ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "987202 3VH5797S0001WX",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023  VH5797S 0001 WX",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023VH5797S0001Wé",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023VH5797S0001W!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872_23VH5797S0001WX",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023VH5797SA001WX",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9872023VH5797S0001W0",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "987Ñ023VH5797S0001WX",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/es.md#es-referencia-catastral-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.referenciacatastral",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

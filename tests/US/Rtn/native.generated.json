@@ -1,0 +1,1946 @@
+{
+  "schema_version": 1,
+  "identity": "us.rtn",
+  "policy": "https://risk.lexisnexis.com/-/media/files/financial%20services/articles/routing%20number%20policy_2026.pdf",
+  "policy_revision": "09/25",
+  "official_examples": [
+    {
+      "value": "076401251",
+      "source": "https://www.firstcitizens.com/content/dam/firstcitizens/pdfs/commercial/commercial-advantage/nacha-file-specs.pdf",
+      "location": "Rev02/2024,printed p14,worked example"
+    },
+    {
+      "value": "000000505",
+      "source": "https://www.federalreserve.gov/frrs/regulations/appendix-a-routing-number-guide-to-next-day-availability-checks-and-local-checks.htm",
+      "location": "AppendixA,published government/FederalReserve examples"
+    },
+    {
+      "value": "000000518",
+      "source": "https://www.federalreserve.gov/frrs/regulations/appendix-a-routing-number-guide-to-next-day-availability-checks-and-local-checks.htm",
+      "location": "AppendixA,published government/FederalReserve examples"
+    },
+    {
+      "value": "000001193",
+      "source": "https://www.federalreserve.gov/frrs/regulations/appendix-a-routing-number-guide-to-next-day-availability-checks-and-local-checks.htm",
+      "location": "AppendixA,published government/FederalReserve examples"
+    },
+    {
+      "value": "000008002",
+      "source": "https://www.federalreserve.gov/frrs/regulations/appendix-a-routing-number-guide-to-next-day-availability-checks-and-local-checks.htm",
+      "location": "AppendixA,published government/FederalReserve examples"
+    },
+    {
+      "value": "011000015",
+      "source": "https://www.federalreserve.gov/frrs/regulations/appendix-a-routing-number-guide-to-next-day-availability-checks-and-local-checks.htm",
+      "location": "AppendixA,published government/FederalReserve examples"
+    },
+    {
+      "value": "125000011",
+      "source": "https://www.federalreserve.gov/frrs/regulations/appendix-a-routing-number-guide-to-next-day-availability-checks-and-local-checks.htm",
+      "location": "AppendixA,published government/FederalReserve examples"
+    },
+    {
+      "value": "800000080",
+      "source": "https://www.frbservices.org/resources/service-fees/check-key-check-routing-numbers/",
+      "location": "published80-series CheckServices key"
+    },
+    {
+      "value": "800000035",
+      "source": "https://www.frbservices.org/resources/service-fees/check-key-check-routing-numbers/",
+      "location": "published80-series CheckServices key"
+    },
+    {
+      "value": "800000019",
+      "source": "https://www.frbservices.org/resources/service-fees/check-key-check-routing-numbers/",
+      "location": "published80-series CheckServices key"
+    },
+    {
+      "value": "800000051",
+      "source": "https://www.frbservices.org/resources/service-fees/check-key-check-routing-numbers/",
+      "location": "published80-series CheckServices key"
+    }
+  ],
+  "prefixes": [
+    {
+      "value": "000000000",
+      "prefix": "00",
+      "series": "Government",
+      "valid": true
+    },
+    {
+      "value": "001234561",
+      "prefix": "00",
+      "series": "Government",
+      "valid": true
+    },
+    {
+      "value": "009999992",
+      "prefix": "00",
+      "series": "Government",
+      "valid": true
+    },
+    {
+      "value": "010000003",
+      "prefix": "01",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "011234564",
+      "prefix": "01",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "019999995",
+      "prefix": "01",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "020000006",
+      "prefix": "02",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "021234567",
+      "prefix": "02",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "029999998",
+      "prefix": "02",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "030000009",
+      "prefix": "03",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "031234560",
+      "prefix": "03",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "039999991",
+      "prefix": "03",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "040000002",
+      "prefix": "04",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "041234563",
+      "prefix": "04",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "049999994",
+      "prefix": "04",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "050000005",
+      "prefix": "05",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "051234566",
+      "prefix": "05",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "059999997",
+      "prefix": "05",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "060000008",
+      "prefix": "06",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "061234569",
+      "prefix": "06",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "069999990",
+      "prefix": "06",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "070000001",
+      "prefix": "07",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "071234562",
+      "prefix": "07",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "079999993",
+      "prefix": "07",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "080000004",
+      "prefix": "08",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "081234565",
+      "prefix": "08",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "089999996",
+      "prefix": "08",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "090000007",
+      "prefix": "09",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "091234568",
+      "prefix": "09",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "099999999",
+      "prefix": "09",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "100000007",
+      "prefix": "10",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "101234568",
+      "prefix": "10",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "109999999",
+      "prefix": "10",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "110000000",
+      "prefix": "11",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "111234561",
+      "prefix": "11",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "119999992",
+      "prefix": "11",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "120000003",
+      "prefix": "12",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "121234564",
+      "prefix": "12",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "129999995",
+      "prefix": "12",
+      "series": "Regular",
+      "valid": true
+    },
+    {
+      "value": "130000006",
+      "prefix": "13",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "131234567",
+      "prefix": "13",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "139999998",
+      "prefix": "13",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "140000009",
+      "prefix": "14",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "141234560",
+      "prefix": "14",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "149999991",
+      "prefix": "14",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "150000002",
+      "prefix": "15",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "151234563",
+      "prefix": "15",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "159999994",
+      "prefix": "15",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "160000005",
+      "prefix": "16",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "161234566",
+      "prefix": "16",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "169999997",
+      "prefix": "16",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "170000008",
+      "prefix": "17",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "171234569",
+      "prefix": "17",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "179999990",
+      "prefix": "17",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "180000001",
+      "prefix": "18",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "181234562",
+      "prefix": "18",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "189999993",
+      "prefix": "18",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "190000004",
+      "prefix": "19",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "191234565",
+      "prefix": "19",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "199999996",
+      "prefix": "19",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "200000004",
+      "prefix": "20",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "201234565",
+      "prefix": "20",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "209999996",
+      "prefix": "20",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "210000007",
+      "prefix": "21",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "211234568",
+      "prefix": "21",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "219999999",
+      "prefix": "21",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "220000000",
+      "prefix": "22",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "221234561",
+      "prefix": "22",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "229999992",
+      "prefix": "22",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "230000003",
+      "prefix": "23",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "231234564",
+      "prefix": "23",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "239999995",
+      "prefix": "23",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "240000006",
+      "prefix": "24",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "241234567",
+      "prefix": "24",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "249999998",
+      "prefix": "24",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "250000009",
+      "prefix": "25",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "251234560",
+      "prefix": "25",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "259999991",
+      "prefix": "25",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "260000002",
+      "prefix": "26",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "261234563",
+      "prefix": "26",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "269999994",
+      "prefix": "26",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "270000005",
+      "prefix": "27",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "271234566",
+      "prefix": "27",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "279999997",
+      "prefix": "27",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "280000008",
+      "prefix": "28",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "281234569",
+      "prefix": "28",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "289999990",
+      "prefix": "28",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "290000001",
+      "prefix": "29",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "291234562",
+      "prefix": "29",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "299999993",
+      "prefix": "29",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "300000001",
+      "prefix": "30",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "301234562",
+      "prefix": "30",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "309999993",
+      "prefix": "30",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "310000004",
+      "prefix": "31",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "311234565",
+      "prefix": "31",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "319999996",
+      "prefix": "31",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "320000007",
+      "prefix": "32",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "321234568",
+      "prefix": "32",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "329999999",
+      "prefix": "32",
+      "series": "Thrift",
+      "valid": true
+    },
+    {
+      "value": "330000000",
+      "prefix": "33",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "331234561",
+      "prefix": "33",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "339999992",
+      "prefix": "33",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "340000003",
+      "prefix": "34",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "341234564",
+      "prefix": "34",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "349999995",
+      "prefix": "34",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "350000006",
+      "prefix": "35",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "351234567",
+      "prefix": "35",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "359999998",
+      "prefix": "35",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "360000009",
+      "prefix": "36",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "361234560",
+      "prefix": "36",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "369999991",
+      "prefix": "36",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "370000002",
+      "prefix": "37",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "371234563",
+      "prefix": "37",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "379999994",
+      "prefix": "37",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "380000005",
+      "prefix": "38",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "381234566",
+      "prefix": "38",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "389999997",
+      "prefix": "38",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "390000008",
+      "prefix": "39",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "391234569",
+      "prefix": "39",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "399999990",
+      "prefix": "39",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "400000008",
+      "prefix": "40",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "401234569",
+      "prefix": "40",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "409999990",
+      "prefix": "40",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "410000001",
+      "prefix": "41",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "411234562",
+      "prefix": "41",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "419999993",
+      "prefix": "41",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "420000004",
+      "prefix": "42",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "421234565",
+      "prefix": "42",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "429999996",
+      "prefix": "42",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "430000007",
+      "prefix": "43",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "431234568",
+      "prefix": "43",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "439999999",
+      "prefix": "43",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "440000000",
+      "prefix": "44",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "441234561",
+      "prefix": "44",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "449999992",
+      "prefix": "44",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "450000003",
+      "prefix": "45",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "451234564",
+      "prefix": "45",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "459999995",
+      "prefix": "45",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "460000006",
+      "prefix": "46",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "461234567",
+      "prefix": "46",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "469999998",
+      "prefix": "46",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "470000009",
+      "prefix": "47",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "471234560",
+      "prefix": "47",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "479999991",
+      "prefix": "47",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "480000002",
+      "prefix": "48",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "481234563",
+      "prefix": "48",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "489999994",
+      "prefix": "48",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "490000005",
+      "prefix": "49",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "491234566",
+      "prefix": "49",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "499999997",
+      "prefix": "49",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "500000005",
+      "prefix": "50",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "501234566",
+      "prefix": "50",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "509999997",
+      "prefix": "50",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "510000008",
+      "prefix": "51",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "511234569",
+      "prefix": "51",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "519999990",
+      "prefix": "51",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "520000001",
+      "prefix": "52",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "521234562",
+      "prefix": "52",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "529999993",
+      "prefix": "52",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "530000004",
+      "prefix": "53",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "531234565",
+      "prefix": "53",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "539999996",
+      "prefix": "53",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "540000007",
+      "prefix": "54",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "541234568",
+      "prefix": "54",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "549999999",
+      "prefix": "54",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "550000000",
+      "prefix": "55",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "551234561",
+      "prefix": "55",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "559999992",
+      "prefix": "55",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "560000003",
+      "prefix": "56",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "561234564",
+      "prefix": "56",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "569999995",
+      "prefix": "56",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "570000006",
+      "prefix": "57",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "571234567",
+      "prefix": "57",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "579999998",
+      "prefix": "57",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "580000009",
+      "prefix": "58",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "581234560",
+      "prefix": "58",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "589999991",
+      "prefix": "58",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "590000002",
+      "prefix": "59",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "591234563",
+      "prefix": "59",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "599999994",
+      "prefix": "59",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "600000002",
+      "prefix": "60",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "601234563",
+      "prefix": "60",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "609999994",
+      "prefix": "60",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "610000005",
+      "prefix": "61",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "611234566",
+      "prefix": "61",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "619999997",
+      "prefix": "61",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "620000008",
+      "prefix": "62",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "621234569",
+      "prefix": "62",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "629999990",
+      "prefix": "62",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "630000001",
+      "prefix": "63",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "631234562",
+      "prefix": "63",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "639999993",
+      "prefix": "63",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "640000004",
+      "prefix": "64",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "641234565",
+      "prefix": "64",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "649999996",
+      "prefix": "64",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "650000007",
+      "prefix": "65",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "651234568",
+      "prefix": "65",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "659999999",
+      "prefix": "65",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "660000000",
+      "prefix": "66",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "661234561",
+      "prefix": "66",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "669999992",
+      "prefix": "66",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "670000003",
+      "prefix": "67",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "671234564",
+      "prefix": "67",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "679999995",
+      "prefix": "67",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "680000006",
+      "prefix": "68",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "681234567",
+      "prefix": "68",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "689999998",
+      "prefix": "68",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "690000009",
+      "prefix": "69",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "691234560",
+      "prefix": "69",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "699999991",
+      "prefix": "69",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "700000009",
+      "prefix": "70",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "701234560",
+      "prefix": "70",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "709999991",
+      "prefix": "70",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "710000002",
+      "prefix": "71",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "711234563",
+      "prefix": "71",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "719999994",
+      "prefix": "71",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "720000005",
+      "prefix": "72",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "721234566",
+      "prefix": "72",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "729999997",
+      "prefix": "72",
+      "series": "ElectronicTransaction",
+      "valid": true
+    },
+    {
+      "value": "730000008",
+      "prefix": "73",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "731234569",
+      "prefix": "73",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "739999990",
+      "prefix": "73",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "740000001",
+      "prefix": "74",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "741234562",
+      "prefix": "74",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "749999993",
+      "prefix": "74",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "750000004",
+      "prefix": "75",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "751234565",
+      "prefix": "75",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "759999996",
+      "prefix": "75",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "760000007",
+      "prefix": "76",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "761234568",
+      "prefix": "76",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "769999999",
+      "prefix": "76",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "770000000",
+      "prefix": "77",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "771234561",
+      "prefix": "77",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "779999992",
+      "prefix": "77",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "780000003",
+      "prefix": "78",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "781234564",
+      "prefix": "78",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "789999995",
+      "prefix": "78",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "790000006",
+      "prefix": "79",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "791234567",
+      "prefix": "79",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "799999998",
+      "prefix": "79",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "800000006",
+      "prefix": "80",
+      "series": "TravelersCheck",
+      "valid": true
+    },
+    {
+      "value": "801234567",
+      "prefix": "80",
+      "series": "TravelersCheck",
+      "valid": true
+    },
+    {
+      "value": "809999998",
+      "prefix": "80",
+      "series": "TravelersCheck",
+      "valid": true
+    },
+    {
+      "value": "810000009",
+      "prefix": "81",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "811234560",
+      "prefix": "81",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "819999991",
+      "prefix": "81",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "820000002",
+      "prefix": "82",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "821234563",
+      "prefix": "82",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "829999994",
+      "prefix": "82",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "830000005",
+      "prefix": "83",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "831234566",
+      "prefix": "83",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "839999997",
+      "prefix": "83",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "840000008",
+      "prefix": "84",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "841234569",
+      "prefix": "84",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "849999990",
+      "prefix": "84",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "850000001",
+      "prefix": "85",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "851234562",
+      "prefix": "85",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "859999993",
+      "prefix": "85",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "860000004",
+      "prefix": "86",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "861234565",
+      "prefix": "86",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "869999996",
+      "prefix": "86",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "870000007",
+      "prefix": "87",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "871234568",
+      "prefix": "87",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "879999999",
+      "prefix": "87",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "880000000",
+      "prefix": "88",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "881234561",
+      "prefix": "88",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "889999992",
+      "prefix": "88",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "890000003",
+      "prefix": "89",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "891234564",
+      "prefix": "89",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "899999995",
+      "prefix": "89",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "900000003",
+      "prefix": "90",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "901234564",
+      "prefix": "90",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "909999995",
+      "prefix": "90",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "910000006",
+      "prefix": "91",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "911234567",
+      "prefix": "91",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "919999998",
+      "prefix": "91",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "920000009",
+      "prefix": "92",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "921234560",
+      "prefix": "92",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "929999991",
+      "prefix": "92",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "930000002",
+      "prefix": "93",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "931234563",
+      "prefix": "93",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "939999994",
+      "prefix": "93",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "940000005",
+      "prefix": "94",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "941234566",
+      "prefix": "94",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "949999997",
+      "prefix": "94",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "950000008",
+      "prefix": "95",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "951234569",
+      "prefix": "95",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "959999990",
+      "prefix": "95",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "960000001",
+      "prefix": "96",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "961234562",
+      "prefix": "96",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "969999993",
+      "prefix": "96",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "970000004",
+      "prefix": "97",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "971234565",
+      "prefix": "97",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "979999996",
+      "prefix": "97",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "980000007",
+      "prefix": "98",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "981234568",
+      "prefix": "98",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "989999999",
+      "prefix": "98",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "990000000",
+      "prefix": "99",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "991234561",
+      "prefix": "99",
+      "series": null,
+      "valid": false
+    },
+    {
+      "value": "999999992",
+      "prefix": "99",
+      "series": null,
+      "valid": false
+    }
+  ],
+  "controls": [
+    "010000003",
+    "010000016",
+    "010000029",
+    "010000032",
+    "010000045",
+    "010000058",
+    "010000061",
+    "010000074",
+    "010000087",
+    "010000090"
+  ],
+  "positional": [
+    "010000003",
+    "011000002",
+    "012000001",
+    "013000000",
+    "014000009",
+    "015000008",
+    "016000007",
+    "017000006",
+    "018000005",
+    "019000004",
+    "010000003",
+    "010100000",
+    "010200007",
+    "010300004",
+    "010400001",
+    "010500008",
+    "010600005",
+    "010700002",
+    "010800009",
+    "010900006",
+    "010000003",
+    "010010006",
+    "010020009",
+    "010030002",
+    "010040005",
+    "010050008",
+    "010060001",
+    "010070004",
+    "010080007",
+    "010090000",
+    "010000003",
+    "010001002",
+    "010002001",
+    "010003000",
+    "010004009",
+    "010005008",
+    "010006007",
+    "010007006",
+    "010008005",
+    "010009004",
+    "010000003",
+    "010000100",
+    "010000207",
+    "010000304",
+    "010000401",
+    "010000508",
+    "010000605",
+    "010000702",
+    "010000809",
+    "010000906",
+    "010000003",
+    "010000016",
+    "010000029",
+    "010000032",
+    "010000045",
+    "010000058",
+    "010000061",
+    "010000074",
+    "010000087",
+    "010000090"
+  ],
+  "leading_zero": [
+    "000000000",
+    "000000505",
+    "000000518",
+    "010000003",
+    "011000015"
+  ]
+}

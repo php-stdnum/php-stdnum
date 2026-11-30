@@ -1,0 +1,136 @@
+{
+  "identifier": "Stdnum\\DK\\Vat",
+  "country": "DK",
+  "expectation": "issued",
+  "source": {
+    "authority": "Skattestyrelsen VAT register lookup (\"Tjek danske momsnumre\", field \"CVR-/SE-nummer\"); each value confirmed by live EU VIES",
+    "endpoint": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+    "fetched": "2026-10-25",
+    "method": "Name searches in Skattestyrelsen's register of VAT-registered businesses for regional hospitals (separately registered units under momsloven § 47(3)) and for foreign companies registered without a CVR number. Each number was shown not to be a CVR number (the CVR register finds no such business) and asked of the EU VIES REST API once on 2026-10-25; all 12 were valid. Momsbekendtgørelsen § 102 makes the Danish VAT number DK + the CVR- or SE-nummer; these test DK\\Vat's mod-11 on the SE sub-class.",
+    "personal_data": "Organisations only: public hospitals and foreign companies. No natural persons, no sole traders."
+  },
+  "values": [
+    "12263864",
+    "12644426",
+    "12652011",
+    "12686765",
+    "13004064",
+    "29762929",
+    "29765790",
+    "30049179",
+    "33483376",
+    "33488955",
+    "40544976",
+    "41897589"
+  ],
+  "evidence": {
+    "29762929": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:30:49.077Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "33483376": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:00.623Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "29765790": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:15.697Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "30049179": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:26.615Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "33488955": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:36.465Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "41897589": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:31:48.591Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "40544976": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:32:01.620Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "12263864": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:53.031Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "13004064": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:33:44.600Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "12686765": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:01.952Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "12652011": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:13.541Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    },
+    "12644426": {
+      "source_url": "https://ntse.skat.dk/ntse-front/public/momsnummer/soeg",
+      "retrieved": "2026-10-25",
+      "vies": {
+        "isValid": true,
+        "requestDate": "2026-10-25T03:34:23.355Z"
+      },
+      "note": "Absent from the CVR register (datacvr.virk.dk: \"Virksomheden kunne ikke findes\"), so an SE number, not a CVR number."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+[
+    {
+        "input": "6238994G",
+        "valid": true,
+        "note": "Pre-2013 form; algorithm-constructed (check letter G). ie/pps VALID."
+    },
+    {
+        "input": "6238994GT",
+        "valid": true,
+        "note": "Pre-2013 with the special final T (ignored by the check). ie/pps VALID."
+    },
+    {
+        "input": "6238994GW",
+        "valid": true,
+        "note": "Pre-2013 married-women form (W ignored). ie/pps VALID."
+    },
+    {
+        "input": "6238994PA",
+        "valid": true,
+        "note": "2013 format, individual (A weighted into the checksum). ie/pps VALID."
+    },
+    {
+        "input": "6238994JH",
+        "valid": false,
+        "note": "DIVERGENCE: python-stdnum ie/pps accepts H as the 9th character; we reject it. Revenue's Tax Reference Numbers manual (reviewed Feb 2025) states verbatim: \"A number for an individual with H as the 9th character is not a PPS number.\" It is an LPT or company reference, and this type registers under Kind::Person. The source names the PPSN field. An issuer existence check remains unavailable.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "1234567OB",
+        "valid": true,
+        "note": "2024 format (B weighted); algorithm-constructed (check letter over 1234567+B). ie/pps VALID."
+    },
+    {
+        "input": "6238994F",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong mod-23 check letter (good = G). ie/pps InvalidChecksum."
+    },
+    {
+        "input": "6238994VH",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Rejected by both, for different reasons: python-stdnum ie/pps reaches the checksum and fails it; we reject earlier, at the format stage, because H is not a valid 9th character. Verdict agrees; the reason column records ours."
+    },
+    {
+        "input": "6238994",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DIVERGENCE (reason): 7 chars. We report invalid_length (matching the sibling IE\\Vat); python-stdnum ie/pps InvalidFormat (its single regex fixes the length). Same verdict."
+    },
+    {
+        "input": "6238994GAB",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "DIVERGENCE (reason): 10 chars. We report invalid_length; ie/pps InvalidFormat. Same verdict."
+    },
+    {
+        "input": "6238X94G",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit in the seven-digit body. ie/pps InvalidFormat."
+    },
+    {
+        "input": "6238994GC",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Second letter C is a range-extension letter (DSP: \"A\" = 1, \"B\" = 2, C = 3, etc., weight 9; docs/reference/ie.md#ie-pps-provenance), so the check letter is J, not F. ie/pps rejects it as InvalidFormat (C is outside its suffix set): same verdict, different reason."
+    },
+    {
+        "input": "6238994GZ",
+        "valid": true,
+        "note": "DIVERGENCE (verdict): Z is a documented legacy PPSN suffix (Revenue TDM Part 42-04-35A lists 'X', 'T' and 'Z' as suffixes discontinued for new issuance 2018-12-31 — so pre-2018 Z-holders exist). We accept it (Z ignored by the check, like W/T/X); python-stdnum ie/pps REJECTS it — its regex `[ABHWTX]?` omits Z. Primary source (Revenue TDM) beats the oracle; rejecting Z was a false-negative."
+    }
+]

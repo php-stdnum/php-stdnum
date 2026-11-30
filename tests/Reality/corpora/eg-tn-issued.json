@@ -1,0 +1,21 @@
+{
+    "identifier": "Stdnum\\EG\\Tn",
+    "country": "EG",
+    "expectation": "issued",
+    "source": {
+        "authority": "Egyptian Ministry of Finance, Egyptian Tax Authority",
+        "endpoint": "https://portal.eta.gov.eg/sites/default/files/2023-09/karar-386-2023-payroll.pdf",
+        "retrieved": "2026-11-25T06:47:36.933704Z",
+        "source_version": "Ministerial decision 386/2023, Egyptian Gazette 194 supplement A of 3 September 2023, printed p. 5, first schedule, row 13 (PDF p. 4).",
+        "response_sha256": "3696145b43bd40fdf043eb87c9596034e4de1db9ad9835469fa839434a85c632",
+        "method": "Read the tax-registration number in the Orange Egypt for Telecommunications row directly from the published schedule, converting Arabic-Indic digits to ASCII. ETA decision 498/2023, table 1 row 5, independently prints the same company and digits.",
+        "corroborating_source": "https://www.eta.gov.eg/sites/default/files/2023-08/karar-498-23.pdf",
+        "attribution": "Egyptian Ministry of Finance, Gazette decision 386/2023, distributed by the Egyptian Tax Authority.",
+        "reuse_basis": "One public corporate registration fact. No gazette page, directory or text reproduced.",
+        "personal_data": "One incorporated telecommunications company. No natural-person or sole-trader record.",
+        "limitations": "Historical registration evidence only. No current tax or VAT status was queried."
+    },
+    "values": [
+        "205006930"
+    ]
+}

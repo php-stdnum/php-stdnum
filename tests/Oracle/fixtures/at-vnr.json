@@ -1,0 +1,16 @@
+[
+  { "input": "7241010180", "valid": true, "note": "Algorithm-constructed: serial 724, DOB 01-01-1980, check digit 1 (weighted sum 89 mod 11). Agrees." },
+  { "input": "7829280755", "valid": true, "note": "serial 782, DOB 28-07-1955. Independently re-derived. Agrees." },
+  { "input": "1008150390", "valid": true, "note": "serial 100 (lower bound), DOB 15-03-1990. Agrees." },
+  { "input": "3458131380", "valid": true, "note": "MONTH 13 — an artificial date the authority issues legitimately. VALID (checksum-only). Oracle agrees (it also does not validate the date)." },
+  { "input": "9995010100", "valid": true, "note": "serial 999 (upper bound). Agrees." },
+
+  { "input": "7240010180", "valid": false, "reason": "invalid_checksum", "note": "Check digit 1->0. Oracle: InvalidChecksum. Agrees." },
+
+  { "input": "0123456789", "valid": false, "reason": "invalid_component", "note": "Leading 0 (serial must be 100-999). DIVERGENCE: oracle reports InvalidFormat, we report InvalidComponent (same verdict: invalid)." },
+
+  { "input": "123401801", "valid": false, "reason": "invalid_length", "note": "Nine digits. Oracle: InvalidLength. Agrees." },
+  { "input": "72410101800", "valid": false, "reason": "invalid_length", "note": "Eleven digits. Oracle: InvalidLength. Agrees." },
+
+  { "input": "724101018A", "valid": false, "reason": "invalid_format", "note": "Non-digit. Oracle: InvalidFormat. Agrees." }
+]

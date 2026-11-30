@@ -1,0 +1,554 @@
+[
+    {
+        "input": "CHE999999996",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE109322551",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE123456788",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE100000006",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE100000070",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE999999973",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE000000000",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE000000017",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE099999997",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "CHE-123.456.788",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "che123456788",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "\t\n cHe-000.000.017\r\u000b\f",
+        "valid": true,
+        "note": "Source-worked illustration or independent scalar-product specimen frozen before UID implementation; structural policy, not issuance or external-oracle measurement."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CH123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CH-123.456.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "ADM123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "DE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "UID123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE 123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "C HE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123.456.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123-456-788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123,456,788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE/123/456/788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE--123.456.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123..456.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-.123.456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-12.3456.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-1234.56.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.4567.88",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.456.78A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE12345678A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788 TVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788 IVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "urn:oid:2.16.756.5.35:CHE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "https://uid.admin.ch/CHE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE+123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE１２３４５６７８８",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE١٢٣٤٥٦٧٨٨",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123\u0000456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "\u0000CHE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": " CHE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE12345678X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "XX12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-12.3456.78X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456789 extra",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "che",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE1",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE1234567880",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-12.345.678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-1234.567.880",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-1.2.3",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456787",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.456.789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000220",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000221",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000222",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000223",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000224",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000225",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000226",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000227",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000228",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000229",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999980",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999981",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999982",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999983",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999984",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999985",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999986",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999987",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999988",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE999999989",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000030",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000031",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000032",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000033",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000034",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000035",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000036",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000037",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000038",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000039",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent source-equation or explicit parser-policy boundary; no external oracle verdict claimed."
+    }
+]

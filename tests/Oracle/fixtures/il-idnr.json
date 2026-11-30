@@ -1,0 +1,534 @@
+[
+    {
+        "input": "000000000",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000018",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "041148883",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "010000008",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000059",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "400000006",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000040006",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000083",
+        "valid": true,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000001",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000019",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "041148884",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "010000009",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000050",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "400000007",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000040007",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000084",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_checksum",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "18",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000018",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000018",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_length",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000001X",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 000000018",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000018\n",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000-0018",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "٠٠٠٠٠٠٠١٨",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000\u000018",
+        "valid": false,
+        "source_reference": "docs/reference/il.md#il-idnr-provenance",
+        "reason": "invalid_format",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "il.idnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,206 @@
+[
+    {
+        "input": "XQZKWY91D08F205J",
+        "valid": true,
+        "note": "Algorithm-constructed base (surname code XQZ, name code KWY), 1991-04-08 Milan; control character from the D.M. 23/12/1976 tables. Replaces a code copied from Wikipedia. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA84C12D969N",
+        "valid": true,
+        "note": "Synthetic (Rossi Mario), 1984-03-12 Genova; check char algorithm-computed. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA84E62D969W",
+        "valid": true,
+        "note": "Synthetic (Rossi Maria), female (day 22+40=62), 1984-05-22 Genova; check char algorithm-computed. Oracle VALID."
+    },
+    {
+        "input": "XQZKWYV1D08F205Y",
+        "valid": true,
+        "note": "Omocodia pos 6 (9->V). Oracle VALID."
+    },
+    {
+        "input": "XQZKWY9MD08F205U",
+        "valid": true,
+        "note": "Omocodia pos 7 (1->M). Oracle VALID."
+    },
+    {
+        "input": "XQZKWY91DL8F205U",
+        "valid": true,
+        "note": "Omocodia pos 9 (0->L). Oracle VALID."
+    },
+    {
+        "input": "XQZKWY91D0UF205G",
+        "valid": true,
+        "note": "Omocodia pos 10 (8->U). Oracle VALID."
+    },
+    {
+        "input": "XQZKWY91D08FN05Y",
+        "valid": true,
+        "note": "Omocodia pos 12 (2->N). Oracle VALID."
+    },
+    {
+        "input": "XQZKWY91D08F2L5U",
+        "valid": true,
+        "note": "Omocodia pos 13 (0->L). Oracle VALID."
+    },
+    {
+        "input": "XQZKWY91D08F20RE",
+        "valid": true,
+        "note": "Omocodia pos 14 (5->R). Oracle VALID."
+    },
+    {
+        "input": "XQZKWY91D08FNLRE",
+        "valid": true,
+        "note": "Omocodia cumulative (F205->FNLR). Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80A15F205L",
+        "valid": true,
+        "note": "Month letter A = month 1. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80B15F205K",
+        "valid": true,
+        "note": "Month letter B = month 2. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80C15F205P",
+        "valid": true,
+        "note": "Month letter C = month 3. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80D15F205R",
+        "valid": true,
+        "note": "Month letter D = month 4. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80E15F205T",
+        "valid": true,
+        "note": "Month letter E = month 5. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80H15F205B",
+        "valid": true,
+        "note": "Month letter H = month 6. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80L15F205O",
+        "valid": true,
+        "note": "Month letter L = month 7. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80M15F205C",
+        "valid": true,
+        "note": "Month letter M = month 8. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80P15F205N",
+        "valid": true,
+        "note": "Month letter P = month 9. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80R15F205S",
+        "valid": true,
+        "note": "Month letter R = month 10. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80S15F205W",
+        "valid": true,
+        "note": "Month letter S = month 11. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80T15F205Y",
+        "valid": true,
+        "note": "Month letter T = month 12. Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80A31F205A",
+        "valid": true,
+        "note": "Day/sex boundary: day 31 male (Jan 31). Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80A71F205E",
+        "valid": true,
+        "note": "Day/sex boundary: day 71 female = day 31 (Jan 31). Oracle VALID."
+    },
+    {
+        "input": "RSSMRA80A40F205C",
+        "valid": false,
+        "reason": "invalid_date",
+        "note": "Day 40 decodes to day 0 -> invalid. Oracle invalid."
+    },
+    {
+        "input": "RSSMRA80A00F205Y",
+        "valid": false,
+        "reason": "invalid_date",
+        "note": "Day 00 -> invalid. Oracle invalid."
+    },
+    {
+        "input": "RSSMRA80A32F205F",
+        "valid": false,
+        "reason": "invalid_date",
+        "note": "Day 32 male -> invalid. Oracle invalid."
+    },
+    {
+        "input": "RSSMRA80A15Z404F",
+        "valid": true,
+        "note": "Foreign Belfiore Z404 (STATI UNITI), 1980-01-15. Oracle VALID."
+    },
+    {
+        "input": "XQZKWY91D08F205",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "15 chars -> invalid_length. Oracle invalid."
+    },
+    {
+        "input": "XQZKWY91D08F205JX",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "17 chars -> invalid_length. Oracle invalid."
+    },
+    {
+        "input": "XQZKWY91G08F205J",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Bad month letter G -> invalid_format. Oracle invalid."
+    },
+    {
+        "input": "XQZKWYA1D08F205J",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Bad year char A -> invalid_format. Oracle invalid."
+    },
+    {
+        "input": "XQZKWY91D08F205K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong control char (correct J) -> invalid_checksum. Oracle invalid."
+    },
+    {
+        "input": "RSSMRA80D31F205G",
+        "valid": false,
+        "reason": "invalid_date",
+        "note": "Impossible date Apr 31 -> invalid_date. Oracle invalid."
+    },
+    {
+        "input": "RSSMRA80A15X999K",
+        "valid": true,
+        "note": "Unknown Belfiore X999: membership is resolution, not a validity gate (IT Codice Fiscale, Vat and online verification). Valid; place unresolved. Now AGREES with the oracle, which also accepts."
+    },
+    {
+        "input": "RSSMRA26T25F205R",
+        "valid": true,
+        "note": "Century resolution: year 26 + Dec 25 has no century marker; the 2026 reading is future so it resolves to 1926-12-25 and validates. Agrees with oracle (also 1926)."
+    },
+    {
+        "input": "RSSMRA27A15F205E",
+        "valid": true,
+        "note": "Century resolution: year 27 -> 2027 is future, resolves to 1927-01-15. Oracle VALID (1927)."
+    },
+    {
+        "input": "RSSMRA26A15F205D",
+        "valid": true,
+        "note": "Century resolution: year 26 + Jan 15 <= now, so the 2026 reading is past and kept (extraction 2026; oracle reads 1926 — validity agrees, extraction is inherently ambiguous)."
+    }
+]

@@ -1,0 +1,1964 @@
+[
+    {
+        "input": "000000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LZ6311T47",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L7C4MN2RX",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJA777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "B00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "B0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJB777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "C00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "C0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJC777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "D00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "D0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJD777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "E00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "E0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJE777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "F00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "F0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJF777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "G00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "G0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJG777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "H00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "H0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJH777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "I00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "I0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJI777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "J0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJJ777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "K00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "K0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJK777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJL777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "M0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJM777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "N00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "N0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJN777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "O00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "O0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJO777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "P00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "P0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJP777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Q00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Q0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJQ777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "R00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "R0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJR777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "S00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "S0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJS777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "T00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "T0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJT777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "U00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "U0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJU777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "V0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJV777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "W00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "W0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJW777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJX777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Y00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Y0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJY777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z0000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LJZ777777",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "LNYTGWMFP",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L0YTGWMFP",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "!0000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z!000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z0!00042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z00!0042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z000!042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z0000!42",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z00000!2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "Z000004!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000C00042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L123456C",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4444444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L7C4MN2RX\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " L7C4MN2RX",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L7C4MN2RX ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "l7c4mn2rx",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "０7C4MN2RX",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L7C4MN2R\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "L7-C4MN2RX",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/de.md#de-personalausweis-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "de.pwnr",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

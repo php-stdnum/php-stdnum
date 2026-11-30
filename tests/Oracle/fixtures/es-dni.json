@@ -1,0 +1,23 @@
+[
+  { "input": "12345678Z", "valid": true, "note": "DNI, mod-23 body 12345678 -> Z. python-stdnum es/dni VALID." },
+  { "input": "00000000T", "valid": true, "note": "DNI, all-zero body -> T. es/dni VALID." },
+  { "input": "53668586H", "valid": true, "note": "DNI, algorithm-constructed (mod-23 letter H). VALID." },
+  { "input": "99999999R", "valid": true, "note": "DNI. es/dni VALID." },
+  { "input": "X2592751F", "valid": true, "note": "NIE, X->0 then mod-23 (letter F). Algorithm-constructed. VALID." },
+  { "input": "Y1234567X", "valid": true, "note": "NIE, Y->1. es/nie VALID." },
+  { "input": "Z0000000M", "valid": true, "note": "NIE, Z->2. es/nie VALID." },
+
+  { "input": "12345678A", "valid": false, "reason": "invalid_checksum", "note": "DNI wrong control letter (good = Z). Rejected by es/dni." },
+  { "input": "X2592751A", "valid": false, "reason": "invalid_checksum", "note": "NIE wrong control letter (good = F). Rejected by es/nie." },
+  { "input": "123456789", "valid": false, "reason": "invalid_checksum", "note": "DNI with a trailing digit where the check letter (Z) belongs. Rejected." },
+  { "input": "Z0000000A", "valid": false, "reason": "invalid_checksum", "note": "NIE wrong control letter (good = M). Rejected." },
+
+  { "input": "1234567Z", "valid": false, "reason": "invalid_length", "note": "DNI one digit short (8 chars). es/dni InvalidLength." },
+  { "input": "X259275F", "valid": false, "reason": "invalid_length", "note": "NIE one digit short (8 chars). Rejected." },
+  { "input": "123456789Z", "valid": false, "reason": "invalid_length", "note": "DNI one char long (10 chars). Rejected." },
+
+  { "input": "K2345678Z", "valid": false, "reason": "invalid_format", "note": "K-led special NIF is ES\\Vat's job, not a DNI/NIE. es/dni InvalidFormat." },
+  { "input": "Q2345678Z", "valid": false, "reason": "invalid_format", "note": "Leading char is neither a digit nor X/Y/Z. Rejected." },
+  { "input": "1A345678Z", "valid": false, "reason": "invalid_format", "note": "Non-digit inside the 7-digit body. Rejected." },
+  { "input": "", "valid": false, "reason": "invalid_format", "note": "Empty input. Rejected." }
+]

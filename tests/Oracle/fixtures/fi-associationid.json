@@ -1,0 +1,668 @@
+[
+    {
+        "input": "1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "75",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "85",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "112",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "74906",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "142936",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "31939",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1.456",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12.456",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123.456",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00.075",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "900.000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000.000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12.45",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234.567",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12..456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1.45.6",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001-001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "１",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1.456\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 123",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123 456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567-8",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1.23a",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "+0001",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/fi.md#fi-associationid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "fi.associationid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

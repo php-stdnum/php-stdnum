@@ -1,0 +1,22 @@
+{
+    "identifier": "Stdnum\\AU\\Acn",
+    "country": "AU",
+    "expectation": "issued",
+    "source": {
+        "authority": "Australian Securities and Investments Commission (ASIC), Company Dataset; ABN values additionally confirmed in the Australian Business Register",
+        "endpoint": "https://data.gov.au/data/dataset/asic-companies",
+        "fetched": "2026-11-07",
+        "method": "Bounded official CKAN datastore_search responses (limit 4) on current resource 5c3914e6-413e-4a2c-b890-bf8efe3eabf2, filtered to Current Name Indicator=Y and Type=APUB or RACN. The retained metadata identifies the extract as 3 November 2026. No guessed/generated identifier was queried.",
+        "personal_data": "Legal organisations only: Australian public companies (APUB) and registered Australian corporations (RACN). No sole traders or natural persons.",
+        "licence": "CC-BY-3.0-AU",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/au/",
+        "attribution": "Australian Securities and Investments Commission, Australian Government, ASIC Company Dataset, sourced 7 November 2026 from https://data.gov.au/data/dataset/asic-companies, licensed under Creative Commons Attribution 3.0 Australia. This is a bounded selection; ASIC has not endorsed this library.",
+        "adjudication": "The official register extract vouches for issuance of these identifiers. A rejection is a false negative for this sampled population; this finite corpus does not prove all issued numbers satisfy a rule or show anything about unlisted numbers."
+    },
+    "values": [
+        "000000126",
+        "000000402",
+        "000000420",
+        "000000699"
+    ]
+}

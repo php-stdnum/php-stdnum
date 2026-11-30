@@ -1,0 +1,42 @@
+[
+  { "input": "85473003317", "valid": true, "note": "1985-07-30, +40 (sex known) male, field 47, 1900s. python-stdnum be/bis VALID." },
+  { "input": "01490700284", "valid": true, "note": "2001-09-07, +40 female, field 49, 2000s (prepend 2 before mod-97). be/bis VALID." },
+  { "input": "75231512495", "valid": true, "note": "1975-03-15, +20 (sex unknown), field 23, 1900s. be/bis VALID." },
+  { "input": "10312031130", "valid": true, "note": "2010-11-20, +20, field 31, 2000s. be/bis VALID." },
+  { "input": "88470004595", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE: +40 month known (07) with day 00. python-stdnum accepts; we reject. Art. 5 of the Royal Decree of 8 February 1991 is disjunctive -- if the day OR the month is unknown, digits 4, 5 and 6 all become zero -- so one unknown component zeroes both and the decree provides no path to this shape. The BCSS data manual agrees (an incomplete birth date replaces le mois et le jour with zeros). BIS partial birth dates and counter parity." },
+  { "input": "90200007218", "valid": true, "note": "+20 month unknown (field 20), day 00. be/bis VALID." },
+  { "input": "93400008910", "valid": true, "note": "+40 month unknown (field 40), day 00. be/bis VALID." },
+  { "input": "75231500025", "valid": true, "note": "order number 000 — accepted (permissive; the 001..998 range is sourced for the RRN, only inherited to BIS, and parity is conditioned on sex-known which +20 is not; docs/reference/be.md#be-bis-provenance). be/bis VALID." },
+  { "input": "75231599993", "valid": true, "note": "order number 999 — accepted (permissive; see 000). be/bis VALID." },
+
+  { "input": "98472801973", "valid": true, "note": "Algorithm-constructed (1998-07-28 M, field 47, odd counter 019; 97 - (first nine mod 97)). be/bis VALID." },
+  { "input": "01490750368", "valid": true, "note": "Algorithm-constructed (2001-09-07 M, field 49, odd counter 503, 2000s: 2 prefixed before mod 97). be/bis VALID." },
+
+  { "input": "10671400065", "valid": true, "note": "DIVERGENCE (verdict): algorithm-constructed creation-date form (Art. 5/1, Royal Decree of 22 June 2010): created 2010-07-14, the first day the form exists, field 67 = 07+60, counter 000, 1900s convention. python-stdnum be/bis InvalidComponent (accepts only 20..32 and 40..52)." },
+  { "input": "11610399983", "valid": true, "note": "DIVERGENCE (verdict): algorithm-constructed creation-date form: created 2011-01-03, field 61 (lower edge of the +60 band), counter 999, 2000s convention (2 prefixed before mod 97). python-stdnum be/bis InvalidComponent." },
+  { "input": "15723103449", "valid": true, "note": "DIVERGENCE (verdict): algorithm-constructed creation-date form: created 2015-12-31, field 72 (upper edge of the +60 band), even counter 034 (no parity: the order number is the registration rank), 1900s convention. python-stdnum be/bis InvalidComponent." },
+  { "input": "25611500145", "valid": true, "note": "DIVERGENCE (verdict): algorithm-constructed creation-date form: created 2025-01-15, field 61, counter 001, 2000s convention. python-stdnum be/bis InvalidComponent." },
+
+  { "input": "85473003318", "valid": false, "reason": "invalid_checksum", "note": "Valid structure, wrong check (good = 17). be/bis InvalidChecksum." },
+  { "input": "12345678901", "valid": false, "reason": "invalid_checksum", "note": "Neither century's check digits match. be/bis InvalidChecksum." },
+
+  { "input": "8547300331", "valid": false, "reason": "invalid_length", "note": "Length -1 (10 digits). Rejected." },
+  { "input": "854730033178", "valid": false, "reason": "invalid_length", "note": "Length +1 (12 digits). Rejected." },
+
+  { "input": "8547300331X", "valid": false, "reason": "invalid_format", "note": "Non-digit. Rejected." },
+  { "input": "00000000000", "valid": false, "reason": "invalid_format", "note": "All-zero. be/bis int(number)<=0 -> InvalidFormat." },
+
+  { "input": "85073051927", "valid": false, "reason": "invalid_component", "note": "Month field 07 = an ordinary RRN, not a BIS (indeed the be-rrn corpus's own VALID vector). BIS requires field in 20..32 or 40..52. be/bis InvalidComponent. Demonstrates BIS/RRN mutual exclusivity (Validation and typed failures)." },
+  { "input": "85003003376", "valid": false, "reason": "invalid_component", "note": "Month field 00 (RRN unknown-month), not a BIS band. be/bis InvalidComponent." },
+  { "input": "85123003363", "valid": false, "reason": "invalid_component", "note": "Month field 12 (top of the RRN month range). be/bis InvalidComponent." },
+  { "input": "85133003370", "valid": false, "reason": "invalid_component", "note": "Month field 13 (below the +20 band). be/bis InvalidComponent." },
+  { "input": "85193003315", "valid": false, "reason": "invalid_component", "note": "Month field 19 (just below the +20 band). be/bis InvalidComponent." },
+  { "input": "85333003316", "valid": false, "reason": "invalid_component", "note": "Month field 33 (just above the +20 band). be/bis InvalidComponent." },
+  { "input": "85393003358", "valid": false, "reason": "invalid_component", "note": "Month field 39 (just below the +40 band). be/bis InvalidComponent." },
+  { "input": "85533003359", "valid": false, "reason": "invalid_component", "note": "Month field 53 (just above the +40 band). be/bis InvalidComponent." },
+  { "input": "85603003311", "valid": false, "reason": "invalid_component", "note": "Month field 60 (well above 52). be/bis InvalidComponent." },
+  { "input": "85993003390", "valid": false, "reason": "invalid_component", "note": "Month field 99. be/bis InvalidComponent." },
+
+  { "input": "80423005153", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): 30 February (field 42 = 02+40, day 30) — a KNOWN month and KNOWN day that is not a real calendar date. The BCSS manual encodes an unknown day as 00, never as an impossible day, so this is InvalidDate (docs/reference/be.md#be-bis-provenance). python-stdnum be/bis ACCEPTS it (reads any out-of-range day as unknown). Not a fit to the oracle." },
+  { "input": "30410100142", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): resolves only to 2030-01-01 (2000s), future vs now=2026-06-15. We reject via future-birth-date rule — the issuing authority's own rule (BCSS manual: 'De geboortedatum mag niet in de toekomst liggen'). python-stdnum reports InvalidChecksum (its 2000s branch is year-gated, so for a 2030 value it never tries the 2-prefix). Same verdict (invalid), more precise reason." }
+]

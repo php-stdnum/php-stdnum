@@ -1,0 +1,1170 @@
+[
+    {
+        "input": "1234567893",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234329724",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1232131239",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1232125215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2323232225",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000090007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1000090005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2000090003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "3000090001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "4000090009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "5000090006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6000090004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7000090002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "8000090000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9000090008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": ".234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789.",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "-234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "٠234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789٠",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\u0000234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\n234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\t234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789\t",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "/234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789/",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567893!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 1234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567893 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345678930",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567890",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567891",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567892",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567894",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567895",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567896",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567897",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567898",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567899",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234329725",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1232131230",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1232125216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2323232226",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000090008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1000090006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "2000090004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "3000090002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "4000090000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "5000090007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "6000090005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7000090003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "8000090001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9000090009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "X234567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1X34567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12X4567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123X567893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234X67893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345X7893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456X893",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567X93",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345678X3",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456789X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "808401234567893",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/us.md#us-npi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

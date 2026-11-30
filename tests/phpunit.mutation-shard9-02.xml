@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Central and Eastern Europe">
+            <directory>BG</directory>
+            <directory>CZ</directory>
+            <directory>PL</directory>
+            <file>CentralEuropeanCompanyIdentifiers/CorpusTest.php</file>
+            <file>Contract/ExceptionFactoryTest.php</file>
+            <file>Detection/CorroborationTest.php</file>
+            <file>Detection/DetectorTest.php</file>
+            <file>EU/NationalVatDoubledPrefixTest.php</file>
+            <file>Faker/Arithmetic/FakerTest.php</file>
+            <file>Faker/BgEgnFakerTest.php</file>
+            <file>Faker/BgVatFakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/CommercialLexical/FakerTest.php</file>
+            <file>Faker/CzRcFakerTest.php</file>
+            <file>Faker/CzVatFakerTest.php</file>
+            <file>Faker/EuVatFakerTest.php</file>
+            <file>Faker/NationalVatFakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Integration/CentralEuropeanCompanyIdentifiersTest.php</file>
+            <file>Integration/DoctrineConversionTest.php</file>
+            <file>Integration/EuCompanyIdentifiersTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/GlobalPaymentCardPanTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/SymfonySerializerTest.php</file>
+            <file>Oracle/BgEgnCorpusTest.php</file>
+            <file>Oracle/BgVatCorpusTest.php</file>
+            <file>Oracle/CzRcCorpusTest.php</file>
+            <file>Oracle/CzVatCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Oracle/PlPeselCorpusTest.php</file>
+            <file>Oracle/PlRegonCorpusTest.php</file>
+            <file>Oracle/PlVatCorpusTest.php</file>
+            <file>Postal/EuropeanAndNewZealandProfilesTest.php</file>
+            <file>Postal/NationalNumericProfilesTest.php</file>
+            <file>Registry/KindFacetTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/PL</directory>
+            <directory>../src/CZ</directory>
+            <directory>../src/BG</directory>
+        </include>
+    </source>
+</phpunit>

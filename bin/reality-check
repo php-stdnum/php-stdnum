@@ -1,0 +1,283 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+/*
+ * Replay authority examples against the parser and optionally refresh online evidence.
+ *
+ *   bin/reality-check                 replay committed corpora offline
+ *   bin/reality-check --live          also ask live VIES about eligible EU VAT corpora
+ *   bin/reality-check --refresh-lt    re-fetch the Lithuanian VMI corpus
+ *   bin/reality-check --refresh-ie [--candidates=<file>]
+ *                                     rebuild the IE corpus into build/ for review
+ *
+ * Exit status is 1 when the library contradicts an issuing authority.
+ */
+
+require __DIR__.'/../vendor/autoload.php';
+
+use Stdnum\Tests\Reality\IrishVatHarvest;
+use Stdnum\Tests\Reality\RealityCorpus;
+use Stdnum\Tests\Reality\RealityGate;
+use Stdnum\Tests\Reality\RealityHttp;
+use Stdnum\Tests\Reality\RealityVerdict;
+use Stdnum\Tests\Reality\VatRealityRouting;
+use Stdnum\Tests\Reality\ViesProbe;
+use Stdnum\Tests\Reality\VmiRegister;
+
+$options = array_slice($argv, 1);
+$live = in_array('--live', $options, true);
+
+$liveMaxAgeSeconds = RealityHttp::LIVE_MAX_AGE_SECONDS;
+$refreshLt = in_array('--refresh-lt', $options, true);
+$refreshIe = in_array('--refresh-ie', $options, true);
+
+$http = new RealityHttp(RealityHttp::defaultCacheDir());
+
+if ($refreshLt) {
+    fwrite(STDOUT, "Refreshing LT corpus from VMI open data…\n");
+    $register = new VmiRegister($http);
+    $codes = $register->activeVatCodes();
+
+    if ($codes === null) {
+        fwrite(STDERR, "  VMI unreachable — corpus left unchanged.\n");
+        fwrite(STDERR, "  (An unreachable authority is INDETERMINATE, never agreement.)\n");
+        exit(2);
+    }
+
+    $nine = array_values(array_filter($codes, fn (string $c): bool => strlen($c) === 9));
+    fwrite(STDOUT, sprintf("  %d active codes, %d of them nine-digit.\n", count($codes), count($nine)));
+    fwrite(STDOUT, "  Review before committing: nine-digit codes are legal entities;\n");
+    fwrite(STDOUT, "  twelve-digit codes may belong to natural persons and must NOT be committed.\n");
+    $list = implode("\n", $nine)."\n";
+    if (file_put_contents(__DIR__.'/../build/lt-vmi-nine-digit.txt', $list) !== strlen($list)) {
+        fwrite(STDERR, "  Could not write build/lt-vmi-nine-digit.txt.\n");
+        exit(2);
+    }
+    fwrite(STDOUT, sprintf("  Written to build/lt-vmi-nine-digit.txt (%d values).\n", count($nine)));
+}
+
+if ($refreshIe) {
+    // Write dated source and VIES observations to build/ for review.
+    fwrite(STDOUT, "Rebuilding the IE corpus: the committed corpus and any --candidates, each asked of live VIES...\n");
+    $today = gmdate('Y-m-d');
+
+    /** @var array<string, array{source_url: string, retrieved: string, name?: string, note?: string}> $carried */
+    $carried = [];
+    $supplied = 0;
+    foreach ($options as $option) {
+        if (! str_starts_with($option, '--candidates=')) {
+            continue;
+        }
+        $rows = json_decode((string) file_get_contents(substr($option, 13)), true, 512, JSON_THROW_ON_ERROR);
+        foreach (is_array($rows) ? $rows : [] as $row) {
+            if (! is_array($row) || ! is_string($row['vat'] ?? null) || ! is_string($row['source_url'] ?? null) || ! is_string($row['retrieved'] ?? null)) {
+                fwrite(STDERR, "  A supplied candidate lacks vat/source_url/retrieved; nothing written.\n");
+                exit(2);
+            }
+            $carried[$row['vat']] = ['source_url' => $row['source_url'], 'retrieved' => $row['retrieved']]
+                + (is_string($row['name'] ?? null) ? ['name' => $row['name']] : [])
+                + (is_string($row['note'] ?? null) ? ['note' => $row['note']] : []);
+            $supplied++;
+        }
+    }
+    foreach (RealityCorpus::forIdentifier(Stdnum\IE\Vat::class) as $corpus) {
+        if ($corpus->expectation !== RealityCorpus::EXPECT_ISSUED) {
+            continue;
+        }
+        foreach ($corpus->values as $value) {
+            $row = $corpus->evidence[$value] ?? null;
+            if ($row === null && ! isset($carried[$value])) {
+                fwrite(STDERR, "  {$value} is in the committed corpus with no per-value evidence; supply its source with --candidates. Nothing written.\n");
+                exit(2);
+            }
+            if ($row !== null) {
+                $carried[$value] ??= ['source_url' => $row['source_url'], 'retrieved' => $row['retrieved']] + (isset($row['note']) ? ['note' => $row['note']] : []);
+            }
+        }
+    }
+
+    // Pace these VIES lookups and avoid caching the responses, which may contain holder details.
+    $probe = new ViesProbe(new RealityHttp(RealityHttp::defaultCacheDir(), 1.0), $liveMaxAgeSeconds);
+    $harvest = IrishVatHarvest::build($carried, static fn (string $number): ?array => $probe->reply('IE', $number, useCache: false), $today);
+
+    $built = IrishVatHarvest::toCorpus($harvest, $today, $supplied);
+    $built->write(__DIR__.'/../build/ie-vat-issued.json');
+    foreach ($harvest['counts'] as $name => $count) {
+        fwrite(STDOUT, sprintf("  %-34s %d\n", $name, $count));
+    }
+    fwrite(STDOUT, '  '.(string) $built->source['census']."\n");
+    fwrite(STDOUT, "  Written to build/ie-vat-issued.json. Review it, then copy it over tests/Reality/corpora/ie-vat-issued.json.\n");
+}
+
+try {
+    $corpora = RealityCorpus::all();
+} catch (Throwable $e) {
+    // A corpus that cannot be adjudicated is a gate failure, not a crash: it
+    // means something in tests/Reality/corpora claims provenance it does not
+    // have. Reported as such rather than as an uncaught fatal, so the exit
+    // status is the one the CI step reads.
+    fwrite(STDERR, "REALITY GATE FAILED — a committed corpus does not carry usable provenance.\n");
+    fwrite(STDERR, '  '.$e->getMessage()."\n");
+    exit(1);
+}
+
+if ($corpora === []) {
+    fwrite(STDERR, "No reality corpora committed.\n");
+    exit(1);
+}
+
+$failed = false;
+
+/** @var list<string> Corpora where no value could be confirmed by the authority. */
+$inconclusive = [];
+
+/** Corpora replayed offline against the validator they name. */
+$replayed = 0;
+
+/** Corpora a live authority actually confirmed at least one value in. */
+$liveConfirmed = 0;
+
+fwrite(STDOUT, "\nOffline replay of committed authority corpora\n");
+fwrite(STDOUT, str_repeat('-', 78)."\n");
+
+foreach ($corpora as $corpus) {
+    $result = RealityGate::run($corpus);
+    $replayed++;
+    fwrite(STDOUT, RealityGate::summarise($result)."\n");
+    if ($result['violations'] !== []) {
+        $failed = true;
+    }
+}
+
+$vatRouting = VatRealityRouting::partition($corpora);
+if ($vatRouting['offlineOnly'] !== []) {
+    fwrite(STDOUT, "\nOffline-only VAT authority evidence\n");
+    foreach ($vatRouting['offlineOnly'] as $corpus) {
+        fwrite(STDOUT, VatRealityRouting::offlineSummary($corpus)."\n");
+    }
+}
+
+if ($live) {
+    fwrite(STDOUT, "\nLive VIES conformance\n");
+    fwrite(STDOUT, str_repeat('-', 78)."\n");
+
+    $probe = new ViesProbe($http, $liveMaxAgeSeconds);
+
+    // Membership and implemented national capabilities both matter. Non-EU
+    // authority evidence has no live provider and enters none of these counters.
+    foreach ($vatRouting['vies'] as $corpus) {
+        /** @var class-string $class */
+        $class = $corpus->identifier;
+        $valid = $rejected = $indeterminate = $lapsed = 0;
+        $offenders = [];
+
+        foreach ($corpus->values as $value) {
+            $verdict = $probe->check($corpus->country, $value);
+
+            if ($verdict === RealityVerdict::Indeterminate) {
+                $indeterminate++;
+
+                continue;
+            }
+            if ($verdict !== RealityVerdict::Valid) {
+                $lapsed++;
+
+                continue;
+            }
+
+            $valid++;
+            if (! $class::isValid($value)) {
+                $rejected++;
+                $offenders[] = $value;
+                $failed = true;
+            }
+        }
+
+        fwrite(STDOUT, sprintf(
+            "%-4s %-26s VIES-valid=%-4d we-reject=%-3d lapsed=%-3d indeterminate=%-3d %s\n",
+            $corpus->country,
+            $corpus->identifier,
+            $valid,
+            $rejected,
+            $lapsed,
+            $indeterminate,
+            match (true) {
+                $offenders !== [] => 'FALSE NEGATIVE: '.implode(', ', $offenders),
+                // An all-indeterminate country established nothing. Printing OK
+                // there is how a summary derived from this CLI came to report "no
+                // disagreement" for a register that was never reached.
+                $valid === 0 => 'NO EVIDENCE — nothing was confirmed by the authority',
+                default => 'OK',
+            },
+        ));
+
+        if ($valid === 0) {
+            $inconclusive[] = $corpus->country.' '.$corpus->identifier;
+        } else {
+            $liveConfirmed++;
+        }
+    }
+}
+
+if ($live) {
+    fwrite(STDOUT, sprintf("\nVIES transport: %s (cached bodies older than %ds were re-fetched).\n", $http->freshness(), $liveMaxAgeSeconds));
+    fwrite(STDOUT, sprintf(
+        "VIES corpus counters: eligible=%d live-confirmed=%d live-inconclusive=%d; offline-only=%d (excluded from live counters).\n",
+        count($vatRouting['vies']),
+        $liveConfirmed,
+        count($inconclusive),
+        count($vatRouting['offlineOnly']),
+    ));
+}
+
+fwrite(STDOUT, "\n");
+if ($failed) {
+    fwrite(STDERR, "REALITY GATE FAILED — the library contradicts an issuing authority.\n");
+    exit(1);
+}
+
+// An offline run and a live run establish different things, so they must not
+// print the same sentence. The old summary — "every corpus had at least one
+// authority-confirmed value" — printed on a purely offline run that contacted
+// no authority at all, because $inconclusive is only ever appended inside the
+// live branch. Offline replay establishes AGREEMENT WITH THE COMMITTED CORPORA;
+// only a live run confirms values against an authority.
+if (! $live) {
+    fwrite(STDOUT, sprintf(
+        "Offline reality replay: the library agrees with all %d committed authority corpora. No authority was contacted; --live re-confirms only eligible EU VAT corpora against VIES. Offline-only evidence has no implemented live provider.\n",
+        $replayed,
+    ));
+    exit(0);
+}
+
+if ($inconclusive !== []) {
+    // Not a failure — an unreachable authority is not evidence in either
+    // direction — but it must not read as a pass either.
+    fwrite(STDOUT, sprintf(
+        "Reality gate: no contradiction found, but %d corpora were INCONCLUSIVE (no authority confirmation): %s\n",
+        count($inconclusive),
+        implode(', ', $inconclusive),
+    ));
+    exit(0);
+}
+
+if ($liveConfirmed === 0) {
+    // Every probed corpus was inconclusive AND none produced a confirmation:
+    // the live gate reached no authority at all. "Nothing was checked" must not
+    // read as "nothing disagreed".
+    fwrite(STDOUT, "Reality gate DID NOT RUN live: no authority confirmed a single value (every corpus indeterminate). This is not a pass.\n");
+    exit(0);
+}
+
+fwrite(STDOUT, sprintf(
+    "Reality gate passed: live authorities confirmed at least one value in each of %d corpora and the library rejected none; %d corpora replayed offline with no contradiction.\n",
+    $liveConfirmed,
+    $replayed,
+));
+exit(0);

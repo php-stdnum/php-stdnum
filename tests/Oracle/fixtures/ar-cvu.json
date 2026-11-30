@@ -1,0 +1,73 @@
+[
+  {
+    "input": "0000000000000000000000",
+    "valid": true,
+    "note": "Independently constructed CVU; not an official or issued specimen."
+  },
+  {
+    "input": "0009999009999999999990",
+    "valid": true,
+    "note": "Independently constructed CVU; not an official or issued specimen."
+  },
+  {
+    "input": "0000001700000000000017",
+    "valid": true,
+    "note": "Independently constructed CVU; not an official or issued specimen."
+  },
+  {
+    "input": "0001000101000000000001",
+    "valid": true,
+    "note": "Independently constructed CVU; not an official or issued specimen."
+  },
+  {
+    "input": "0000123200123456789016",
+    "valid": true,
+    "note": "Independently constructed CVU; not an official or issued specimen."
+  },
+  {
+    "input": "0000123300123456789016",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "0000123200123456789017",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "1000123500123456789016",
+    "valid": false,
+    "reason": "invalid_component"
+  },
+  {
+    "input": "0000123210123456789013",
+    "valid": false,
+    "reason": "invalid_component"
+  },
+  {
+    "input": "0110138202011100377664",
+    "valid": false,
+    "reason": "invalid_component",
+    "note": "Published illustrative CBU is a different identifier."
+  },
+  {
+    "input": "00001232 00123456789016",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "000012320012345678901",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "00000123200123456789016",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "valid": false,
+    "reason": "input_too_large"
+  }
+]

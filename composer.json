@@ -1,0 +1,158 @@
+{
+    "name": "php-stdnum/php-stdnum",
+    "description": "International identifier validation, normalization, formatting, detection and deterministic test-data generation for PHP, with optional Laravel, Symfony, Doctrine and FakerPHP integrations.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://php-stdnum.org/",
+    "keywords": [
+        "stdnum",
+        "validation",
+        "identifier",
+        "national-id",
+        "tax-id",
+        "vat",
+        "iban",
+        "isbn",
+        "passport",
+        "postal-code",
+        "checksum",
+        "normalization",
+        "value-object",
+        "faker",
+        "fakerphp",
+        "test-data",
+        "laravel",
+        "symfony",
+        "doctrine",
+        "vies"
+    ],
+    "support": {
+        "email": "contact@php-stdnum.org",
+        "docs": "https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md",
+        "issues": "https://github.com/php-stdnum/php-stdnum/issues",
+        "source": "https://github.com/php-stdnum/php-stdnum",
+        "security": "https://github.com/php-stdnum/php-stdnum/security/policy"
+    },
+    "authors": [
+        {
+            "name": "Gabriel Marinescu",
+            "email": "gabriel.marinescu@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "php-64bit": "*",
+        "ext-ctype": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "ext-bcmath": "*",
+        "doctrine/dbal": "^3.10 || ^4.5",
+        "illuminate/contracts": "^11.0 || ^12.0",
+        "illuminate/support": "^11.0 || ^12.0",
+        "illuminate/translation": "^11.0 || ^12.0",
+        "illuminate/validation": "^11.0 || ^12.0",
+        "laravel/pint": "^1.18",
+        "nyholm/psr7": "^1.8",
+        "pestphp/pest": "^3.5",
+        "phpstan/phpstan": "^2.0",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^2.0",
+        "psr/simple-cache": "^3.0",
+        "spaze/phpstan-disallowed-calls": "^4.15",
+        "symfony/config": "^6.4 || ^7.0 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+        "symfony/form": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+        "symfony/serializer": "^6.4 || ^7.0 || ^8.0",
+        "symfony/validator": "^6.4 || ^7.0 || ^8.0"
+    },
+    "conflict": {
+        "illuminate/contracts": "<10.0",
+        "symfony/validator": "<6.4"
+    },
+    "suggest": {
+        "fakerphp/faker": "1.24.0 or 1.24.1 for explicitly registering Stdnum\\FakerPHP\\IdentifierProvider on a Faker generator",
+        "illuminate/contracts": "For generic IdentifierRule and the dedicated CNP validation rule",
+        "illuminate/support": "For Stdnum\\Laravel\\StdnumServiceProvider and the dedicated CNP provider",
+        "symfony/validator": "For generic Identifier constraints and dedicated CNP validation",
+        "symfony/http-kernel": "For Stdnum\\Symfony\\StdnumBundle or the dedicated CNP Bundle",
+        "symfony/dependency-injection": "For optional Symfony validation service registration",
+        "psr/http-client": "PSR-18 HTTP client to run the VIES existence verifier (Stdnum\\Vies\\Vies)",
+        "psr/http-factory": "PSR-17 request factory for the VIES existence verifier",
+        "psr/simple-cache": "PSR-16 cache for the VIES existence verifier",
+        "illuminate/validation": "For generic stdnum declarative validation and IdentifierRule",
+        "illuminate/translation": "For localized Laravel validation messages",
+        "symfony/config": "For optional Symfony Bundle configuration",
+        "illuminate/database": "For the generic Eloquent IdentifierCast",
+        "symfony/form": "For the generic IdentifierType and data transformer",
+        "doctrine/dbal": "For generated identifier DBAL types (^3.10 or ^4.5)",
+        "doctrine/orm": "For optional ORM persistence using generated identifier types",
+        "doctrine/doctrine-bundle": "For explicit Symfony Doctrine type registration",
+        "symfony/serializer": "For opt-in identifier normalization and denormalization",
+        "illuminate/http": "For IdentifierResource HTTP presentation with selectable masking"
+    },
+    "autoload": {
+        "psr-4": {
+            "Stdnum\\": "src/"
+        },
+        "files": [
+            "src/Support/functions.php",
+            "src/RO/Cnp/Functions.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Stdnum\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Stdnum\\RO\\Cnp\\Laravel\\CnpServiceProvider",
+                "Stdnum\\Laravel\\StdnumServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "generate-manifest": [
+            "@php bin/generate-manifest",
+            "@generate-doctrine-types"
+        ],
+        "generate-inventory": "@php bin/generate-inventory",
+        "check-inventory": "@php bin/generate-inventory --check",
+        "generate-provenance": "@php bin/generate-provenance",
+        "check-provenance": "@php bin/generate-provenance --check",
+        "check-belfiore-freshness": "@php bin/check-belfiore-freshness.php",
+        "stan": "phpstan analyse",
+        "stan:adapters": "phpstan analyse -c phpstan-adapters.neon",
+        "lint": "pint --test . bin/build-differential-corpus bin/differential bin/generate-inventory bin/generate-faker-quality bin/generate-doctrine-types bin/generate-manifest bin/generate-provenance bin/reality-check",
+        "fix": "pint . bin/build-differential-corpus bin/differential bin/generate-inventory bin/generate-faker-quality bin/generate-doctrine-types bin/generate-manifest bin/generate-provenance bin/reality-check",
+        "test": "pest",
+        "test:coverage": "pest --coverage",
+        "test:mutation": "@php tests/Integration/mutation_resources.php --mutate --parallel --everything --covered-only --ignore=src/RO/Cnp/Functions.php --min=0",
+        "test:mutation:core": "@php tests/Integration/mutation_resources.php --mutate --parallel --everything --covered-only --path=src/Algorithm,src/Support --min=0",
+        "generate-doctrine-types": "@php bin/generate-doctrine-types",
+        "check-doctrine-types": "@php bin/generate-doctrine-types --check",
+        "generate-faker-quality": "@php bin/generate-faker-quality",
+        "check-faker-quality": "@php bin/generate-faker-quality --check",
+        "generate-iban-profiles": "python3 tests/Global/Iban/build-runtime-table.py",
+        "check-iban-profiles": "python3 tests/Global/Iban/build-runtime-table.py --check"
+    },
+    "scripts-descriptions": {
+        "lint": "Check code style (Pint) without changing files: the project, and by name the extensionless scripts in bin/, which Pint does not find by itself (a new one must be added here and to fix).",
+        "fix": "Apply code style fixes (Pint) to the project and, by name, to the extensionless scripts in bin/ (see lint).",
+        "test:mutation": "Measure the full mutation population and retain per-mutant evidence. Composer preloads the procedural CNP wrappers before Pest can instrument them.",
+        "test:mutation:core": "Measure the complete shared core and retain the observations for evidence review."
+    },
+    "config": {
+        "sort-packages": true,
+        "process-timeout": 0,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

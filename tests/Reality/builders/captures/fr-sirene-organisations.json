@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source": {
+    "authority": "French public administration / INSEE Sirene register",
+    "endpoint": "https://recherche-entreprises.api.gouv.fr/search",
+    "retrieved": "2026-11-09T18:55:58.448502Z",
+    "source_version": "Four bounded government organisation observations, 2026-11-09; row update fields retained separately from retrieval.",
+    "licence": "Minimal public identifier facts with attribution; no source text or bulk database relicensed.",
+    "attribution": "INSEE Sirene data through API Recherche Entreprises / Annuaire des Entreprises; individual source URLs retained.",
+    "modifications": "Reduced to SIREN, SIRET, organisation name, legal category, source update context, URL and retrieval UTC; no activity or status inference.",
+    "personal_data": "Administrative or corporate legal units only: INSEE, SNCF and La Poste. No sole traders, officers, addresses or natural-person identifiers."
+  },
+  "observations": [
+    {
+      "authority": "insee-sirene-public",
+      "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=120027016&minimal=true&include=siege",
+      "retrieved": "2026-11-09T18:52:23.819074Z",
+      "insee": {
+        "siren": "120027016",
+        "siret": "12002701600563",
+        "name": "INSTITUT NATIONAL DE LA STATISTIQUE ET DES ETUDES ECONOMIQUES (INSEE)",
+        "legal_form_code": "7120",
+        "source_version": "Legal unit updated 2026-11-09T08:54:30; INSEE unit update 2026-03-30T14:13:37; INSEE establishment update 2025-12-05T20:47:17."
+      }
+    },
+    {
+      "authority": "insee-sirene-public",
+      "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=552049447&minimal=true&include=siege",
+      "retrieved": "2026-11-09T18:52:24.129734Z",
+      "insee": {
+        "siren": "552049447",
+        "siret": "55204944776279",
+        "name": "SOCIETE NATIONALE SNCF (SNCF)",
+        "legal_form_code": "5599",
+        "source_version": "Legal unit updated 2026-11-09T08:51:41; INSEE unit update 2026-07-29T17:34:33; INSEE establishment update 2025-12-05T15:13:16."
+      }
+    },
+    {
+      "authority": "insee-sirene-public",
+      "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=356000000&minimal=true&include=siege",
+      "retrieved": "2026-11-09T18:55:58.448502Z",
+      "insee": {
+        "siren": "356000000",
+        "siret": "35600000000048",
+        "name": "LA POSTE",
+        "legal_form_code": "5510",
+        "source_version": "Legal unit updated 2026-11-09T09:53:41; INSEE unit update 2026-07-10T10:25:02; INSEE establishment update 2025-12-05T15:39:38."
+      }
+    },
+    {
+      "authority": "insee-sirene-public",
+      "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=35600000000051&per_page=1",
+      "retrieved": "2026-11-09T18:50:47.265141Z",
+      "insee": {
+        "siren": "356000000",
+        "siret": "35600000000051",
+        "name": "LA POSTE",
+        "legal_form_code": "5510",
+        "source_version": "Legal unit updated 2026-11-09T09:53:41; establishment update not supplied."
+      }
+    }
+  ]
+}

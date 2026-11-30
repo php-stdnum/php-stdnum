@@ -1,0 +1,1881 @@
+[
+    {
+        "input": "10.5594/SMPTE.ST2067-21.2020",
+        "valid": true,
+        "note": "ISO26324:2025 §4.1.1 example1; Handbook p37"
+    },
+    {
+        "input": "https://doi.org/10.5594/smpte.st2067-21.2020",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.26321/Á.GUTIÉRREZ.ZARZA.02.2018.03",
+        "valid": true,
+        "note": "ISO26324:2025 §4.1.1 example2; Handbook p39"
+    },
+    {
+        "input": "https://doi.org/10.26321/%C3%81.guti%C3%89rrez.zarza.02.2018.03",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.26321/á.gutiérrez.zarza.02.2018.03",
+        "valid": true,
+        "note": "ISO26324:2025 §4.1.1 example2; Handbook p39"
+    },
+    {
+        "input": "https://doi.org/10.26321/%C3%A1.guti%C3%A9rrez.zarza.02.2018.03",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1000/123456",
+        "valid": true,
+        "note": "Handbook p38 body4.3.3 example1"
+    },
+    {
+        "input": "https://doi.org/10.1000/123456",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1038/issn.1476-4687",
+        "valid": true,
+        "note": "Handbook p38 body4.3.3 hypothetical example2"
+    },
+    {
+        "input": "https://doi.org/10.1038/issn.1476-4687",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1000/456#789",
+        "valid": true,
+        "note": "Handbook p41 body4.7 percent-encoding example"
+    },
+    {
+        "input": "https://doi.org/10.1000/456%23789",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.0/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.0/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.0000/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.0000/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.500.100/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.500.100/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1.2.3/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1.2.3/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "0/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/0/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "1/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/1/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "11/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/11/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "0010/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/0010/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "12345678901234567890.0.00/x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/12345678901234567890.0.00/x",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1//",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%2F",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/a/b/c",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/a%2Fb%2Fc",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/a b",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/a%20b",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/a ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/a%20",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%20",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/é",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%C3%A9",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/é",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/e%CC%81",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/Á",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%C3%81",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/Á",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/a%CC%81",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/Å",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%84%AB",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/Å",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%C3%85",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/日本語",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E6%97%A5%E6%9C%AC%E8%AA%9E",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/🙂",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%F0%9F%99%82",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/𠀀",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%F0%A0%80%80",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/́",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%CC%81",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%C2%A0",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E1%9A%80",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%80%80",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%80%87",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%80%AF",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%81%9F",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/　",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%E3%80%80",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/️",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%EF%B8%8F",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/+!$&'()*,:;=@[]<>?#{}/%\\",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/+!$&'()*%2C:;=@%5B%5D%3C%3E%3F%23%7B%7D%2F%25%5C",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/%2F",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%252f",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/%00",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%2500",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/%",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/%25",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/.",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/.",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/..",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/..",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/./x",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/.%2Fx",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/a/../b",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/a%2F..%2Fb",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/a.",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/a.",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/(a)",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/(a)",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/0",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/0",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/1",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/1",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/2",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/2",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/9999999999999999999999",
+        "valid": true,
+        "note": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+        "input": "https://doi.org/10.1/9999999999999999999999",
+        "valid": true,
+        "note": "Handbook p41 component encoding applied independently to the source/synthetic string; no request."
+    },
+    {
+        "input": "10.1/ ",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/!",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/\"",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/#",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/$",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/%",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/&",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/'",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/(",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/)",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/*",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/+",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/,",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/-",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/.",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1//",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/0",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/1",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/2",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/3",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/4",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/5",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/6",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/7",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/8",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/9",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/:",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/;",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/<",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/=",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/>",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/?",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/@",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/A",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/B",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/C",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/D",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/E",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/F",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/G",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/H",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/I",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/J",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/K",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/L",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/M",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/N",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/O",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/P",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/Q",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/R",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/S",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/T",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/U",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/V",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/W",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/X",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/Y",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/Z",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/[",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/\\",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/]",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/^",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/_",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/`",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/a",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/b",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/c",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/d",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/e",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/f",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/g",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/h",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/i",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/j",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/k",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/l",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/m",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/n",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/o",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/p",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/q",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/r",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/s",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/t",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/u",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/v",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/w",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/x",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/y",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/z",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/{",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/|",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/}",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/~",
+        "valid": true,
+        "note": "Every Basic Latin Graphic character; solidus/hash/query/percent remain bare suffix content."
+    },
+    {
+        "input": "10.1/a\u0000b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0001b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0002b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0003b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0004b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0005b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0006b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0007b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\bb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\tb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\nb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u000bb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\fb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\rb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u000eb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u000fb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0010b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0011b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0012b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0013b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0014b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0015b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0016b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0017b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0018b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u0019b",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u001ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u001bb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u001cb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u001db",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u001eb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\u001fb",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ab",
+        "valid": false,
+        "note": "Unicode Control type is excluded from Graphic; never trimmed.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/­",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/​",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/‍",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ ",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/ ",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/﻿",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/﷐",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/􏿿",
+        "valid": false,
+        "note": "Unicode Format/private-use/noncharacter is not Graphic.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "/",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10./x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": ".1/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10..1/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1./x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.a/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1a/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10,1/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/",
+        "valid": false,
+        "note": "Empty suffix is an explicit component-presence interpretation, not a verified numeric minimum.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.١/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "١٠.1/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "１０.1/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10．1/x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1／x",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": " 10.1/a",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "\t10.1/a",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/a\n",
+        "valid": false,
+        "note": "ASCII numeric nonempty prefix components, literal slash and Graphic input requirements.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "http://doi.org/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "HTTPS://doi.org/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://DOI.ORG/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://dx.doi.org/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org:443/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://u@doi.org/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org@evil.example/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org.evil.example/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org./10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://www.doi.org/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://evil.example/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "doi:10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "DOI:10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "urn:doi:10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "doi.org/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "//doi.org/10.1/a",
+        "valid": false,
+        "note": "Outside selected exact proxy representation; not a generic source invalidity verdict.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a/b",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a#fragment",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a?query",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a b",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/é",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a,b",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a%",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a%2",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a%GG",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%00",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%09",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%0A",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%7F",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%C0%AF",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%E0%80%AF",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%ED%A0%80",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%F4%90%80%80",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%EF%BB%BF",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%80%A8",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%80%A9",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/%E2%80%8D",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/a\\b",
+        "valid": false,
+        "note": "Strict proxy alphabet, complete escapes, UTF8 and Graphic requirements; content never truncated.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10%2E1/a",
+        "valid": false,
+        "note": "Selected proxy requires literal numeric prefix and separator, followed by a suffix.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1%2Fa",
+        "valid": false,
+        "note": "Selected proxy requires literal numeric prefix and separator, followed by a suffix.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org//10.1/a",
+        "valid": false,
+        "note": "Selected proxy requires literal numeric prefix and separator, followed by a suffix.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/./10.1/a",
+        "valid": false,
+        "note": "Selected proxy requires literal numeric prefix and separator, followed by a suffix.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1/",
+        "valid": false,
+        "note": "Selected proxy requires literal numeric prefix and separator, followed by a suffix.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/10.1",
+        "valid": false,
+        "note": "Selected proxy requires literal numeric prefix and separator, followed by a suffix.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "https://doi.org/abc",
+        "valid": false,
+        "note": "Selected proxy requires literal numeric prefix and separator, followed by a suffix.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "10.1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "valid": true,
+        "note": "Exactly128 original bytes, no normative maximum inferred."
+    },
+    {
+        "input": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.1/x",
+        "valid": true,
+        "note": "Exactly128 original bytes, no normative maximum inferred."
+    },
+    {
+        "input": "10.1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "valid": false,
+        "note": "Original129byte safety refusal before any decoding; not a standard invalidity claim.",
+        "reason": "input_too_large"
+    },
+    {
+        "input": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999.1/x",
+        "valid": false,
+        "note": "Original129byte safety refusal before any decoding; not a standard invalidity claim.",
+        "reason": "input_too_large"
+    },
+    {
+        "input": "                                                                                                                                 ",
+        "valid": false,
+        "note": "Original129byte safety refusal before any decoding; not a standard invalidity claim.",
+        "reason": "input_too_large"
+    },
+    {
+        "input": "https://doi.org/10.1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "valid": false,
+        "note": "Original129byte safety refusal before any decoding; not a standard invalidity claim.",
+        "reason": "input_too_large"
+    }
+]

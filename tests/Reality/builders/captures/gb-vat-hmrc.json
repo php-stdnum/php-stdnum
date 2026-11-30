@@ -1,0 +1,62 @@
+{
+    "authority": "HM Revenue & Customs (HMRC), public Check a UK VAT number service",
+    "endpoint": "https://www.tax.service.gov.uk/check-vat-number/enter-vat-details",
+    "method": "public HTML form; unverified search; no requester VAT or authentication",
+    "attribution": "Contains minimal factual observations from HM Revenue & Customs and Companies House, with retrieval times recorded per observation. Crown copyright acknowledged. Corporate publisher URLs are discovery attribution only.",
+    "reuse_basis": "Three isolated public corporate VAT/holder facts and matching Companies House identity/form facts; minimal factual extraction, no substantial register extract, page prose, logos or personal records. HMRC service footer offers OGL v3.0 except where otherwise stated; no blanket licence for corporate publisher content or the VAT register is asserted.",
+    "modifications": "Retained only VAT number, registered corporate name, result heading, retrieval/display times, public URLs, Companies House number/name/type and response digests. Addresses, session state and all other response fields discarded.",
+    "personal_data": "Three public/private limited companies only; no sole traders, officers, addresses, roles, requester VAT or personal records.",
+    "observations": [
+        {
+            "vat_number": "220430231",
+            "registered_name": "TESCO PLC",
+            "result_heading": "Valid UK VAT number",
+            "result_url": "https://www.tax.service.gov.uk/check-vat-number/known",
+            "http_status": 200,
+            "checked_at_display": "Search completed on 8 November 2026 at 2:58pm (GMT).",
+            "retrieved": "2026-11-08T15:01:34.036635Z",
+            "response_sha256": "93c94c05e886dcc979d26c370b1e29571da4754ae4c7d3c09ab37d5f442f4d90",
+            "company_number": "00445790",
+            "company_name": "TESCO PLC",
+            "company_type": "Public limited Company",
+            "company_url": "https://find-and-update.company-information.service.gov.uk/company/00445790",
+            "company_retrieved": "2026-11-08T15:01:33.452510Z",
+            "company_response_sha256": "0bf52d2e529df626c4e6c796c88287d823b9597d911d8a985f37b19506ffa5d4",
+            "publisher_url": "https://www.tesco.com/shop/zone/general-terms-and-conditions"
+        },
+        {
+            "vat_number": "232457280",
+            "registered_name": "JOHN LEWIS PLC",
+            "result_heading": "Valid UK VAT number",
+            "result_url": "https://www.tax.service.gov.uk/check-vat-number/known",
+            "http_status": 200,
+            "checked_at_display": "Search completed on 8 November 2026 at 3:00pm (GMT).",
+            "retrieved": "2026-11-08T15:01:35.099285Z",
+            "response_sha256": "b99b54140c4f0907ff3c1679b778385cc38c2167d26eef8b996622c47d6d58f8",
+            "company_number": "00233462",
+            "company_name": "JOHN LEWIS PLC",
+            "company_type": "Public limited Company",
+            "company_url": "https://find-and-update.company-information.service.gov.uk/company/00233462",
+            "company_retrieved": "2026-11-08T15:01:34.648621Z",
+            "company_response_sha256": "54bae6b96b1d4d9796cd1e2b7e00c3a742ad4f5180279a5453fbaedc2f31085e",
+            "publisher_url": "https://www.johnlewispartnership.co.uk/site-services/contact-us"
+        },
+        {
+            "vat_number": "243170002",
+            "registered_name": "ROYAL MAIL GROUP LTD",
+            "result_heading": "Valid UK VAT number",
+            "result_url": "https://www.tax.service.gov.uk/check-vat-number/known",
+            "http_status": 200,
+            "checked_at_display": "Search completed on 8 November 2026 at 3:00pm (GMT).",
+            "retrieved": "2026-11-08T15:01:36.083863Z",
+            "response_sha256": "feed10bdbcc5938c1b72c2aa0746e1646e8bc642ed8c3122fba9b0c442204f3f",
+            "company_number": "04138203",
+            "company_name": "ROYAL MAIL GROUP LIMITED",
+            "company_type": "Private limited Company",
+            "company_url": "https://find-and-update.company-information.service.gov.uk/company/04138203",
+            "company_retrieved": "2026-11-08T15:01:35.775019Z",
+            "company_response_sha256": "4216b2f812ffa7316df7fd9ea3bdbd5ab5e8f8c4198094751253db34c37c841e",
+            "publisher_url": "https://www.parcelforce.com/conditions-of-carriage"
+        }
+    ]
+}

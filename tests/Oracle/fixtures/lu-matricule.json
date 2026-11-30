@@ -1,0 +1,19 @@
+[
+  { "input": "1893120105732", "valid": true, "note": "1893-12-01. DG TAXUD FS-TIN v7.00 sample for Luxembourg (Syntax: Sample). Luhn C1=3 + Verhoeff C2=2 over 18931201057." },
+  { "input": "2001010134861", "valid": true, "note": "2001-01-01, serial 348. Algorithm-constructed. Luhn C1=6 + Verhoeff C2=1 over 20010101348." },
+  { "input": "2000022961729", "valid": true, "note": "2000-02-29 (leap day, valid), serial 617. Algorithm-constructed. Luhn C1=2 + Verhoeff C2=9 over 20000229617." },
+  { "input": "1990071512363", "valid": true, "note": "1990-07-15. Algorithm-constructed recent past. Luhn C1=6 + Verhoeff C2=3 over 19900715123." },
+
+  { "input": "1893120105702", "valid": false, "reason": "invalid_checksum", "note": "Luhn C1 corrupted 3->0 (Verhoeff C2 still correct). Proves C1 is enforced." },
+  { "input": "1893120105733", "valid": false, "reason": "invalid_checksum", "note": "Verhoeff C2 corrupted 2->3 (Luhn C1 still correct). Proves C2 is enforced." },
+
+  { "input": "18931201057", "valid": false, "reason": "unsupported_identifier_class", "note": "11 digits: the first eleven of the published illustrative matricule form a well-formed pre-2014 historical matricule (RGD 16 mars 1994 Art. 1er, series-1 check digit 7), the declared class lu-historical-matricule. Its historical check digit is 7." },
+  { "input": "18931201056", "valid": false, "reason": "invalid_length", "note": "11 digits whose check digit fits neither series of the historical matricule: an ordinary wrong length." },
+  { "input": "189312010573", "valid": false, "reason": "invalid_length", "note": "12 digits." },
+  { "input": "18931201057322", "valid": false, "reason": "invalid_length", "note": "14 digits." },
+
+  { "input": "189312010573X", "valid": false, "reason": "invalid_format", "note": "Non-digit." },
+
+  { "input": "1985022950767", "valid": true, "note": "1985-02-29: 29 February of a common year, valid only with a year of entry. RGD 28 novembre 2013, Art. 1er: when the year of birth is unknown the year is «l'année de saisie»; the month and day are the birth month and day, and 29 February is one (docs/reference/lu.md#lu-matricule-provenance)." },
+  { "input": "2030010150726", "valid": false, "reason": "invalid_date", "note": "2030-01-01: a year after the current one at now=2026-06-15 (future-birth-date rule, docs/reference/lu.md#lu-matricule-provenance). Check digits valid, so the year is the sole defect." }
+]

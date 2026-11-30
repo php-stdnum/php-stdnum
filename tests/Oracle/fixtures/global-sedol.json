@@ -1,0 +1,88 @@
+[
+  {
+    "input": "B1F3M59",
+    "valid": true,
+    "note": "LSEG published arithmetic illustration."
+  },
+  {
+    "input": "B1H54P7",
+    "valid": true,
+    "note": "LSEG published arithmetic illustration."
+  },
+  {
+    "input": "B123456",
+    "valid": true,
+    "note": "LSEG published arithmetic illustration."
+  },
+  {
+    "input": "B1H54P6",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "note": "LSEG published negative checksum illustration."
+  },
+  {
+    "input": "0000000",
+    "valid": true,
+    "note": "Independent synthetic historical numeric shape; no assignment claim."
+  },
+  {
+    "input": "1012349",
+    "valid": true,
+    "note": "Independent synthetic historical numeric shape; no assignment claim."
+  },
+  {
+    "input": "9999994",
+    "valid": true,
+    "note": "Independent synthetic historical numeric shape; no assignment claim."
+  },
+  {
+    "input": "B1F3M50",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "B1F3M5",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "B1F3M599",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "b1f3m59",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "B-1H5-4P7",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "B1F3M59 ",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "A123456",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "112B456",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "B1F3M5X",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "B1F3M\uff159",
+    "valid": false,
+    "reason": "invalid_format"
+  }
+]

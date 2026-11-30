@@ -1,0 +1,17 @@
+[
+  { "input": "8032050938", "valid": true, "note": "1880-12-05 (month 32 -> 19th century, month 12), serial 093. Algorithm-constructed. bg/egn VALID." },
+  { "input": "7523160944", "valid": true, "note": "1875-03-16 (month 23 -> 19th century, month 03), serial 094. Algorithm-constructed. bg/egn VALID." },
+  { "input": "5409102007", "valid": true, "note": "1954-09-10 (20th century). bg/egn VALID." },
+  { "input": "0001015005", "valid": true, "note": "1900-01-01 (20th century, YY=00). bg/egn VALID." },
+
+  { "input": "8032050937", "valid": false, "reason": "invalid_checksum", "note": "Valid date, wrong weighted mod-11-mod-10 check (good = 8). bg/egn InvalidChecksum." },
+
+  { "input": "803205093", "valid": false, "reason": "invalid_length", "note": "9 digits. bg/egn InvalidLength." },
+  { "input": "80320509381", "valid": false, "reason": "invalid_length", "note": "11 digits. bg/egn InvalidLength." },
+
+  { "input": "7552A19532", "valid": false, "reason": "invalid_format", "note": "Non-digit. bg/egn InvalidFormat." },
+
+  { "input": "8019013178", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): month 19 is not a calendar month (the check digit is wrong too; the date is checked first). We report invalid_date (via Support\\BirthDate); python-stdnum InvalidComponent. Same verdict." },
+
+  { "input": "7542015571", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): month 42 -> 21st century, resolves to 2075-02-01, future vs now=2026-06-15. We reject via future-birth-date rule; python-stdnum ACCEPTS (its bg/egn carries an explicit unfixed TODO to future-check). Same stance as BG\\Vat." }
+]

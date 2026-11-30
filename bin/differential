@@ -1,0 +1,254 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+/*
+ * The verdict-surface and detection differentials, as an instrument that lives in
+ * the repository.
+ *
+ * It is committed so that a reported result can be re-run and falsified: a
+ * differential run from a script that is not kept produces a number nobody can
+ * reproduce, and an instrument that cannot be re-run is not an instrument.
+ *
+ * It also carries the three guards (see Runner). Twice, in different disguises,
+ * both arms of one of these differentials ran the SAME code and reported a
+ * perfect, meaningless zero. The guards make the tool catch that, not its
+ * operator.
+ *
+ * usage:
+ *   bin/differential --base=<rev> [--mode=verdict|format|detection] [--corpus=<file>]
+ *                    [--work=<dir>] [--slice=N] [--limit=N] [--out=<file>]
+ *
+ *   --base    git revision for the "before" arm; a worktree is created and removed
+ *   --mode    verdict (default), format or detection
+ *   --corpus  JSON array of input strings; default var/differential-corpus.json
+ *             (built on demand by bin/build-differential-corpus)
+ *   --work    where to put the temporary worktree (default: system temp)
+ *   --slice   inputs for the guard-3 discrimination probe (default 4000)
+ *   --limit   cap the corpus, for a quick check (default: all)
+ *   --out     also write every changed observation to this file, the base line
+ *             prefixed `-` and the head line `+` (the report shows twenty)
+ */
+
+$root = dirname(__DIR__);
+require $root.'/vendor/autoload.php';
+
+use Stdnum\Tests\Differential\Arm;
+use Stdnum\Tests\Differential\Runner;
+
+$opts = getopt('', ['base:', 'base-tree:', 'head-tree:', 'mode::', 'corpus::', 'work::', 'slice::', 'limit::', 'out::', 'measure', 'guard-only', 'guard-corpus:', 'help']);
+$physical = isset($opts['base-tree'], $opts['head-tree']);
+if (isset($opts['help']) || $physical === isset($opts['base']) || isset($opts['base-tree']) !== isset($opts['head-tree'])) {
+    fwrite(STDOUT, "usage: bin/differential --base=<rev> [--mode=verdict|format|detection] [--corpus=<file>] [--work=<dir>] [--slice=N] [--limit=N] [--out=<file>] [--measure]\n");
+    exit(isset($opts['help']) ? 0 : 2);
+}
+
+$base = (string) ($opts['base'] ?? '');
+$mode = is_string($opts['mode'] ?? null) && $opts['mode'] !== '' ? (string) $opts['mode'] : 'verdict';
+if (! array_key_exists($mode, Runner::MODES)) {
+    fwrite(STDERR, "unknown mode: {$mode}\n");
+    exit(2);
+}
+
+$corpusPath = is_string($opts['corpus'] ?? null) && $opts['corpus'] !== ''
+    ? (string) $opts['corpus']
+    : $root.'/var/differential-corpus.json';
+if (! is_file($corpusPath)) {
+    // Built once, from the HEAD arm, and fed to both sides. Never per-arm: a
+    // corpus derived from the tree under test makes the two sides answer
+    // different questions.
+    fwrite(STDERR, "building the corpus (missing at {$corpusPath})\n");
+    passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg($root.'/bin/build-differential-corpus').' '.escapeshellarg($root).' '.escapeshellarg($corpusPath), $built);
+    if ($built !== 0) {
+        fwrite(STDERR, "the corpus builder failed (exit {$built})\n");
+        exit(1);
+    }
+}
+$raw = @file_get_contents($corpusPath);
+if ($raw === false) {
+    fwrite(STDERR, "no corpus at {$corpusPath}\n");
+    exit(1);
+}
+// A corpus that is not a non-empty list of strings compares nothing, and a comparison of nothing
+// reports zero changes: refuse it rather than report a meaningless zero.
+$corpus = json_decode($raw, true);
+if (! is_array($corpus) || $corpus === [] || ! array_is_list($corpus) || array_filter($corpus, 'is_string') !== $corpus) {
+    fwrite(STDERR, "the corpus at {$corpusPath} is not a non-empty JSON list of strings\n");
+    exit(1);
+}
+/** @var list<string> $corpus */
+$limit = isset($opts['limit']) && $opts['limit'] !== '' ? (int) $opts['limit'] : count($corpus);
+$corpus = array_slice($corpus, 0, $limit);
+if ($corpus === []) {
+    fwrite(STDERR, "--limit leaves no input to compare\n");
+    exit(1);
+}
+
+$work = is_string($opts['work'] ?? null) && $opts['work'] !== ''
+    ? rtrim((string) $opts['work'], '/')
+    : sys_get_temp_dir().'/stdnum-differential-'.getmypid();
+$worktree = $work.'/base';
+
+/** Run a git command in the repo, returning trimmed stdout. */
+$git = static function (array $args) use ($root): string {
+    $proc = proc_open(array_merge(['git', '-C', $root], $args), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    if (! is_resource($proc)) {
+        throw new RuntimeException('could not run git');
+    }
+    $out = (string) stream_get_contents($pipes[1]);
+    $err = (string) stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    if (proc_close($proc) !== 0) {
+        throw new RuntimeException('git '.implode(' ', $args).' failed: '.trim($err));
+    }
+
+    return trim($out);
+};
+
+$cleanup = static function () use ($git, $worktree, $physical): void {
+    if ($physical) {
+        return;
+    }
+    if (is_dir($worktree)) {
+        try {
+            $git(['worktree', 'remove', '--force', $worktree]);
+        } catch (Throwable) {
+            // fall through to prune below; a leftover directory is visible, a
+            // silently-reused stale worktree is not
+        }
+    }
+    try {
+        $git(['worktree', 'prune']);
+    } catch (Throwable) {
+    }
+};
+
+$exit = 0;
+try {
+    if ($physical) {
+        $baseArm = new Arm($opts['base-tree'], 'historical');
+        $headArm = new Arm($opts['head-tree'], 'candidate');
+        if (file_exists($baseArm->root.'/.git') || $baseArm->root === $headArm->root
+            || str_starts_with($baseArm->root, $headArm->root.'/') || str_starts_with($headArm->root, $baseArm->root.'/')) {
+            throw new RuntimeException('Physical comparison requires distinct trees and a disposable historical source.');
+        }
+        $lease = fopen($baseArm->root.'/.differential.lock', 'c+');
+        if (! flock($lease, LOCK_EX | LOCK_NB)) {
+            throw new RuntimeException('Another differential owns this historical arm.');
+        }
+        $resolved = $baseArm->root;
+        $read = static fn (Arm $arm): array => json_decode(
+            Arm::runPhp($arm->bootstrapCode()."\n"
+            .'echo json_encode([array_column(\Stdnum\Registry\Registry::all(),"class"),array_column(\Stdnum\Kind::cases(),"value")], JSON_THROW_ON_ERROR);'),
+            true,
+            flags: JSON_THROW_ON_ERROR
+        );
+        [$classes, $kinds] = $read($baseArm);
+        [$currentClasses, $currentKinds] = $read($headArm);
+        if ($classes === [] || array_values(array_intersect($currentClasses, $classes)) !== $classes
+            || array_values(array_intersect($currentKinds, $kinds)) !== $kinds) {
+            throw new RuntimeException('The historical classes or kinds were removed or reordered.');
+        }
+        $classesFile = tempnam(sys_get_temp_dir(), 'stdnum-observed-');
+        file_put_contents($classesFile, json_encode($classes, JSON_THROW_ON_ERROR));
+        putenv('STDNUM_PROJECT_OBSERVATIONS=1');
+        putenv('STDNUM_COMMON_CLASSES='.$classesFile);
+        putenv('STDNUM_COMPARE_KIND_VALUES='.json_encode($kinds, JSON_THROW_ON_ERROR));
+        putenv('STDNUM_COMPARE_GLOBAL_SCOPE=1');
+        $strictProbe = tempnam(sys_get_temp_dir(), 'stdnum-strict-probe-');
+        $probe = str_replace('} catch (\\Throwable $e) {', '} catch (\\Throwable $e) { throw $e;', file_get_contents($root.'/tests/Differential/Probe.php'), $catches);
+        if ($catches !== 4 || file_put_contents($strictProbe, $probe) !== strlen($probe)) {
+            throw new RuntimeException('The strict differential probe needs requalification.');
+        }
+        $runner = new Runner($baseArm, $headArm, $corpus, $strictProbe, $classes);
+    } else {
+        if (is_dir($worktree)) {
+            $cleanup();
+        }
+        @mkdir($work, 0o777, true);
+        $resolved = $git(['rev-parse', '--short', $base]);
+        $git(['worktree', 'add', '-q', '--detach', $worktree, $base]);
+
+        $baseArm = new Arm($worktree, 'base@'.$resolved);
+        $headArm = new Arm($root, 'head');
+        $runner = new Runner($baseArm, $headArm, $corpus, $root.'/tests/Differential/Probe.php');
+    }
+
+    $slice = isset($opts['slice']) && $opts['slice'] !== ''
+        ? (int) $opts['slice']
+        : Runner::defaultSlice($mode);
+
+    /*
+     * WHAT EACH SURFACE CAN SEE, measured rather than inferred from one probe.
+     * Five mutations of deliberately different kinds; the report is what
+     * `Runner::defaultSlice()` is derived from, and re-running it is how that
+     * number is falsified.
+     */
+    if (isset($opts['measure'])) {
+        fwrite(STDOUT, sprintf("discrimination: %s  base=%s  slice=%d input(s)\n\n", $mode, $resolved, $slice));
+        printf("%-22s %10s %12s %12s  %s\n", 'MUTATION', 'CHANGED', 'OF', 'RATE', 'KIND');
+        foreach ($runner->measureDiscrimination($mode, $slice) as $row) {
+            printf(
+                "%-22s %10s %12s %11.5f%%  %s\n",
+                $row['id'],
+                number_format($row['changed']),
+                number_format($row['observations']),
+                $row['rate'] * 100,
+                $row['kind'],
+            );
+        }
+        $cleanup();
+        exit(0);
+    }
+
+    fwrite(STDOUT, sprintf("differential: %s  base=%s  head=%s  corpus=%d  slice=%d\n", $mode, $resolved, 'HEAD', count($corpus), $slice));
+    $guardRunner = $runner;
+    if (isset($opts['guard-corpus'])) {
+        if (! $physical || isset($opts['guard-only'])) {
+            throw new RuntimeException('A separate control population applies to a physical measurement partition.');
+        }
+        $guardInputs = json_decode(file_get_contents($opts['guard-corpus']), true, flags: JSON_THROW_ON_ERROR);
+        if (! is_array($guardInputs) || ! array_is_list($guardInputs) || $guardInputs === []
+            || array_filter($guardInputs, 'is_string') !== $guardInputs) {
+            throw new RuntimeException('The physical control population must be a nonempty list of strings.');
+        }
+        $guardRunner = new Runner($baseArm, $headArm, $guardInputs, $strictProbe, $classes);
+        $slice = count($guardInputs);
+    }
+    foreach ($guardRunner->guard($mode, $slice) as $line) {
+        fwrite(STDOUT, '  '.$line."\n");
+    }
+
+    if (isset($opts['guard-only'])) {
+        printf("guards complete; input SHA-256 %s; no measurement requested\n", hash_file('sha256', $corpusPath));
+    } else {
+        $out = is_string($opts['out'] ?? null) && $opts['out'] !== '' ? (string) $opts['out'] : null;
+        [$changed, $total, $samples] = $runner->compare($mode, 20, $out);
+        fwrite(STDOUT, sprintf("\nchanged observations: %d of %d\n", $changed, $total));
+        foreach ($samples as $sample) {
+            fwrite(STDOUT, '  '.$sample."\n");
+        }
+        if ($changed > count($samples)) {
+            fwrite(STDOUT, sprintf("  … and %d more\n", $changed - count($samples)));
+        }
+        $exit = $changed === 0 ? 0 : 1;
+    }
+} catch (Throwable $e) {
+    fwrite(STDERR, "\nDIFFERENTIAL REFUSED: ".$e->getMessage()."\n");
+    $exit = 2;
+} finally {
+    $cleanup();
+    foreach ([$classesFile ?? null, $strictProbe ?? null] as $temporary) {
+        if ($temporary !== null && is_file($temporary)) {
+            unlink($temporary);
+        }
+    }
+}
+
+exit($exit);

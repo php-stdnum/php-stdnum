@@ -1,0 +1,51 @@
+[
+  {
+    "input": "201000001",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "691000001",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "001000001",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "000000000",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "999999999",
+    "valid": true,
+    "note": "Issuer-rule adjudicated worked illustration or independently constructed vector; no external oracle verdict is claimed."
+  },
+  {
+    "input": "20100000",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "2010000010",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "20100000A",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  },
+  {
+    "input": "20/1000001",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "Issuer-rule adjudicated independent negative boundary; no external oracle verdict is claimed."
+  }
+]

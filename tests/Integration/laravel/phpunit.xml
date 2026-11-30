@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="bootstrap.php" colors="true" failOnWarning="true" failOnRisky="true" cacheDirectory="/tmp/stdnum-laravel-phpunit">
+    <testsuites><testsuite name="laravel-application"><file>ApplicationSuite.php</file><file>DiscoverySuite.php</file><file>EloquentSuite.php</file><file>ResourceSuite.php</file><file>NorwegianVatSuite.php</file></testsuite></testsuites>
+</phpunit>

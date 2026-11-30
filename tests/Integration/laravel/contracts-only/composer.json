@@ -1,0 +1,21 @@
+{
+    "name": "php-stdnum/laravel-contracts-consumer",
+    "description": "Standalone Laravel validation rules with only their production contracts.",
+    "license": "MIT",
+    "require": {
+        "illuminate/contracts": "^12.0",
+        "php-stdnum/php-stdnum": "dev-local"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "./package",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "php-stdnum/php-stdnum": "dev-local"
+                }
+            }
+        }
+    ]
+}

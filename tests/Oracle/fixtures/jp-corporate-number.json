@@ -1,0 +1,6391 @@
+[
+    {
+        "input": "0000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000000000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700110005901",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9700110005901",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000012050002",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000012050002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000001",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "4700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000000000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000000009",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000000000090",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000000090",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8111111111111",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9111111111111",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8666666666666",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9666666666666",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8888888888888",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9888888888888",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8999999999999",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9999999999999",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7100000000000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9100000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8010000000000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9010000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7001000000000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9001000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000100000000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000100000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000010000000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000010000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000001000000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000100000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000000010000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000010000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000001000",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000001000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000000000100",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000000100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000000010",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9000000000010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8000000000001",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9000000000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000011",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "2700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000011",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000012",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000013",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "9700000000013",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000014",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000014",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000015",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "7700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000015",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000016",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "6700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000016",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000017",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "5700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3700000000018",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "4700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000018",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2700000000019",
+        "valid": true,
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "3700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9700000000019",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "T8700110005901",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8 700110005901",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8-700110005901",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "8700110005901\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "８700110005901",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "700110A05901",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/jp.md#jp-corporate-number-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "jp.cn",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

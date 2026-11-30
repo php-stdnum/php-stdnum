@@ -1,0 +1,141 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+namespace Stdnum\TN;
+
+use DateTimeImmutable;
+use JsonSerializable;
+use LogicException;
+use SensitiveParameterValue;
+use Stdnum\Attribute\NumberType;
+use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\Detectable;
+use Stdnum\Contract\Fakeable;
+use Stdnum\Contract\Formattable;
+use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Iso;
+use Stdnum\Kind;
+use Stdnum\Support\Fake;
+use Stdnum\Support\InputBound;
+use Stdnum\Support\Mask;
+use Stdnum\Support\SerializesIdentifier;
+use Stringable;
+
+/**
+ * Tunisian fiscal registration number (docs/reference/tn.md#tn-mf-provenance).
+ *
+ * @see https://www.finances.gov.tn/
+ */
+#[NumberType(iso: Iso::TN, kind: Kind::Tax, name: 'Tunisian fiscal registration number', localName: 'Matricule fiscal', abbreviation: 'MF', additionalKinds: [Kind::Company, Kind::Person], id: 'tn.mf')]
+final readonly class Mf implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+{
+    use SerializesIdentifier;
+
+    private SensitiveParameterValue $number;
+
+    public function __construct(#[\SensitiveParameter] string $value)
+    {
+        if (InputBound::exceeds($value)) {
+            throw InvalidMfException::inputTooLarge($value);
+        }
+        // Keep the short reporting core distinct from the complete supplier field.
+        // A declarant projection omits the VAT letter and cannot reconstruct it.
+        if (preg_match('/\A([0-9]{1,7})([A-Za-z])\z/D', $value, $fields) === 1) {
+            $canonical = str_pad($fields[1], 7, '0', STR_PAD_LEFT).strtoupper($fields[2]);
+        } elseif (preg_match('/\A([0-9]{1,7})[ \/]?([A-Za-z])[ \/]?([A-Za-z])[ \/]?([A-Za-z])[ \/]?([0-9]{3})\z/D', $value, $fields) === 1) {
+            $canonical = str_pad($fields[1], 7, '0', STR_PAD_LEFT).strtoupper($fields[2].$fields[3].$fields[4]).$fields[5];
+        } else {
+            throw InvalidMfException::invalidFormat($value);
+        }
+        $this->number = new SensitiveParameterValue($canonical);
+    }
+
+    public static function parse(#[\SensitiveParameter] string $value): self
+    {
+        return new self($value);
+    }
+
+    public static function tryParse(#[\SensitiveParameter] string $value): ?self
+    {
+        try {
+            return new self($value);
+        } catch (InvalidMfException) {
+            return null;
+        }
+    }
+
+    public static function isValid(#[\SensitiveParameter] string $value): bool
+    {
+        return self::tryParse($value) !== null;
+    }
+
+    public static function check(#[\SensitiveParameter] string $value): ?InvalidReason
+    {
+        try {
+            new self($value);
+
+            return null;
+        } catch (InvalidMfException $exception) {
+            return $exception->reason;
+        }
+    }
+
+    /** @return list<Corroboration> */
+    public static function corroboration(): array
+    {
+        return [];
+    }
+
+    /** Short reporting field with seven digits and an opaque key letter. */
+    public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
+    {
+        $rng = Fake::rng($seed);
+
+        return new static(sprintf('%07d', $rng->nextInt(0, 9_999_999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
+    }
+
+    public function value(): string
+    {
+        $value = $this->number->getValue();
+        if (! is_string($value)) {
+            throw new LogicException('MF has no canonical text.');
+        }
+
+        return $value;
+    }
+
+    public function compact(): string
+    {
+        return $this->value();
+    }
+
+    public function format(#[\SensitiveParameter] MfFormat $format = MfFormat::Raw): string
+    {
+        return match ($format) {
+            MfFormat::Raw => $this->value(),
+            MfFormat::Masked => Mask::window($this->value()),
+        };
+    }
+
+    public function jsonSerialize(): string
+    {
+        return $this->format();
+    }
+
+    public function __toString(): string
+    {
+        return $this->format();
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+}

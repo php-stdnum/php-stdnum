@@ -1,0 +1,4291 @@
+[
+    {
+        "input": "11XRWENET12345-2",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123456789012T",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENTSOE---L",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E6H0041Z",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1001A39W",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEMERS000B",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEMERS000K",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEMERS000P",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEMERS000U",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEMERS0000",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEMERS0002",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS000Y",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTEST1234-K",
+        "valid": true,
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12345-",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12345-23",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11xRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "-1XRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1XRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11BRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12345--",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12345*2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12345 2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12345-2\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "１1XRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "urn:eic:11XRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10Z317973010277Q",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01XRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10XRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11YRWENET12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11X1WENET12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XR1ENET12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRW1NET12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWE1ET12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWEN1T12345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENE112345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET02345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET11345-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12145-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12315-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12341-2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET1234512",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11XRWENET12345-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01Y123456789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10Y123456789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11X123456789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y023456789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y113456789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y121456789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123156789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123416789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123451789012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123456189012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123456719012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123456781012T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123456789112T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123456789002T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y123456789011T",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11Y1234567890121",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00X---ENTSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11X---ENTSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10Y---ENTSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1--ENTSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X-1-ENTSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X--1ENTSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---1NTSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---E1TSOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---EN1SOE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENT1OE---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENTS1E---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENTSO1---L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENTSOE1--L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENTSOE-1-L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENTSOE--1L",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X---ENTSOE---1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00X168Y4E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11X168Y4E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10Y168Y4E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X068Y4E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X118Y4E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X161Y4E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X16814E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y1E6H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y416H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E1H0041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E610041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E6H1041Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E6H0141Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E6H0011Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E6H0040Z",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X168Y4E6H00411",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00X1001A1001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11X1001A1001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10Y1001A1001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X0001A1001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1101A1001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1011A1001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1000A1001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X100111001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A0001A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1101A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1011A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1000A39W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1001139W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1001A19W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1001A31W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "10X1001A1001A391",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13X00PIEMERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41X00PIEMERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X10PIEMERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X01PIEMERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X001IEMERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00P1EMERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PI1MERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIE1ERS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEM1RS000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEME1S000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEMER1000B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEMERS100B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEMERS010B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEMERS001B",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEMERS0001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13Z00PIEMERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41Z00PIEMERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z10PIEMERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z01PIEMERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z001IEMERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00P1EMERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PI1MERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIE1ERS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEM1RS000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEME1S000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEMER1000K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEMERS100K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEMERS010K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEMERS001K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Z00PIEMERS0001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13W00PIEMERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41W00PIEMERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W10PIEMERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W01PIEMERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W001IEMERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00P1EMERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PI1MERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIE1ERS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEM1RS000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEME1S000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEMER1000P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEMERS100P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEMERS010P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEMERS001P",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43W00PIEMERS0001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13T00PIEMERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41T00PIEMERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T10PIEMERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T01PIEMERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T001IEMERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00P1EMERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PI1MERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIE1ERS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEM1RS000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEME1S000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEMER1000U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEMERS100U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEMERS010U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEMERS001U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43T00PIEMERS0001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13A00PIEMERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41A00PIEMERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A10PIEMERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A01PIEMERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A001IEMERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00P1EMERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PI1MERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIE1ERS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEM1RS0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEME1S0000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEMER10000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEMERS1000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEMERS0100",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEMERS0010",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43A00PIEMERS0001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13V00PIEMERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41V00PIEMERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V10PIEMERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V01PIEMERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V001IEMERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00P1EMERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PI1MERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIE1ERS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEM1RS0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEME1S0002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEMER10002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEMERS1002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEMERS0102",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEMERS0012",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43V00PIEMERS0001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13Y00PIEMERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41Y00PIEMERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X00PIEMERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y10PIEMERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y01PIEMERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y001IEMERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00P1EMERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PI1MERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIE1ERS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEM1RS000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEME1S000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMER1000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS100Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS010Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS001Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43Y00PIEMERS0001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "13XASTTEST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "41XASTTEST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43YASTTEST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43X1STTEST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XA1TTEST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XAS1TEST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XAST1EST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTT1ST1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTE1T1234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTES11234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTEST0234-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTEST1134-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTEST1214-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTEST1231-K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTEST12341K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "43XASTTEST1234-1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "--",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-eic-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "eu.eic",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

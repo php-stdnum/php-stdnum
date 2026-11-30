@@ -1,0 +1,26 @@
+[
+  { "input": "7103194175", "valid": true, "note": "1971-03-19 male (10-digit). AGREE: python sk/rc valid." },
+  { "input": "7153192750", "valid": true, "note": "1971-03-19 female (+50). AGREE: python valid." },
+  { "input": "0506191235", "valid": true, "note": "2005-06-19 (10-digit). AGREE: python valid." },
+  { "input": "5401010010", "valid": true, "note": "1954-01-01 (10-digit seam). AGREE: python valid." },
+  { "input": "991231581", "valid": true, "note": "1899-12-31 (9-digit). AGREE: python valid." },
+  { "input": "590312038", "valid": true, "note": "DIVERGENCE (verdict): 1859-03-12 (9-digit, YY=59 -> 1800+YY per Act 301/1995 §2(4)). python-stdnum (=cz/rc) raises InvalidLength for YY 54..79." },
+  { "input": "545101123", "valid": true, "note": "DIVERGENCE (verdict): 1854-01-01 female (9-digit, 18YY). python-stdnum InvalidLength." },
+  { "input": "530101123", "valid": true, "note": "1953-01-01 (9-digit, last 19YY). AGREE: python valid." },
+  { "input": "535101000", "valid": true, "note": "1953-01-01 female, nine-digit 000 serial. AGREE verdict: Act 301/1995 §2 is silent on the serial, so SK accepts (Vat and online verification); python also accepts. Czech ČSSZ test 4 REJECTS the same number — see cz-rc.json." },
+
+  { "input": "7103194176", "valid": false, "reason": "invalid_checksum", "note": "Whole not divisible by 11. AGREE: python InvalidChecksum." },
+  { "input": "8501010090", "valid": false, "reason": "invalid_checksum", "note": "DIVERGENCE (verdict): whole % 11 = 1. python-stdnum ACCEPTS via the retired mod-10 exception; §2(5) requires whole-number divisibility." },
+
+  { "input": "71031941", "valid": false, "reason": "invalid_length", "note": "8 digits. AGREE: python InvalidLength." },
+  { "input": "71031941755", "valid": false, "reason": "invalid_length", "note": "11 digits. AGREE: python InvalidLength." },
+
+  { "input": "710319417X", "valid": false, "reason": "invalid_format", "note": "Non-digit. AGREE: python InvalidFormat." },
+
+  { "input": "1103494097", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): day 49 not a calendar date. We report invalid_date; python-stdnum InvalidComponent. Same verdict." },
+  { "input": "0041010002", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): encoded month 41 is not a Slovak band (only +50), so not a real month. python-stdnum ACCEPTS via %50%20 aliasing." },
+  { "input": "0421010007", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): encoded month 21 — Slovakia has NO Czech +20 band (Act §2 defines only +50 for women), so month 21 is invalid. python-stdnum ACCEPTS (Czech +20 via cz/rc re-export). Czech corpus accepts this." },
+  { "input": "0471010023", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): encoded month 71 -> 21 after the female -50, still not a real month (no +20 in SK). python-stdnum ACCEPTS. Czech corpus accepts." },
+  { "input": "3006191232", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): 2030-06-19, future vs now=2026-06-15. future-birth-date rule reject; python-stdnum accepts." },
+  { "input": "5301010000", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): 2053-01-01, future. future-birth-date rule reject; python-stdnum accepts." }
+]

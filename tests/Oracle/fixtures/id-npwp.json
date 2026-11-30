@@ -1,0 +1,268 @@
+[
+    {
+        "input": "123456789072000",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12.345.678.9-072.000",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123456789056001",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0123456789072000",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3111111111111111",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000000000000000",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000000000000000",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "123456782072000",
+        "valid": true,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0123456789072000000000",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345678907200",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "01234567890720000",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "012.345.678.9-072.000",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12.345.678-9.072.000",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345678907200A",
+        "valid": false,
+        "source_reference": "docs/reference/id.md#id-npwp-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "id.npwp",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

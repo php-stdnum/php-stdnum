@@ -1,0 +1,57 @@
+[
+    {
+        "input": "12345671",
+        "valid": true,
+        "note": "Synthetic anchor (mod-37 check computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "MT12345671",
+        "valid": true,
+        "note": "Leading MT prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "17397327",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic (weighted sum 0 mod 37). Oracle VALID (agree)."
+    },
+    {
+        "input": "10000034",
+        "valid": true,
+        "note": "Synthetic (weighted mod-37 check computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "10137827",
+        "valid": true,
+        "note": "Synthetic. Oracle VALID (agree)."
+    },
+    {
+        "input": "14285252",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digits. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "10000035",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digits. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "1428525",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "123456710",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Nine digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "1428525A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

@@ -1,0 +1,704 @@
+[
+    {
+        "input": "000040",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000041",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000043",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000044",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000045",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000046",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000047",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000048",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000049",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "4",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "44444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "44444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4444444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A00042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0A0042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00A042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000A42",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000A2",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00004A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000042\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "\u000000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "００００００",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": " 000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000042 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00.0042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00/0042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00-0042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000510",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000513",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000566",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00004210",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "000005-66",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0000050",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bz.md#bz-tin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bz.tin",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

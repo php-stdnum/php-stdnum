@@ -1,0 +1,29 @@
+{
+  "identifier": "Stdnum\\CZ\\Ico",
+  "country": "CZ",
+  "expectation": "issued",
+  "source": {
+    "authority": "Český statistický úřad (Czech Statistical Office)",
+    "endpoint": "https://www.szrcr.cz/images/dokumenty/ROS/Pr%CC%8Cipojeni%CC%81_Ais_editoru%CC%8A_ROS_k_syste%CC%81mu_za%CC%81kladni%CC%81ch_registru%CC%8A.pdf",
+    "retrieved": "2026-11-12T18:36:56.813643Z",
+    "source_version": "Připojení AIS editorů ROS k systému základních registrů, cover p1; PDF metadata26July2019, text undated.",
+    "licence": "Minimal public institutional identifier fact with attribution; no source prose or register relicensed.",
+    "attribution": "ČSÚ, official ROS connection specification, own institutional identifier on cover.",
+    "modifications": "Only public institution name, labelled IČO and source identity retained; no address or contact data.",
+    "personal_data": "Government institution only; no natural person or sole trader.",
+    "adjudication": "Historical institutional self-identification, not current registration, historical exception coverage or universal issuance proof."
+  },
+  "values": [
+    "00025593"
+  ],
+  "observations": [
+    {
+      "name": "Český statistický úřad",
+      "value": "00025593",
+      "source_url": "https://www.szrcr.cz/images/dokumenty/ROS/Pr%CC%8Cipojeni%CC%81_Ais_editoru%CC%8A_ROS_k_syste%CC%81mu_za%CC%81kladni%CC%81ch_registru%CC%8A.pdf",
+      "observed_at": "2026-11-12T18:36:56.813643Z",
+      "source_version": "Připojení AIS editorů ROS k systému základních registrů, cover p1; PDF metadata26July2019, text undated.",
+      "response_sha256": "d0eece509c6907c8317958217ed8f111eddb20e7af76206d53d1d00796513ea8"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+    {
+        "input": "135792460",
+        "valid": true,
+        "note": "Synthetic anchor (ISO 7064 Mod 11,10 check digit computed by the algorithm). Oracle VALID."
+    },
+    {
+        "input": "123456788",
+        "valid": true,
+        "note": "Synthetic, check digit by ISO 7064 Mod 11,10. Oracle VALID."
+    },
+    {
+        "input": "100000008",
+        "valid": true,
+        "note": "Synthetic. Oracle VALID."
+    },
+    {
+        "input": "DE135792460",
+        "valid": true,
+        "note": "Leading DE prefix stripped -> 135792460. Oracle VALID (compact strips DE)."
+    },
+    {
+        "input": "135.792.460",
+        "valid": true,
+        "note": "Separators stripped -> 135792460. Oracle VALID."
+    },
+    {
+        "input": "000000003",
+        "valid": true,
+        "note": "DIVERGENCE: leading zero, valid Mod 11,10. We accept; oracle rejects invalid_format (first digit 0). The leading-digit rule is UNSOURCED — BZSt spells the structure 'nine, digits only', stating such rules for RO/BE but not DE — so we do not invent it (Vat and online verification); existence deferred to VIES."
+    },
+    {
+        "input": "135792461",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Bad Mod 11,10 check digit (good = ...976). Oracle INVALID (checksum)."
+    },
+    {
+        "input": "123456789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Bad check digit (good = ...788). Oracle INVALID (checksum)."
+    },
+    {
+        "input": "13579246",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "8 digits. Oracle INVALID (length)."
+    },
+    {
+        "input": "1357924600",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "10 digits. Oracle INVALID (length)."
+    },
+    {
+        "input": "13579246X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit character. Oracle INVALID (format)."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Empty (no digits at all). Oracle INVALID (format)."
+    }
+]

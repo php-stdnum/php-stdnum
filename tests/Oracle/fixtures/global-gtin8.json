@@ -1,0 +1,205 @@
+[
+    {
+        "input": "00000000",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000031",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000062",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000093",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000024",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000055",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000086",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000017",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000048",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "00000079",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "95200002",
+        "valid": true,
+        "note": "GS1 published illustration: https://ref.gs1.org/guidelines/2d-in-retail/1.1.0/ 4.3 table4-2; no registration claim."
+    },
+    {
+        "input": "01234565",
+        "valid": true,
+        "note": "Independent pre-code significant-zero construction."
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "09900004",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "20000004",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "29900008",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "95200002",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "97700005",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "99900007",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "00000001",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000032",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000063",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000094",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000025",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000056",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000087",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000018",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000049",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "00000070",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000",
+        "valid": false,
+        "note": "Wrong declared native width; no cross-width conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "note": "Wrong declared native width; no cross-width conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0 0000000",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0-0000000",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0000000Ａ",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0000000０",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "(01)00000000",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    }
+]

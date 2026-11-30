@@ -1,0 +1,3980 @@
+[
+  {
+    "input": "AT61ZZZ01234567890",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AT02ZZZ01234567890",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AT32ZZZ0123456789",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "BE54ZZZ0000000000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "BE02ZZZ0000000000",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "BE54ZZZ000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CH09ZZZ00000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CH02ZZZ00000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CH36ZZZ0000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CY54ZZZ003A",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CY02ZZZ003A",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CY98ZZZ003",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CZ56ZZZ12345",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CZ02ZZZ12345",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CZ32ZZZ1234",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE98ZZZ09999999999",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE02ZZZ09999999999",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE18ZZZ0999999999",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DK91ZZZ123400000000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DK02ZZZ123400000000",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DK35ZZZ12340000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "EE06ZZZEE00000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "EE02ZZZEE00000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "EE47ZZZEE0000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "ES06ZZZ00000000A",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "ES02ZZZ00000000A",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "ES82ZZZ00000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "FR26ZZZ00AB01",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "FR02ZZZ00AB01",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "FR64ZZZ00AB0",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GB74ZZZSDDTEST000000DEMO",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GB02ZZZSDDTEST000000DEMO",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GB25ZZZSDDT",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GR40ZZZ00001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GR02ZZZ00001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GR67ZZZ0000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "HR31ZZZ00000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "HR02ZZZ00000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "HR58ZZZ0000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "HU83ZZZE00000000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "HU02ZZZE00000000",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "HU33ZZZE0000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "IE61ZZZ000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "IE02ZZZ000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "IE88ZZZ00000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "IT18ZZZ00000A1B2C3D4E5F",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "IT02ZZZ00000A1B2C3D4E5F",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "IT08ZZZ00000A1B2C3D4E5",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LI22ZZZ00000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LI02ZZZ00000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LI49ZZZ0000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LT22ZZZP00000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LT02ZZZP00000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LT29ZZZP0000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LU13ZZZ0000000000000000000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LU02ZZZ0000000000000000000",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LU13ZZZ000000000000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LV80ZZZ00000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LV02ZZZ00000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LV10ZZZ0000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MC38ZZZ00FA01",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MC02ZZZ00FA01",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MC49ZZZ00FA0",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MT50ZZZ670169305T",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MT02ZZZ670169305T",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MT56ZZZ670169305",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "NL92ZZZ000000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "NL02ZZZ000000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "NL22ZZZ00000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "NO83ZZZ000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "NO02ZZZ000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "NO13ZZZ00000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "PT50ZZZ000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "PT02ZZZ000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "PT77ZZZ00000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SE68ZZZ0000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SE02ZZZ0000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SE95ZZZ000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SI56ZZZ00000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SI02ZZZ00000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SI83ZZZ0000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SK04ZZZ70000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SK02ZZZ70000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SK53ZZZ7000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SM44ZZZ0000000000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SM02ZZZ0000000000000001",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "SM71ZZZ000000000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "BE69ZZZ050D000000008",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "LT86ZZZ000000001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "HU04ZZZA00000000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GB58ZZZSDDTEST000000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE36ZZZ19999999999",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "CZ08ZZZ02345",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE57ZZZ0000000000A",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AT08ZZZ11000000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "NL03ZZZA00000000001",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "GB12ZZZABCABCD000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "FR49ZZZ00@@01",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD66ZZZ0",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD66ZZZ0000000000000000000000000000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD64ZZZA-1/B?:().,'+0",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE9800009999999999",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE9899909999999999",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE98X0Y09999999999",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE98zzz09999999999",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": " de98 ZZZ 09999 999999 ",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE98X?109999999999",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD27ZZZAB//1",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD66ZZZ0/",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "US35ZZZ0000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "ZZ66ZZZ0000000",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "-",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "1234567",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD12Z@Z123",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE9AZZZ09999999999",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE98ZZZ0999999999\n",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "DE98ZZZ０999999999",
+    "valid": false,
+    "reason": "invalid_format",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "RF18539007547034",
+    "valid": false,
+    "reason": "invalid_component",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD00ZZZ",
+    "valid": false,
+    "reason": "invalid_length",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "AD00ZZZ00000000000000000000000000000",
+    "valid": false,
+    "reason": "invalid_length",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": false
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD55ZZZ000",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD28ZZZ001",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD98ZZZ002",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD01ZZZ002",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD71ZZZ003",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD44ZZZ004",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD17ZZZ005",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD87ZZZ006",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD60ZZZ007",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD33ZZZ008",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD06ZZZ009",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD76ZZZ010",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD49ZZZ011",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD22ZZZ012",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD92ZZZ013",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD65ZZZ014",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD38ZZZ015",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD11ZZZ016",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD81ZZZ017",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD54ZZZ018",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD27ZZZ019",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD97ZZZ020",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD00ZZZ020",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD70ZZZ021",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD43ZZZ022",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD16ZZZ023",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD86ZZZ024",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD59ZZZ025",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD32ZZZ026",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD05ZZZ027",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD75ZZZ028",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD48ZZZ029",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD21ZZZ030",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD91ZZZ031",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD64ZZZ032",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD37ZZZ033",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD10ZZZ034",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD80ZZZ035",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD53ZZZ036",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD26ZZZ037",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD96ZZZ038",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD69ZZZ039",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD42ZZZ040",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD15ZZZ041",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD85ZZZ042",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD58ZZZ043",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD31ZZZ044",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD04ZZZ045",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD74ZZZ046",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD47ZZZ047",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD20ZZZ048",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD90ZZZ049",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD63ZZZ050",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD36ZZZ051",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD09ZZZ052",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD79ZZZ053",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD52ZZZ054",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD25ZZZ055",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD95ZZZ056",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD68ZZZ057",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD41ZZZ058",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD14ZZZ059",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD84ZZZ060",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD57ZZZ061",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD30ZZZ062",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD03ZZZ063",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD73ZZZ064",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD46ZZZ065",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD19ZZZ066",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD89ZZZ067",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD62ZZZ068",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD35ZZZ069",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD08ZZZ070",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD78ZZZ071",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD51ZZZ072",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD24ZZZ073",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD94ZZZ074",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD67ZZZ075",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD40ZZZ076",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD13ZZZ077",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD83ZZZ078",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD56ZZZ079",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD29ZZZ080",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD02ZZZ081",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD99ZZZ081",
+    "valid": false,
+    "reason": "invalid_checksum",
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD72ZZZ082",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD45ZZZ083",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD18ZZZ084",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD88ZZZ085",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD61ZZZ086",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD34ZZZ087",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD07ZZZ088",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD77ZZZ089",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD50ZZZ090",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD23ZZZ091",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD93ZZZ092",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD66ZZZ093",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD39ZZZ094",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD12ZZZ095",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  },
+  {
+    "input": "MD82ZZZ096",
+    "valid": true,
+    "reason": null,
+    "source_reference": "docs/reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance",
+    "oracles": {
+      "python": {
+        "version": "2.2",
+        "module": "eu.at_02",
+        "available": true,
+        "valid": true
+      },
+      "javascript": {
+        "version": "1.16.0",
+        "available": false
+      }
+    }
+  }
+]

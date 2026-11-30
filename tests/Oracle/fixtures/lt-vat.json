@@ -1,0 +1,86 @@
+[
+    {
+        "input": "210000011",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic 9-digit organisation (8th digit 1; two-stage check computed by the algorithm). Oracle VALID (agree). VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "LT210000011",
+        "valid": true,
+        "note": "Leading LT prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "310000000017",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic 12-digit temporarily-registered number (11th digit 1; two-stage check). Oracle VALID (agree). VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "410000000018",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic 12-digit number (11th digit 1; first pass 8, so the check digit comes from the first stage). Oracle VALID (agree). VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "200001111",
+        "valid": true,
+        "note": "Synthetic 9-digit (8th digit 1; two-stage check computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "300000000913",
+        "valid": true,
+        "note": "Synthetic 12-digit (11th digit 1). Oracle VALID (agree)."
+    },
+    {
+        "input": "300000053",
+        "valid": false,
+        "note": "AGREEMENT. Penultimate digit is not the PVM index 1, so this is rejected as invalid_component -- and python-stdnum rejects it too, via the same positional rule. Formerly one of the LEGAL_ENTITY_NEVER_ISSUED vectors, rejected on the false claim that a nine-digit first-pass-10 code is never issued. Both vectors were poorly chosen: neither carries the PVM index, so neither could ever have been a real PVM code, and the reason they are rejected today has nothing to do with the remainder-10 claim they were written to support.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "000000044",
+        "valid": false,
+        "note": "AGREEMENT. Penultimate digit is not the PVM index 1, so this is rejected as invalid_component -- and python-stdnum rejects it too, via the same positional rule. Formerly one of the LEGAL_ENTITY_NEVER_ISSUED vectors, rejected on the false claim that a nine-digit first-pass-10 code is never issued. Both vectors were poorly chosen: neither carries the PVM index, so neither could ever have been a real PVM code, and the reason they are rejected today has nothing to do with the remainder-10 claim they were written to support.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "200000301",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "AGREEMENT. Nine digits, correct check digit, penultimate digit 0: not the PVM index 1, so this is rejected as invalid_component, and python-stdnum rejects it too (InvalidComponent). VMI order No. 178 composed the nine-digit code of a legal person registered before 2004-03-14 with the PVM index in every version from 2004-03-15 to 2014-06-29, the source for every code of that form (VAT number (PVM mokėtojo kodas)). Algorithm-constructed."
+    },
+    {
+        "input": "410000000022",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "AGREEMENT. Twelve digits, correct check digit (second stage), penultimate digit 2: the PVM index 1 is required of a twelve-digit code (VMI order No. 178 as in force, point 23; i.MAS-MMIS v5.0 error 32005). python-stdnum rejects it too (InvalidComponent). Algorithm-constructed."
+    },
+    {
+        "input": "149673830614",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "193988017",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "19398801",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Eight digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "3100000000171",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Thirteen digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "19398801A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

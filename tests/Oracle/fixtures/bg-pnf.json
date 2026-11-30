@@ -1,0 +1,922 @@
+[
+    {
+        "input": "0000000010",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000011",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000012",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000013",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "3999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000014",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "4999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000015",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "5999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000016",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "6999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000017",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000018",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "8999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000019",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "BG0000000010",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000 000 0010",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000001-0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0X00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00X0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 7777777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "7777777777\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7777777777\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "７７７７７７７７７７",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "٧٧٧٧٧٧٧٧٧٧",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "+7777777777",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/bg.md#bg-pnf-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "bg.pnf",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

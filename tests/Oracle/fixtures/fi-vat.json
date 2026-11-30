@@ -1,0 +1,41 @@
+[
+    {
+        "input": "30000001",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; weighted mod-11 check computed by the algorithm. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "FI30000001",
+        "valid": true,
+        "note": "Leading FI prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "12345671",
+        "valid": true,
+        "note": "Synthetic: check digit solved from the weighted mod-11 sum. Oracle VALID (agree)."
+    },
+    {
+        "input": "29778655",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong check digit (weighted mod-11 fails). Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "2977865",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "300000010",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Nine digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "2977865A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

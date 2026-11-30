@@ -1,0 +1,67 @@
+[
+    {
+        "input": "700000007",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor (9-digit legal / ЕИК); two-pass check computed by the algorithm. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "BG700000007",
+        "valid": true,
+        "note": "Leading BG prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "123456786",
+        "valid": true,
+        "note": "Synthetic 9-digit legal entity (two-pass check digit computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "0203150001",
+        "valid": true,
+        "note": "Synthetic 10-digit EGN, historical 1902-03-15 birth date (plain month → 1900s). EGN checksum computed by the algorithm. Oracle VALID (agree)."
+    },
+    {
+        "input": "8823150002",
+        "valid": true,
+        "note": "Synthetic 10-digit EGN, 1888-03-15 (month +20 → 1800s). Oracle VALID (agree)."
+    },
+    {
+        "input": "5000000005",
+        "valid": true,
+        "note": "Synthetic 10-digit PNF (foreigner number; no embedded date), PNF checksum computed by the algorithm. Oracle VALID (agree)."
+    },
+    {
+        "input": "5001000006",
+        "valid": true,
+        "note": "Synthetic 10-digit \"other\" NRA number, (11 − Σ)-mod-11 check computed by the algorithm. Oracle VALID (agree)."
+    },
+    {
+        "input": "889940482",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "9-digit legal with a wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "5001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "10-digit number matching none of the EGN / PNF / other schemes. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "1750747",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "70000000799",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Eleven digits (the 13-digit branch БУЛСТАТ is out of scope for VAT). Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "88994048A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

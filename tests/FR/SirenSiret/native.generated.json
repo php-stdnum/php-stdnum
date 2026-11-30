@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "provenance": "Algorithm-constructed synthetic inputs; no issuance or nonassignment assertion.",
+  "siren_positives": [
+    "000000000",
+    "000000018",
+    "001234566",
+    "100000009",
+    "123456782",
+    "234567899",
+    "543210983",
+    "876543216",
+    "999999998"
+  ],
+  "siret_ordinary_positives": [
+    "00000000000000",
+    "00000000000018",
+    "00000000000109",
+    "00000000099994",
+    "00000001800002",
+    "00000001800010",
+    "00000001800101",
+    "00000001899996",
+    "00123456600006",
+    "00123456600014",
+    "00123456600105",
+    "00123456699990",
+    "10000000900009",
+    "10000000900017",
+    "10000000900108",
+    "10000000999993",
+    "12345678200002",
+    "12345678200010",
+    "12345678200101",
+    "12345678299996",
+    "23456789900005",
+    "23456789900013",
+    "23456789900104",
+    "23456789999999",
+    "54321098300002",
+    "54321098300010",
+    "54321098300101",
+    "54321098399996",
+    "87654321600009",
+    "87654321600017",
+    "87654321600108",
+    "87654321699993",
+    "99999999800001",
+    "99999999800019",
+    "99999999800100",
+    "99999999899995"
+  ],
+  "siren_controls": [
+    "100000090",
+    "100000041",
+    "100000082",
+    "100000033",
+    "100000074",
+    "100000025",
+    "100000066",
+    "100000017",
+    "100000058",
+    "100000009"
+  ],
+  "siret_controls": [
+    "10000000900090",
+    "10000000900041",
+    "10000000900082",
+    "10000000900033",
+    "10000000900074",
+    "10000000900025",
+    "10000000900066",
+    "10000000900017",
+    "10000000900058",
+    "10000000900009"
+  ],
+  "invalid_embedded_siren": [
+    "00123456700004",
+    "00123456700012",
+    "12345678300000",
+    "12345678300018",
+    "35600000100004",
+    "35600000100012"
+  ],
+  "la_poste_constructed_cases": [
+    {
+      "value": "35600000000000",
+      "luhn_sum": 14,
+      "digit_sum": 14,
+      "valid": false
+    },
+    {
+      "value": "35600000000001",
+      "luhn_sum": 15,
+      "digit_sum": 15,
+      "valid": true
+    },
+    {
+      "value": "35600000000002",
+      "luhn_sum": 16,
+      "digit_sum": 16,
+      "valid": false
+    },
+    {
+      "value": "35600000000003",
+      "luhn_sum": 17,
+      "digit_sum": 17,
+      "valid": false
+    },
+    {
+      "value": "35600000000004",
+      "luhn_sum": 18,
+      "digit_sum": 18,
+      "valid": false
+    },
+    {
+      "value": "35600000000005",
+      "luhn_sum": 19,
+      "digit_sum": 19,
+      "valid": false
+    },
+    {
+      "value": "35600000000006",
+      "luhn_sum": 20,
+      "digit_sum": 20,
+      "valid": true
+    },
+    {
+      "value": "35600000000007",
+      "luhn_sum": 21,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000008",
+      "luhn_sum": 22,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000009",
+      "luhn_sum": 23,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000010",
+      "luhn_sum": 16,
+      "digit_sum": 15,
+      "valid": true
+    },
+    {
+      "value": "35600000000011",
+      "luhn_sum": 17,
+      "digit_sum": 16,
+      "valid": false
+    },
+    {
+      "value": "35600000000012",
+      "luhn_sum": 18,
+      "digit_sum": 17,
+      "valid": false
+    },
+    {
+      "value": "35600000000013",
+      "luhn_sum": 19,
+      "digit_sum": 18,
+      "valid": false
+    },
+    {
+      "value": "35600000000014",
+      "luhn_sum": 20,
+      "digit_sum": 19,
+      "valid": true
+    },
+    {
+      "value": "35600000000015",
+      "luhn_sum": 21,
+      "digit_sum": 20,
+      "valid": true
+    },
+    {
+      "value": "35600000000016",
+      "luhn_sum": 22,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000017",
+      "luhn_sum": 23,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000018",
+      "luhn_sum": 24,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000019",
+      "luhn_sum": 25,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000020",
+      "luhn_sum": 18,
+      "digit_sum": 16,
+      "valid": false
+    },
+    {
+      "value": "35600000000021",
+      "luhn_sum": 19,
+      "digit_sum": 17,
+      "valid": false
+    },
+    {
+      "value": "35600000000022",
+      "luhn_sum": 20,
+      "digit_sum": 18,
+      "valid": true
+    },
+    {
+      "value": "35600000000023",
+      "luhn_sum": 21,
+      "digit_sum": 19,
+      "valid": false
+    },
+    {
+      "value": "35600000000024",
+      "luhn_sum": 22,
+      "digit_sum": 20,
+      "valid": true
+    },
+    {
+      "value": "35600000000025",
+      "luhn_sum": 23,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000026",
+      "luhn_sum": 24,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000027",
+      "luhn_sum": 25,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000028",
+      "luhn_sum": 26,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000029",
+      "luhn_sum": 27,
+      "digit_sum": 25,
+      "valid": true
+    },
+    {
+      "value": "35600000000030",
+      "luhn_sum": 20,
+      "digit_sum": 17,
+      "valid": true
+    },
+    {
+      "value": "35600000000031",
+      "luhn_sum": 21,
+      "digit_sum": 18,
+      "valid": false
+    },
+    {
+      "value": "35600000000032",
+      "luhn_sum": 22,
+      "digit_sum": 19,
+      "valid": false
+    },
+    {
+      "value": "35600000000033",
+      "luhn_sum": 23,
+      "digit_sum": 20,
+      "valid": true
+    },
+    {
+      "value": "35600000000034",
+      "luhn_sum": 24,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000035",
+      "luhn_sum": 25,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000036",
+      "luhn_sum": 26,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000037",
+      "luhn_sum": 27,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000038",
+      "luhn_sum": 28,
+      "digit_sum": 25,
+      "valid": true
+    },
+    {
+      "value": "35600000000039",
+      "luhn_sum": 29,
+      "digit_sum": 26,
+      "valid": false
+    },
+    {
+      "value": "35600000000040",
+      "luhn_sum": 22,
+      "digit_sum": 18,
+      "valid": false
+    },
+    {
+      "value": "35600000000041",
+      "luhn_sum": 23,
+      "digit_sum": 19,
+      "valid": false
+    },
+    {
+      "value": "35600000000042",
+      "luhn_sum": 24,
+      "digit_sum": 20,
+      "valid": true
+    },
+    {
+      "value": "35600000000043",
+      "luhn_sum": 25,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000044",
+      "luhn_sum": 26,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000045",
+      "luhn_sum": 27,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000046",
+      "luhn_sum": 28,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000047",
+      "luhn_sum": 29,
+      "digit_sum": 25,
+      "valid": true
+    },
+    {
+      "value": "35600000000049",
+      "luhn_sum": 31,
+      "digit_sum": 27,
+      "valid": false
+    },
+    {
+      "value": "35600000000050",
+      "luhn_sum": 15,
+      "digit_sum": 19,
+      "valid": false
+    },
+    {
+      "value": "35600000000052",
+      "luhn_sum": 17,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000053",
+      "luhn_sum": 18,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000054",
+      "luhn_sum": 19,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000055",
+      "luhn_sum": 20,
+      "digit_sum": 24,
+      "valid": true
+    },
+    {
+      "value": "35600000000057",
+      "luhn_sum": 22,
+      "digit_sum": 26,
+      "valid": false
+    },
+    {
+      "value": "35600000000058",
+      "luhn_sum": 23,
+      "digit_sum": 27,
+      "valid": false
+    },
+    {
+      "value": "35600000000059",
+      "luhn_sum": 24,
+      "digit_sum": 28,
+      "valid": false
+    },
+    {
+      "value": "35600000000060",
+      "luhn_sum": 17,
+      "digit_sum": 20,
+      "valid": true
+    },
+    {
+      "value": "35600000000061",
+      "luhn_sum": 18,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000062",
+      "luhn_sum": 19,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000063",
+      "luhn_sum": 20,
+      "digit_sum": 23,
+      "valid": true
+    },
+    {
+      "value": "35600000000064",
+      "luhn_sum": 21,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000065",
+      "luhn_sum": 22,
+      "digit_sum": 25,
+      "valid": true
+    },
+    {
+      "value": "35600000000066",
+      "luhn_sum": 23,
+      "digit_sum": 26,
+      "valid": false
+    },
+    {
+      "value": "35600000000067",
+      "luhn_sum": 24,
+      "digit_sum": 27,
+      "valid": false
+    },
+    {
+      "value": "35600000000068",
+      "luhn_sum": 25,
+      "digit_sum": 28,
+      "valid": false
+    },
+    {
+      "value": "35600000000069",
+      "luhn_sum": 26,
+      "digit_sum": 29,
+      "valid": false
+    },
+    {
+      "value": "35600000000070",
+      "luhn_sum": 19,
+      "digit_sum": 21,
+      "valid": false
+    },
+    {
+      "value": "35600000000071",
+      "luhn_sum": 20,
+      "digit_sum": 22,
+      "valid": true
+    },
+    {
+      "value": "35600000000072",
+      "luhn_sum": 21,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000073",
+      "luhn_sum": 22,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000074",
+      "luhn_sum": 23,
+      "digit_sum": 25,
+      "valid": true
+    },
+    {
+      "value": "35600000000075",
+      "luhn_sum": 24,
+      "digit_sum": 26,
+      "valid": false
+    },
+    {
+      "value": "35600000000076",
+      "luhn_sum": 25,
+      "digit_sum": 27,
+      "valid": false
+    },
+    {
+      "value": "35600000000077",
+      "luhn_sum": 26,
+      "digit_sum": 28,
+      "valid": false
+    },
+    {
+      "value": "35600000000078",
+      "luhn_sum": 27,
+      "digit_sum": 29,
+      "valid": false
+    },
+    {
+      "value": "35600000000079",
+      "luhn_sum": 28,
+      "digit_sum": 30,
+      "valid": true
+    },
+    {
+      "value": "35600000000080",
+      "luhn_sum": 21,
+      "digit_sum": 22,
+      "valid": false
+    },
+    {
+      "value": "35600000000081",
+      "luhn_sum": 22,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000082",
+      "luhn_sum": 23,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000083",
+      "luhn_sum": 24,
+      "digit_sum": 25,
+      "valid": true
+    },
+    {
+      "value": "35600000000084",
+      "luhn_sum": 25,
+      "digit_sum": 26,
+      "valid": false
+    },
+    {
+      "value": "35600000000085",
+      "luhn_sum": 26,
+      "digit_sum": 27,
+      "valid": false
+    },
+    {
+      "value": "35600000000086",
+      "luhn_sum": 27,
+      "digit_sum": 28,
+      "valid": false
+    },
+    {
+      "value": "35600000000087",
+      "luhn_sum": 28,
+      "digit_sum": 29,
+      "valid": false
+    },
+    {
+      "value": "35600000000088",
+      "luhn_sum": 29,
+      "digit_sum": 30,
+      "valid": true
+    },
+    {
+      "value": "35600000000089",
+      "luhn_sum": 30,
+      "digit_sum": 31,
+      "valid": true
+    },
+    {
+      "value": "35600000000090",
+      "luhn_sum": 23,
+      "digit_sum": 23,
+      "valid": false
+    },
+    {
+      "value": "35600000000091",
+      "luhn_sum": 24,
+      "digit_sum": 24,
+      "valid": false
+    },
+    {
+      "value": "35600000000092",
+      "luhn_sum": 25,
+      "digit_sum": 25,
+      "valid": true
+    },
+    {
+      "value": "35600000000093",
+      "luhn_sum": 26,
+      "digit_sum": 26,
+      "valid": false
+    },
+    {
+      "value": "35600000000094",
+      "luhn_sum": 27,
+      "digit_sum": 27,
+      "valid": false
+    },
+    {
+      "value": "35600000000095",
+      "luhn_sum": 28,
+      "digit_sum": 28,
+      "valid": false
+    },
+    {
+      "value": "35600000000096",
+      "luhn_sum": 29,
+      "digit_sum": 29,
+      "valid": false
+    },
+    {
+      "value": "35600000000097",
+      "luhn_sum": 30,
+      "digit_sum": 30,
+      "valid": true
+    },
+    {
+      "value": "35600000000098",
+      "luhn_sum": 31,
+      "digit_sum": 31,
+      "valid": false
+    },
+    {
+      "value": "35600000000099",
+      "luhn_sum": 32,
+      "digit_sum": 32,
+      "valid": false
+    }
+  ],
+  "modulo5_outside_la_poste": [
+    "00123456600003",
+    "00123456600008",
+    "00123456600012",
+    "00123456600017",
+    "00123456600021",
+    "00123456600026",
+    "00123456600035",
+    "00123456600044",
+    "00123456600049",
+    "00123456600053",
+    "00123456600058",
+    "00123456600062",
+    "00123456600067",
+    "00123456600076",
+    "00123456600080",
+    "00123456600085",
+    "00123456600094",
+    "00123456600099",
+    "12345678200007",
+    "12345678200011",
+    "12345678200016",
+    "12345678200020",
+    "12345678200025",
+    "12345678200034",
+    "12345678200039",
+    "12345678200043",
+    "12345678200048",
+    "12345678200052",
+    "12345678200057",
+    "12345678200061",
+    "12345678200066",
+    "12345678200070",
+    "12345678200075",
+    "12345678200084",
+    "12345678200089",
+    "12345678200098"
+  ],
+  "independent_nic_counterexample": "00123456600014",
+  "siren_leading_zero": "001234566",
+  "siret_leading_zero": "00123456600014"
+}

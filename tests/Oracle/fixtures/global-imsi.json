@@ -1,0 +1,848 @@
+[
+    {
+        "input": "001010011223344",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001010123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "999999123456789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001010",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001011",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001012",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001013",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001014",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001015",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001016",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001017",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001018",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001019",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\t",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "--",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": ".",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "１２３４５６",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001010123456789F",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001010123456789 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00101012345678X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001 01 0123456789",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0-12345",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/international.md#global-imsi-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "imsi",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

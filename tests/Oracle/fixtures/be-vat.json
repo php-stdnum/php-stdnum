@@ -1,0 +1,52 @@
+[
+    {
+        "input": "0700000005",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; mod-97 check computed by the algorithm. Oracle VALID. Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "700000005",
+        "valid": true,
+        "note": "Legacy 9-digit form, zero-padded to 0700000005. Oracle VALID. Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "1000000021",
+        "valid": true,
+        "note": "Post-2023 1-series number. Oracle VALID."
+    },
+    {
+        "input": "(0)424242465",
+        "valid": true,
+        "note": "Written (0) convention normalized to 0424242465 (algorithm-constructed synthetic). Oracle VALID."
+    },
+    {
+        "input": "0431150351",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong mod-97 check. Oracle INVALID (checksum)."
+    },
+    {
+        "input": "2700000005",
+        "valid": false,
+        "reason": "invalid_component",
+        "note": "Leading digit 2 -> an establishment unit, not a VAT number. Oracle INVALID (component)."
+    },
+    {
+        "input": "12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "8 digits. Oracle INVALID (length)."
+    },
+    {
+        "input": "O700000005",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format)."
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "note": "CONVERGENCE (was a divergence). The all-zero number. The control field is 97 - (body mod 97), range 01..97, so a body of 0 requires control 97 and this spelling fails the checksum. We now reject, as does python-stdnum -- but for different reasons: ours is the sourced control rule, theirs an int(number) > 0 guard we still decline. The distinction is observable at 0000000097, which is well-formed and which we accept.",
+        "reason": "invalid_checksum"
+    }
+]

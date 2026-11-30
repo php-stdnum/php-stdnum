@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Registry and generators">
+            <file>Oracle/DivergenceRegisterTest.php</file>
+            <file>Registry/GeneratedBlockTest.php</file>
+            <file>Registry/GlobalSchemeTest.php</file>
+            <file>Registry/IdentifierResolutionTest.php</file>
+            <file>Registry/InventoryDocTest.php</file>
+            <file>Registry/KindFacetTest.php</file>
+            <file>Registry/ProvenanceDocTest.php</file>
+            <file>Unit/FakerQualityManifestTest.php</file>
+            <file>Unit/FakerQualityPolicyTest.php</file>
+            <file>Unit/MultiKindTest.php</file>
+            <file>Unit/RegionTest.php</file>
+            <file>Unit/RegistryManifestTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <file>../src/Registry/OracleDivergence.php</file>
+            <file>../src/Registry/InventoryDoc.php</file>
+            <file>../src/Registry/ManifestGenerator.php</file>
+            <file>../src/Registry/FakerQualityGenerator.php</file>
+            <file>../src/Registry/ProvenanceDoc.php</file>
+            <file>../src/Registry/Registry.php</file>
+        </include>
+    </source>
+</phpunit>

@@ -1,0 +1,22 @@
+{
+    "identifier": "Stdnum\\IN\\Gstin",
+    "country": "IN",
+    "expectation": "issued",
+    "source": {
+        "authority": "Government of India and Government of Delhi, Form GST REG-06; published by IIT Delhi IRD",
+        "endpoint": "https://ird.iitd.ac.in/static/media/GST-Registration-Certificate.8f25c17611ef7a33848b.pdf",
+        "institution_source": "https://ird.iitd.ac.in/static/media/Information%20for%20Vendor%20Registration.ca7680401aac31d44cd3.pdf",
+        "retrieved": "2026-11-12T22:44:14.760016Z",
+        "source_version": "Printed government registration certificate, issue date 21/07/2017",
+        "response_sha256": "046bdbd52052f6c43c6fad51a8f32ae2b517d1fc454d0f2efe3334a3b19aa105",
+        "institution_response_sha256": "5c63232da293705a54249bfd04d006ec00af5f75c8cbf78c866adc17c94c9894",
+        "method": "First page of the fixed government-issued certificate and the institution own vendor-registration information, read as public documents; no register query or authentication.",
+        "attribution": "Government of India and Government of Delhi, Form GST REG-06, published by Indian Institute of Technology Delhi, Industrial Research and Development Unit.",
+        "reuse_basis": "One isolated public statutory-institution identifier and printed issue-date fact with attribution; no document prose, logo, bulk database or personal record redistributed.",
+        "personal_data": "IIT Delhi institutional code only. No natural-person PAN/GSTIN, officers, addresses, signatures, photographs, contact fields or annexes retained.",
+        "limitations": "Historical issuance on the printed certificate date only; current status and signature validity were not queried or independently verified. One witness does not prove complete issuance coverage or qualify checksum/category/allocation rules."
+    },
+    "values": [
+        "07AAATI0393L1ZI"
+    ]
+}

@@ -1,0 +1,39 @@
+name: Wrong answer
+description: The library accepts, rejects, formats or detects a value wrongly.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a real person's identifier.** Use a synthetic number or a specimen the
+        issuer explicitly labels fictional. For a company, cite the organisation and
+        public source. Report a suspected security impact privately through Security Advisories.
+  - type: input
+    id: type
+    attributes:
+      label: Number type
+      placeholder: Stdnum\CZ\Vat
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: The value, the call, what you got and what you expected.
+      render: php
+      placeholder: |
+        var_dump(Stdnum\CZ\Vat::check('12345679')); // got …, expected …
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: The authority's document that defines the correct behaviour — a link, and the sentence that names the identifier.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: Package version or commit

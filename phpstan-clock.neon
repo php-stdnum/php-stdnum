@@ -1,0 +1,123 @@
+# The clock seam: every wall-clock read in src/ is one of an
+# enumerated set of injectable seams — one per public operation whose answer depends
+# on time — and no other clock primitive exists anywhere in src/. Included by
+# phpstan.neon and phpstan-adapters.neon.
+#
+# Every read is reported under its own identifier; the seams are the ignoreErrors
+# entries at the end, each with an exact count. A new read in a seam file exceeds its
+# count, a read anywhere else is reported, and a seam that stops reading leaves its
+# entry unmatched, which PHPStan also reports.
+includes:
+    - vendor/spaze/phpstan-disallowed-calls/extension.neon
+
+parameters:
+    filesRootDir: %rootDir%/../../..
+
+    disallowedFunctionCalls:
+        -
+            function:
+                - 'time()'
+                - 'date()'
+                - 'gmdate()'
+                - 'idate()'
+                - 'mktime()'
+                - 'gmmktime()'
+                - 'strtotime()'
+                - 'hrtime()'
+                - 'microtime()'
+                - 'gettimeofday()'
+                - 'getdate()'
+                - 'localtime()'
+                - 'date_create()'
+                - 'date_create_immutable()'
+                - 'date_default_timezone_get()'
+            message: 'reads the wall clock or the process time zone; take the reference instant from a clock seam'
+            errorIdentifier: 'stdnum.clockPrimitive'
+            allowIn:
+                - tests/*
+
+    disallowedMethodCalls:
+        -
+            method: 'DateTime::__construct()'
+            message: 'the library uses no mutable DateTime; use DateTimeImmutable and take now from a clock seam'
+            errorIdentifier: 'stdnum.clockPrimitive'
+            allowIn:
+                - tests/*
+        -
+            method: 'DateTimeImmutable::__construct()'
+            message: 'reads the wall clock; only an enumerated clock seam may'
+            errorIdentifier: 'stdnum.clockRead'
+            allowExceptCaseInsensitiveParams:
+                -
+                    position: 1
+                    name: 'datetime'
+                    value: 'now'
+            allowIn:
+                - tests/*
+        -
+            method: 'DateTimeImmutable::__construct()'
+            message: 'with no argument reads the wall clock; only an enumerated clock seam may'
+            errorIdentifier: 'stdnum.clockRead'
+            allowParamsAnywhereAnyValue:
+                -
+                    position: 1
+                    name: 'datetime'
+            allowIn:
+                - tests/*
+
+    disallowedStaticCalls:
+        -
+            method:
+                - 'DateTime::createFromFormat()'
+                - 'DateTimeImmutable::createFromFormat()'
+            message: 'fills the fields its format omits from the wall clock; parse explicitly'
+            errorIdentifier: 'stdnum.clockPrimitive'
+            allowIn:
+                - tests/*
+        -
+            method: 'Stdnum\Support\Clock::now()'
+            message: 'resolves the reference instant; each public entry point resolves it once and threads it down'
+            errorIdentifier: 'stdnum.clockSeam'
+            allowIn:
+                - tests/*
+
+    ignoreErrors:
+        # The enumerated seams: each resolves the reference ONCE for its operation.
+        -
+            identifier: stdnum.clockRead
+            path: src/Support/BirthDate.php
+            count: 1
+        -
+            identifier: stdnum.clockRead
+            path: src/Support/Clock.php
+            count: 1
+        -
+            identifier: stdnum.clockRead
+            path: src/Support/Fake.php
+            count: 1
+        -
+            identifier: stdnum.clockRead
+            path: src/SE/Personnummer.php
+            count: 1
+        -
+            identifier: stdnum.clockRead
+            path: src/SE/Samordningsnummer.php
+            count: 1
+        -
+            identifier: stdnum.clockRead
+            path: src/RO/Cnp/Cnp.php
+            count: 1
+        -
+            identifier: stdnum.clockRead
+            path: src/IT/CodiceFiscale/CodiceFiscale.php
+            count: 1
+        -
+            identifier: stdnum.clockRead
+            path: src/Detection/Detector.php
+            count: 1
+        # The CNP age helpers: getAge() and isMinor() each resolve the reference once
+        # and thread it down; existsAt() takes a resolved instant.
+        -
+            identifier: stdnum.clockSeam
+            path: src/RO/Cnp/Cnp.php
+            count: 2

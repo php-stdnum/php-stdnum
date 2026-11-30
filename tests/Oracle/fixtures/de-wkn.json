@@ -1,0 +1,100 @@
+[
+  {
+    "input": "PAG911",
+    "valid": true,
+    "note": "WM Datenservice public WKN specimen; no instrument lookup."
+  },
+  {
+    "input": "TUAG50",
+    "valid": true,
+    "note": "WM Datenservice public WKN specimen; no instrument lookup."
+  },
+  {
+    "input": "ENER6Y",
+    "valid": true,
+    "note": "WM Datenservice public WKN specimen; no instrument lookup."
+  },
+  {
+    "input": "LED400",
+    "valid": true,
+    "note": "WM Datenservice public WKN specimen; no instrument lookup."
+  },
+  {
+    "input": "BEAU7Y",
+    "valid": true,
+    "note": "WM Datenservice public WKN specimen; no instrument lookup."
+  },
+  {
+    "input": "RENK73",
+    "valid": true,
+    "note": "WM Datenservice public WKN specimen; no instrument lookup."
+  },
+  {
+    "input": "TKMS00",
+    "valid": true,
+    "note": "WM Datenservice public WKN specimen; no instrument lookup."
+  },
+  {
+    "input": "000000",
+    "valid": true,
+    "note": "Independent numeric legacy syntax, not a claimed assignment."
+  },
+  {
+    "input": "999999",
+    "valid": true,
+    "note": "Independent numeric legacy syntax, not a claimed assignment."
+  },
+  {
+    "input": "ABCDEF",
+    "valid": true,
+    "note": "Declared broad lexical acceptance; allocation conditions are not inferred (German Wertpapierkennnummer)."
+  },
+  {
+    "input": "A0I234",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  },
+  {
+    "input": "A0O234",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  },
+  {
+    "input": "pag911",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  },
+  {
+    "input": "PAG91",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  },
+  {
+    "input": "PAG9111",
+    "valid": false,
+    "reason": "invalid_length",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  },
+  {
+    "input": "PAG911 ",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  },
+  {
+    "input": "PAG-911",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  },
+  {
+    "input": "IO",
+    "valid": false,
+    "reason": "invalid_format",
+    "note": "WM alphabet/width and canonical presentation contract; WKN has no checksum."
+  }
+]

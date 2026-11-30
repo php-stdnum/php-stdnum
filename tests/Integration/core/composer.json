@@ -1,0 +1,31 @@
+{
+    "name": "php-stdnum/core-consumer",
+    "description": "Framework-free production consumer fixture for php-stdnum.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "php-stdnum/php-stdnum": "dev-local"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../..",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "php-stdnum/php-stdnum": "dev-local"
+                }
+            }
+        },
+        {
+            "packagist.org": false
+        }
+    ],
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

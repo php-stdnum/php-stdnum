@@ -1,0 +1,962 @@
+[
+    {
+        "input": "P00000042",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "900000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "X00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P90000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "PA0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "PX0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "PZ0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P09000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0A000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0Z000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00A00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00Z00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00090000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P000A0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P000X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P000Z0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00009000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0000A000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0000Z000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000900",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000A00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000Z00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000090",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P000000A0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P000000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P000000Z0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0000000A",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0000000Z",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " P00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P0000000<",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P-00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "a00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "０00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P/00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P.00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "input_too_large",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "?????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????",
+        "valid": false,
+        "reason": "input_too_large",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "K00000042",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P000000420",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "P00000042<",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/xk.md#xk-passport-qualification",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

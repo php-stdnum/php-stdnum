@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "id": "global.lei",
+  "published_anchor": {
+    "value": "506700GE1G29325QX363",
+    "source_url": "https://www.gleif.org/en/organizational-identity/lei-vlei/the-legal-entity-identifier-lei",
+    "meaning": "GLEIF publishes its own LEI; no current registration inferred"
+  },
+  "synthetic_positives": [
+    {
+      "label": "all zeros retain width",
+      "value": "00000000000000000098",
+      "body": "000000000000000000",
+      "expanded": "000000000000000000",
+      "remainder_with_00": 0
+    },
+    {
+      "label": "leading zero issuer",
+      "value": "000100ABCDEFGHIJKL70",
+      "body": "000100ABCDEFGHIJKL",
+      "expanded": "000100101112131415161718192021",
+      "remainder_with_00": 28
+    },
+    {
+      "label": "alphabetic issuer",
+      "value": "AZI900ABCDEFGHIJKL86",
+      "body": "AZI900ABCDEFGHIJKL",
+      "expanded": "103518900101112131415161718192021",
+      "remainder_with_00": 12
+    },
+    {
+      "label": "unallocated prefix is not looked up",
+      "value": "ZZZZ00ZYXWVUTSRQPO56",
+      "body": "ZZZZ00ZYXWVUTSRQPO",
+      "expanded": "3535353500353433323130292827262524",
+      "remainder_with_00": 42
+    },
+    {
+      "label": "nonzero reserved tuple is not dated by text",
+      "value": "A0B1ZZ00000000000009",
+      "body": "A0B1ZZ000000000000",
+      "expanded": "1001113535000000000000",
+      "remainder_with_00": 89
+    },
+    {
+      "label": "legacy-style free body",
+      "value": "ABCDEFGHIJKLMNOPQR30",
+      "body": "ABCDEFGHIJKLMNOPQR",
+      "expanded": "101112131415161718192021222324252627",
+      "remainder_with_00": 68
+    },
+    {
+      "label": "complete 0 mapping",
+      "value": "00000000000000000098",
+      "body": "000000000000000000",
+      "expanded": "000000000000000000",
+      "remainder_with_00": 0
+    },
+    {
+      "label": "complete 1 mapping",
+      "value": "11111111111111111104",
+      "body": "111111111111111111",
+      "expanded": "111111111111111111",
+      "remainder_with_00": 94
+    },
+    {
+      "label": "complete 2 mapping",
+      "value": "22222222222222222207",
+      "body": "222222222222222222",
+      "expanded": "222222222222222222",
+      "remainder_with_00": 91
+    },
+    {
+      "label": "complete 3 mapping",
+      "value": "33333333333333333310",
+      "body": "333333333333333333",
+      "expanded": "333333333333333333",
+      "remainder_with_00": 88
+    },
+    {
+      "label": "complete 4 mapping",
+      "value": "44444444444444444413",
+      "body": "444444444444444444",
+      "expanded": "444444444444444444",
+      "remainder_with_00": 85
+    },
+    {
+      "label": "complete 5 mapping",
+      "value": "55555555555555555516",
+      "body": "555555555555555555",
+      "expanded": "555555555555555555",
+      "remainder_with_00": 82
+    },
+    {
+      "label": "complete 6 mapping",
+      "value": "66666666666666666619",
+      "body": "666666666666666666",
+      "expanded": "666666666666666666",
+      "remainder_with_00": 79
+    },
+    {
+      "label": "complete 7 mapping",
+      "value": "77777777777777777722",
+      "body": "777777777777777777",
+      "expanded": "777777777777777777",
+      "remainder_with_00": 76
+    },
+    {
+      "label": "complete 8 mapping",
+      "value": "88888888888888888825",
+      "body": "888888888888888888",
+      "expanded": "888888888888888888",
+      "remainder_with_00": 73
+    },
+    {
+      "label": "complete 9 mapping",
+      "value": "99999999999999999928",
+      "body": "999999999999999999",
+      "expanded": "999999999999999999",
+      "remainder_with_00": 70
+    },
+    {
+      "label": "complete A mapping",
+      "value": "AAAAAAAAAAAAAAAAAA26",
+      "body": "AAAAAAAAAAAAAAAAAA",
+      "expanded": "101010101010101010101010101010101010",
+      "remainder_with_00": 72
+    },
+    {
+      "label": "complete B mapping",
+      "value": "BBBBBBBBBBBBBBBBBB77",
+      "body": "BBBBBBBBBBBBBBBBBB",
+      "expanded": "111111111111111111111111111111111111",
+      "remainder_with_00": 21
+    },
+    {
+      "label": "complete C mapping",
+      "value": "CCCCCCCCCCCCCCCCCC31",
+      "body": "CCCCCCCCCCCCCCCCCC",
+      "expanded": "121212121212121212121212121212121212",
+      "remainder_with_00": 67
+    },
+    {
+      "label": "complete D mapping",
+      "value": "DDDDDDDDDDDDDDDDDD82",
+      "body": "DDDDDDDDDDDDDDDDDD",
+      "expanded": "131313131313131313131313131313131313",
+      "remainder_with_00": 16
+    },
+    {
+      "label": "complete E mapping",
+      "value": "EEEEEEEEEEEEEEEEEE36",
+      "body": "EEEEEEEEEEEEEEEEEE",
+      "expanded": "141414141414141414141414141414141414",
+      "remainder_with_00": 62
+    },
+    {
+      "label": "complete F mapping",
+      "value": "FFFFFFFFFFFFFFFFFF87",
+      "body": "FFFFFFFFFFFFFFFFFF",
+      "expanded": "151515151515151515151515151515151515",
+      "remainder_with_00": 11
+    },
+    {
+      "label": "complete G mapping",
+      "value": "GGGGGGGGGGGGGGGGGG41",
+      "body": "GGGGGGGGGGGGGGGGGG",
+      "expanded": "161616161616161616161616161616161616",
+      "remainder_with_00": 57
+    },
+    {
+      "label": "complete H mapping",
+      "value": "HHHHHHHHHHHHHHHHHH92",
+      "body": "HHHHHHHHHHHHHHHHHH",
+      "expanded": "171717171717171717171717171717171717",
+      "remainder_with_00": 6
+    },
+    {
+      "label": "complete I mapping",
+      "value": "IIIIIIIIIIIIIIIIII46",
+      "body": "IIIIIIIIIIIIIIIIII",
+      "expanded": "181818181818181818181818181818181818",
+      "remainder_with_00": 52
+    },
+    {
+      "label": "complete J mapping",
+      "value": "JJJJJJJJJJJJJJJJJJ97",
+      "body": "JJJJJJJJJJJJJJJJJJ",
+      "expanded": "191919191919191919191919191919191919",
+      "remainder_with_00": 1
+    },
+    {
+      "label": "complete K mapping",
+      "value": "KKKKKKKKKKKKKKKKKK51",
+      "body": "KKKKKKKKKKKKKKKKKK",
+      "expanded": "202020202020202020202020202020202020",
+      "remainder_with_00": 47
+    },
+    {
+      "label": "complete L mapping",
+      "value": "LLLLLLLLLLLLLLLLLL05",
+      "body": "LLLLLLLLLLLLLLLLLL",
+      "expanded": "212121212121212121212121212121212121",
+      "remainder_with_00": 93
+    },
+    {
+      "label": "complete M mapping",
+      "value": "MMMMMMMMMMMMMMMMMM56",
+      "body": "MMMMMMMMMMMMMMMMMM",
+      "expanded": "222222222222222222222222222222222222",
+      "remainder_with_00": 42
+    },
+    {
+      "label": "complete N mapping",
+      "value": "NNNNNNNNNNNNNNNNNN10",
+      "body": "NNNNNNNNNNNNNNNNNN",
+      "expanded": "232323232323232323232323232323232323",
+      "remainder_with_00": 88
+    },
+    {
+      "label": "complete O mapping",
+      "value": "OOOOOOOOOOOOOOOOOO61",
+      "body": "OOOOOOOOOOOOOOOOOO",
+      "expanded": "242424242424242424242424242424242424",
+      "remainder_with_00": 37
+    },
+    {
+      "label": "complete P mapping",
+      "value": "PPPPPPPPPPPPPPPPPP15",
+      "body": "PPPPPPPPPPPPPPPPPP",
+      "expanded": "252525252525252525252525252525252525",
+      "remainder_with_00": 83
+    },
+    {
+      "label": "complete Q mapping",
+      "value": "QQQQQQQQQQQQQQQQQQ66",
+      "body": "QQQQQQQQQQQQQQQQQQ",
+      "expanded": "262626262626262626262626262626262626",
+      "remainder_with_00": 32
+    },
+    {
+      "label": "complete R mapping",
+      "value": "RRRRRRRRRRRRRRRRRR20",
+      "body": "RRRRRRRRRRRRRRRRRR",
+      "expanded": "272727272727272727272727272727272727",
+      "remainder_with_00": 78
+    },
+    {
+      "label": "complete S mapping",
+      "value": "SSSSSSSSSSSSSSSSSS71",
+      "body": "SSSSSSSSSSSSSSSSSS",
+      "expanded": "282828282828282828282828282828282828",
+      "remainder_with_00": 27
+    },
+    {
+      "label": "complete T mapping",
+      "value": "TTTTTTTTTTTTTTTTTT25",
+      "body": "TTTTTTTTTTTTTTTTTT",
+      "expanded": "292929292929292929292929292929292929",
+      "remainder_with_00": 73
+    },
+    {
+      "label": "complete U mapping",
+      "value": "UUUUUUUUUUUUUUUUUU76",
+      "body": "UUUUUUUUUUUUUUUUUU",
+      "expanded": "303030303030303030303030303030303030",
+      "remainder_with_00": 22
+    },
+    {
+      "label": "complete V mapping",
+      "value": "VVVVVVVVVVVVVVVVVV30",
+      "body": "VVVVVVVVVVVVVVVVVV",
+      "expanded": "313131313131313131313131313131313131",
+      "remainder_with_00": 68
+    },
+    {
+      "label": "complete W mapping",
+      "value": "WWWWWWWWWWWWWWWWWW81",
+      "body": "WWWWWWWWWWWWWWWWWW",
+      "expanded": "323232323232323232323232323232323232",
+      "remainder_with_00": 17
+    },
+    {
+      "label": "complete X mapping",
+      "value": "XXXXXXXXXXXXXXXXXX35",
+      "body": "XXXXXXXXXXXXXXXXXX",
+      "expanded": "333333333333333333333333333333333333",
+      "remainder_with_00": 63
+    },
+    {
+      "label": "complete Y mapping",
+      "value": "YYYYYYYYYYYYYYYYYY86",
+      "body": "YYYYYYYYYYYYYYYYYY",
+      "expanded": "343434343434343434343434343434343434",
+      "remainder_with_00": 12
+    },
+    {
+      "label": "complete Z mapping",
+      "value": "ZZZZZZZZZZZZZZZZZZ40",
+      "body": "ZZZZZZZZZZZZZZZZZZ",
+      "expanded": "353535353535353535353535353535353535",
+      "remainder_with_00": 58
+    }
+  ],
+  "residues": [
+    {
+      "remainder": 0,
+      "value": "50670000000000004298"
+    },
+    {
+      "remainder": 1,
+      "value": "50670000000000001097"
+    },
+    {
+      "remainder": 2,
+      "value": "50670000000000007596"
+    },
+    {
+      "remainder": 3,
+      "value": "50670000000000004395"
+    },
+    {
+      "remainder": 4,
+      "value": "50670000000000001194"
+    },
+    {
+      "remainder": 5,
+      "value": "50670000000000007693"
+    },
+    {
+      "remainder": 6,
+      "value": "50670000000000004492"
+    },
+    {
+      "remainder": 7,
+      "value": "50670000000000001291"
+    },
+    {
+      "remainder": 8,
+      "value": "50670000000000007790"
+    },
+    {
+      "remainder": 9,
+      "value": "50670000000000004589"
+    },
+    {
+      "remainder": 10,
+      "value": "50670000000000001388"
+    },
+    {
+      "remainder": 11,
+      "value": "50670000000000007887"
+    },
+    {
+      "remainder": 12,
+      "value": "50670000000000004686"
+    },
+    {
+      "remainder": 13,
+      "value": "50670000000000001485"
+    },
+    {
+      "remainder": 14,
+      "value": "50670000000000007984"
+    },
+    {
+      "remainder": 15,
+      "value": "50670000000000004783"
+    },
+    {
+      "remainder": 16,
+      "value": "50670000000000001582"
+    },
+    {
+      "remainder": 17,
+      "value": "50670000000000008081"
+    },
+    {
+      "remainder": 18,
+      "value": "50670000000000004880"
+    },
+    {
+      "remainder": 19,
+      "value": "50670000000000001679"
+    },
+    {
+      "remainder": 20,
+      "value": "50670000000000008178"
+    },
+    {
+      "remainder": 21,
+      "value": "50670000000000004977"
+    },
+    {
+      "remainder": 22,
+      "value": "50670000000000001776"
+    },
+    {
+      "remainder": 23,
+      "value": "50670000000000008275"
+    },
+    {
+      "remainder": 24,
+      "value": "50670000000000005074"
+    },
+    {
+      "remainder": 25,
+      "value": "50670000000000001873"
+    },
+    {
+      "remainder": 26,
+      "value": "50670000000000008372"
+    },
+    {
+      "remainder": 27,
+      "value": "50670000000000005171"
+    },
+    {
+      "remainder": 28,
+      "value": "50670000000000001970"
+    },
+    {
+      "remainder": 29,
+      "value": "50670000000000008469"
+    },
+    {
+      "remainder": 30,
+      "value": "50670000000000005268"
+    },
+    {
+      "remainder": 31,
+      "value": "50670000000000002067"
+    },
+    {
+      "remainder": 32,
+      "value": "50670000000000008566"
+    },
+    {
+      "remainder": 33,
+      "value": "50670000000000005365"
+    },
+    {
+      "remainder": 34,
+      "value": "50670000000000002164"
+    },
+    {
+      "remainder": 35,
+      "value": "50670000000000008663"
+    },
+    {
+      "remainder": 36,
+      "value": "50670000000000005462"
+    },
+    {
+      "remainder": 37,
+      "value": "50670000000000002261"
+    },
+    {
+      "remainder": 38,
+      "value": "50670000000000008760"
+    },
+    {
+      "remainder": 39,
+      "value": "50670000000000005559"
+    },
+    {
+      "remainder": 40,
+      "value": "50670000000000002358"
+    },
+    {
+      "remainder": 41,
+      "value": "50670000000000008857"
+    },
+    {
+      "remainder": 42,
+      "value": "50670000000000005656"
+    },
+    {
+      "remainder": 43,
+      "value": "50670000000000002455"
+    },
+    {
+      "remainder": 44,
+      "value": "50670000000000008954"
+    },
+    {
+      "remainder": 45,
+      "value": "50670000000000005753"
+    },
+    {
+      "remainder": 46,
+      "value": "50670000000000002552"
+    },
+    {
+      "remainder": 47,
+      "value": "50670000000000009051"
+    },
+    {
+      "remainder": 48,
+      "value": "50670000000000005850"
+    },
+    {
+      "remainder": 49,
+      "value": "50670000000000002649"
+    },
+    {
+      "remainder": 50,
+      "value": "50670000000000009148"
+    },
+    {
+      "remainder": 51,
+      "value": "50670000000000005947"
+    },
+    {
+      "remainder": 52,
+      "value": "50670000000000002746"
+    },
+    {
+      "remainder": 53,
+      "value": "50670000000000009245"
+    },
+    {
+      "remainder": 54,
+      "value": "50670000000000006044"
+    },
+    {
+      "remainder": 55,
+      "value": "50670000000000002843"
+    },
+    {
+      "remainder": 56,
+      "value": "50670000000000009342"
+    },
+    {
+      "remainder": 57,
+      "value": "50670000000000006141"
+    },
+    {
+      "remainder": 58,
+      "value": "50670000000000002940"
+    },
+    {
+      "remainder": 59,
+      "value": "50670000000000009439"
+    },
+    {
+      "remainder": 60,
+      "value": "50670000000000006238"
+    },
+    {
+      "remainder": 61,
+      "value": "50670000000000003037"
+    },
+    {
+      "remainder": 62,
+      "value": "50670000000000009536"
+    },
+    {
+      "remainder": 63,
+      "value": "50670000000000006335"
+    },
+    {
+      "remainder": 64,
+      "value": "50670000000000003134"
+    },
+    {
+      "remainder": 65,
+      "value": "50670000000000009633"
+    },
+    {
+      "remainder": 66,
+      "value": "50670000000000006432"
+    },
+    {
+      "remainder": 67,
+      "value": "50670000000000003231"
+    },
+    {
+      "remainder": 68,
+      "value": "50670000000000000030"
+    },
+    {
+      "remainder": 69,
+      "value": "50670000000000006529"
+    },
+    {
+      "remainder": 70,
+      "value": "50670000000000003328"
+    },
+    {
+      "remainder": 71,
+      "value": "50670000000000000127"
+    },
+    {
+      "remainder": 72,
+      "value": "50670000000000006626"
+    },
+    {
+      "remainder": 73,
+      "value": "50670000000000003425"
+    },
+    {
+      "remainder": 74,
+      "value": "50670000000000000224"
+    },
+    {
+      "remainder": 75,
+      "value": "50670000000000006723"
+    },
+    {
+      "remainder": 76,
+      "value": "50670000000000003522"
+    },
+    {
+      "remainder": 77,
+      "value": "50670000000000000321"
+    },
+    {
+      "remainder": 78,
+      "value": "50670000000000006820"
+    },
+    {
+      "remainder": 79,
+      "value": "50670000000000003619"
+    },
+    {
+      "remainder": 80,
+      "value": "50670000000000000418"
+    },
+    {
+      "remainder": 81,
+      "value": "50670000000000006917"
+    },
+    {
+      "remainder": 82,
+      "value": "50670000000000003716"
+    },
+    {
+      "remainder": 83,
+      "value": "50670000000000000515"
+    },
+    {
+      "remainder": 84,
+      "value": "50670000000000007014"
+    },
+    {
+      "remainder": 85,
+      "value": "50670000000000003813"
+    },
+    {
+      "remainder": 86,
+      "value": "50670000000000000612"
+    },
+    {
+      "remainder": 87,
+      "value": "50670000000000007111"
+    },
+    {
+      "remainder": 88,
+      "value": "50670000000000003910"
+    },
+    {
+      "remainder": 89,
+      "value": "50670000000000000709"
+    },
+    {
+      "remainder": 90,
+      "value": "50670000000000007208"
+    },
+    {
+      "remainder": 91,
+      "value": "50670000000000004007"
+    },
+    {
+      "remainder": 92,
+      "value": "50670000000000000806"
+    },
+    {
+      "remainder": 93,
+      "value": "50670000000000007305"
+    },
+    {
+      "remainder": 94,
+      "value": "50670000000000004104"
+    },
+    {
+      "remainder": 95,
+      "value": "50670000000000000903"
+    },
+    {
+      "remainder": 96,
+      "value": "50670000000000007402"
+    }
+  ],
+  "legacy_equivalents": [
+    {
+      "label": "legacy residue-equivalent control 00",
+      "value": "50670000000000001000"
+    },
+    {
+      "label": "legacy residue-equivalent control 01",
+      "value": "50670000000000004201"
+    },
+    {
+      "label": "legacy residue-equivalent control 99",
+      "value": "50670000000000007499"
+    }
+  ]
+}

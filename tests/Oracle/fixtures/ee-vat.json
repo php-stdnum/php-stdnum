@@ -1,0 +1,57 @@
+[
+    {
+        "input": "123456780",
+        "valid": true,
+        "note": "Synthetic anchor (weighted mod-11 check digit computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "EE123456780",
+        "valid": true,
+        "note": "Leading EE prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "100000007",
+        "valid": true,
+        "note": "Synthetic anchor (weighted mod-11 check digit computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "100123450",
+        "valid": true,
+        "note": "Synthetic (weighted mod-10 check computed by the algorithm). Oracle VALID (agree)."
+    },
+    {
+        "input": "200998873",
+        "valid": true,
+        "note": "Synthetic not beginning \"10\" (no leading-digit rule is imposed). Oracle VALID (agree)."
+    },
+    {
+        "input": "151308158",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "164298751",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "16429875",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Eight digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "1234567800",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Ten digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "16429875A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

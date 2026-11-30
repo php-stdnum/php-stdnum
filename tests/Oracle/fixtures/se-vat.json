@@ -1,0 +1,47 @@
+[
+    {
+        "input": "222222222201",
+        "valid": true,
+        "note": "Synthetic anchor (9-digit base + Luhn check + 01 group suffix). Oracle VALID (agree)."
+    },
+    {
+        "input": "SE222222222201",
+        "valid": true,
+        "note": "Leading SE prefix normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "556036040501",
+        "valid": true,
+        "note": "Synthetic: a 9-digit base + its Luhn check + the 01 group suffix. Oracle VALID (agree)."
+    },
+    {
+        "input": "123456789101",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Org number fails its Luhn check. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "123456789702",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Wrong group suffix (02, not 01). Oracle INVALID (format) (agree)."
+    },
+    {
+        "input": "1234567897",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Ten digits: all-digit but not twelve. Character class before length, so InvalidLength (Validation and typed failures). Oracle INVALID (agree)."
+    },
+    {
+        "input": "22222222220101",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Fourteen digits ending 01. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "O23456789701",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

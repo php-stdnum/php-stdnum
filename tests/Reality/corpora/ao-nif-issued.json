@@ -1,0 +1,20 @@
+{
+    "identifier": "Stdnum\\AO\\Nif",
+    "country": "AO",
+    "expectation": "issued",
+    "source": {
+        "authority": "Administração Geral Tributária",
+        "endpoint": "https://www.ucm.minfin.gov.ao/cs/groups/public/documents/document/aw40/mzk2/~edisp/minfin4396502.pdf",
+        "retrieved": "2026-11-25T13:02:24.303299Z",
+        "source_version": "September 2024 general VAT regime list. The NIF field identifies the taxpayer.",
+        "response_sha256": "f3b3627d4b063a9499e6dff1c2b56cc77d76334021ff93c1c0faef96c5fc83ce",
+        "method": "Read the NIF column for the incorporated public water utility EPAL E.P. from the static publication.",
+        "attribution": "Administração Geral Tributária, Ministério das Finanças de Angola",
+        "reuse_basis": "One attributed corporate registration fact. The publication is excluded from redistribution.",
+        "personal_data": "One public enterprise. The corpus contains no individual or sole proprietor.",
+        "limitations": "Historical tax registration. No live status, individual or holder enquiry."
+    },
+    "values": [
+        "5410001109"
+    ]
+}

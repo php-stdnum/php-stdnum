@@ -1,0 +1,109 @@
+# Testing and generated files
+
+For a single identifier, start with its tests and independent vectors. For example, run `vendor/bin/pest tests/DE/VatTest.php --parallel`. Check documentation-only edits through the affected examples, links, generators and export rules. The [contribution guide](../../CONTRIBUTING.md) covers local setup.
+
+[Ordinary checks](#ordinary-checks) · [Generated files](#generated-files-and-fixtures) · [Local package installation](#test-a-local-package) · [Workspaces](#workspaces) · [Comparisons](#behavioral-comparisons-and-authority-checks) · [Framework hosts](#framework-hosts) · [Mutation testing](#mutation-testing) · [Performance](#performance)
+
+## Ordinary checks
+
+Use a separate compatible dependency installation for each supported 64-bit PHP runtime (8.3–8.6). Arithmetic reference tests require BCMath and the database tests use PDO SQLite. On PHP 8.6, Illuminate Support can emit an upstream `mb_split()` deprecation. The number of tests reporting it depends on the dependency versions and worker assignment.
+
+```sh
+vendor/bin/pest --parallel
+composer stan
+composer stan:adapters
+composer lint
+composer validate --strict
+php bin/reality-check
+reuse lint
+```
+
+The ordinary suite includes manifest, architecture, registry, typed-failure and native generation contracts. Both PHPStan configurations include the clock rules. Pint requires extensionless bin scripts to be named in the lint and fix commands.
+
+## Generated files and fixtures
+
+Edit the declaration or reviewed input, regenerate its output and inspect the diff. Include affected generated files and independent fixtures in the same contribution.
+
+| Change | Regenerate | Check |
+| --- | --- | --- |
+| Registry declaration or Doctrine type | `composer generate-manifest` | Inspect the registry manifest diff and run `composer check-doctrine-types`. |
+| Registry capabilities or coverage gaps | `composer generate-inventory` | `composer check-inventory` |
+| Native generation policy | `composer generate-faker-quality` | `composer check-faker-quality` |
+| Enforced sub-SOURCED rule | `composer generate-provenance` | `composer check-provenance` and the [shape tests](../../tests/Registry/ProvenanceShapeTest.php) |
+| IBAN profiles | `composer generate-iban-profiles` | `composer check-iban-profiles` |
+
+When adding a selector:
+
+1. Derive accepted and rejected vectors from the exact issuing field, exercise the typed rejection, and implement the value object and its NumberType metadata. Put the vectors in `tests/<CC>/<Type>/TestVectors.php`, class `Stdnum\Tests\<CC>\<Type>\TestVectors`. The [exception contracts](../../tests/Contract/InvalidInputs.php) also read its `VALID` and `INVALID` constants. Without that file they fall back to a country-level `tests/<CC>/TestVectors.php`, which is shared by every type of that country. Cite the rules, sources and grades in the identifier's provenance section of its [reference page](../reference/README.md) and link that section from the class documentation. Record each enforced rule graded below SOURCED in [`src/Registry/Provenance.php`](../../src/Registry/Provenance.php), the source of the generated [provenance register](../../PROVENANCE.md).
+2. Keep the explicit selector/class expectations in [IdentifierResolutionTest](../../tests/Registry/IdentifierResolutionTest.php), the independent contract samples and [kind examples](../../tests/Registry/KindFacetTest.php) aligned. Update the applicable [country and kind rosters](../../tests/Unit/ScaffoldTest.php), [all-types detection scope](../../tests/Detection/ScopeTest.php), [regional membership](../../tests/Unit/RegionTest.php) and [geographic registrations](../../tests/Geographic/RegistrationTest.php). Add a comparison fixture or document why no pinned oracle covers the field in [OracleFixtureTest](../../tests/Oracle/OracleFixtureTest.php). Keep the fixed [CommonSet comparison roster](../../tests/Differential/CommonSet/README.md) intact. Its current-population check reads the independently maintained `IdentifierSamples` row.
+3. Add a row to `resources/registry/faker-quality.json` in registry order for every selector, including validator-only types. For a concrete example see `ad.codi_postal`: its lexical domain is AD + three digits, its generator draws one parish from 1–7 and formats AD followed by the parish and 00. Its control applicability is NONE and its clock policy is IGNORED. Record the source reference, construction subset, independent formation/control rules with scope and evidence grade, draw order, limitations and collision risk. For a validator-only class, give the missing-generation reason and omit fabricated construction rules.
+4. Regenerate the registry, Doctrine types, inventory and Faker quality tables with the commands above. Regenerate the three framework fixtures below. Review the independent integration samples, Faker roster and typed reasons. When a selector or its rejection reasons change, regenerate the [reason matrix](../../tests/Contract/reason-taxonomy-matrix.txt) with `STDNUM_UPDATE_REASON_MATRIX=1 vendor/bin/pest tests/Contract/ReasonTaxonomyTest.php --filter='pins it against drift' --parallel`. Review the changed rows against the test vectors before committing.
+5. Exercise the affected unit, scoped detection, contract, comparison and framework tests. The registry-driven contracts include the new type without further edits. [Tier-0 conformance](../../tests/Contract/Tier0ConformanceTest.php) parses the output of every non-masking `format()` case back, including `Separated`. The [representation contract](../../tests/Contract/RepresentationTest.php) round-trips string, JSON, presenter and native serialization output. Like the neighbouring value objects, use `Stdnum\Support\SerializesIdentifier` so that a restored object is validated again. A type validated against a reference date uses `Stdnum\Support\SerializesDatedIdentifier` and records that day, as the existing dated types do. A placeholder selector or unit fixture alone does not establish support.
+6. Update the identifier and generator counts written in the [README](../../README.md) and the [changelog](../../CHANGELOG.md). No check derives them. Record the user-visible change under Unreleased. After a registry change, regenerate the [comparison inventory](research.md#comparing-implementations).
+
+For a new selector, supply samples independently to the [exception contracts](../../tests/Contract/InvalidInputs.php) and [integration fixtures](../../tests/Integration/Fixtures/IdentifierSamples.php). Regenerate Symfony attributes and DTOs and the Doctrine entity fixture from the updated registry.
+
+```sh
+python3 tests/Integration/symfony/run.py --generate-fixture
+php -r 'require "vendor/autoload.php"; require "tests/Integration/doctrine/EntityFixtureGenerator.php"; echo Stdnum\Tests\Integration\DoctrineApplication\EntityFixtureGenerator::generate();' > tests/Integration/doctrine/entities/IdentifierRecord.generated.php
+```
+
+For native generation, maintain the [independent Faker roster and its reference dates](../../tests/Contract/FakeableContractTest.php) and the [reviewed domains](../../resources/registry/faker-quality.json). Record why a validator-only type lacks a generator. Run the identifier-specific fixture builders in check mode after changing their inputs. The CI configuration lists exact checks for data-backed schemes such as GS1 and DOI. [CI commands](../../.github/workflows/ci.yml)
+
+## Test a local package
+
+To test a checkout in a separate consumer, put a Composer path repository in that consumer's manifest. Set the URL to the checkout, keep other repositories required by the consumer and use `symlink: false` for a physical installation. This minimal manifest is sufficient for a core-only smoke test.
+
+```json
+{
+    "name": "example/stdnum-consumer",
+    "description": "Smoke test for a local php-stdnum checkout.",
+    "license": "MIT",
+    "require": { "php-stdnum/php-stdnum": "dev-main" },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "/absolute/path/to/php-stdnum",
+            "options": {
+                "symlink": false,
+                "versions": { "php-stdnum/php-stdnum": "dev-main" }
+            }
+        },
+        { "packagist.org": false }
+    ]
+}
+```
+
+From the consumer, run `composer update --no-dev` and `composer check-platform-reqs --no-dev`. Use the consumer's own autoloader and record the checkout revision and resolved package metadata. To inspect what users receive in a dist installation, follow the [release checks](releasing.md).
+
+## Workspaces
+
+For integration and mutation runs, set `STDNUM_VERIFY_ROOT` to a writable data volume outside the checkout. The default is a sibling directory named `stdnum-verification`. Give each run a fresh workspace under that root. The manager sets child temporary directories, shares download caches and checks available space, inodes and output budgets. Keep incompatible runtimes, dependency graphs and databases separate. Inspect completion status and remove disposable installations after review once child processes have exited. [Workspace manager](../../tests/Integration/verification_storage.py)
+
+## Behavioral comparisons and authority checks
+
+Two-tree comparisons run each implementation in its own PHP process and verify both source paths. Give the runner a disposable physical baseline. It changes a known location to prove the observation responds and verifies the restored bytes. Compare verdicts, typed reasons, formats, detection order, values and generator state. [Comparison runner](../../tests/Differential/CommonSet/README.md)
+
+Authority corpora replay offline in ordinary CI. The separately scheduled or manually dispatched job checks live registers. Record the date of each status observation. [Corpus sources and terms](../../tests/Reality/corpora/README.md) · [Rules and evidence](research.md)
+
+## Framework hosts
+
+CI runs seven representative application hosts weekly, on demand, and for every push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+
+## Mutation testing
+
+The Composer commands run native Pest mutations in parallel. Enable PCOV for PHP and child processes and limit CPU affinity to the available worker budget. The observer checks the installed versions and source bytes of the components it instruments.
+
+```sh
+python3 tests/Integration/mutation_schedule.py check
+composer test:mutation:core
+composer test:mutation
+```
+
+The CI schedule partitions eligible source across thirteen complementary selections. Composer preloads the procedural CNP wrappers before Pest can instrument them. The core target covers Algorithm and Support. Pass targeted paths as one comma-separated `--path` argument. Report assertion kills over the entire eligible population. Timeouts, errors, warnings and unobserved mutants earn zero assertion-kill credit. An incomplete run cannot establish a score. Review surviving behavior and retain regressions for relevant gaps.
+
+## Performance
+
+Use the [performance workloads](../../tests/Performance) to measure direct validation, generation or scoped detection. Separate first-call costs from repeated calls, including lazy IBAN country-table loading. Record PHP version, extensions, SAPI, OPcache, memory limits, hardware and scope. Comparable workloads must cover equivalent validation domains.
+
+The Linux runner needs one pinned logical CPU, at least 1 GiB available memory, the pinned Composer 2.11.3 PHAR, a fresh external workspace and an explicit candidate revision. It also offers a separate FPM lane. The [focused IBAN comparison](../../tests/Performance/iban.py) accepts a baseline revision and candidate checkout.

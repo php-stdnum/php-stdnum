@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Eastern Europe, the Caucasus and Central Asia">
+            <directory>AM</directory>
+            <directory>AZ</directory>
+            <directory>BY</directory>
+            <directory>GE</directory>
+            <directory>KZ</directory>
+            <directory>RU</directory>
+            <directory>TJ</directory>
+            <directory>TM</directory>
+            <directory>TR</directory>
+            <directory>UZ</directory>
+            <file>Detection/DetectorTest.php</file>
+            <file>Faker/BoundedArithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/FinalComponents/FakerTest.php</file>
+            <file>Faker/FiniteCompletion/FakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Integration/BrazilianIdentifiersTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/AmericanAndInternationalProfilesTest.php</file>
+            <file>Postal/AsianAndEasternEuropeanRoutesTest.php</file>
+            <file>Postal/FourthPriorityGroupTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/RU</directory>
+            <directory>../src/BY</directory>
+            <directory>../src/TR</directory>
+            <directory>../src/GE</directory>
+            <directory>../src/AM</directory>
+            <directory>../src/AZ</directory>
+            <directory>../src/KZ</directory>
+            <directory>../src/UZ</directory>
+            <directory>../src/KG</directory>
+            <directory>../src/TJ</directory>
+            <directory>../src/TM</directory>
+        </include>
+    </source>
+</phpunit>

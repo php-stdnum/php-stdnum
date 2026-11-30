@@ -1,0 +1,622 @@
+[
+    {
+        "input": "12345678",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345678\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "+12345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "００００００００",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "12 345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "12-345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X2345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1X345678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12X45678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123X5678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234X678",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12345X78",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "123456X8",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234567X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "99999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/ua.md#ua-edrpou-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "ua.edrpou",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

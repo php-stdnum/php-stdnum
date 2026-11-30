@@ -1,0 +1,27 @@
+name: Known limitation
+description: Something the library cannot know offline, or a real identifier class it does not model.
+labels: [known-limitation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a real person's identifier.** Use a synthetic value or a specimen the issuer explicitly labels fictional.
+  - type: input
+    id: type
+    attributes:
+      label: Number type or identifier class
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What the library cannot decide, and what it answers instead
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: The authority's document about this identifier (a link and the sentence that names it), or the search that found nothing.
+    validations:
+      required: true

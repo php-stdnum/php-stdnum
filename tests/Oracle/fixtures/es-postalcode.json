@@ -1,0 +1,344 @@
+[
+    {
+        "input": "09692",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "45012",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "29400",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "01000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "50999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "51000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "52999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "38001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "53000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "99999",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9692",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "009692",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ES-09692",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "09 692",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "09692 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "０９６９２",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "09692\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/es.md#es-postal-code-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "es.postal_code",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

@@ -1,0 +1,19 @@
+[
+  { "input": "111222333", "valid": true, "note": "elfproof-valid. python-stdnum nl/bsn VALID." },
+  { "input": "123456782", "valid": true, "note": "elfproof-valid. nl/bsn VALID." },
+  { "input": "000000012", "valid": true, "note": "elfproof-valid. nl/bsn VALID." },
+  { "input": "999999990", "valid": true, "note": "elfproof-valid. nl/bsn VALID." },
+  { "input": "00000012", "valid": true, "note": "Integer form (leading zeros dropped) -> padded to 000000012. nl/bsn zero-pads to 9 -> VALID (matches; docs/reference/nl.md#nl-bsn-provenance)." },
+  { "input": "00000012", "valid": true, "note": "One leading zero dropped -> restored to 000000012. nl/bsn VALID (matches)." },
+  { "input": "1112.22.333", "valid": true, "note": "Dotted presentation. Separators stripped -> 111222333. nl/bsn VALID." },
+
+  { "input": "121222333", "valid": false, "reason": "invalid_checksum", "note": "One digit of the patterned 111222333 changed; fails the 11-test. Rejected." },
+  { "input": "123456789", "valid": false, "reason": "invalid_checksum", "note": "Valid structure, wrong check digit (good = 2). Rejected." },
+
+  { "input": "1112223334", "valid": false, "reason": "invalid_length", "note": "10 digits (> 9). nl/bsn InvalidLength." },
+  { "input": "12345678901", "valid": false, "reason": "invalid_length", "note": "11 digits (> 9). Rejected." },
+
+  { "input": "11122233X", "valid": false, "reason": "invalid_format", "note": "Non-digit. nl/bsn InvalidFormat." },
+  { "input": "000000000", "valid": false, "reason": "invalid_format", "note": "All-zero passes the 11-test arithmetically but is not an issued BSN. Rejected (nl/bsn int(number)<=0 -> InvalidFormat)." },
+  { "input": "", "valid": false, "reason": "invalid_format", "note": "Empty input. Rejected." }
+]

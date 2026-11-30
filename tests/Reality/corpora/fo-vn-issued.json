@@ -1,0 +1,22 @@
+{
+    "identifier": "Stdnum\\FO\\Vn",
+    "country": "FO",
+    "expectation": "issued",
+    "source": {
+        "authority": "TAKS (Faroese tax administration) and Landsbókasavnið (National Library of the Faroe Islands)",
+        "endpoint": "https://www.taks.fo/en/business/vinnuskrain/about-vinnuskrain",
+        "second_document": "https://landsbokasavnid.fo/accounting?_l=en",
+        "fetched": "2026-11-25",
+        "first_document_sha256": "299abfc60c7690bae01e4364bb113b38e2eb685bca584136ca701760dc214960",
+        "second_document_sha256": "ac541b8c81b73b2c214782a8e84478081fad588ceb0646261847dcd1d75b9c33",
+        "method": "Read TAKS' published VAT-number on the Vinnuskráin guidance page and the V-tal expressly labelled on the National Library's invoicing page. Both values were observed on the institutions' own pages.",
+        "attribution": "TAKS and Landsbókasavnið, institutional contact and accounts information.",
+        "reuse_basis": "Two isolated public institutional registration facts. The source publications retain their own rights.",
+        "personal_data": "Both holders are public institutions. Only their business numbers are reproduced. No natural persons, P-numbers, addresses or other payment fields are included.",
+        "limitations": "The observations establish two issued six-digit spellings. They do not establish an allocation range, universal control equation or current VAT liability."
+    },
+    "values": [
+        "443921",
+        "405469"
+    ]
+}

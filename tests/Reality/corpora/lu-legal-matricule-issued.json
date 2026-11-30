@@ -1,0 +1,24 @@
+{
+    "identifier": "Stdnum\\LU\\LegalMatricule",
+    "country": "LU",
+    "expectation": "issued",
+    "source": {
+        "authority": "Centre des technologies de l'information de l'Etat (CTIE) -- the Luxembourg government's own e-invoicing / Peppol participant roster",
+        "endpoint": "https://efacturation.public.lu/dam-assets/ctie/data/LU_MD_eFacturation_liste_OSP-Peppol_ID.json",
+        "fetched": "2026-07-21",
+        "method": "The roster's generated_at was 20260721000008; it carries 793 endpoints, of which 414 are 11-digit legal-person matricules. The e-invoicing FAQ (https://efacturation.public.lu/fr/dossiers-thematiques.html) removes field ambiguity: an organisation may identify itself by its VAT number or by its 'numero d'identite du repertoire des personnes morales (numero a 11 chiffres aussi appele matricule)'. All 414 were replayed; 412 satisfy the ordinary series and 2 satisfy none.",
+        "personal_data": "Legal persons only -- associations and public-sector bodies listed by name in a government publication. No natural person's matricule (the 13-digit personal form) appears here.",
+        "adjudication": "The two values ending -882 and -447 are the load-bearing rows and the reason this corpus exists. 19866100882 is the Association luxembourgeoise des groupes sportifs pour cardiaques ASBL (weighted sum 165, remainder 0 -> the ordinary rule demands check digit 0, the issued value ends 2); 19906160447 is Nordstad Aktiv+ ASBL (sum 166, remainder 1 -> the ordinary rule calls remainder 1 unassignable, the issued value ends 7). Neither is explained by the second series of the Arrete ministeriel du 30 mars 2022 either, which would give 1 and 0 -- and that Order is in any case scoped to legal form 24 (SARL) while both of these carry form 61 (ASBL). An exhaustive Legilux SPARQL search over every act based on or modifying the 1987 RGD found no further published series. They are consistent with Art. 1(3), which lets the CTIE allocate on alternative criteria subject to ministerial approval rather than publication. The library accepts both government-listed entities with series = Unverified and no checksum corroboration (Legal-entity matricule check series).",
+        "coverage_note": "The six ordinary-series rows are a legal-form spread drawn verbatim from the roster (year-unknown 0000, forms 24, 52, 61, 64, 81) so the ordinary branch is reality-covered and not merely self-tested. 20212400019 is deliberately NOT here: it is an algorithm-constructed witness for the second series computed from the 2022 Order, not an authority-published registration, so it lives in tests/LU/LegalMatricule/TestVectors.php where constructed vectors belong. No roster matricule uses the second series -- the 2021 SARL cohort it was published for is not represented in the public-sector e-invoicing roster, so that branch has no reality coverage and that gap is real."
+    },
+    "values": [
+        "19866100882",
+        "19906160447",
+        "00005000602",
+        "19922408702",
+        "19755200029",
+        "19946400060",
+        "20026101043",
+        "20158100070"
+    ]
+}

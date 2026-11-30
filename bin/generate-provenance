@@ -1,0 +1,56 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Stdnum\Registry\ProvenanceDoc;
+
+$autoload = __DIR__.'/../vendor/autoload.php';
+if (! is_file($autoload)) {
+    fwrite(STDERR, "Dependencies not installed. Run `composer install` first.\n");
+    exit(1);
+}
+
+require $autoload;
+
+$path = dirname(__DIR__).'/PROVENANCE.md';
+$doc = new ProvenanceDoc();
+$check = in_array('--check', $argv, true);
+
+$text = @file_get_contents($path);
+if ($text === false) {
+    fwrite(STDERR, "Cannot read PROVENANCE.md.\n");
+    exit(1);
+}
+
+if ($check) {
+    $current = $doc->extractBlock($text);
+    if ($current === null) {
+        fwrite(STDERR, "Provenance markers not found.\n");
+        exit(1);
+    }
+    if ($current !== $doc->render()) {
+        fwrite(STDERR, "Provenance is stale. Run `composer generate-provenance` and commit.\n");
+        exit(1);
+    }
+    fwrite(STDOUT, "Provenance is up to date.\n");
+    exit(0);
+}
+
+try {
+    $changed = $doc->inject($path);
+} catch (RuntimeException $error) {
+    fwrite(STDERR, $error->getMessage()."\n");
+    exit(1);
+}
+// Verify the generated block on disk before reporting success.
+$after = @file_get_contents($path);
+if ($after === false || $doc->extractBlock($after) !== $doc->render()) {
+    fwrite(STDERR, "Provenance could not be written.\n");
+    exit(1);
+}
+fwrite(STDOUT, $changed ? "Provenance regenerated.\n" : "Provenance already up to date.\n");

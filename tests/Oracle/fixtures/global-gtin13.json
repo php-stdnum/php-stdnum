@@ -1,0 +1,230 @@
+[
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000031",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000062",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000093",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000024",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000055",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000086",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000017",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000048",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "0000000000079",
+        "valid": true,
+        "note": "Independent pre-code control vector; GS1 26.0 section7.9.1; no assignment claim."
+    },
+    {
+        "input": "9521101530001",
+        "valid": true,
+        "note": "GS1 published illustration: https://ref.gs1.org/guidelines/2d-in-retail/1.1.0/ 4.3 table4-2; no registration claim."
+    },
+    {
+        "input": "0123456789012",
+        "valid": true,
+        "note": "Independent pre-code significant-zero construction."
+    },
+    {
+        "input": "0000000000000",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "0200000000004",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "0400000000008",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "2000000000008",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "2900000000001",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "9510000000005",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "9520000000004",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "9770000000003",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "9780000000002",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "9790000000001",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "9840000000003",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "9990000000005",
+        "valid": true,
+        "note": "Independent pre-code shape; allocation and licensing are outside this structural contract."
+    },
+    {
+        "input": "0000000000001",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000032",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000063",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000094",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000025",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000056",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000087",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000018",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000049",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "0000000000070",
+        "valid": false,
+        "note": "One altered final control of a pre-code vector.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "note": "Wrong declared native width; no cross-width conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "00000000000000",
+        "valid": false,
+        "note": "Wrong declared native width; no cross-width conversion.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0 000000000000",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0-000000000000",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000000000Ａ",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "000000000000０",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "(01)0000000000000",
+        "valid": false,
+        "note": "Outside the native ASCII decimal grammar; no barcode parsing.",
+        "reason": "invalid_format"
+    }
+]

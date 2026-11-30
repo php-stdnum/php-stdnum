@@ -1,0 +1,56 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Stdnum\Registry\InventoryDoc;
+
+$autoload = __DIR__.'/../vendor/autoload.php';
+if (! is_file($autoload)) {
+    fwrite(STDERR, "Dependencies not installed. Run `composer install` first.\n");
+    exit(1);
+}
+
+require $autoload;
+
+$path = dirname(__DIR__).'/IDENTIFIERS.md';
+$doc = new InventoryDoc();
+$check = in_array('--check', $argv, true);
+
+$text = @file_get_contents($path);
+if ($text === false) {
+    fwrite(STDERR, "Cannot read IDENTIFIERS.md.\n");
+    exit(1);
+}
+
+if ($check) {
+    $current = $doc->extractBlock($text);
+    if ($current === null) {
+        fwrite(STDERR, "Inventory markers not found.\n");
+        exit(1);
+    }
+    if ($current !== $doc->render()) {
+        fwrite(STDERR, "Inventory is stale. Run `composer generate-inventory` and commit.\n");
+        exit(1);
+    }
+    fwrite(STDOUT, "Inventory is up to date.\n");
+    exit(0);
+}
+
+try {
+    $changed = $doc->inject($path);
+} catch (RuntimeException $error) {
+    fwrite(STDERR, $error->getMessage()."\n");
+    exit(1);
+}
+// Verify the generated block on disk before reporting success.
+$after = @file_get_contents($path);
+if ($after === false || $doc->extractBlock($after) !== $doc->render()) {
+    fwrite(STDERR, "Inventory could not be written.\n");
+    exit(1);
+}
+fwrite(STDOUT, $changed ? "Inventory regenerated.\n" : "Inventory already up to date.\n");

@@ -1,0 +1,13 @@
+/vendor/
+/build/
+# Local working data (bin/differential's corpus defaults to var/differential-corpus.json).
+/var/
+/.phpunit.cache/
+/.pest/
+.phpunit.result.cache
+.php-cs-fixer.cache
+composer.lock
+__pycache__/
+
+# Derived by bin/build-differential-corpus; reproducible, so not committed.
+/var/differential-corpus.json

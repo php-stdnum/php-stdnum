@@ -1,0 +1,1405 @@
+[
+    {
+        "input": "T0345246801",
+        "valid": true,
+        "note": "ISO15707:2022 section4.1 / https://www.iswc.org/iswc structural illustration; no assigned-work assertion."
+    },
+    {
+        "input": "ISWC T-034.524.680-1",
+        "valid": true,
+        "note": "ISO15707:2022 section4.1 / https://www.iswc.org/iswc structural illustration; no assigned-work assertion."
+    },
+    {
+        "input": "T-034.524.680-1",
+        "valid": true,
+        "note": "ISO15707:2022 section4.1 / https://www.iswc.org/iswc structural illustration; no assigned-work assertion."
+    },
+    {
+        "input": "T0000000010",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T0000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T0000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000019",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T1000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000018",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T2000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T2000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000017",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T3000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000016",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T4000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T4000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000015",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T5000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T5000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000014",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T6000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T6000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000013",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T7000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T7000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000012",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T8000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000011",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T8000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000011",
+        "valid": true,
+        "note": "Independent pre-code complete weighted aggregate; no assignment or reserved-code inference."
+    },
+    {
+        "input": "T9000000010",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000012",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000013",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000014",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000015",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000016",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000017",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000018",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T9000000019",
+        "valid": false,
+        "note": "Independently altered final control.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T1000000008",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T3000000006",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T7000000002",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T9000000000",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0100000007",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0300000003",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0700000005",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0900000001",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0010000006",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0030000000",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0070000008",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0090000002",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0001000005",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0003000007",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0007000001",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0009000003",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000100004",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000300004",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000700004",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000900004",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000010003",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000030001",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000070007",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000090005",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000001002",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000003008",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000007000",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000009006",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000101",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000305",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000703",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000907",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000010",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000032",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000076",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000098",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000010",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000021",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000098",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000101",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000000996",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000001002",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000009993",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0000010003",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0009999998",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0010000006",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0099999991",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0100000007",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T0999999993",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T1000000008",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T9999999983",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "T9999999994",
+        "valid": true,
+        "note": "Independent pre-code positional/positive-domain boundary; significant zeroes preserved."
+    },
+    {
+        "input": "00345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "10345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "20345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "30345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "40345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "50345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "60345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "70345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "80345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "90345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "A0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "B0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "C0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "D0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "E0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "F0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "G0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "H0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "I0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "J0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "K0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "L0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "M0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "N0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "O0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "P0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "Q0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "R0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "S0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "U0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "V0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "W0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "X0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "Y0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "Z0345246801",
+        "valid": false,
+        "note": "Ordinary T only; RA future designation power is not an allocation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000000",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000001",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000002",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000003",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000004",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000005",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000006",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000007",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000008",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T0000000009",
+        "valid": false,
+        "note": "ISO15707:2022 section4.3 positive work domain excludes zero before control evaluation.",
+        "reason": "invalid_component"
+    },
+    {
+        "input": "T3452468001",
+        "valid": false,
+        "note": "Actual RA usage illustration has prefix-inclusive147; correct control3. Document discrepancy is explicit.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T-345246800-1",
+        "valid": false,
+        "note": "Actual RA usage illustration has prefix-inclusive147; correct control3. Document discrepancy is explicit.",
+        "reason": "invalid_checksum"
+    },
+    {
+        "input": "T3452468003",
+        "valid": true,
+        "note": "Independent arithmetic correction, explicitly not an observed assignment."
+    },
+    {
+        "input": "t0345246801",
+        "valid": true,
+        "note": "Qualified exact grouped shapes plus explicit library ASCII-prefix/outer-whitespace tolerance."
+    },
+    {
+        "input": "t-034.524.680-1",
+        "valid": true,
+        "note": "Qualified exact grouped shapes plus explicit library ASCII-prefix/outer-whitespace tolerance."
+    },
+    {
+        "input": "T-034524680-1",
+        "valid": true,
+        "note": "Qualified exact grouped shapes plus explicit library ASCII-prefix/outer-whitespace tolerance."
+    },
+    {
+        "input": "ISWC t0345246801",
+        "valid": true,
+        "note": "Qualified exact grouped shapes plus explicit library ASCII-prefix/outer-whitespace tolerance."
+    },
+    {
+        "input": "ISWC T-034524680-1",
+        "valid": true,
+        "note": "Qualified exact grouped shapes plus explicit library ASCII-prefix/outer-whitespace tolerance."
+    },
+    {
+        "input": " \t\r\n\u000b\fISWC T0345246801\f\u000b\n\r\t ",
+        "valid": true,
+        "note": "Qualified exact grouped shapes plus explicit library ASCII-prefix/outer-whitespace tolerance."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T034524680X",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T03452468O1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISWCT0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "iswc T0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISWC  T0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISWC\tT0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "ISWC ISWC T0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T 034524680 1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-034-524-680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T034.524.6801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-034.524680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-03.452.4680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-0034.524.680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-034.524.68-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T.034.524.680.1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-034.524.680.1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T034524680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T--034.524.680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-034.524.680--1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "-T0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T0345246801-",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T/034524680/1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T0345246801 extra",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "\u0000T0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": " T0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "Τ0345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T０345246801",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T-034．524.680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "T‐034.524.680-1",
+        "valid": false,
+        "note": "Outside exact ASCII grammar, marker or qualified grouping; no broad punctuation stripping.",
+        "reason": "invalid_format"
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "note": "Compact ASCII alphanumeric input has wrong eleven-character width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "T",
+        "valid": false,
+        "note": "Compact ASCII alphanumeric input has wrong eleven-character width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "T034524680",
+        "valid": false,
+        "note": "Compact ASCII alphanumeric input has wrong eleven-character width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "T00345246801",
+        "valid": false,
+        "note": "Compact ASCII alphanumeric input has wrong eleven-character width.",
+        "reason": "invalid_length"
+    },
+    {
+        "input": "                                                                                                                     T0345246801",
+        "valid": true,
+        "note": "Original128-byte input bound precedes normalization."
+    },
+    {
+        "input": "                                                                                                                      T0345246801",
+        "valid": false,
+        "note": "Original129-byte input exceeds the pre-normalization bound.",
+        "reason": "input_too_large"
+    }
+]

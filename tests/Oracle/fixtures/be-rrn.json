@@ -1,0 +1,28 @@
+[
+  { "input": "85073051927", "valid": true, "note": "1985-07-30, 1900s convention, odd counter 519. Algorithm-constructed. be/nn VALID." },
+  { "input": "17073091575", "valid": true, "note": "2017-07-30, 2000s convention (prepend 2 before mod-97), counter 915. Algorithm-constructed. be/nn VALID." },
+  { "input": "50000103317", "valid": true, "note": "MM=00: month unknown, day encoded 01 (TI000 fictitious form) -> valid. be/nn VALID." },
+  { "input": "40000031738", "valid": true, "note": "MM=00 DD=00: only the year is known (TI000 '40 00 00 ...' incomplete form), order number 317. Algorithm-constructed. be/nn VALID." },
+  { "input": "85070000682", "valid": true, "note": "MM=07 DD=00: month known, day unknown (encoded 00) -> valid. be/nn VALID." },
+
+  { "input": "85073000061", "valid": false, "reason": "invalid_component", "note": "DIVERGENCE (verdict): order number 000, valid mod-97 key. TI000/CBSS assign 001..997 (male) / 002..998 (female), so 000 is never assignable. We reject as InvalidComponent; python-stdnum ACCEPTS (no counter-range check). Not a fit to the oracle: the issuing authority is the tie-breaker." },
+  { "input": "85073099932", "valid": false, "reason": "invalid_component", "note": "DIVERGENCE (verdict): order number 999, valid mod-97 key. Above the assignable range (max 998). We reject; python-stdnum accepts." },
+  { "input": "50023003334", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): 30 February — a KNOWN month (02) and KNOWN day (30) that is not a real calendar date. TI000/CBSS encode an unknown day as 00, never as an impossible day, so this is InvalidDate, not 'day unknown'. python-stdnum ACCEPTS it (treats any out-of-range day as unknown). Not a fit to the oracle." },
+
+  { "input": "12345678901", "valid": false, "reason": "invalid_checksum", "note": "Sequential digits; neither century's check digits match. Rejected." },
+  { "input": "85073051999", "valid": false, "reason": "invalid_checksum", "note": "Valid structure, wrong check (good = 27). Rejected." },
+
+  { "input": "8507305192", "valid": false, "reason": "invalid_length", "note": "Length -1 (10 digits). Rejected." },
+  { "input": "850730519273", "valid": false, "reason": "invalid_length", "note": "Length +1 (12 digits). Rejected." },
+
+  { "input": "8507305192X", "valid": false, "reason": "invalid_format", "note": "Non-digit. Rejected." },
+  { "input": "00000000000", "valid": false, "reason": "invalid_format", "note": "All-zero. be/nn int(number)<=0 -> InvalidFormat." },
+
+  { "input": "50130103311", "valid": false, "reason": "invalid_component", "note": "Month field 13 (>12). be/nn InvalidComponent." },
+  { "input": "50200103360", "valid": false, "reason": "invalid_component", "note": "Month field 20 (the BIS register's +20 offset form, >12). Rejected by both (be/nn final 0<=MM<=12 check)." },
+  { "input": "99323103410", "valid": false, "reason": "invalid_component", "note": "SCOPE: month field 32 = the BIS register's day+20 offset. The NISS/INSZ union is RRN or BIS; this class validates the RRN only, so a BIS-shaped value is out of scope (InvalidComponent), not an RRN false negative. Our 2000s checksum resolves (2099), then month>12 rejects before the date check. DIVERGENCE (reason): python-stdnum reports InvalidChecksum here — its 2000s reading is year-gated, so for a 2099 value it never tries the 2-prefix. Same verdict (invalid). Synthetic: encodes 2099, evaluated well before then." },
+  { "input": "99523103354", "valid": false, "reason": "invalid_component", "note": "SCOPE: month field 52 = the BIS register's day+40 offset — a distinct identifier, out of scope for this RRN validator (InvalidComponent). Our 2000s checksum resolves (2099), then month>12 rejects. DIVERGENCE (reason): python-stdnum reports InvalidChecksum (year-gated 2000s branch never tried for 2099). Same verdict (invalid). Synthetic (2099)." },
+
+  { "input": "30010103321", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): resolves only to 2030-01-01, future vs now=2026-06-15. We reject via future-birth-date rule (invalid_date); python-stdnum also rejects but as InvalidChecksum (it does not try the 2000s branch for a future year). Same verdict, different reason." },
+  { "input": "26123100119", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): resolves to 2026-12-31 (2000s), future vs now=2026-06-15. We reject via future-birth-date rule; python-stdnum ACCEPTS it (its future gate is year-level only, and 2026 <= today's year). The complete date is compared with the reference date." }
+]

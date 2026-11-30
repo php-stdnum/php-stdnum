@@ -1,0 +1,20 @@
+{
+    "identifier": "Stdnum\\ZA\\Vat",
+    "country": "ZA",
+    "expectation": "issued",
+    "source": {
+        "authority": "South African Revenue Service, published by Eskom Holdings SOC Ltd",
+        "endpoint": "https://www.eskom.co.za/wp-content/uploads/2022/09/20220913-Tax-Compliance-Status-PIN.pdf",
+        "retrieved": "2026-11-25T11:37:33.316009Z",
+        "source_version": "SARS tax compliance letter of 13 September 2022.",
+        "response_sha256": "1a9b743092691484a82788d6ea054e7b568afefef501231e0b2a98278d3cb5da",
+        "method": "Read only the Vat entry in the tax reference row for Eskom Holdings SOC Ltd. The same letter lists separate income tax and PAYE fields.",
+        "attribution": "South African Revenue Service, published by Eskom Holdings SOC Ltd",
+        "reuse_basis": "One isolated public corporate registration fact with attribution. The original publication and its text are excluded from redistribution.",
+        "personal_data": "One incorporated legal entity. No natural person, sole proprietor, credential or address is included.",
+        "limitations": "This record proves historical issuance only. No status enquiry or credential was used."
+    },
+    "values": [
+        "4740101508"
+    ]
+}

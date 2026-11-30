@@ -1,0 +1,57 @@
+[
+    {
+        "input": "71000000",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic anchor; weighted mod-10 check computed by the algorithm. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "HU-71000000",
+        "valid": true,
+        "note": "Leading HU prefix + hyphen normalized. Oracle VALID (agree)."
+    },
+    {
+        "input": "70000007",
+        "valid": true,
+        "note": "Algorithm-constructed synthetic; weighted mod-10 valid. Oracle VALID (agree). Algorithm-constructed synthetic, VIES-unassigned on 2026-07-13."
+    },
+    {
+        "input": "11111111",
+        "valid": true,
+        "note": "Repdigit törzsszám, asserted valid in issue 519 of NAV's Online-Invoice repository on GitHub; doubles as an independent check of the weights. Oracle VALID (agree)."
+    },
+    {
+        "input": "00000000",
+        "valid": true,
+        "note": "Leading-zero (all-zero) number. NAV declined to require a non-zero first digit (HU VAT), so it is accepted offline; checksum 0 mod 10 == 0. Oracle VALID (agree)."
+    },
+    {
+        "input": "89726387",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Deliberate wrong check digit. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "00000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Weighted sum 1, not 0 mod 10. Oracle INVALID (checksum) (agree)."
+    },
+    {
+        "input": "8972638",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Seven digits. Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "710000003",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Nine digits (the domestic 11-digit adószám's VAT-area/county block is out of scope). Oracle INVALID (length) (agree)."
+    },
+    {
+        "input": "8972638A",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Non-digit. Oracle INVALID (format) (agree)."
+    }
+]

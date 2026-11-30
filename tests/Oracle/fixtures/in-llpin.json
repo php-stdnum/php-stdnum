@@ -1,0 +1,1442 @@
+[
+    {
+        "input": "ZZX0004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-0004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "zzx-0004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "zzx0004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "AAA-0000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZZ-9999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "XaZ-0090",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZZ9999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZZ0000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "!ZX-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\nZX-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\u0000ZX-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7ZX-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z!X-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z\nX-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z\u0000X-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z7X-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ!-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ\n-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ\u0000-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ7-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX!0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX\n0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX\u00000004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX.0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZXA0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-!004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-\n004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-\u0000004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-Q004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-0!04",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-0\n04",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-0\u000004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-0Q04",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-00!4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-00\n4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-00\u00004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-00Q4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-000!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-000Q",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "!ZX0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\nZX0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "\u0000ZX0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7ZX0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z!X0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z\nX0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z\u0000X0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "Z7X0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ!0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ\n0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ\u00000004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ70004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX!004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX\n004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX\u0000004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZXQ004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX0!04",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX0\n04",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX0\u000004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX0Q04",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX00!4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX00\n4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX00\u00004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX00Q4",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX000!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX000Q",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZ-X0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " ZZX-0004",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-0004 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-0004\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-00040",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX00040",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "FZZX-0004",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "F00001",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "L00000ZZ2026AAA000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1234567890",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ZZX-000１",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "---",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "!!",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/in.md#in-llpin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

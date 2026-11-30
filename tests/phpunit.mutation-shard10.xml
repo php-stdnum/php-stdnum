@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Latvian, Spanish, Lithuanian and French identifiers">
+            <directory>ES</directory>
+            <directory>FR</directory>
+            <directory>LT</directory>
+            <directory>LV</directory>
+            <file>Contract/ExceptionFactoryTest.php</file>
+            <file>Detection/CorroborationTest.php</file>
+            <file>Detection/DetectorTest.php</file>
+            <file>EU/NationalVatDoubledPrefixTest.php</file>
+            <file>EU/VatClockSeamTest.php</file>
+            <file>EU/VatSeparatorInvarianceTest.php</file>
+            <file>Faker/Arithmetic/FakerTest.php</file>
+            <file>Faker/BoundedArithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/EsDniFakerTest.php</file>
+            <file>Faker/EsVatFakerTest.php</file>
+            <file>Faker/EuVatFakerTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/FrGrEuVatFakerTest.php</file>
+            <file>Faker/FrNirFakerTest.php</file>
+            <file>Faker/LinkedFields/FakerTest.php</file>
+            <file>Faker/LtAsmensKodasFakerTest.php</file>
+            <file>Faker/LtLuVatFakerTest.php</file>
+            <file>Faker/LvPersonasKodsFakerTest.php</file>
+            <file>Faker/LvVatFakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Integration/CodecTest.php</file>
+            <file>Integration/FrenchBusinessIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PaymentReferencesTest.php</file>
+            <file>Oracle/EsDniCorpusTest.php</file>
+            <file>Oracle/EsVatCorpusTest.php</file>
+            <file>Oracle/EuVatCorpusTest.php</file>
+            <file>Oracle/FrNirCorpusTest.php</file>
+            <file>Oracle/FrVatCorpusTest.php</file>
+            <file>Oracle/FrenchBusinessCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/LtAsmensCorpusTest.php</file>
+            <file>Oracle/LtVatCorpusTest.php</file>
+            <file>Oracle/LvPersonasKodsCorpusTest.php</file>
+            <file>Oracle/LvVatCorpusTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Registry/KindFacetTest.php</file>
+            <file>Registry/UnsupportedIdentifierClassTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/LV</directory>
+            <directory>../src/ES</directory>
+            <directory>../src/LT</directory>
+            <directory>../src/FR</directory>
+        </include>
+    </source>
+</phpunit>

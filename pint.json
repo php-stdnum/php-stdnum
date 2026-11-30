@@ -1,0 +1,20 @@
+{
+    "preset": "psr12",
+    "exclude": [
+        "resources"
+    ],
+    "notName": [
+        "DoiGraphic.php"
+    ],
+    "rules": {
+        "declare_strict_types": true,
+        "header_comment": {
+            "header": "SPDX-License-Identifier: MIT",
+            "comment_type": "comment",
+            "location": "after_declare_strict"
+        },
+        "ordered_imports": {
+            "sort_algorithm": "alpha"
+        }
+    }
+}

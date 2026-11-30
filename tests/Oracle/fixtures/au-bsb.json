@@ -1,0 +1,450 @@
+[
+    {
+        "input": "000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000-001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "001000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "999-999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "062-001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "012345",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "012-345",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-45",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123-4567",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12-3456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1-23456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123 456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 123456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123456\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123４56",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123_456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1-2-3-4-5-6",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123–456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "123.456",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "ABCDEF",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12345678",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "012345123456789",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/au.md#au-bsb-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

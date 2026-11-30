@@ -1,0 +1,656 @@
+[
+    {
+        "input": "CHE123456788MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE123456788TVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE123456788IVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE-123.456.788 MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE-123.456.788 TVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE-123.456.788 IVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE 123 456 788 MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE 123 456 788 TVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE 123 456 788 IVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE123456788 MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE-123.456.788MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "\t\n cHe-123.456.788 tVa\r\u000b\f",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE999999996MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE100000070MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE000000000MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE000000017MWST",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE-000.000.017 TVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "CHE 099 999 997 IVA",
+        "valid": true,
+        "note": "Frozen independent UID scalar products with ESTV marked VAT layout; structural policy, no issuance or external-oracle measurement claimed."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.456.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "MWST-Nummer: CHE-123.456.788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "MWST-Nummer: CHE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788VAT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.456.788 VAT",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788vat",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788MWSTMWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788MWSTTVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788TVA IVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788MWST (VAT)",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "MWSTCHE123456788",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CH123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "DE123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "ADM123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "C HE123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788M WST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788T VA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788I VA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123.456.788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123-456-788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123,456,788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE/123/456/788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE--123.456.788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123..456.788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-12.3456.788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-1234.56.788 TVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.4567.88 IVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 12 3456 788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 1234 56 788 TVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 123 4567 88 IVA",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE  123 456 788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 123  456 788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 123456788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788  MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.456.788  MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE\t123 456 788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 123\t456 788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788\tMWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE+123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE12345678AMWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.456.78A MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE１２３４５６７８８MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE١٢٣٤٥٦٧٨٨MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123\u0000456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "\u0000CHE123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788MWST\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": " CHE123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788MWST ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788 MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "urn:oid:2.16.756.5.35:CHE123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "https://uid.admin.ch/CHE123456788MWST",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456788MWST extra",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHEMWST",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE TVA",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE1IVA",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE12345678MWST",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE1234567880MWST",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-12.345.678 MWST",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-1234.567.880 TVA",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-1.2.3IVA",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 12 345 678 MWST",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 1234 567 880 IVA",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 1 2 3 TVA",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456789MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE123456787TVA",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000001IVA",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE-123.456.789 MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE 123 456 789 TVA",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000220MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000221MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000222MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000223MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000224MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000225MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000226MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000227MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000228MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE100000229MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000030MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000031MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000032MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000033MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000034MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000035MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000036MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000037MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000038MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    },
+    {
+        "input": "CHE000000039MWST",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent structural arithmetic or explicit marked-parser scope boundary; no external-oracle verdict claimed."
+    }
+]

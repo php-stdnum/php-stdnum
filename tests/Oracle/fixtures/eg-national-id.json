@@ -1,0 +1,674 @@
+[
+    {
+        "input": "00000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "09999999999999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "X0000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0X000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00X00000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000X0000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000X000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000X00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000X0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "000000000000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": " 00000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0-0000000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000０",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000٠",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "30002299900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "29000000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "39999990000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "19901019900008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/eg.md#eg-national-id-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "available": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

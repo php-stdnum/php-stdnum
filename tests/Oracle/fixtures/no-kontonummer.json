@@ -1,0 +1,6522 @@
+[
+    {
+        "input": "1234.10.56789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "12341056789",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010290",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010291",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010292",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010293",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010294",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010295",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010296",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010297",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000010298",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000010299",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043210",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043211",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043212",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043213",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043214",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043216",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000043217",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043218",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000043219",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000100008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000100009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000110297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110298",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000110299",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000143215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143218",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000143219",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000900002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000900009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910295",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910298",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000910299",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000943210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943215",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000943218",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000943219",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00001010290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00001010298",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001010299",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00001043216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043218",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001043219",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00001900001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001900009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001910298",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00001910299",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00001943217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943218",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00001943219",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00008900004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008900009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00008910292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910294",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910298",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008910299",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943214",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943218",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00008943219",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009000002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009000009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010297",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010298",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009010299",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009043210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043217",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009043218",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009043219",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009100009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009110290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110291",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009110298",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009110299",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143211",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009143216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143218",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009143219",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800004",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009800005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009800009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009810293",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810298",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009810299",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009843211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843213",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843218",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009843219",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900001",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900002",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009900003",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900007",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900008",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009900009",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910290",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009910291",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910292",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910293",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910294",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910295",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910296",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910297",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910298",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009910299",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943210",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943211",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943212",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943213",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943214",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943215",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943216",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943217",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00009943218",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00009943219",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "22341056789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "13341056789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12441056789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12351056789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12342056789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12341156789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12341066789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12341057789",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12341056889",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12341056799",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "12341056780",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "1234 10 56789",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1234.1.056789",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1234.10.56789\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "N012345678901",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "１２３４１０５６７８９",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "1234-10-56789",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "12341056789\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "7777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "77777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/no.md#no-kontonummer-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "no.kontonr",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

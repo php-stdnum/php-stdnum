@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Hungary, Finland, Ireland and Greece">
+            <directory>HU</directory>
+            <directory>FI</directory>
+            <directory>IE</directory>
+            <directory>GR</directory>
+            <file>Contract/ExceptionFactoryTest.php</file>
+            <file>Contract/FutureDateTest.php</file>
+            <file>Detection/CorroborationTest.php</file>
+            <file>EU/NationalVatDoubledPrefixTest.php</file>
+            <file>EU/VatClockSeamTest.php</file>
+            <file>EU/VatSeparatorInvarianceTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedRegistration/RegistrationTest.php</file>
+            <file>Faker/CommercialLexical/FakerTest.php</file>
+            <file>Faker/FiHetuFakerTest.php</file>
+            <file>Faker/FrGrEuVatFakerTest.php</file>
+            <file>Faker/GrAmkaFakerTest.php</file>
+            <file>Faker/HuAdoazonositoFakerTest.php</file>
+            <file>Faker/IeNlVatFakerTest.php</file>
+            <file>Faker/IePpsFakerTest.php</file>
+            <file>Faker/NationalVatFakerTest.php</file>
+            <file>Integration/EuCompanyIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/SymfonySerializerTest.php</file>
+            <file>Oracle/FiHetuCorpusTest.php</file>
+            <file>Oracle/FiVatCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/GrAmkaCorpusTest.php</file>
+            <file>Oracle/GrVatCorpusTest.php</file>
+            <file>Oracle/HuAdoazonositoCorpusTest.php</file>
+            <file>Oracle/HuVatCorpusTest.php</file>
+            <file>Oracle/IePpsCorpusTest.php</file>
+            <file>Oracle/IeVatCorpusTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/EuropeanAndNewZealandProfilesTest.php</file>
+            <file>Reality/CorpusReplayTest.php</file>
+            <file>Reality/IrishVatHarvestTest.php</file>
+            <file>Registry/KindFacetTest.php</file>
+            <file>Registry/UnsupportedIdentifierClassTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/HU</directory>
+            <directory>../src/FI</directory>
+            <directory>../src/IE</directory>
+            <directory>../src/GR</directory>
+        </include>
+    </source>
+</phpunit>

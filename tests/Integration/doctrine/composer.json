@@ -1,0 +1,21 @@
+{
+    "name": "stdnum-tests/doctrine-application",
+    "description": "Isolated real SQLite DBAL and ORM integration contracts",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo_sqlite": "*",
+        "php-stdnum/php-stdnum": "dev-main",
+        "doctrine/dbal": "^4.5",
+        "doctrine/orm": "^3.7",
+        "doctrine/migrations": "^3.9",
+        "symfony/cache": "^7.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.8",
+        "phpstan/phpstan": "^2"
+    },
+    "repositories": [{"type": "path", "url": "../../..", "options": {"symlink": false}}],
+    "config": {"allow-plugins": {"pestphp/pest-plugin": true}, "sort-packages": true, "process-timeout": 0}
+}

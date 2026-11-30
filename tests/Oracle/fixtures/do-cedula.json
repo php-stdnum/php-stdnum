@@ -1,0 +1,1042 @@
+[
+    {
+        "input": "001-0000000-9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00100000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000000000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "999-9999999-0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00000000001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000002",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-2",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000003",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-3",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000004",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-4",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000005",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000006",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-6",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000007",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000008",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-8",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000009",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "999-9999999-9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "X0000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0X000000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00X00000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000X0000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000X000000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000X00000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000X0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000X000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00000000X00",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0000000000X",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": " 00100000009",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00100000009\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "00100000009\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "００１０００００００９",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "001 0000000 9",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "001-00000009",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "0010000000-9",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "00-10000000-9",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "001-000000-09",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "001-0000000-9-",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "001–0000000–9",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "130-99999-1",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/do.md#do-cedula-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "do.cedula",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,308 @@
+[
+    {
+        "input": "1220",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1011",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "3741",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1000",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1502",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1001",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "9999",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0000",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "0999",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "122",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11220",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A-1220",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1220 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "12 20",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "１２２０",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "1220\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/at.md#at-postleitzahl-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "at.postleitzahl",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

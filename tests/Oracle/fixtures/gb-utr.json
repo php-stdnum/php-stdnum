@@ -1,0 +1,641 @@
+[
+    {
+        "input": "2000000000",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "1000000006",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "9000000001",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "8000000007",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "7000000002",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "6000000008",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "5000000003",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "4000000009",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "3000000004",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "2000000030",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "1000000005",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "2234567890",
+        "valid": true,
+        "note": "HMRC reference-checker README and checker specifications at revision9947ea00053ebfd91b8a7968262baabc25f345b1 publish2234567890 as a UTR technical illustration. No actual issuance or taxpayer association is asserted."
+    },
+    {
+        "input": "1955839661",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "3282497350",
+        "valid": true,
+        "note": "Independent pre-code arithmetic illustration from the exact HMRC body-weight/modulus/remainder lookup; not collected personal data, issued-taxpayer evidence or a measured external-oracle verdict."
+    },
+    {
+        "input": "2234567890",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "22345 67890",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "2 2 3 4 5 6 7 8 9 0",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "223  4567   890",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "K2234567890",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "2234567890K",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "k2234567890",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "2234567890k",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "k 22345 67890",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "22345 67890 k",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": " \t\n\r\u000b\fk 22345 67890\f\u000b\r\n\t ",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "1000000006",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "20000 00000",
+        "valid": true,
+        "note": "Frozen HMRC-supported ten-digit UTR visual-space or one boundaryK presentation; ASCII details and five-plus-five editable output are library policy. Canonicalization does not infer Self Assessment status or holder type."
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": " ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "\t\n\r\u000b\f",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "k",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "KK2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890KK",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K2234567890K",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2K234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345k67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K K2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "k2234567890 k",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "GB2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "UK2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "UTR2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "UTR:2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "+2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "-2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345-67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345.67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345/67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "223456789O",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "O234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "X2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890X",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2e34567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "２２３４５６７８９０",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "٢٢٣٤٥٦٧٨٩٠",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "Ｋ2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "\u00002234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890\u0000",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345\t67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345\n67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345\r67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345\u000b67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345\f67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K\t2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890\tK",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": " 2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890 ",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345 67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345 67890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890\u001c",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K1232234567890K",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "123223456789X0",
+        "valid": false,
+        "reason": "invalid_format",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "1",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "223456789",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345678901",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "223456789012",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345678901234",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K223456789",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "223456789K",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K22345678901",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345678901K",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "00000000000",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345 6789",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345 678901",
+        "valid": false,
+        "reason": "invalid_length",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "1232234567890",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890123",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "0000000000000",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K1232234567890",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "1232234567890K",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "k2234567890123",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2234567890123k",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "123 22345 67890",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "k 123 22345 67890",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "22345 67890 123 k",
+        "valid": false,
+        "reason": "unsupported_identifier_class",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "1234567890",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "0234567890",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "3234567890",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2955839661",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "4282497350",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "0000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "1000000000",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2000000006",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2000000005",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "9000000030",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "2345678902",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "K1234567890",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    },
+    {
+        "input": "1234567890k",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "note": "Frozen independent checksum, ASCII, K, width or explicitly unsupported13-digit presentation boundary. No arbitrary first/last-three truncation, authority lookup or measured external-oracle verdict is claimed."
+    }
+]

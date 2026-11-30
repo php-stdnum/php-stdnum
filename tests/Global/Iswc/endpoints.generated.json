@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "phase": "Supplemental regression frozen after production; original pre-code fixtures unchanged.",
+  "work_range": [
+    1,
+    999999999
+  ],
+  "rows": [
+    {
+      "seed": 2463401483,
+      "first_u32": 0,
+      "body": "000000001",
+      "control": "0",
+      "iswc": "T0000000010",
+      "body_products": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "prefix_sum": 10,
+      "complete_sum": 10
+    },
+    {
+      "seed": 3543772583,
+      "first_u32": 4294967295,
+      "body": "999999999",
+      "control": "4",
+      "iswc": "T9999999994",
+      "body_products": [
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81
+      ],
+      "prefix_sum": 406,
+      "complete_sum": 410
+    }
+  ]
+}

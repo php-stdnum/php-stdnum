@@ -1,0 +1,32 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+// Development/build step only. --check refuses missing, changed or stale artifacts.
+use Stdnum\Doctrine\TypeGenerator;
+
+$autoload = __DIR__.'/../vendor/autoload.php';
+if (! is_file($autoload)) {
+    fwrite(STDERR, "Dependencies not installed. Run `composer install` first.\n");
+    exit(1);
+}
+require $autoload;
+$generator = new TypeGenerator();
+$root = dirname(__DIR__);
+if ($argc === 2 && $argv[1] === '--check') {
+    if (! $generator->check($root)) {
+        fwrite(STDERR, "Generated Doctrine types drifted. Run `composer generate-doctrine-types`.\n");
+        exit(1);
+    }
+    fwrite(STDOUT, sprintf("Doctrine type artifacts match: %d type(s).\n", count($generator->definitions())));
+} elseif ($argc === 1) {
+    fwrite(STDOUT, sprintf("Doctrine type artifacts generated: %d type(s).\n", $generator->write($root)));
+} else {
+    fwrite(STDERR, "Usage: bin/generate-doctrine-types [--check]\n");
+    exit(1);
+}

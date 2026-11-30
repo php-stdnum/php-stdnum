@@ -1,0 +1,622 @@
+[
+    {
+        "input": "22AAAAA0000A1Z5",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1Z0",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1S0",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1C0",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1D0",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAA00001A1D0",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "0717USA12345NFT",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "9926USA00001NF0",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "000000000000000",
+        "valid": true,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1Z",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1Z00",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AA27AAAPA0001A1Z",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "!7AAAPA0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2!AAAPA0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27!AAPA0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27A!APA0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AA!PA0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAA!A0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAP!0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA!001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0!01A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA00!1A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA000!A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001!1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A!Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1!0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1Z!",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "A7AAAPA0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2AAAAPA0001A1Z0",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2217AAA00001UIN",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "2226IND00001ONP",
+        "valid": false,
+        "note": "Independent GSTIN envelope: no state allocation, embedded-PAN identity or checksum assertion. Documented separate UIN/ONP forms are unsupported.",
+        "source_reference": "docs/reference/in.md#in-gstin-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.gstin",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.gstin",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Estonian, Dutch and Austrian identifiers">
+            <directory>AT</directory>
+            <directory>EE</directory>
+            <directory>NL</directory>
+            <file>CentralEuropeanCompanyIdentifiers/CorpusTest.php</file>
+            <file>Detection/CorroborationTest.php</file>
+            <file>EU/NationalVatDoubledPrefixTest.php</file>
+            <file>EU/VatSeparatorInvarianceTest.php</file>
+            <file>Faker/AtVnrFakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedRegistration/RegistrationTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/IeNlVatFakerTest.php</file>
+            <file>Faker/NationalVatFakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Faker/NativeProfiles/FakerTest.php</file>
+            <file>Faker/NlBsnFakerTest.php</file>
+            <file>Integration/CentralEuropeanCompanyIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PostalRoutingTest.php</file>
+            <file>Integration/PresenterTest.php</file>
+            <file>Oracle/AtVatCorpusTest.php</file>
+            <file>Oracle/AtVnrCorpusTest.php</file>
+            <file>Oracle/EeIsikukoodCorpusTest.php</file>
+            <file>Oracle/EeVatCorpusTest.php</file>
+            <file>Oracle/GeographicFixtureTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Oracle/NlBsnCorpusTest.php</file>
+            <file>Oracle/NlVatCorpusTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/EE</directory>
+            <directory>../src/NL</directory>
+            <directory>../src/AT</directory>
+        </include>
+    </source>
+</phpunit>

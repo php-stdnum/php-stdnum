@@ -1,0 +1,22 @@
+[
+  { "input": "0000001A", "valid": true, "note": "Letter A (foreign resident). Format placeholder." },
+  { "input": "0000002B", "valid": true, "note": "Letter B (Maltese, registered 1800–1899)." },
+  { "input": "0000003G", "valid": true, "note": "Letter G (Gozitan, registered 1900–1999)." },
+  { "input": "0000004H", "valid": true, "note": "Letter H (Gozitan, registered from 2000)." },
+  { "input": "0000005L", "valid": true, "note": "Letter L (Maltese, registered from 2000)." },
+  { "input": "1234567M", "valid": true, "note": "Letter M (Maltese, registered 1900–1999)." },
+  { "input": "0000007P", "valid": true, "note": "Letter P (citizen born abroad)." },
+  { "input": "9999999Z", "valid": true, "note": "Letter Z (Gozitan, registered 1800–1899). All-nines placeholder." },
+
+  { "input": "1234567X", "valid": false, "reason": "invalid_component", "note": "Trailing letter X is not in {A,B,G,H,L,M,P,Z}." },
+  { "input": "1234567C", "valid": false, "reason": "invalid_component", "note": "C is a real letter but deliberately not in the Maltese set." },
+  { "input": "0000001I", "valid": false, "reason": "invalid_component", "note": "I is not in the set." },
+
+  { "input": "12M", "valid": false, "reason": "invalid_length", "note": "2 digits: below the 3-digit short-form floor." },
+  { "input": "12345678M", "valid": false, "reason": "invalid_length", "note": "8 digits: above the 7-digit ceiling." },
+
+  { "input": "1234567", "valid": false, "reason": "invalid_format", "note": "No trailing letter." },
+  { "input": "M1234567", "valid": false, "reason": "invalid_format", "note": "Letter leads instead of trails." },
+  { "input": "123456MM", "valid": false, "reason": "invalid_format", "note": "Two trailing letters." },
+  { "input": "", "valid": false, "reason": "invalid_format", "note": "Empty string." }
+]

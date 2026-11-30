@@ -1,0 +1,19 @@
+[
+  { "input": "8347566259", "valid": true, "note": "1962-02-28. Published 2023 state-exam example (fictional subject). Sigma=218, 218 mod 11 = 9 = d10." },
+  { "input": "8393233704", "valid": true, "note": "1974-08-31. Published state-exam example. Sigma=158, mod 11 = 4." },
+  { "input": "8365097672", "valid": true, "note": "1966-12-17. Published state-exam example. Sigma=266, mod 11 = 2." },
+  { "input": "8000000016", "valid": true, "note": "1867-01-01 (day-count epoch, V=0). Algorithm-constructed boundary." },
+  { "input": "8574020079", "valid": true, "note": "2024-02-29 (leap day). Algorithm-constructed boundary." },
+
+  { "input": "8513288153", "valid": false, "reason": "invalid_checksum", "note": "Published state-exam HAMIS (false) example. Sigma=200, 200 mod 11 = 2, but d10 = 3." },
+  { "input": "8449250030", "valid": false, "reason": "invalid_checksum", "note": "Sigma mod 11 = 10 -> statutory unassignable remainder (never issued). Algorithm-constructed." },
+
+  { "input": "834756625", "valid": false, "reason": "unsupported_identifier_class", "note": "9 digits: the exam example 8347566259 with its last digit lost. Its ninth digit happens to be the CDV of 1996. évi XX. törvény, 2. számú melléklet (3,7 weights over the first eight, mod 10), so it is a well-formed TAJ number and is reported as the declared class hu-taj; still not a valid adóazonosító jel." },
+  { "input": "83475662590", "valid": false, "reason": "invalid_length", "note": "11 digits." },
+
+  { "input": "834756625X", "valid": false, "reason": "invalid_format", "note": "Non-digit." },
+
+  { "input": "7347566259", "valid": false, "reason": "invalid_component", "note": "Leading digit 7 (not the natural-person marker 8)." },
+
+  { "input": "8595350000", "valid": false, "reason": "invalid_date", "note": "V=59535 -> 2030-01-01, future vs now=2026-06-15 (future-birth-date rule). Checksum-valid but future." }
+]

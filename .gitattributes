@@ -1,0 +1,36 @@
+# Keep development-only files out of the distributed (dist) package.
+# Runtime tables, the public generation catalogue and their attribution ship.
+/.github                export-ignore
+/bin                    export-ignore
+/docs                   export-ignore
+/tests                  export-ignore
+/src/Doctrine/TypeGenerator.php         export-ignore
+/src/Registry/FakerQualityGenerator.php export-ignore
+/src/Registry/InventoryDoc.php          export-ignore
+/src/Registry/ManifestGenerator.php     export-ignore
+/src/Registry/ProvenanceDoc.php         export-ignore
+/resources/registry/faker-quality.json  export-ignore
+/.editorconfig          export-ignore
+/.gitattributes         export-ignore
+/.gitignore             export-ignore
+/phpstan.neon           export-ignore
+/phpstan-adapters.neon  export-ignore
+/phpstan-clock.neon     export-ignore
+/phpunit.xml            export-ignore
+/phpunit.mutation-registry.xml export-ignore
+/pint.json              export-ignore
+/CODE_OF_CONDUCT.md     export-ignore
+/CONTRIBUTING.md        export-ignore
+/SECURITY.md            export-ignore
+# Composer archive also walks ignored files in a developer checkout.
+/vendor                 export-ignore
+/build                  export-ignore
+/var                    export-ignore
+/.phpunit.cache         export-ignore
+/.pest                  export-ignore
+/.phpunit.result.cache  export-ignore
+/.php-cs-fixer.cache    export-ignore
+/composer.lock          export-ignore
+/auth.json              export-ignore
+/.env                   export-ignore
+/.env.*                 export-ignore

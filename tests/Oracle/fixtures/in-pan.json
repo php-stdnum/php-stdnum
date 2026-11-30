@@ -1,0 +1,142 @@
+[
+    {
+        "input": "AAAPA0001A",
+        "valid": true,
+        "note": "Independent PAN structure: sourced holder-code/serial domain and opaque issuer control. No assignment, identity or status claim.",
+        "source_reference": "docs/reference/in.md#in-pan-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.pan",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.pan",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "ZZZTZ9999Z",
+        "valid": true,
+        "note": "Independent PAN structure: sourced holder-code/serial domain and opaque issuer control. No assignment, identity or status claim.",
+        "source_reference": "docs/reference/in.md#in-pan-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.pan",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.pan",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "AAACA0100Z",
+        "valid": true,
+        "note": "Independent PAN structure: sourced holder-code/serial domain and opaque issuer control. No assignment, identity or status claim.",
+        "source_reference": "docs/reference/in.md#in-pan-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.pan",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.pan",
+                "available": true,
+                "valid": true
+            }
+        }
+    },
+    {
+        "input": "AAAPA0000A",
+        "valid": false,
+        "note": "Independent PAN structure: sourced holder-code/serial domain and opaque issuer control. No assignment, identity or status claim.",
+        "source_reference": "docs/reference/in.md#in-pan-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.pan",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.pan",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAADA0001A",
+        "valid": false,
+        "note": "Independent PAN structure: sourced holder-code/serial domain and opaque issuer control. No assignment, identity or status claim.",
+        "source_reference": "docs/reference/in.md#in-pan-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.pan",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.pan",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "AAAA00001A",
+        "valid": false,
+        "note": "Independent PAN structure: sourced holder-code/serial domain and opaque issuer control. No assignment, identity or status claim.",
+        "source_reference": "docs/reference/in.md#in-pan-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.pan",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.pan",
+                "available": true,
+                "valid": false
+            }
+        }
+    },
+    {
+        "input": "27AAAPA0001A1Z0",
+        "valid": false,
+        "note": "Independent PAN structure: sourced holder-code/serial domain and opaque issuer control. No assignment, identity or status claim.",
+        "source_reference": "docs/reference/in.md#in-pan-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "in_.pan",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "module": "in.pan",
+                "available": true,
+                "valid": false
+            }
+        }
+    }
+]

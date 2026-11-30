@@ -1,0 +1,19 @@
+{
+    "identifier": "Stdnum\\AD\\Nrt",
+    "country": "AD",
+    "expectation": "issued",
+    "source": {
+        "authority": "Govern d’Andorra, Departament de Tributs i de Fronteres",
+        "endpoint": "https://www.govern.ad/ca/l/4191579",
+        "fetched": "2026-11-25",
+        "document_sha256": "c06d4d3a819fd91056335dfe0055e5ba882b757edcce663b0511d19b9fbf0afd",
+        "method": "Read the government's own published NRT in the official IGI FAQ. Preserve the exact printed space and en dash in the issued observation.",
+        "attribution": "Govern d’Andorra, «Quin NRT té el Govern?»",
+        "reuse_basis": "One isolated public institutional registration fact.",
+        "personal_data": "The NRT identifies the Government of Andorra. No individual holder or transaction data are included.",
+        "limitations": "This issued observation qualifies the institutional spelling. It provides no population-wide terminal-letter algorithm, class table or evidence of personal registration."
+    },
+    "values": [
+        "D-059888 –N"
+    ]
+}

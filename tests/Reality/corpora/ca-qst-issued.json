@@ -1,0 +1,20 @@
+{
+    "identifier": "Stdnum\\CA\\Qst",
+    "country": "CA",
+    "expectation": "issued",
+    "source": {
+        "authority": "Revenu Québec, specified-system suppliers list",
+        "endpoint": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/special-cases-gsthst-and-qst/suppliers-outside-quebec/list-of-suppliers-outside-quebec-that-are-registered-for-the-qst/",
+        "retrieved": "2026-11-25T11:50:28.616222Z",
+        "source_version": "Published list dated 23 November 2026. The digest identifies a bounded text extract with the first incorporated Ontario company row.",
+        "retained_extract_sha256": "89cd6ed695a57ef45160f66bf805f833686462efc5ee53120012f01acdfea391",
+        "method": "Read the QST registration number from the existing published table for 1000854445 ONTARIO INC. Preserve the complete NR prefix and significant zeros.",
+        "attribution": "Revenu Québec, specified-system suppliers list",
+        "reuse_basis": "One isolated public corporate registration fact with attribution. The original publication and its text are excluded from redistribution.",
+        "personal_data": "One incorporated legal entity. No natural person, sole proprietor, credential or address is included.",
+        "limitations": "Evidence applies to the specified-system branch in the dated publication. The general and financial-institution branches have separate documentary support. No registration lookup was used."
+    },
+    "values": [
+        "NR 0013 0061"
+    ]
+}

@@ -1,0 +1,1946 @@
+[
+    {
+        "input": "A12425GABC1234002M",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1-2425G-ABC1234002-M",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GRID:A1-2425G-ABC1234002-M",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "grid:a12425gabc1234002m",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "a12425gabc1234002m",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000000X",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000000Y",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000001V",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000001W",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000002T",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000002U",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000003R",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000003S",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000004P",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000004Q",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000005N",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000005O",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000006L",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000006M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000007J",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000007K",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000008H",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000008I",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000009F",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1000000000000009G",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000AD",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000AE",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000BB",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000BC",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000C9",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000CA",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000D7",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000D8",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000E5",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000E6",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000F3",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000F4",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000G1",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000G2",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000H0",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000H1",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000IY",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000IZ",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000JW",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000JX",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000KU",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000KV",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000LS",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000LT",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000MQ",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000MR",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000NO",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000NP",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000OM",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000ON",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000PK",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000PL",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000QI",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000QJ",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000RG",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000RH",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000SE",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000SF",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000TC",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000TD",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000UA",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000UB",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000V8",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000V9",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000W6",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000W7",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000X4",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000X5",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000Y2",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000Y3",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000ZZ",
+        "valid": true,
+        "reason": null,
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A100000000000000Z0",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A10425GABC1234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12025GABC1234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12405GABC1234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12420GABC1234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A124250ABC1234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425G0BC1234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GA0C1234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GAB01234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC0234002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1034002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1204002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1230002M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1234102M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1234012M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1234000M",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC12340020",
+        "valid": false,
+        "reason": "invalid_checksum",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A22425GABC1234002M",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "012425GABC1234002M",
+        "valid": false,
+        "reason": "invalid_component",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1234002",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1234002M0",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "valid": false,
+        "reason": "invalid_length",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GRID:",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": false
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "GRID: A12425GABC1234002M",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1-2425GABC1234002M",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1-2425G-ABC1234002M",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1-2425G-ABC1234002-M\n",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1—2425G-ABC1234002-M",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A1-2425G-ABC123400２-M",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    },
+    {
+        "input": "A12425GABC1234002M ",
+        "valid": false,
+        "reason": "invalid_format",
+        "source_reference": "docs/reference/publications-and-products.md#global-grid-provenance",
+        "oracles": {
+            "python": {
+                "version": "2.2",
+                "module": "grid",
+                "available": true,
+                "valid": true
+            },
+            "javascript": {
+                "version": "1.16.0",
+                "available": false
+            }
+        }
+    }
+]

@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "source": "https://www.doi.org/doi-handbook/DOIHandbook_2025.pdf",
+  "source_date": "2025-09",
+  "official_count": 6,
+  "rows": [
+    {
+      "input": "10.5594/SMPTE.ST2067-21.2020",
+      "canonical": "10.5594/smpte.st2067-21.2020",
+      "prefix": "10.5594",
+      "suffix": "smpte.st2067-21.2020",
+      "uri": "https://doi.org/10.5594/smpte.st2067-21.2020",
+      "basis": "ISO26324:2025 §4.1.1 example1; Handbook p37"
+    },
+    {
+      "input": "10.26321/Á.GUTIÉRREZ.ZARZA.02.2018.03",
+      "canonical": "10.26321/Á.gutiÉrrez.zarza.02.2018.03",
+      "prefix": "10.26321",
+      "suffix": "Á.gutiÉrrez.zarza.02.2018.03",
+      "uri": "https://doi.org/10.26321/%C3%81.guti%C3%89rrez.zarza.02.2018.03",
+      "basis": "ISO26324:2025 §4.1.1 example2; Handbook p39"
+    },
+    {
+      "input": "10.26321/á.gutiérrez.zarza.02.2018.03",
+      "canonical": "10.26321/á.gutiérrez.zarza.02.2018.03",
+      "prefix": "10.26321",
+      "suffix": "á.gutiérrez.zarza.02.2018.03",
+      "uri": "https://doi.org/10.26321/%C3%A1.guti%C3%A9rrez.zarza.02.2018.03",
+      "basis": "ISO26324:2025 §4.1.1 example2; Handbook p39"
+    },
+    {
+      "input": "10.1000/123456",
+      "canonical": "10.1000/123456",
+      "prefix": "10.1000",
+      "suffix": "123456",
+      "uri": "https://doi.org/10.1000/123456",
+      "basis": "Handbook p38 body4.3.3 example1"
+    },
+    {
+      "input": "10.1038/issn.1476-4687",
+      "canonical": "10.1038/issn.1476-4687",
+      "prefix": "10.1038",
+      "suffix": "issn.1476-4687",
+      "uri": "https://doi.org/10.1038/issn.1476-4687",
+      "basis": "Handbook p38 body4.3.3 hypothetical example2"
+    },
+    {
+      "input": "10.1000/456#789",
+      "canonical": "10.1000/456#789",
+      "prefix": "10.1000",
+      "suffix": "456#789",
+      "uri": "https://doi.org/10.1000/456%23789",
+      "basis": "Handbook p41 body4.7 percent-encoding example"
+    },
+    {
+      "input": "10.1/x",
+      "canonical": "10.1/x",
+      "prefix": "10.1",
+      "suffix": "x",
+      "uri": "https://doi.org/10.1/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.0/x",
+      "canonical": "10.0/x",
+      "prefix": "10.0",
+      "suffix": "x",
+      "uri": "https://doi.org/10.0/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.0000/x",
+      "canonical": "10.0000/x",
+      "prefix": "10.0000",
+      "suffix": "x",
+      "uri": "https://doi.org/10.0000/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.500.100/x",
+      "canonical": "10.500.100/x",
+      "prefix": "10.500.100",
+      "suffix": "x",
+      "uri": "https://doi.org/10.500.100/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1.2.3/x",
+      "canonical": "10.1.2.3/x",
+      "prefix": "10.1.2.3",
+      "suffix": "x",
+      "uri": "https://doi.org/10.1.2.3/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "0/x",
+      "canonical": "0/x",
+      "prefix": "0",
+      "suffix": "x",
+      "uri": "https://doi.org/0/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "1/x",
+      "canonical": "1/x",
+      "prefix": "1",
+      "suffix": "x",
+      "uri": "https://doi.org/1/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "11/x",
+      "canonical": "11/x",
+      "prefix": "11",
+      "suffix": "x",
+      "uri": "https://doi.org/11/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "0010/x",
+      "canonical": "0010/x",
+      "prefix": "0010",
+      "suffix": "x",
+      "uri": "https://doi.org/0010/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "12345678901234567890.0.00/x",
+      "canonical": "12345678901234567890.0.00/x",
+      "prefix": "12345678901234567890.0.00",
+      "suffix": "x",
+      "uri": "https://doi.org/12345678901234567890.0.00/x",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1//",
+      "canonical": "10.1//",
+      "prefix": "10.1",
+      "suffix": "/",
+      "uri": "https://doi.org/10.1/%2F",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/a/b/c",
+      "canonical": "10.1/a/b/c",
+      "prefix": "10.1",
+      "suffix": "a/b/c",
+      "uri": "https://doi.org/10.1/a%2Fb%2Fc",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/a b",
+      "canonical": "10.1/a b",
+      "prefix": "10.1",
+      "suffix": "a b",
+      "uri": "https://doi.org/10.1/a%20b",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/a ",
+      "canonical": "10.1/a ",
+      "prefix": "10.1",
+      "suffix": "a ",
+      "uri": "https://doi.org/10.1/a%20",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/ ",
+      "canonical": "10.1/ ",
+      "prefix": "10.1",
+      "suffix": " ",
+      "uri": "https://doi.org/10.1/%20",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/é",
+      "canonical": "10.1/é",
+      "prefix": "10.1",
+      "suffix": "é",
+      "uri": "https://doi.org/10.1/%C3%A9",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/é",
+      "canonical": "10.1/é",
+      "prefix": "10.1",
+      "suffix": "é",
+      "uri": "https://doi.org/10.1/e%CC%81",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/Á",
+      "canonical": "10.1/Á",
+      "prefix": "10.1",
+      "suffix": "Á",
+      "uri": "https://doi.org/10.1/%C3%81",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/Á",
+      "canonical": "10.1/á",
+      "prefix": "10.1",
+      "suffix": "á",
+      "uri": "https://doi.org/10.1/a%CC%81",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/Å",
+      "canonical": "10.1/Å",
+      "prefix": "10.1",
+      "suffix": "Å",
+      "uri": "https://doi.org/10.1/%E2%84%AB",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/Å",
+      "canonical": "10.1/Å",
+      "prefix": "10.1",
+      "suffix": "Å",
+      "uri": "https://doi.org/10.1/%C3%85",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/日本語",
+      "canonical": "10.1/日本語",
+      "prefix": "10.1",
+      "suffix": "日本語",
+      "uri": "https://doi.org/10.1/%E6%97%A5%E6%9C%AC%E8%AA%9E",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/🙂",
+      "canonical": "10.1/🙂",
+      "prefix": "10.1",
+      "suffix": "🙂",
+      "uri": "https://doi.org/10.1/%F0%9F%99%82",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/𠀀",
+      "canonical": "10.1/𠀀",
+      "prefix": "10.1",
+      "suffix": "𠀀",
+      "uri": "https://doi.org/10.1/%F0%A0%80%80",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/́",
+      "canonical": "10.1/́",
+      "prefix": "10.1",
+      "suffix": "́",
+      "uri": "https://doi.org/10.1/%CC%81",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/ ",
+      "canonical": "10.1/ ",
+      "prefix": "10.1",
+      "suffix": " ",
+      "uri": "https://doi.org/10.1/%C2%A0",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/ ",
+      "canonical": "10.1/ ",
+      "prefix": "10.1",
+      "suffix": " ",
+      "uri": "https://doi.org/10.1/%E1%9A%80",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/ ",
+      "canonical": "10.1/ ",
+      "prefix": "10.1",
+      "suffix": " ",
+      "uri": "https://doi.org/10.1/%E2%80%80",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/ ",
+      "canonical": "10.1/ ",
+      "prefix": "10.1",
+      "suffix": " ",
+      "uri": "https://doi.org/10.1/%E2%80%87",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/ ",
+      "canonical": "10.1/ ",
+      "prefix": "10.1",
+      "suffix": " ",
+      "uri": "https://doi.org/10.1/%E2%80%AF",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/ ",
+      "canonical": "10.1/ ",
+      "prefix": "10.1",
+      "suffix": " ",
+      "uri": "https://doi.org/10.1/%E2%81%9F",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/　",
+      "canonical": "10.1/　",
+      "prefix": "10.1",
+      "suffix": "　",
+      "uri": "https://doi.org/10.1/%E3%80%80",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/️",
+      "canonical": "10.1/️",
+      "prefix": "10.1",
+      "suffix": "️",
+      "uri": "https://doi.org/10.1/%EF%B8%8F",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/+!$&'()*,:;=@[]<>?#{}/%\\",
+      "canonical": "10.1/+!$&'()*,:;=@[]<>?#{}/%\\",
+      "prefix": "10.1",
+      "suffix": "+!$&'()*,:;=@[]<>?#{}/%\\",
+      "uri": "https://doi.org/10.1/+!$&'()*%2C:;=@%5B%5D%3C%3E%3F%23%7B%7D%2F%25%5C",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/%2F",
+      "canonical": "10.1/%2f",
+      "prefix": "10.1",
+      "suffix": "%2f",
+      "uri": "https://doi.org/10.1/%252f",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/%00",
+      "canonical": "10.1/%00",
+      "prefix": "10.1",
+      "suffix": "%00",
+      "uri": "https://doi.org/10.1/%2500",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/%",
+      "canonical": "10.1/%",
+      "prefix": "10.1",
+      "suffix": "%",
+      "uri": "https://doi.org/10.1/%25",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/.",
+      "canonical": "10.1/.",
+      "prefix": "10.1",
+      "suffix": ".",
+      "uri": "https://doi.org/10.1/.",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/..",
+      "canonical": "10.1/..",
+      "prefix": "10.1",
+      "suffix": "..",
+      "uri": "https://doi.org/10.1/..",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/./x",
+      "canonical": "10.1/./x",
+      "prefix": "10.1",
+      "suffix": "./x",
+      "uri": "https://doi.org/10.1/.%2Fx",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/a/../b",
+      "canonical": "10.1/a/../b",
+      "prefix": "10.1",
+      "suffix": "a/../b",
+      "uri": "https://doi.org/10.1/a%2F..%2Fb",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/a.",
+      "canonical": "10.1/a.",
+      "prefix": "10.1",
+      "suffix": "a.",
+      "uri": "https://doi.org/10.1/a.",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/(a)",
+      "canonical": "10.1/(a)",
+      "prefix": "10.1",
+      "suffix": "(a)",
+      "uri": "https://doi.org/10.1/(a)",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/0",
+      "canonical": "10.1/0",
+      "prefix": "10.1",
+      "suffix": "0",
+      "uri": "https://doi.org/10.1/0",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/1",
+      "canonical": "10.1/1",
+      "prefix": "10.1",
+      "suffix": "1",
+      "uri": "https://doi.org/10.1/1",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/2",
+      "canonical": "10.1/2",
+      "prefix": "10.1",
+      "suffix": "2",
+      "uri": "https://doi.org/10.1/2",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    },
+    {
+      "input": "10.1/9999999999999999999999",
+      "canonical": "10.1/9999999999999999999999",
+      "prefix": "10.1",
+      "suffix": "9999999999999999999999",
+      "uri": "https://doi.org/10.1/9999999999999999999999",
+      "basis": "independent construction within sourced grammar; no allocation claim"
+    }
+  ]
+}

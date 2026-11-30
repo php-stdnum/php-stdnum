@@ -1,0 +1,34 @@
+[
+  { "input": "8803208472", "valid": true, "note": "1988-03-20, 10-digit short form (YY=88 -> 1900s), birth number 847. Algorithm-constructed. python-stdnum se/personnummer VALID." },
+  { "input": "3012310011", "valid": true, "note": "1930-12-31 (YY=30 > 26 -> 1900s, most-recent-non-future). VALID." },
+  { "input": "2002290019", "valid": true, "note": "2020-02-29, leap century resolved (YY=20 <= 26 -> 2000s). VALID." },
+  { "input": "2506010012", "valid": true, "note": "2025-06-01 (YY=25 <= 26 -> 2000s). VALID." },
+  { "input": "0002290013", "valid": true, "note": "2000-02-29, leap. VALID." },
+  { "input": "880320-8472", "valid": true, "note": "Dashed 10-digit -> 1988. VALID." },
+  { "input": "880320+8472", "valid": true, "note": "Plus marker: person aged 100+, one century older -> 1888. VALID." },
+  { "input": "198803208472", "valid": true, "note": "Explicit 12-digit long form -> 1988. VALID." },
+  { "input": "188803208472", "valid": true, "note": "Explicit 12-digit long form -> 1888. VALID." },
+
+  { "input": "2612010013", "valid": true, "note": "AGREEMENT via different centuries: 10-digit 2612010013 resolves 2026-12-01 (future vs now=2026-06-15), so we read the most-recent-non-future 1926-12-01; python-stdnum reads 2026 (its year-level gate accepts 2026 <= today). Both VALID." },
+
+  { "input": "8803208474", "valid": false, "reason": "invalid_checksum", "note": "Valid structure, wrong Luhn check (good = 2). se/personnummer InvalidChecksum." },
+  { "input": "8803208473", "valid": false, "reason": "invalid_checksum", "note": "Flipped check digit. InvalidChecksum." },
+
+  { "input": "880320847", "valid": false, "reason": "invalid_length", "note": "9 digits. se/personnummer InvalidLength." },
+  { "input": "88032084720123", "valid": false, "reason": "invalid_length", "note": "14 digits. InvalidLength." },
+  { "input": "", "valid": false, "reason": "invalid_format", "note": "Empty: nothing to classify. Character class is checked before length, so InvalidFormat (Validation and typed failures)." },
+
+  { "input": "88032084721", "valid": false, "reason": "invalid_format", "note": "Bare 11-digit: after compact its fifth-from-last char is not a separator. se/personnummer InvalidFormat (NOT length)." },
+  { "input": "880320*8472", "valid": false, "reason": "invalid_format", "note": "Wrong separator. InvalidFormat." },
+  { "input": "880320847X", "valid": false, "reason": "invalid_format", "note": "Non-digit body. InvalidFormat." },
+
+  { "input": "5013010011", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): month 13 is not a calendar date. We report invalid_date (via Support\\BirthDate, as CNP/PESEL do); python-stdnum reports InvalidComponent. Same verdict." },
+  { "input": "8802310014", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): Feb 31 is not a calendar date in any century. We report invalid_date; python-stdnum InvalidComponent. Same verdict." },
+
+  { "input": "209901010018", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): explicit 12-digit year 2099, future. We reject via future-birth-date rule; python-stdnum ACCEPTS (it never future-checks the explicit long form). Deliberate: no real person is born in the future." },
+  { "input": "202612310017", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (verdict): explicit 12-digit 2026-12-31, future vs now=2026-06-15. We reject via future-birth-date rule; python-stdnum ACCEPTS the explicit long form. Same stance as RO/PL/CZ/BG." },
+
+  { "input": "7010632391", "valid": false, "reason": "invalid_date", "note": "Coordination-number shape (day field 63 = real day 03 + 60). NOT a personnummer: we reject it here as invalid_date (day 63 is no calendar day); python-stdnum se/personnummer also rejects it, labelled InvalidComponent (same verdict, different reason). It is a VALID SE\\Samordningsnummer (SE samordningsnummer (coordination number)) — the two types are disjoint by the day band." },
+  { "input": "8803800013", "valid": false, "reason": "invalid_date", "note": "Coordination-number shape (day field 80). Rejected here invalid_date; python-stdnum InvalidComponent. Valid as SE\\Samordningsnummer." },
+  { "input": "2506610126", "valid": false, "reason": "invalid_date", "note": "Coordination-number shape (day field 61 = min, real day 01 + 60). Rejected here invalid_date; python-stdnum InvalidComponent. Valid as SE\\Samordningsnummer." }
+]

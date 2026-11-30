@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="Andean region and Central America">
+            <directory>BO</directory>
+            <directory>BZ</directory>
+            <directory>CO</directory>
+            <directory>CR</directory>
+            <directory>EC</directory>
+            <directory>GT</directory>
+            <directory>GY</directory>
+            <directory>HN</directory>
+            <directory>PE</directory>
+            <directory>SV</directory>
+            <directory>VE</directory>
+            <file>Detection/DetectorTest.php</file>
+            <file>Detection/MxClabeAmbiguityTest.php</file>
+            <file>Faker/BoundedArithmetic/FakerTest.php</file>
+            <file>Faker/BoundedContracts/NativeRngTest.php</file>
+            <file>Faker/BoundedLexical/FakerTest.php</file>
+            <file>Faker/ExtendedGeneration/FakerTest.php</file>
+            <file>Faker/LinkedFields/FakerTest.php</file>
+            <file>Faker/NativeControls/FakerTest.php</file>
+            <file>Faker/NativeFields/FakerTest.php</file>
+            <file>Integration/ArCbuTest.php</file>
+            <file>Integration/BrazilianIdentifiersTest.php</file>
+            <file>Integration/GlobalImoTest.php</file>
+            <file>Integration/GlobalLeiTest.php</file>
+            <file>Integration/IndiaMexicoIdentifiersTest.php</file>
+            <file>Integration/NationalPassportsTest.php</file>
+            <file>Integration/PaymentReferencesTest.php</file>
+            <file>Integration/SecuritiesBatchTest.php</file>
+            <file>Oracle/NationalIdentifierCorpusTest.php</file>
+            <file>Postal/AmericanAndInternationalProfilesTest.php</file>
+            <file>Postal/FourthPriorityGroupTest.php</file>
+            <file>Postal/LatinAmericanPostalRoutingTest.php</file>
+            <file>Unit/InputBoundSweepTest.php</file>
+        </testsuite>
+    </testsuites>
+    <groups><exclude><group>reality-live</group></exclude></groups>
+    <source>
+        <include>
+            <directory>../src/CO</directory>
+            <directory>../src/PE</directory>
+            <directory>../src/EC</directory>
+            <directory>../src/VE</directory>
+            <directory>../src/BO</directory>
+            <directory>../src/GY</directory>
+            <directory>../src/CR</directory>
+            <directory>../src/GT</directory>
+            <directory>../src/HN</directory>
+            <directory>../src/NI</directory>
+            <directory>../src/SV</directory>
+            <directory>../src/BZ</directory>
+        </include>
+    </source>
+</phpunit>

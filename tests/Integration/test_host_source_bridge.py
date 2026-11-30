@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: MIT
+"""Physical hosts bind source bytes and modes."""
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from types import SimpleNamespace
+import unittest
+
+from host_source_bridge import complete_application_host, qualify_tool_changes, physical_snapshot_identity, verify_installed_runtime
+from verification_storage import digest, signature, source_identity
+
+
+class HostSourceBridgeTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.source, self.package = self.root/'source', self.root/'package'
+        self.source.mkdir()
+        subprocess.run(['git', 'init', '-q', str(self.source)], check=True, capture_output=True)
+        for name in ['src/Example.php', 'tests/Integration/mutation_observation.php']:
+            path = self.source/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('original\n')
+        self.original = source_identity(self.source)
+        shutil.copytree(self.source, self.package, ignore=shutil.ignore_patterns('.git'))
+        self.receipt = {name: row['sha256'] for name, row in self.original.items()}
+
+    def test_runtime_receipt_honors_file_and_directory_exports(self):
+        (self.source/'.gitattributes').write_text('/resources/dev export-ignore\n/src/Generator.php export-ignore\n')
+        rows = ['src/Example.php', 'src/Generator.php', 'resources/dev/nested/rows.json', 'resources/devices/rows.json']
+        for name in rows[1:]:
+            path = self.source/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('fixture')
+        receipt = {name: digest(self.source/name) for name in rows}
+        installed = self.root/'installed'
+        for name in [rows[0], rows[3]]:
+            target = installed/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(self.source/name, target)
+        self.assertEqual(set(verify_installed_runtime(self.source, self.source, installed, receipt)), {rows[0], rows[3]})
+        (installed/rows[3]).unlink()
+        with self.assertRaisesRegex(RuntimeError, 'resources/devices/rows.json'):
+            verify_installed_runtime(self.source, self.source, installed, receipt)
+
+    def test_installed_modes_preserve_executability_across_umasks(self):
+        relative = 'src/Example.php'
+        source = self.source/relative
+        installed = self.package/relative
+        receipt = {relative: digest(source)}
+        for original, mirrored in [(0o644, 0o664), (0o755, 0o775)]:
+            source.chmod(original)
+            installed.chmod(mirrored)
+            self.assertEqual(verify_installed_runtime(self.source, self.source, self.package, receipt), receipt)
+            installed.chmod(mirrored ^ 0o100)
+            with self.assertRaisesRegex(RuntimeError, 'src/Example.php'):
+                verify_installed_runtime(self.source, self.source, self.package, receipt)
+
+    def test_tool_change_invalidates_the_physical_snapshot(self):
+        changed = self.source/'tests/Integration/mutation_observation.php'
+        changed.write_text('changed tool\n')
+        self.assertNotEqual(digest(changed), self.receipt[str(changed.relative_to(self.source))])
+        self.assertEqual(physical_snapshot_identity(self.package, self.receipt), self.original)
+        with self.assertRaises(RuntimeError):
+            qualify_tool_changes(self.original, source_identity(self.source))
+
+    def test_actual_library_change_is_refused_then_exact_restore_passes(self):
+        changed = self.source/'src/Example.php'; original = changed.read_bytes()
+        changed.write_bytes(b'physical library fault\n')
+        self.assertEqual(changed.read_bytes(), b'physical library fault\n')
+        with self.assertRaises(RuntimeError): qualify_tool_changes(self.original, source_identity(self.source))
+        changed.write_bytes(original)
+        self.assertEqual(qualify_tool_changes(self.original, source_identity(self.source)), [])
+
+    def test_changed_physical_snapshot_is_refused(self):
+        changed = self.package/'src/Example.php'
+        changed.write_bytes(b'physical snapshot fault\n')
+        self.assertEqual(changed.read_bytes(), b'physical snapshot fault\n')
+        with self.assertRaises(RuntimeError): physical_snapshot_identity(self.package, self.receipt)
+
+    def test_generated_configuration_is_refused_inside_the_package(self):
+        name = 'tests/Integration/symfony/config/reference.php'
+        output = self.package/name; output.parent.mkdir(parents=True); output.write_text('<?php // synthetic generated output\n')
+        with self.assertRaises(RuntimeError): physical_snapshot_identity(self.package, self.receipt)
+
+    def completion_storage(self, reuse=False):
+        (self.source/'tests/Integration/mutation_observation.php').write_text('changed tool\n')
+        vendor = self.root/'vendor/composer'; vendor.mkdir(parents=True)
+        (vendor/'installed.json').write_text('[]\n')
+        (self.root/'composer.lock').write_text('{}\n')
+        def normal_completion(result): raise RuntimeError('Normal Workspace completion refuses invalid inputs')
+        return SimpleNamespace(work=self.root, source=self.source, state={'source_identity': signature(self.original)},
+                               reuse=reuse, previous={'lock_sha256': 'a'*64}, complete=normal_completion,
+                               complete_external=lambda result, lock: None)
+
+    def test_changed_tool_cannot_bridge_an_explicit_failed_result(self):
+        storage = self.completion_storage()
+        with self.assertRaises(RuntimeError): complete_application_host(storage, {'passed': False}, self.receipt)
+
+    def test_changed_tool_cannot_bridge_a_changed_reused_dependency_lock(self):
+        storage = self.completion_storage(reuse=True)
+        self.assertNotEqual(digest(storage.work/'composer.lock'), storage.previous['lock_sha256'])
+        with self.assertRaises(RuntimeError): complete_application_host(storage, {'passed': True}, self.receipt)
+
+
+if __name__ == '__main__': unittest.main()

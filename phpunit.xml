@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="stdnum">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+    <!--
+        `reality-live` is the live half of the reality gate: it talks to live VIES
+        and national registers, so it runs on demand or on a schedule. A gate that
+        depends on foreign web services being up is not a gate. (The OFFLINE half
+        replays the committed corpora and runs on every build.)
+    -->
+    <groups>
+        <exclude>
+            <group>reality-live</group>
+        </exclude>
+    </groups>
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+</phpunit>

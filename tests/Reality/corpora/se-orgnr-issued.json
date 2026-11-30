@@ -1,0 +1,35 @@
+{
+    "identifier": "Stdnum\\SE\\Orgnr",
+    "country": "SE",
+    "expectation": "issued",
+    "source": {
+        "authority": "Skatteverket and Statistikmyndigheten SCB",
+        "endpoint": "https://www.skatteverket.se/omoss/varverksamhet.4.65fc817e1077c25b832800015922.html",
+        "fetched": "2026-11-12T16:34:34.474333Z",
+        "method": "Two fixed authority self-identification pages read without querying a number; explicit organisation-number labels and exact ten-digit values checked. No generated identifier was submitted.",
+        "personal_data": "Public government-body identifiers only; no personal numbers, addresses, officers, contacts or roles retained.",
+        "attribution": "Skatteverket and Statistikmyndigheten SCB; minimal factual selection, no endorsement implied.",
+        "reuse_basis": "Minimal public authority identity facts. No raw pages or register database are redistributed and no blanket source licence is asserted. Selection and fixture builder are MIT.",
+        "adjudication": "Bounded issued government-body specimens, not a census, allocation rule or perpetual existence/status guarantee. Other historical and organisation classes remain unmeasured."
+    },
+    "values": [
+        "2021005448",
+        "2021000837"
+    ],
+    "observations": [
+        {
+            "name": "Skatteverket",
+            "value": "2021005448",
+            "source_url": "https://www.skatteverket.se/omoss/varverksamhet.4.65fc817e1077c25b832800015922.html",
+            "observed_at": "2026-11-12T16:34:33.883497Z",
+            "response_sha256": "65a542e206df1a46c59094e3cd0d5e5f5464fcd0b3750434f73ab6f79c3c37f0"
+        },
+        {
+            "name": "Statistikmyndigheten SCB",
+            "value": "2021000837",
+            "source_url": "https://www.scb.se/om-scb/personuppgifter/behandling-av-personuppgifter-nar-vi-tar-fram-statistik/",
+            "observed_at": "2026-11-12T16:34:34.474333Z",
+            "response_sha256": "79c6b9b9c11239d36040115c54ce6a1c17407ee44e580754bf7adbdb96ac596d"
+        }
+    ]
+}

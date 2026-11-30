@@ -1,0 +1,87 @@
+[
+  {
+    "input": "303075105",
+    "valid": true,
+    "note": "CGS public CUSIP illustration."
+  },
+  {
+    "input": "023135106",
+    "valid": true,
+    "note": "CGS public CUSIP illustration."
+  },
+  {
+    "input": "008911703",
+    "valid": true,
+    "note": "CGS public CUSIP illustration."
+  },
+  {
+    "input": "837649128",
+    "valid": true,
+    "note": "CGS public CUSIP illustration."
+  },
+  {
+    "input": "392690QT3",
+    "valid": true,
+    "note": "CGS public CUSIP illustration."
+  },
+  {
+    "input": "000000000",
+    "valid": true,
+    "note": "Independent synthetic structural boundary; no assignment claim."
+  },
+  {
+    "input": "ZZZZZZZZ0",
+    "valid": true,
+    "note": "Independent synthetic structural boundary; no assignment claim."
+  },
+  {
+    "input": "00000*@#8",
+    "valid": true,
+    "note": "Independent synthetic structural boundary; no assignment claim."
+  },
+  {
+    "input": "ZZZZZ#@*0",
+    "valid": true,
+    "note": "Independent synthetic structural boundary; no assignment claim."
+  },
+  {
+    "input": "303075104",
+    "valid": false,
+    "reason": "invalid_checksum"
+  },
+  {
+    "input": "30307510",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "3030751055",
+    "valid": false,
+    "reason": "invalid_length"
+  },
+  {
+    "input": "392690qt3",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "303075-10-5",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "303075105 ",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "*23456784",
+    "valid": false,
+    "reason": "invalid_format"
+  },
+  {
+    "input": "30307510A",
+    "valid": false,
+    "reason": "invalid_format"
+  }
+]
