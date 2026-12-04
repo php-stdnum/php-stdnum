@@ -23,13 +23,11 @@ it('carries 80..83 as unresolved: listed by the jurisdiction, explained by nobod
         ->and($county->isoCode)->toBeNull();
 })->with(['80', '81', '82', '83']);
 
-it('keeps unresolved codes out of the faker draw so the seed vectors stay bit-exact', function (): void {
-    // Requestable explicitly, never synthesised by default (Individual tax number (NIF) and CNP districts).
-    expect(Cnp::fake(seed: 42, now: new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC')))->value())
-        ->toBe(TestVectors::FAKER_SEED_42_DEFAULTS)
-        ->and(Cnp::fake(county: '80', seed: 7, now: new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC')))->county->code)
-        ->toBe('80');
-});
+it('keeps unresolved codes available for explicit generation', function (string $code): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO.' UTC');
+    expect(Cnp::fake(county: $code, seed: 7, now: $now)->getCounty()->code)->toBe($code)
+        ->and(Cnp::fake(seed: 42, now: $now)->value())->toBe(TestVectors::FAKER_SEED_42_DEFAULTS);
+})->with(['80', '81', '82', '83']);
 
 it('maps key counties with Romanian diacritics and ISO 3166-2 codes', function (string $code, string $name, string $nameAscii, ?string $iso, CountyKind $kind): void {
     $county = Counties::find($code);
@@ -54,6 +52,22 @@ it('maps key counties with Romanian diacritics and ISO 3166-2 codes', function (
     ['52', 'Giurgiu',           'Giurgiu',           'GR',  CountyKind::County],
     ['70', 'Cod unificat',      'Cod unificat',      null,  CountyKind::Unified],
 ]);
+
+it('exports the legacy geographic labels for counties 47 and 48', function (string $value, string $code, int $sector): void {
+    $now = new DateTimeImmutable('2026-12-04 UTC');
+    $cnp = Cnp::parse($value, $now);
+    $expected = [
+        'code' => $code,
+        'name' => "București Sector {$sector} (desființat)",
+        'nameAscii' => "Bucuresti Sector {$sector} (desfiintat)",
+        'isoCode' => 'B',
+        'kind' => 'defunct_sector',
+    ];
+
+    expect($cnp->getCounty()->toArray())->toBe($expected)
+        ->and($cnp->toArray($now)['county'])->toBe($expected)
+        ->and($cnp->toObject($now)->county)->toBe($expected);
+})->with([['1900515471235', '47', 7], ['1790803481014', '48', 8]]);
 
 it('returns null for codes outside the valid set', function (string $code): void {
     expect(Counties::find($code))->toBeNull();

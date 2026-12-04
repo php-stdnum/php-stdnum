@@ -140,7 +140,6 @@ it('declares each verdict-deciding sub-SOURCED rule with the verdict it decides'
     // The national-register mirror accepts partial dates without a supporting published rule.
     ['be-bis-month-unknown-day-tail', 'UNSOURCED', 'Stdnum\\BE\\Bis', '88409900130', null, null],
     ['be-rrn-known-month-day-00', 'UNSOURCED', 'Stdnum\\BE\\Rrn', '85070003355', null, null],
-    // The former Bucharest sectors' cutoff: 4 August 1979 is the date the repealed civil-status
-    // methodology records; Decree 284/1979, which abolished the sectors, states no date.
-    ['ro-cnp-defunct-sector-cutoff', 'CORROBORATED', 'Stdnum\\RO\\Cnp\\Cnp', '1790804471011', 'defunct_county', null],
+    // Code 48 retains the v0.1.0 boundary. Its use as a CNP issuance rule is unsourced.
+    ['ro-cnp-defunct-sector-cutoff', 'UNSOURCED', 'Stdnum\\RO\\Cnp\\Cnp', '1790804481017', 'defunct_county', null],
 ]);

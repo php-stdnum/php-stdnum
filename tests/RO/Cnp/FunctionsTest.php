@@ -74,6 +74,17 @@ it('validates at now before measuring age at the separate reference', function (
         ->and(calculateAgeAt('invalid', at: $birthday, now: $birthday))->toBeNull();
 });
 
+it('uses the preferred county-specific reading in the procedural helpers', function (string $value, string $birth, int $years): void {
+    $now = new DateTimeImmutable('2026-12-04 UTC');
+    expect(isValidCnp($value, now: $now))->toBeTrue()
+        ->and(extractBirthDate($value, now: $now)?->format('Y-m-d'))->toBe($birth)
+        ->and(calculateAge($value, now: $now))->toBe($years)
+        ->and(calculateAgeAt($value, at: $now, now: $now))->toBe($years);
+})->with([
+    ['7080615471238', '2008-06-15', 18],
+    ['7080615481235', '1908-06-15', 118],
+]);
+
 it('answers false when its functions file is probed as a class name, instead of declaring the functions twice', function (): void {
     // src/RO/Cnp/Functions.php is loaded by Composer's autoload.files and also sits
     // under the PSR-4 prefix, so class_exists('Stdnum\RO\Cnp\Functions') made the

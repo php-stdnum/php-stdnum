@@ -6,7 +6,6 @@ declare(strict_types=1);
  * SPDX-License-Identifier: MIT
  */
 
-use Stdnum\Contract\Corroboration;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\CnpFormat;
 use Stdnum\RO\Cnp\Enum\CountyKind;
@@ -114,7 +113,7 @@ it('throws InvalidCounty for unallocated JJ codes', function (string $value, str
     }
 })->with(TestVectors::INVALID_CNPS['invalid_county']);
 
-it('throws DefunctCounty for JJ=47/48 with dates on/after the 1979-08-04 abolition', function (string $value, string $why): void {
+it('throws DefunctCounty for JJ=48 outside its legacy date range', function (string $value, string $why): void {
     try {
         \Stdnum\RO\Cnp\Cnp::parse($value);
         test()->fail("Expected DefunctCounty for '{$value}' ({$why}).");
@@ -123,53 +122,86 @@ it('throws DefunctCounty for JJ=47/48 with dates on/after the 1979-08-04 aboliti
     }
 })->with(TestVectors::INVALID_CNPS['defunct_county']);
 
-it('reads an S=7/8 CNP from sector 47 or 48 in the only century the sector allows', function (): void {
-    // HG 255/2024 art. 153(6)(a): JJ is the county or sector "în care s-a născut persoana
-    // ori în care avea domiciliul sau reședința în momentul acordării C.N.P." A 47/48 CNP
-    // was granted, so its holder was born, before sectors 7 and 8 were abolished on
-    // 1979-08-04. S=7/8 encodes no century (art. 153(4) gives S only 1-6), so the 19YY
-    // reading is the one the sector allows; the 20YY reading the policy picked first was
-    // rejected as a defunct county. Values are synthetic, check digits by the algorithm.
-    $now = new DateTimeImmutable('2026-10-26', new DateTimeZone('UTC'));
-    $readings = static fn (Cnp $cnp): array => array_map(
-        static fn (DateTimeImmutable $d): string => $d->format('Y-m-d'),
-        $cnp->getBirthDateCandidates(),
-    );
+it('accepts a fixed-century 1990 birth with listed county 47', function (): void {
+    // Synthetic 1990-05-15, JJ=47, ordinal 123. The weighted sum is 225 (mod 11 = 5).
+    $value = '1900515471235';
+    $now = new DateTimeImmutable('2026-12-04 UTC');
 
-    foreach ([['7200315470013', '1920-03-15', Gender::Male], ['8200315480020', '1920-03-15', Gender::Female], ['8261015470014', '1926-10-15', Gender::Female], ['7100315470017', '1910-03-15', Gender::Male]] as [$value, $born, $gender]) {
-        $cnp = Cnp::parse($value, $now);
-
-        expect($cnp->getBirthDate()->format('Y-m-d'))->toBe($born)
-            ->and($readings($cnp))->toBe([$born])
-            ->and($cnp->centuryIsInferred)->toBeTrue()
-            // The reading the sector allows carries the rest of the decode with it.
-            ->and($cnp->getCentury())->toBe(20)
-            ->and($cnp->getGender())->toBe($gender)
-            ->and($cnp->isForeignResident())->toBeTrue()
-            ->and($cnp->isHistorical())->toBeFalse();
-    }
-
-    // When no reading precedes the abolition the county is still defunct: 2085 is in
-    // the future and 1985 is after it; 2000-02-29 is after it and 1900-02-29 is no date;
-    // S=5 encodes the 2000s.
-    expect(Cnp::check('7850315470012', $now))->toBe(InvalidCnpReason::DefunctCounty)
-        // The abolition day itself is already defunct (exclusive boundary), for the 19YY reading too.
-        ->and(Cnp::check('7790804470019', $now))->toBe(InvalidCnpReason::DefunctCounty)
-        ->and(Cnp::check('7000229470013', $now))->toBe(InvalidCnpReason::DefunctCounty)
-        ->and(Cnp::check('5200315470011', $now))->toBe(InvalidCnpReason::DefunctCounty)
-        // An ordinary county keeps both readings.
-        ->and($readings(Cnp::parse('7200315400012', $now)))->toBe(['2020-03-15', '1920-03-15']);
+    expect(Cnp::isValidFormat($value))->toBeTrue()
+        ->and(Cnp::isValidDate($value, $now))->toBeTrue()
+        ->and(Cnp::isValidCounty($value))->toBeTrue()
+        ->and(Cnp::isValidChecksum($value))->toBeTrue()
+        ->and(Cnp::check($value, $now))->toBeNull()
+        ->and(Cnp::isValid($value, $now))->toBeTrue()
+        ->and(Cnp::tryParse($value, $now)?->compact())->toBe($value);
+    $cnp = Cnp::parse($value, $now);
+    expect($cnp->centuryIsInferred)->toBeFalse()
+        ->and($cnp->toArray($now)['birthDateCandidates'])->toBe(['1990-05-15']);
 });
 
-it('credits the cross-field corroboration to a former sector 47/48, valid only with a birth before 4 August 1979', function (): void {
-    // Registry and detection, RO CNP: the county x date relation holds for every valid 47/48 value.
-    $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
-    $four = [Corroboration::Checksum, Corroboration::EmbeddedDate, Corroboration::RegionTable, Corroboration::CrossField];
-    $three = [Corroboration::Checksum, Corroboration::EmbeddedDate, Corroboration::RegionTable];
+it('reports the first failing guard for county 47 or 48', function (string $value, InvalidCnpReason $reason): void {
+    $now = new DateTimeImmutable('2026-12-04 UTC');
+    expect(Cnp::check($value, $now))->toBe($reason)
+        ->and(Cnp::tryParse($value, $now))->toBeNull();
+})->with([
+    '47 zero sequence, valid checksum' => ['1900515470006', InvalidCnpReason::InvalidSequence],
+    '47 zero sequence, bad checksum' => ['1900515470007', InvalidCnpReason::InvalidSequence],
+    '47 nonzero sequence, bad checksum' => ['1900515471236', InvalidCnpReason::InvalidChecksum],
+    '48 date boundary before sequence' => ['1900515480003', InvalidCnpReason::DefunctCounty],
+    '47 invalid leap date in both centuries' => ['7010229471232', InvalidCnpReason::InvalidDate],
+    '48 valid leap date only after the boundary' => ['7000229480010', InvalidCnpReason::DefunctCounty],
+    '48 earlier date equals the boundary' => ['7790804480016', InvalidCnpReason::DefunctCounty],
+    '48 earlier date exceeds the boundary' => ['7850315480011', InvalidCnpReason::DefunctCounty],
+]);
 
-    expect(Cnp::parse('1250628472249', $now)->corroborations())->toBe($four)       // sector 47, 1925
-        ->and(Cnp::parse('1790803471017', $now)->corroborations())->toBe($four)    // sector 47, 1979-08-03, the last day
-        ->and(Cnp::parse('1850327414665', $now)->corroborations())->toBe($three);  // sector 1, 1985
+it('returns every eligible foreign-resident birth date in preference order', function (string $value, array $dates): void {
+    $now = new DateTimeImmutable('2026-12-04 UTC');
+    $cnp = Cnp::parse($value, now: $now);
+
+    expect($cnp->getBirthDate()->format('Y-m-d'))->toBe($dates[0])
+        ->and(array_map(static fn (DateTimeImmutable $day): string => $day->format('Y-m-d'), $cnp->getBirthDateCandidates()))->toBe($dates)
+        ->and($cnp->centuryIsInferred)->toBeTrue()
+        ->and($cnp->getGender())->toBe($value[0] === '7' ? Gender::Male : Gender::Female)
+        ->and($cnp->isForeignResident())->toBeTrue()
+        ->and($cnp->isHistorical())->toBeFalse();
+})->with([
+    '47, S=7, two readings' => ['7080615471238', ['2008-06-15', '1908-06-15']],
+    '47, S=8, two readings' => ['8080615471231', ['2008-06-15', '1908-06-15']],
+    '47, later reading in the future' => ['7850315470012', ['1985-03-15']],
+    '47, leap day in 2000 only' => ['7000229470013', ['2000-02-29']],
+    '48, S=7, earlier-century fallback' => ['7080615481235', ['1908-06-15']],
+    '48, S=8, earlier-century fallback' => ['8080615481237', ['1908-06-15']],
+    '48, last eligible earlier date' => ['7790803480013', ['1979-08-03']],
+    'ordinary county, two readings' => ['7200315400012', ['2020-03-15', '1920-03-15']],
+]);
+
+it('rejects future birth dates in county 47', function (): void {
+    $before = new DateTimeImmutable('1908-06-14 UTC');
+    expect(Cnp::check('7080615471238', $before))->toBe(InvalidCnpReason::InvalidDate)
+        ->and(Cnp::check('5080615471234', $before))->toBe(InvalidCnpReason::InvalidDate);
+});
+
+it('reconstructs county 47 projections from the digits and the saved reference', function (): void {
+    $value = '7080615471238';
+    $now = new DateTimeImmutable('2026-12-04 UTC');
+    $cnp = Cnp::parse($value, now: $now);
+    // Pre-hook payloads contained a private reference and the old derived properties.
+    $properties = (array) $cnp;
+    $properties['birthDate'] = new DateTimeImmutable('1908-06-15 UTC');
+    $properties['century'] = 20;
+    $class = Cnp::class;
+    $legacy = 'O:'.strlen($class).':"'.$class.'":'.substr(serialize($properties), 2);
+
+    expect($cnp->__serialize())->toBe(['value' => $value, 'reference' => $now]);
+    foreach ([$cnp, unserialize(serialize($cnp)), unserialize($legacy)] as $copy) {
+        expect((string) $copy)->toBe($value)
+            ->and(json_encode($copy))->toBe('"'.$value.'"')
+            ->and($copy->getCentury())->toBe(21)
+            ->and($copy->getBirthDate()->format('Y-m-d'))->toBe('2008-06-15')
+            ->and($copy->getAgeInYears($now))->toBe(18)
+            ->and($copy->canVote(new DateTimeImmutable('2026-06-14 UTC')))->toBeFalse()
+            ->and($copy->toObject($now)->birthDateCandidates)->toBe(['2008-06-15', '1908-06-15']);
+    }
 });
 
 it('throws InvalidSequence for the forbidden NNN=000', function (string $value, string $why): void {

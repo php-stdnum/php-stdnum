@@ -21,7 +21,7 @@ use Stdnum\Tests\Oracle\FixtureCorpusRunner;
  * descending-recency resolution) have stable verdicts regardless of when CI runs.
  * (There is no NIF option any more: an S=9 value is always invalid_gender, and
  * the NIF is Stdnum\RO\Nif — Individual tax number (NIF) and CNP districts.) The corpus
- * encodes OUR (strictest) verdict; where python-stdnum diverges the row carries
+ * encodes the library’s verdict; where python-stdnum diverges the row carries
  * a "note" explaining it — see docs/reference/ro.md#ro-cnp-provenance.
  */
 
@@ -50,15 +50,15 @@ it('agrees with the committed RO CNP oracle corpus', function (array $case): voi
     }
 })->with($dataset);
 
-it('pins the documented python-stdnum divergences (future date, S=9, sequence 000)', function () use ($cases): void {
+it('pins the documented python-stdnum divergences (legacy county 48, future date, S=9, sequence 000)', function () use ($cases): void {
     $byInput = [];
     foreach ($cases as $case) {
         $byInput[$case['input']] = $case;
     }
 
-    // These are deliberate source-backed differences from the pinned oracle.
+    // Published field rules and the legacy county-48 policy differ from the pinned oracle.
     $divergences = [
-        '5000615476692' => 'defunct_county',    // JJ=47 post-cutoff
+        '5000615486691' => 'defunct_county',    // legacy JJ=48 date boundary
         '5990615416691' => 'invalid_date',      // future date
         '9700925416697' => 'invalid_gender',    // S=9 is the NIF, a different identifier
         '1900101010003' => 'invalid_sequence',  // NNN=000 is outside the sequence domain 001-999

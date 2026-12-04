@@ -9877,26 +9877,26 @@
         {
             "id": "ro.cnp",
             "source_reference": "docs/reference/ro.md#ro-cnp-provenance",
-            "lexical_contract": "13 fixed digits with S/civil date/county/positive sequence and current modulo11 control; full clock/county policy retained.",
-            "construction_subset": "Birth dates 1800..2099 clipped at now;gender/county/foreignResident options;positive sequence 001..999;default ages 0..100.",
+            "lexical_contract": "13 digits encoding category, civil date, district, sequence and a modulo-11 control. County 47 follows ordinary date validation. County 48 retains the v0.1.0 date boundary.",
+            "construction_subset": "Birth dates in 1800–2099 through the reference day, default ages 0–100. Explicit counties 47 and 48 allow births through 3 August 1979. Every date must parse back exactly.",
             "formation_rules": [
                 {
-                    "rule": "Sequence001..999,declared county-code domain,and ordinary S1..6 sex/century components.",
+                    "rule": "Sequence 001–999, published district values 01–47, 51, 52, 70 and 80–83, and S=1–6 sex and century components.",
                     "evidence_grade": "SOURCED",
-                    "source": "HG255/2024 norms art153 and Romania jurisdiction CNP sheet.",
-                    "scope": "sequence/county rules apply to all outputs;source-backed century rows apply only to S1..6"
+                    "source": "HG 255/2024 norms art. 153 and Romania’s CNP field definition, Annex 1.A.",
+                    "scope": "Sequence for all outputs, district membership except legacy 48, sex and century components for S=1–6."
                 },
                 {
-                    "rule": "Defunct sectors47/48 end before1979-08-04.",
-                    "evidence_grade": "CORROBORATED",
-                    "source": "Historical HG64/2011 Annex80 and Decree284/1979.",
-                    "scope": "only explicit county47/48"
-                },
-                {
-                    "rule": "ForeignResident S7/8 reads most recent nonfuture century.",
+                    "rule": "Generation with explicit county 47 or 48 is limited to births through 3 August 1979.",
                     "evidence_grade": "UNSOURCED",
-                    "source": "Inherited project decoder policy ro.cnp.",
-                    "scope": "foreignResident:true"
+                    "source": "Library construction policy. Decree 284/1979 and HG 64/2011 Annex 80 document a territorial reorganisation without a CNP birth-date rule.",
+                    "scope": "Explicit birth dates and age windows for counties 47 and 48."
+                },
+                {
+                    "rule": "S=7/8 uses the most recent eligible nonfuture reading. For legacy 48 only readings through 3 August 1979 qualify.",
+                    "evidence_grade": "UNSOURCED",
+                    "source": "Library century-inference and county-48 compatibility policies.",
+                    "scope": "foreignResident: true"
                 }
             ],
             "control_rules": [
@@ -9911,7 +9911,7 @@
             "clock_policy": "AGE_WINDOW",
             "local_draws": "gender draw unless explicit;date draw unless explicit with possible second boundary fallback;county draw unless explicit;sequence draw",
             "limitations": [
-                "Default county sampling excludes47/48 and unresolved80..83;explicit selection allowed if parser carries date. Historical date bound and S7/8 inference retain distinct grades."
+                "The default county pool is 01–46, 51, 52 and 70. Counties 47, 48 and 80–83 require an explicit choice. A foreign-resident request can fail if its digits decode to another century."
             ],
             "missing_generation_reason": null
         },

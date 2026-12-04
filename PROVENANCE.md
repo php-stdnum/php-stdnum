@@ -4,7 +4,7 @@ Use the rule ID or PHP class to find an accepting or rejecting rule with incompl
 
 <!-- BEGIN GENERATED: provenance (composer generate-provenance) -->
 
-This register covers 555 rules that affect acceptance or rejection. For 176 **corroborated** rules, an example or implementation supports the rule while issuer evidence remains incomplete. The other 379 are **unsourced**. Each record describes the available evidence, consequences, and what would settle the question.
+This register covers 555 rules that affect acceptance or rejection. For 175 **corroborated** rules, an example or implementation supports the rule while issuer evidence remains incomplete. The other 380 are **unsourced**. Each record describes the available evidence, consequences, and what would settle the question.
 
 
 ## `Global\Bic`
@@ -4093,11 +4093,11 @@ This register covers 555 rules that affect acceptance or rejection. For 176 **co
 
 ### ro-cnp-defunct-sector-cutoff
 
-**CORROBORATED.** The cutoff of county codes 47 and 48, the former Bucharest sectors 7 and 8: a birth date on or after 1979-08-04 is DefunctCounty
+**UNSOURCED.** For county 48, v0.1.0 compatibility requires an eligible birth-date reading through 3 August 1979. A later fixed-century date, or no qualifying earlier reading for S=7/8, gives DefunctCounty.
 
-**Evidence.** Read 2026-11-03 on the Portal legislativ (legislatie.just.ro). Decree of the State Council no. 284 of 31 July 1979, which abolished the sectors and is in force (approved by Law 31/1979), reads «Municipiul Bucureşti se organizează pe 6 sectoare.» It was published in Buletinul Oficial no. 69 of 1 August 1979 and has no article on its entry into force and no date; Law 31/1979 (Buletinul Oficial no. 103 of 19 December 1979) approves it without one, and the 1965 Constitution (art. 69) only requires normative decrees to be published. The date is stated by Anexa nr. 80 to the civil-status methodology approved by HG 64/2011: «De la data de 4 august 1979, conform Decretului Consiliului de Stat nr. 284 din data de 31 iulie 1979 privind stabilirea sectoarelor municipiului București:– sectoarele 1 și 8 s-au unit, rezultând sectorul 1;» That methodology is repealed from 24 September 2025 (HG 255/2024 art. 8 as amended by HG 232/2025, with Legea 119/1996 art. 2(4^3)) and is kept as the historical record of the abolition; it names neither the CNP nor codes 47/48. The rule itself follows from the Norms in force, which name the CNP and make JJ the sector «în care s-a născut persoana ori în care avea domiciliul sau reședința în momentul acordării C.N.P.» (HG 255/2024 Norms art. 153(6)(a)): no CNP could carry a sector that no longer existed when it was granted. Only the date rests on the record; it falls after the decree's publication, as a date of effect must.
+**Evidence.** Romania’s 2016 and 2025 TIN sheets identify the Ministry-issued CNP and list district values in Annex 1.A. Both include 47 and omit 48. Decree 284/1979 reorganised Bucharest into six sectors. Annex 80 of the repealed HG 64/2011 methodology dates the reorganisation to 4 August 1979 in its account of civil-status register custody. HG 255/2024 art. 153(6)(a) describes the district of birth or of domicile/residence at assignment. These sources establish no birth-date cutoff for CNP code 48.
 
-**Open question.** An official text that states when Decree 284/1979 took effect (the Buletinul Oficial issue itself, or an act implementing it in Bucharest). If it took effect on publication, 1 August 1979, a CNP with code 47 or 48 and a birth on 1, 2 or 3 August 1979 is accepted although none can exist: three days of false acceptance, the safe direction. Romanian personal codes have no existence oracle (Issued-number evidence: an open risk, ro.cnp). [Source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/ro.md#ro-cnp-provenance)
+**Open question.** An issuing-authority account of whether, when and under what allocation rules CNPs with JJ = 48 were assigned. The compatibility boundary can admit unassigned values and reject undocumented historical assignments. No public personal-number existence check is available. [Source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/ro.md#ro-cnp-provenance)
 
 ### ro-cnp-checksum
 

@@ -74,15 +74,22 @@ it('unseeded fake() yields valid CNPs', function (): void {
     expect(Cnp::isValid($cnp->value))->toBeTrue();
 });
 
-it('never generates the forbidden NNN=000 across a seed sweep', function (): void {
+it('draws ordinary counties and sequences 001–999 across a seed sweep', function (): void {
     // The old draw was nextInt(0,999) and seed:75 emitted 000; the domain is
     // 001-999, so no seed may ever produce a 000 sequence now.
     $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
+    $counties = [];
     for ($seed = 0; $seed < 500; $seed++) {
         $cnp = Cnp::fake(seed: $seed, now: $now);
+        $counties[] = $cnp->county->code;
         expect($cnp->sequenceNumber)->toBeGreaterThanOrEqual(1)
             ->and($cnp->sequenceNumber)->toBeLessThanOrEqual(999);
     }
+    $counties = array_unique($counties);
+    sort($counties, SORT_STRING);
+    $ordinary = array_map(static fn (int $code): string => sprintf('%02d', $code), range(1, 46));
+    expect($counties)->toBe([...$ordinary, '51', '52', '70']);
+
     // This seed exercises the lower endpoint of the assigned sequence range.
     $faked = Cnp::fake(seed: 75, now: $now);
     expect($faked->value())->toBe('1291215430014')
@@ -165,7 +172,7 @@ it('refuses a foreign-resident birth date the digits would read back a century l
         ->toBe('1926-06-16');
 });
 
-it('draws a sector 47 or 48 birth date before the 4 August 1979 abolition, for every seed', function (string $county): void {
+it('keeps explicit county 47 and 48 age-window draws within the historical construction limit', function (string $county): void {
     $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
 
     [$cnps, $failures] = cnpsOver(static fn (int $seed): Cnp => Cnp::fake(county: $county, seed: $seed, now: $now), 200);
@@ -174,6 +181,48 @@ it('draws a sector 47 or 48 birth date before the 4 August 1979 abolition, for e
         ->and(array_filter($cnps, static fn (Cnp $c): bool => $c->county->code !== $county
             || $c->getBirthDate()->format('Y-m-d') > '1979-08-03'))->toBe([]);
 })->with(['47', '48']);
+
+it('constructs the requested historical birth date in the selected county', function (string $birth, string $county, bool $foreign): void {
+    $now = new DateTimeImmutable('2026-12-04 UTC');
+    $cnp = Cnp::fake(
+        birthDate: new DateTimeImmutable($birth.' UTC'),
+        county: $county,
+        foreignResident: $foreign,
+        seed: 42,
+        now: $now,
+    );
+
+    expect($cnp->county->code)->toBe($county)
+        ->and($cnp->isForeignResident())->toBe($foreign)
+        ->and(Cnp::parse($cnp->value, now: $now)->getBirthDate()->format('Y-m-d'))->toBe($birth);
+})->with([
+    ['1908-06-15', '47', false],
+    ['1908-06-15', '48', true],
+    ['1926-12-05', '47', true],
+    ['1979-08-03', '47', false],
+    ['1979-08-03', '48', false],
+]);
+
+it('refuses an impossible county request before consuming the unseeded MT draw', function (array $request, string $message): void {
+    $now = new DateTimeImmutable('2026-12-04 UTC');
+    if (isset($request['birthDate'])) {
+        $request['birthDate'] = new DateTimeImmutable($request['birthDate'].' UTC');
+    }
+
+    try {
+        mt_srand(4728);
+        $control = mt_rand();
+        mt_srand(4728);
+        expect(fn () => Cnp::fake(...$request, now: $now))->toThrow(InvalidArgumentException::class, $message);
+        expect(mt_rand())->toBe($control);
+    } finally {
+        mt_srand();
+    }
+})->with([
+    'foreign 47 would select 2008' => [['county' => '47', 'foreignResident' => true, 'birthDate' => '1908-06-15'], 'reads back as 2008-06-15'],
+    'every foreign 47 in the requested window changes century' => [['county' => '47', 'foreignResident' => true, 'minAge' => 118, 'maxAge' => 118], 'no birth date in that window'],
+    'every date in the requested window exceeds the construction limit' => [['county' => '47', 'minAge' => 18, 'maxAge' => 18], 'no birth date in that window'],
+]);
 
 it('keeps every sector-47 CNP the single-draw faker produced (golden master)', function (): void {
     $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
@@ -241,7 +290,7 @@ it('refuses, with one InvalidArgumentException for every seed, an age window no 
         ->and($refusals[0])->toContain($message);
 })->with([
     'a foreign resident aged 100: the digits read back a century later' => [['foreignResident' => true, 'minAge' => 100, 'maxAge' => 100], 'no birth date in that window'],
-    'sector 47 for anyone under 41: abolished in 1979' => [['county' => '47', 'minAge' => 0, 'maxAge' => 40], 'it carries births from 1800-01-01 to 1979-08-03'],
+    'county 47 for anyone under 41 exceeds the construction limit' => [['county' => '47', 'minAge' => 0, 'maxAge' => 40], 'generation uses births from 1800-01-01 to 1979-08-03'],
     'an age of 584,554,049,289 years: the old window wrapped the timestamp and drew 1990' => [['minAge' => 584554049289, 'maxAge' => 584554049289], 'no birth date in that window'],
 ]);
 
@@ -292,8 +341,9 @@ it('names what the number would do instead when it refuses a birth date', functi
     expect(fn () => Cnp::fake(...$request, seed: 1, now: new DateTimeImmutable($now, $utc)))
         ->toThrow(new InvalidArgumentException($message));
 })->with([
-    'sector 47 after its abolition' => [['county' => '47', 'birthDate' => '1979-08-04'], '2026-06-15', 'Faker cannot produce a CNP in county 47 for birth date 1979-08-04 at now=2026-06-15: the number that encodes it is refused as defunct_county (it carries births from 1800-01-01 to 1979-08-03).'],
-    'sector 47, last day of the table' => [['county' => '47', 'birthDate' => '2099-06-15'], '2150-06-15', 'Faker cannot produce a CNP in county 47 for birth date 2099-06-15 at now=2150-06-15: the number that encodes it is refused as defunct_county (it carries births from 1800-01-01 to 1979-08-03).'],
+    'county 47 beyond its construction limit' => [['county' => '47', 'birthDate' => '1979-08-04'], '2026-12-04', 'Faker only generates birth dates through 1979-08-03 for county 47.'],
+    'county 48 beyond its compatibility boundary' => [['county' => '48', 'birthDate' => '1979-08-04'], '2026-12-04', 'Faker cannot produce a CNP in county 48 for birth date 1979-08-04 at now=2026-12-04: the number that encodes it is refused as defunct_county (it carries births from 1800-01-01 to 1979-08-03).'],
+    'sector 47, last day of the table' => [['county' => '47', 'birthDate' => '2099-06-15'], '2150-06-15', 'Faker only generates birth dates through 1979-08-03 for county 47.'],
     'a foreign resident a century back' => [['foreignResident' => true, 'birthDate' => '1926-06-15'], '2026-06-15', 'Faker cannot produce a foreign-resident CNP for birth date 1926-06-15 at now=2026-06-15: the number that encodes it reads back as 2026-06-15 (it carries births from 1800-01-01 to 2099-12-31; S=7/8 carry no century, so a number is read as its most recent non-future century).'],
     'a foreign resident born in 1800' => [['foreignResident' => true, 'birthDate' => '1800-06-15'], '2026-06-15', 'Faker cannot produce a foreign-resident CNP for birth date 1800-06-15 at now=2026-06-15: the number that encodes it reads back as 2000-06-15 (it carries births from 1800-01-01 to 2099-12-31; S=7/8 carry no century, so a number is read as its most recent non-future century).'],
     'the day before the table' => [['birthDate' => '1799-12-31'], '2026-06-15', 'Faker cannot produce a CNP for year 1799 (out of supported 1800-2099 range).'],
@@ -305,5 +355,5 @@ it('names what a CNP carries when it refuses an age window', function (array $re
         ->toThrow(new InvalidArgumentException($message));
 })->with([
     'a foreign resident aged 100' => [['foreignResident' => true, 'minAge' => 100, 'maxAge' => 100], 'Faker cannot produce a foreign-resident CNP whose age at now=2026-06-15 is in [100, 100]: no birth date in that window can be encoded so that it reads back as itself (it carries births from 1800-01-01 to 2099-12-31; S=7/8 carry no century, so a number is read as its most recent non-future century).'],
-    'sector 47 for anyone under 41' => [['county' => '47', 'minAge' => 0, 'maxAge' => 40], 'Faker cannot produce a CNP in county 47 whose age at now=2026-06-15 is in [0, 40]: no birth date in that window can be encoded so that it reads back as itself (it carries births from 1800-01-01 to 1979-08-03).'],
+    'sector 47 for anyone under 41' => [['county' => '47', 'minAge' => 0, 'maxAge' => 40], 'Faker cannot produce a CNP in county 47 whose age at now=2026-06-15 is in [0, 40]: no birth date in that window can be generated with exact read-back (generation uses births from 1800-01-01 to 1979-08-03).'],
 ]);

@@ -62,8 +62,8 @@ The Ministry of Internal Affairs assigns a *cod numeric personal* (CNP) to peopl
 | --- | --- | --- |
 | S | 1/2 for births in 1900–1999, 3/4 for 1800–1899, 5/6 for 2000–2099. Odd/even encode male/female. 7/8 identify foreign residents with no stated century. A leading 9 belongs outside this profile. | `InvalidGender` |
 | YYMMDD | A real calendar date no later than the reference day. Pass `now` to fix the reference, which defaults to the current UTC time. | `InvalidDate` |
-| JJ | 01–46, historical sectors 47/48, 51/52, unified 70 or unresolved 80–83. Code 70 carries no county or ISO subdivision. No county name, purpose or subdivision is inferred for 80–83. | `InvalidCounty` |
-| JJ and date | 47 and 48 apply to births through 3 August 1979. For S=7/8, the earlier century reading can satisfy this historical boundary. | `DefunctCounty` |
+| JJ | 01–47, legacy 48, 51/52, unified 70 or unresolved 80–83. Code 70 carries no county or ISO subdivision. No county name, purpose or subdivision is inferred for 80–83. | `InvalidCounty` |
+| JJ = 48 and date | For compatibility with v0.1.0, the birth date must be on or before 3 August 1979. For S=7/8 an eligible earlier century reading can satisfy this limit. Code 47 follows the ordinary date rules. | `DefunctCounty` |
 | NNN | The sequence is 001–999, including leading zeros. | `InvalidSequence` |
 | C | Multiply the twelve body digits by the corresponding digits of `279146358279`. Take the sum modulo 11 and map remainder 10 to 1. | `InvalidChecksum` |
 
@@ -76,17 +76,38 @@ For S=7/8 the parser first tries 20YY and then 19YY, using a real, nonfuture dat
 | `gender` | `Stdnum\RO\Cnp\Enum\Gender` | Choose `Male` or `Female`. The default draws one. |
 | `minAge`, `maxAge` | `int` | Inclusive age range, default 0–100. |
 | `birthDate` | `DateTimeImmutable` | Fix the date instead of drawing from the age range. The range must still be valid. |
-| `county` | `string` | Two-digit district code. Historical sectors 47/48 and unresolved codes 80–83 require an explicit choice. |
+| `county` | `string` | Two-digit district code. The random pool contains 01–46, 51, 52 and 70. Codes 47, 48 and 80–83 require an explicit choice. |
 | `foreignResident` | `bool` | When omitted, the generator uses a century-specific category. Passing `true` selects 7 or 8. |
 | `seed`, `now` | `int`, `DateTimeImmutable` respectively | Fix the random draws and reference day. Omission uses a random seed and the current UTC day. |
 
-The generator constructs a date in 1800–2099 that parses back to the requested or drawn date at `now`. It chooses a sequence in 001–999 and computes the control. A future date or a combination of constraints that no CNP can carry raises `InvalidArgumentException`. A synthetic code may coincide with an issued one.
+The generator constructs a date in 1800–2099 that parses back to the requested or drawn date at `now`. For explicit 47 or 48, it limits both supplied dates and age windows to births through 3 August 1979. This conservative fixture policy also applies to 47 dates that the validator accepts. A future date or an impossible combination of constraints raises `InvalidArgumentException` before the first random draw. The generator chooses a sequence in 001–999 and computes the control. A synthetic code may coincide with an issued one.
 
 **Authority and limits.**
 
-- Romania's TIN sheet names the CNP and limits the district positions to “01 to 47, 51 and 52, 70 or 80 to 83”. Its specimen violates its own day rule and supplies no checksum evidence. The Ministry explains the nationwide use of 70 with SIIEASC in May 2024. [Romania TIN sheet][source-1] · [Ministry of Internal Affairs](https://www.mai.gov.ro/precizari-in-ceea-ce-priveste-generarea-codului-numeric-personal/)
-- Article 153(6)(a) defines JJ as the county or sector of birth, domicile or residence when the CNP was granted. Article 153(6)(b) specifies “un număr de secvenţă, între 001 şi 999”. Historical 47/48 denote Bucharest sectors 7/8. Decree 284/1979 abolished them but gives no effective date. Annex 80 to the HG 64/2011 methodology provides the 4 August boundary as a historical record. The methodology was repealed on 24 September 2025. The cutoff is **CORROBORATED** (`ro-cnp-defunct-sector-cutoff`). If the decree took effect on publication on 1 August 1979, the parser accepts three excess days. No public personal-existence oracle settles this. [HG 255/2024, art. 153](https://legislatie.just.ro/Public/DetaliiDocument/294571) · [Decree 284/1979](https://legislatie.just.ro/Public/DetaliiDocument/28216) · [HG 64/2011, Annex 80](https://legislatie.just.ro/Public/DetaliiDocument/126503)
+- Code 47 membership is **SOURCED**. Romania's 2016 and 2025 CNP sheets both include it at positions 8–9 without a birth-date cutoff. The later edition lists “01 to 47, 51 and 52, 70 or 80 to 83”. Its specimen violates its own day rule and supplies no checksum evidence. The Ministry explains the nationwide use of 70 with SIIEASC in May 2024. [2016 sheet, Annex 1.A](https://web.archive.org/web/20160717171838id_/http://www.oecd.org:80/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Romania-TIN.pdf) · [2025 sheet, Annexes 1.A and 2.A][source-1] · [Ministry of Internal Affairs](https://www.mai.gov.ro/precizari-in-ceea-ce-priveste-generarea-codului-numeric-personal/)
+- Article 153(6)(a) describes JJ in terms of birthplace or domicile/residence at assignment. Article 153(6)(b) specifies “un număr de secvenţă, între 001 şi 999”. Decree 284/1979 reorganised Bucharest into six sectors. Annex 80 of the later, now repealed civil-status methodology dates the reorganisation to 4 August 1979 in its account of register custody. Neither document connects codes 47 or 48 to an encoded birth date. [HG 255/2024, art. 153](https://legislatie.just.ro/Public/DetaliiDocument/294571) · [Decree 284/1979](https://legislatie.just.ro/Public/DetaliiDocument/28216) · [HG 64/2011, Annex 80](https://legislatie.just.ro/Public/DetaliiDocument/126503)
+- The county object and its exports retain the Romanian and ASCII labels for Bucharest sectors 7 and 8, `CountyKind::DefunctSector` and ISO subdivision `B` for 47 and 48. Authoritative evidence for this legacy mapping is limited. The published CNP field lists give no per-code names. These labels cannot establish a holder's birthplace, domicile or current residence. [Romania TIN sheet][source-1]
+- Both sheets omit 48. The v0.1.0 admission boundary for 48 is **UNSOURCED** as an issuance rule (`ro-cnp-defunct-sector-cutoff`). It can accept an unassigned code or reject an undocumented historical assignment. No public CNP existence check resolves those risks. [Provenance register](../../PROVENANCE.md#ro-cnp-defunct-sector-cutoff)
 - The checksum is **CORROBORATED** (`ro-cnp-checksum`). ANAF's D112 form deploys the calculation. An issuing population-register specification for the weights and remainder mapping remains unavailable. [ANAF D112, 7 September 2026](https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D112_XML_2026_0726_070926.pdf)
+
+### Migrating county-code handling from v0.1.0
+
+Otherwise-valid code 47 values can now pass even with births on or after 4 August 1979. For malformed values, `check()` may now reach `InvalidSequence` or `InvalidChecksum` where it previously returned `DefunctCounty`. County 48 keeps the same accepted inputs and earlier-century fallback.
+
+At a reference of **4 December 2026 UTC**, synthetic `7080615471238` illustrates the change for categories 7 and 8.
+
+| Result | v0.1.0 | Corrected interpretation |
+| --- | --- | --- |
+| Preferred birth date | 1908-06-15 | 2008-06-15 |
+| Eligible birth dates, in order | 1908-06-15 | 2008-06-15, 1908-06-15 |
+| Age in years | 118 | 18 |
+| `centuryIsInferred` | true | true |
+
+Canonical digits, scalar JSON and serialized field layouts stay the same. Rehydration recomputes derived fields. When comparing interpretations across versions, reparse stored text at its original explicit reference. Review cached or persisted birth dates, ages and any eligibility decisions that depend on those projections.
+
+Detection credits the checksum and embedded date on every accepted branch, plus the region table for authority-listed codes including 47. With `Scope::kind(Kind::Person)` at the same reference, synthetic `1610910480118` previously had CNP as the unique top match. Its county code is 48, so CNP now ties at depth two with Montenegrin and North Macedonian JMBG and Slovenian EMŠO. Review code that assumes `best()` returns a candidate and handle a tied `top()` when it returns `null`.
+
+Review synthetic fixtures that explicitly request a foreign-resident birth in county 47. For example, 1908-06-15 now decodes as 2008-06-15 at this reference, so the generator refuses that request. Use a fixed-century category if the fixture needs the 1908 birth, or choose a foreign-resident birth that reads back to its requested date.
 
 <a id="ro-cif-vat-provenance"></a>
 

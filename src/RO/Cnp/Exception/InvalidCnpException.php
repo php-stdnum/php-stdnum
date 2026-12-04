@@ -51,7 +51,7 @@ class InvalidCnpException extends InvalidNumberException
 
     public static function defunctCounty(#[\SensitiveParameter] string $value, #[\SensitiveParameter] string $code): static
     {
-        return new static($value, InvalidCnpReason::DefunctCounty, 'CNP uses a defunct sector JJ (Bucharest sectors 7/8 abolished 4 August 1979).');
+        return new static($value, InvalidCnpReason::DefunctCounty, 'CNP birth date falls outside the legacy range for this county code.');
     }
 
     public static function invalidSequence(#[\SensitiveParameter] string $value): static

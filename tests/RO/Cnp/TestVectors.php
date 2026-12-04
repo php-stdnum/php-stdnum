@@ -53,9 +53,10 @@ final class TestVectors
         'S=5 M 2025 Cod Unificat 70' => '5250115708889',
         'Leap 29-02-1992 Cluj'       => '1920229121001',
         'Pre-1980 JJ=47 (valid)'     => '1750101471005',
-        // Boundary: Bucharest sector 7 (JJ=47) abolished "de la data de 4 august
-        // 1979" (Anexa 80 / Decree 284/1979). 3 Aug 1979 is the LAST valid day.
-        'JJ=47 last valid day 1979-08-03' => '1790803471017',
+        'JJ=47 on 1979-08-03'        => '1790803471017',
+        'JJ=47 on 1979-08-04'        => '1790804471011',
+        'JJ=47 on 1979-09-01'        => '1790901470013',
+        'JJ=48 on 1979-08-03'        => '1790803481014',
     ];
 
     /**
@@ -116,8 +117,7 @@ final class TestVectors
             ['value' => '5010101840016', 'why' => 'JJ=84, one past the listed 80..83 (Individual tax number (NIF) and CNP districts)'],
         ],
         'defunct_county' => [
-            ['value' => '1790804471011', 'why' => 'JJ=47 on 1979-08-04, the first day sectors 7/8 no longer existed (abolition date, exclusive)'],
-            ['value' => '1790901470013', 'why' => 'JJ=47 on 1979-09-01 (accepted under the earlier, unsourced 1979-12-19 cutoff)'],
+            ['value' => '1790804481017', 'why' => 'JJ=48 on 1979-08-04, the exclusive compatibility boundary'],
             ['value' => '2900515482009', 'why' => 'JJ=48 with date 1990-05-15'],
         ],
         // NNN sequence 000 is outside the authority domain 001-999 (HG 255/2024
