@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Verified distributions used by the committed differential fixtures."""
+import argparse
 import hashlib
 import io
 from pathlib import Path
@@ -52,3 +53,15 @@ def read_archive(path, pin, download):
 
 def archive(cache, key, download):
     return read_archive(cache / (key + '.tar.gz'), PINS[key], download)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cache', type=Path, required=True, help='External directory for the fixture archives')
+    parser.add_argument('--download', action='store_true', help='Fetch missing archives before checking them')
+    args = parser.parse_args()
+    cache = args.cache.resolve()
+    require(not cache.is_relative_to(Path(__file__).resolve().parents[2]), 'Keep the cache outside the repository')
+    for key, pin in PINS.items():
+        archive(cache, key, args.download)
+        print(f"Verified {key} {pin['version']}")
