@@ -16,11 +16,11 @@ use SensitiveParameterValue;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\BirthDate;
@@ -32,7 +32,7 @@ use Stringable;
 
 /** Mainland Chinese citizen identification number in the historical and current spellings (docs/reference/cn.md#cn-ric-provenance). */
 #[NumberType(iso: Iso::CN, kind: Kind::Person, name: 'Chinese Resident Identity Card number', localName: '公民身份号码', abbreviation: 'RIC', additionalKinds: [Kind::Tax], id: 'cn.ric')]
-final readonly class Ric implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ric implements Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 

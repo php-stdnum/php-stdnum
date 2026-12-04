@@ -15,11 +15,11 @@ use LogicException;
 use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\BirthDate;
@@ -31,7 +31,7 @@ use Stringable;
 
 /** RENAPO personal registration key (docs/reference/mx.md#mx-curp-provenance). The assigned final digit is opaque. */
 #[NumberType(iso: Iso::MX, kind: Kind::Person, name: 'Mexican population registration code', localName: 'Clave Única de Registro de Población', abbreviation: 'CURP', id: 'mx.curp')]
-final readonly class Curp implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Curp implements TemporalDetectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
