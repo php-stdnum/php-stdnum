@@ -503,7 +503,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `qa.passport` | LEXICAL_ONLY | NONE | Fixed 00 followed by six decimal draws. | [Source](qa.md#qa-passport-provenance) |
 | `ro.caen_rev2` | SOURCE_CONSTRAINED | NONE | All 615 national catalog members in ascending code order. | [Source](ro.md#ro-caen-classification) |
 | `ro.caen_rev3` | SOURCE_CONSTRAINED | NONE | All 651 national catalog members in ascending code order. | [Source](ro.md#ro-caen-classification) |
-| `ro.cnp` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Birth dates 1800..2099 clipped at now;gender/county/foreignResident options;positive sequence 001..999;default ages 0..100. | [Source](ro.md#ro-cnp-provenance) |
+| `ro.cnp` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Birth dates in 1800–2099 through the reference day, default ages 0–100. Explicit counties 47 and 48 allow births through 3 August 1979. Every date must parse back exactly. | [Source](ro.md#ro-cnp-provenance) |
 | `ro.cod_postal` | LEXICAL_ONLY | NONE | Fixed 06 and one zero-padded four-digit draw. | [Source](ro.md#ro-cod-postal-provenance) |
 | `ro.nif` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Fixed 9000,eight drawn digits and D112 NIF control. | [Source](ro.md#ro-nif-and-district-codes) |
 | `ro.onrc` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | National legal-entity register J in year 2025, a positive six-position sequence, county 00 and the terminal units control. | [Source](ro.md#ro-onrc-provenance) |

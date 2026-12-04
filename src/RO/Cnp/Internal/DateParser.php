@@ -102,9 +102,8 @@ final class DateParser
     /**
      * The 19YY reading of an ambiguous-century CNP (S∈{7,8}), or null when it is
      * not a real, non-future calendar date (or the CNP is not S=7/8). The caller
-     * uses it when the reading {@see parse()} chose first is one a cross-field
-     * rule rules out — the defunct sectors 47/48, which only a birth before their
-     * 1979 abolition can carry.
+     * uses it when the preferred reading falls outside the legacy date range
+     * for county 48.
      */
     public static function earlierForeignResidentReading(#[\SensitiveParameter] string $cnp, ?DateTimeImmutable $now): ?ParsedDate
     {

@@ -15,6 +15,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\CY\Vat as CypriotVat;
 use Stdnum\CZ\Vat as CzechVat;
 use Stdnum\DE\Vat as GermanVat;
+use Stdnum\Detection\Scope;
 use Stdnum\DK\Vat as DanishVat;
 use Stdnum\EE\Vat as EstonianVat;
 use Stdnum\ES\Vat as SpanishVat;
@@ -27,9 +28,12 @@ use Stdnum\HU\Vat as HungarianVat;
 use Stdnum\IE\Vat as IrishVat;
 use Stdnum\IT\CodiceFiscale\CodiceFiscale;
 use Stdnum\IT\PartitaIva\PartitaIva;
+use Stdnum\Kind;
 use Stdnum\LT\Vat as LithuanianVat;
 use Stdnum\LU\Vat as LuxembourgVat;
 use Stdnum\LV\Vat as LatvianVat;
+use Stdnum\ME\Jmbg as MontenegrinJmbg;
+use Stdnum\MK\Jmbg as MacedonianJmbg;
 use Stdnum\MT\Vat as MalteseVat;
 use Stdnum\NL\Vat as DutchVat;
 use Stdnum\PL\Pesel\Pesel;
@@ -38,8 +42,10 @@ use Stdnum\PT\Vat as PortugueseVat;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Vat as RomanianVat;
 use Stdnum\SE\Vat as SwedishVat;
+use Stdnum\SI\Emso;
 use Stdnum\SI\Vat as SlovenianVat;
 use Stdnum\SK\Vat as SlovakVat;
+use Stdnum\Stdnum;
 
 it('makes every landed number type Detectable', function (string $class): void {
     expect(is_a($class, Detectable::class, true))->toBeTrue();
@@ -81,9 +87,9 @@ it('declares each number type\'s real corroboration surface', function (string $
     /** @var class-string<Detectable> $class */
     expect($class::corroboration())->toBe($expected);
 })->with([
-    'CNP — checksum + date + county table + defunct-sector cross-field' => [
+    'CNP — checksum + date + listed county' => [
         Cnp::class,
-        [Corroboration::Checksum, Corroboration::EmbeddedDate, Corroboration::RegionTable, Corroboration::CrossField],
+        [Corroboration::Checksum, Corroboration::EmbeddedDate, Corroboration::RegionTable],
     ],
     'CF — check char + date + Belfiore table' => [
         CodiceFiscale::class,
@@ -229,7 +235,7 @@ it('declares each number type\'s real corroboration surface', function (string $
 it('orders corroboration depth CNP >= CF > PESEL > Partita IVA', function (): void {
     $depth = fn (string $class): int => count($class::corroboration());
 
-    expect($depth(Cnp::class))->toBe(4)
+    expect($depth(Cnp::class))->toBe(3)
         ->and($depth(CodiceFiscale::class))->toBe(3)
         ->and($depth(Pesel::class))->toBe(2)
         ->and($depth(PartitaIva::class))->toBe(1)
@@ -270,8 +276,7 @@ it('orders corroboration depth CNP >= CF > PESEL > Partita IVA', function (): vo
 
 it('declares, for each branch, exactly the corroboration that branch executes', function (string $class, string $value, array $expected): void {
     // A branch is credited only the evidence it actually checked: the nine-digit
-    // rodné číslo has a date and no check digit, the CZ leading-6 form neither, a
-    // defunct Bucharest sector adds the cross-field check.
+    // rodné číslo has a date and no check digit, the CZ leading-6 form neither.
     $now = new DateTimeImmutable('2026-07-23', new DateTimeZone('UTC'));
     $wantsNow = false;
     foreach ((new ReflectionMethod($class, 'tryParse'))->getParameters() as $parameter) {
@@ -302,8 +307,29 @@ it('declares, for each branch, exactly the corroboration that branch executes', 
     'LV\\Vat dateless personal code' => [LatvianVat::class, '32729407152', []],
     'RO\\Cnp ordinary county' => [Cnp::class, '2251101269813', ['checksum', 'embedded_date', 'region_table']],
     'RO\\Cnp Bucharest sector' => [Cnp::class, '1850327414665', ['checksum', 'embedded_date', 'region_table']],
-    'RO\\Cnp defunct sector 47' => [Cnp::class, '1750615476690', ['checksum', 'embedded_date', 'region_table', 'cross_field']],
+    'RO\\Cnp defunct sector 47' => [Cnp::class, '1750615476690', ['checksum', 'embedded_date', 'region_table']],
+    'RO\\Cnp listed county 47 after 1979' => [Cnp::class, '1900515471235', ['checksum', 'embedded_date', 'region_table']],
+    'RO\\Cnp legacy county 48' => [Cnp::class, '1610910480118', ['checksum', 'embedded_date']],
 ]);
+
+it('shares the highest confidence between the four personal identifiers matching a legacy county 48 control', function (): void {
+    $value = '1610910480118';
+    $list = Stdnum::detect($value, Scope::kind(Kind::Person), now: new DateTimeImmutable('2026-12-04 UTC'));
+    $evidence = [];
+    foreach ($list->top() as $candidate) {
+        expect($candidate->parsed?->compact())->toBe($value);
+        $evidence[$candidate->id] = $candidate->corroborations;
+    }
+
+    $checksumAndDate = [Corroboration::Checksum, Corroboration::EmbeddedDate];
+    expect($evidence)->toBe([
+        MontenegrinJmbg::class => $checksumAndDate,
+        MacedonianJmbg::class => [Corroboration::EmbeddedDate, Corroboration::RegionTable],
+        Cnp::class => $checksumAndDate,
+        Emso::class => $checksumAndDate,
+    ])->and($list->isAmbiguous())->toBeTrue()
+        ->and($list->best())->toBeNull();
+});
 
 it('never lets the EU facade report a corroboration outside its own static surface', function (): void {
     // corroborations() is a subset of corroboration(): the facade's static surface

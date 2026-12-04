@@ -36,6 +36,8 @@ With the [FakerPHP provider](../integrations/fakerphp.md) registered, `$faker->s
 
 Romanian CNP supports `gender`, `minAge`, `maxAge`, `birthDate`, `county` and `foreignResident`. Polish PESEL supports `sex`, `minAge`, `maxAge` and `birthDate`. Both default to ages 0 through 100. An explicit `birthDate` takes precedence over age-based date selection. Supplied age bounds must still be ordered and nonnegative. Impossible date requests raise `InvalidArgumentException` before the generator draws a value. [Romanian identifiers](../reference/ro.md) · [Polish identifiers](../reference/pl.md)
 
+For an explicit CNP county of `'47'` or `'48'`, choose a birth date or an age window that allows a birth through 3 August 1979. The requested date must also parse back exactly at the supplied reference. For county 47, the validator accepts later dates and a foreign-resident category can resolve to a more recent century. [CNP fixture compatibility](../reference/ro.md#migrating-county-code-handling-from-v010)
+
 ## What a fixture guarantees
 
 The generation catalogue identifies which selectors implement `Stdnum\Contract\Fakeable` and the construction domain for each. Some generators construct only the field's spelling. Others enforce documented components or compute specific check digits. A published specimen pool has its own permitted use, such as the payment card generator's four Visa Acceptance sandbox numbers. Validator-only types offer no `fake()` method. [Generation by identifier](../reference/faker-quality.md#registered-generation-domains)

@@ -43,7 +43,7 @@ use Stringable;
  * Romanian Personal Numeric Code (CNP) value object.
  *
  * Construction validates the input end-to-end (format → gender → date →
- * county → defunct-sector cut-off → sequence → checksum); if a Cnp instance exists,
+ * county → legacy county-48 date boundary → sequence → checksum); if a Cnp instance exists,
  * the underlying string is guaranteed valid under the chosen options.
  *
  * The CNP's sex/century digit S is `1..8`. A leading `9` is **not** a CNP — it is
@@ -152,18 +152,12 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
                 throw InvalidCnpException::invalidCounty($value, $jj);
             }
 
-            if ($county->kind === CountyKind::DefunctSector) {
-                // Abolition boundary is exclusive: a birth ON or after 4 Aug 1979
-                // cannot carry sector 7/8 (see Counties::DEFUNCT_SECTOR_ABOLISHED_DATE).
-                $abolished = new DateTimeImmutable(Counties::DEFUNCT_SECTOR_ABOLISHED_DATE, new DateTimeZone('UTC'));
-                if ($parsed->date >= $abolished) {
-                    // S=7/8 encodes no century, and the reading DateParser chose first
-                    // may be one the sector rules out. JJ is where the holder was born
-                    // or lived when the CNP was granted (HG 255/2024 art. 153(6)(a)), so
-                    // a 47/48 CNP was granted, and its holder born, before the
-                    // abolition: the 19YY reading is the one to test.
+            if ($jj === '48') {
+                // Keep the legacy date boundary for 48, including the earlier S=7/8 reading.
+                $cutoff = new DateTimeImmutable(Counties::DEFUNCT_SECTOR_ABOLISHED_DATE, new DateTimeZone('UTC'));
+                if ($parsed->date >= $cutoff) {
                     $earlier = $parsed->isForeignResident ? DateParser::earlierForeignResidentReading($value, $reference) : null;
-                    if ($earlier === null || $earlier->date >= $abolished) {
+                    if ($earlier === null || $earlier->date >= $cutoff) {
                         throw InvalidCnpException::defunctCounty($value, $jj);
                     }
                     $parsed = $earlier;
@@ -230,11 +224,11 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
      *  - A birth date is produced only if the number built for it reads back as
      *    that date. `foreignResident: true` (sex 7/8, which carries no century
      *    marker, ro.cnp) is read back in the century the validator picks, the
-     *    most recent non-future one, so for most counties a birth more than 100
-     *    years before `now` cannot be produced; county 47/48 carries births before
-     *    4 August 1979 only; the century digits cover 1800–2099. A drawn date is
-     *    taken from the part of the age window that can be carried, for every
-     *    seed.
+     *    most recent eligible non-future reading. For explicit counties 47 and
+     *    48 the generator only constructs births through 3 August 1979. In 47
+     *    an earlier-century request must still read back as the requested date.
+     *    The century digits cover 1800–2099. A drawn date comes from the part
+     *    of the age window that can be carried.
      *  - Error channel (docs/development/architecture.md#deterministic-generation-and-time): a request no seed can satisfy — an invalid age
      *    window, an unknown county, a future `birthDate`, a `birthDate` or an age
      *    window no CNP can carry — throws `InvalidArgumentException`, before the
@@ -324,11 +318,7 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
     }
 
     /**
-     * Corroboration surface: the mod-11 checksum, the embedded birth date, the
-     * county table, and a cross-field rule — the defunct Bucharest sectors
-     * (47/48) are valid only for births before their abolition, a county×date
-     * consistency neither field enforces alone. Four dimensions, the deepest
-     * match in `detect()` (docs/development/architecture.md#registry-and-detection).
+     * A CNP can corroborate its checksum, embedded date and published county field.
      *
      * @return list<Corroboration>
      */
@@ -338,35 +328,22 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
             Corroboration::Checksum,
             Corroboration::EmbeddedDate,
             Corroboration::RegionTable,
-            Corroboration::CrossField,
         ];
     }
 
     /**
-     * Branch-level corroboration (docs/development/architecture.md#registry-and-detection): the only cross-field relation the CNP
-     * has is the defunct Bucharest sector (`JJ ∈ {47,48}`) × birth-date cutoff, and
-     * the constructor runs that comparison **only** when the county kind is
-     * {@see CountyKind::DefunctSector}. So a defunct-sector value
-     * corroborates all four dimensions, but every ordinary county corroborates
-     * `{checksum, embedded_date, region_table}` — the cross-field check never runs
-     * for it, and crediting it depth 4 (the class-wide static surface did) over-ranks
-     * essentially the whole population on evidence it did not clear.
+     * County 48 is accepted for compatibility and is absent from the published
+     * CNP field list, so it corroborates only the checksum and embedded date.
      *
      * @return list<Corroboration>
      */
     public function corroborations(): array
     {
-        $dimensions = [
-            Corroboration::Checksum,
-            Corroboration::EmbeddedDate,
-            Corroboration::RegionTable,
-        ];
-
-        if ($this->county->kind === CountyKind::DefunctSector) {
-            $dimensions[] = Corroboration::CrossField;
+        if ($this->county->code === '48') {
+            return [Corroboration::Checksum, Corroboration::EmbeddedDate];
         }
 
-        return $dimensions;
+        return self::corroboration();
     }
 
     public function value(): string
@@ -501,7 +478,8 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
      *
      * For S=1-6 the century is encoded, so this is exactly one date and
      * {@see getBirthDate()} is an authority fact. For S=7/8 it is the set of
-     * readings that form a real, non-future calendar date — normally two, and
+     * readings that form a real, non-future calendar date within the county-48
+     * boundary where applicable — normally two, and
      * `getBirthDate()` is merely the first of them. Exposing the set is how a
      * caller can tell the difference; the exact-date return type alone cannot.
      *
@@ -517,16 +495,15 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
         $month = (int) substr($this->value, 3, 2);
         $day = (int) substr($this->value, 5, 2);
 
-        // A defunct sector (47/48) rules out every reading on or after its abolition,
-        // so only the readings the sector allows are candidates.
-        $abolished = $this->county->kind === CountyKind::DefunctSector
+        // Apply the same county-48 compatibility boundary as the constructor.
+        $cutoff = $this->county->code === '48'
             ? new DateTimeImmutable(Counties::DEFUNCT_SECTOR_ABOLISHED_DATE, new DateTimeZone('UTC'))
             : null;
 
         $candidates = [];
         foreach ([2000 + $yy, 1900 + $yy] as $year) {
             $checked = BirthDate::check($year, $month, $day, $this->reference);
-            if ($checked->isValid() && $checked->date !== null && ($abolished === null || $checked->date < $abolished)) {
+            if ($checked->isValid() && $checked->date !== null && ($cutoff === null || $checked->date < $cutoff)) {
                 $candidates[] = $checked->date;
             }
         }

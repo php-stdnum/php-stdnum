@@ -25,16 +25,14 @@ use Stdnum\Support\Random;
  * deterministic seeded output that is bit-identical across supported PHP
  * runtimes. Without a seed, falls back to `mt_rand`.
  *
- * Defunct sectors (JJ ∈ {47, 48}) are never picked at random; pass
- * `county: "47"` to generate one — its birth date is then drawn before
- * 4 August 1979, or must be before it when passed as `birthDate`.
+ * Codes 47 and 48 are available on explicit request. Generation limits both
+ * to birth dates through 3 August 1979. The validator also accepts later
+ * dates for 47.
  *
- * A request no seed can satisfy is refused with an `InvalidArgumentException`
- * before the first draw (docs/development/architecture.md#deterministic-generation-and-time). A birth date is produced only if the CNP built
- * for it reads back as that date ({@see self::carries()}): the sex/century digit
- * covers 1800–2099, sectors 47/48 end on 3 August 1979, and S=7/8 carry no
- * century, so a foreign resident's number reads as its most recent non-future
- * century (docs/reference/ro.md#ro-cnp-provenance).
+ * A request no seed can satisfy is refused before the first draw. Every
+ * generated birth date must read back exactly ({@see self::carries()}).
+ * The fixed-century digits cover 1800–2099. For S=7/8 the parser chooses
+ * the most recent eligible reading at the supplied reference date.
  */
 final class Faker
 {
@@ -64,11 +62,10 @@ final class Faker
         // could pick: neither changes which dates a CNP carries.
         $until = new DateTimeImmutable(self::LATEST_BIRTH_DATE, new DateTimeZone('UTC'));
         if ($county !== null) {
-            $countyVo = Counties::find($county);
-            if ($countyVo === null) {
+            if (Counties::find($county) === null) {
                 throw new InvalidArgumentException(sprintf('Faker received unknown county code "%s".', $county));
             }
-            if ($countyVo->kind === CountyKind::DefunctSector) {
+            if ($county === '47' || $county === '48') {
                 $until = (new DateTimeImmutable(Counties::DEFUNCT_SECTOR_ABOLISHED_DATE, new DateTimeZone('UTC')))->modify('-1 day');
             }
         }
@@ -80,6 +77,13 @@ final class Faker
             $chosen = Fake::explicitBirthDate($birthDate, $now, 'CNP');
             if (! $carries($chosen)) {
                 throw self::cannotCarry($chosen, $foreignResident, $probeGender, $probeCounty, $county !== null, $until, $now);
+            }
+            if ($chosen > $until) {
+                throw new InvalidArgumentException(sprintf(
+                    'Faker only generates birth dates through %s for county %s.',
+                    $until->format('Y-m-d'),
+                    $probeCounty,
+                ));
             }
             $drawBirthDate = static fn (Random $rng): DateTimeImmutable => $chosen;
         } else {
@@ -120,7 +124,7 @@ final class Faker
      * Whether a CNP carries this birth date: the number built for it (here with
      * sequence 001) is valid at `$now` and reads back as the same date. The
      * validator decides, so the faker can never emit a number that reads back as
-     * another century (S=7/8) or that the county refuses (sectors 47/48).
+     * another century (S=7/8) or fails the legacy county-48 boundary.
      */
     private static function carries(DateTimeImmutable $date, bool $foreignResident, Gender $gender, string $county, DateTimeImmutable $now): bool
     {
@@ -184,7 +188,7 @@ final class Faker
             $read !== null
                 ? 'reads back as '.$read->birthDate->format('Y-m-d')
                 : 'is refused as '.($reason instanceof BackedEnum ? (string) $reason->value : 'invalid'),
-            self::carriedRange($foreignResident, $until),
+            self::carriedRange($foreignResident, $until, $county),
         ));
     }
 
@@ -194,12 +198,13 @@ final class Faker
     private static function cannotCarryAge(int $minAge, int $maxAge, bool $foreignResident, ?string $county, DateTimeImmutable $until, DateTimeImmutable $now): InvalidArgumentException
     {
         return new InvalidArgumentException(sprintf(
-            'Faker cannot produce a %s whose age at now=%s is in [%d, %d]: no birth date in that window can be encoded so that it reads back as itself (%s).',
+            'Faker cannot produce a %s whose age at now=%s is in [%d, %d]: no birth date in that window %s (%s).',
             self::subject($foreignResident, $county),
             $now->format('Y-m-d'),
             $minAge,
             $maxAge,
-            self::carriedRange($foreignResident, $until),
+            $county === '47' ? 'can be generated with exact read-back' : 'can be encoded so that it reads back as itself',
+            self::carriedRange($foreignResident, $until, $county),
         ));
     }
 
@@ -208,10 +213,11 @@ final class Faker
         return ($foreignResident ? 'foreign-resident CNP' : 'CNP').($county !== null ? ' in county '.$county : '');
     }
 
-    private static function carriedRange(bool $foreignResident, DateTimeImmutable $until): string
+    private static function carriedRange(bool $foreignResident, DateTimeImmutable $until, ?string $county): string
     {
         return sprintf(
-            'it carries births from %s to %s%s',
+            '%s births from %s to %s%s',
+            $county === '47' ? 'generation uses' : 'it carries',
             self::EARLIEST_BIRTH_DATE,
             $until->format('Y-m-d'),
             $foreignResident ? '; S=7/8 carry no century, so a number is read as its most recent non-future century' : '',
@@ -225,13 +231,9 @@ final class Faker
     {
         $codes = [];
         foreach (Counties::all() as $county) {
-            // Two kinds are excluded from the random draw but remain explicitly
-            // requestable via `fake(county: ...)`: DefunctSector (47/48 need a
-            // birth date before 4 Aug 1979) and Unresolved (80..83 — the
-            // jurisdiction lists them but publishes no meaning, so synthesising
-            // them by default would emit numbers we cannot explain). Excluding
-            // Unresolved also keeps the draw domain — and therefore the
-            // faker seed vectors — bit-exact (ro.nif, Portability and shared primitives).
+            // The seeded pool contains 01–46, 51, 52 and 70 in registry order.
+            // Historical mappings (47/48) and unresolved codes (80–83) remain
+            // available only on explicit request.
             if ($county->kind === CountyKind::DefunctSector || $county->kind === CountyKind::Unresolved) {
                 continue;
             }

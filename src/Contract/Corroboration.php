@@ -33,8 +33,7 @@ enum Corroboration: string
 
     /**
      * A consistency constraint linking two independently-encoded fields, beyond
-     * what checksum/date/table already enforce (e.g. RO's defunct Bucharest
-     * sectors are valid only for births before a cutoff — a county×date rule).
+     * what the checksum, date or table checks already enforce.
      */
     case CrossField = 'cross_field';
 }

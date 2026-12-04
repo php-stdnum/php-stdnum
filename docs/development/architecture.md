@@ -26,7 +26,7 @@ Generators can construct a lexical envelope, satisfy documented controls and com
 
 ## Registry and detection
 
-Each type declares its jurisdiction, kind and local names through an attribute. The generated registry supplies stable selectors and class mappings. Kinds represent purposes recognized by the issuer. A branch can expose additional purposes or corroboration. For example, a CNP in a former sector can supply evidence from an extra cross-field check.
+Each type declares its jurisdiction, kind and local names through an attribute. The generated registry supplies stable selectors and class mappings. Kinds represent purposes recognized by the issuer. A branch can expose additional purposes or corroboration. Romanian CNP credits the checksum and embedded date on every branch. An authority-listed district such as 47 also earns region-table evidence. The library admits 48 for compatibility, so that branch has depth two. [Romanian CNP](../reference/ro.md#ro-cnp-provenance)
 
 Detection inspects only the requested scope and ranks matches by the checks that succeeded on the actual input branch. Equal ranks and matches in unrelated schemes are possible. Preserve candidate ordering, ties and the low-confidence behavior of `Scope::everything()` across registry changes. [Usage guide](../guide/usage.md)
 

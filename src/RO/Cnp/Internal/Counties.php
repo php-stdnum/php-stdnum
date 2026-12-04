@@ -15,8 +15,10 @@ use Stdnum\RO\Cnp\ValueObject\County;
  * @internal Static county registry indexed by CNP positions 8-9 (JJ).
  *
  * Source: Romanian alphabetical county order (CNP standard) + ISO 3166-2:RO.
- * Codes 47-48 are the former Bucharest sectors 7-8, abolished 4 August 1979;
- * their isoCode still maps to 'B' (Bucharest), but kind is DefunctSector.
+ * Codes 47 and 48 retain the legacy labels for former Bucharest sectors 7 and 8,
+ * kind DefunctSector and ISO subdivision B. The jurisdiction lists 47 without
+ * giving it a geographic label. These mappings have limited authoritative
+ * evidence and cannot establish a holder's birthplace, domicile or residence.
  * Code 70 is the SIIEASC unified code — the one code a Romanian authority names
  * directly (MAI: *"codurile numerice personale generate automat de către Sistemul
  * Informatic Integrat pentru Emiterea Actelor de Stare Civilă, conțin codul unic
@@ -39,19 +41,11 @@ use Stdnum\RO\Cnp\ValueObject\County;
 final class Counties
 {
     /**
-     * The date Bucharest sectors 7 and 8 (JJ ∈ {47, 48}) were abolished:
-     * **"de la data de 4 august 1979"**, as Anexa 80 to the civil-status
-     * methodology approved by HG 64/2011 records it, after Decree of the State
-     * Council no. 284 of 31 July 1979. The decree, published in Buletinul Oficial
-     * no. 69 of 1 August 1979, organises Bucharest in six sectors and states no
-     * date of effect; the methodology, repealed from 24 September 2025 (HG 255/2024
-     * art. 8 as amended by HG 232/2025, with Legea 119/1996 art. 2(4^3)), remains
-     * the historical record of the abolition. The date is
-     * [CORROBORATED:ro-cnp-defunct-sector-cutoff] (ro.cnp, ro.cnp).
-     * The boundary is EXCLUSIVE — 4 August 1979 is the first day the sectors no
-     * longer existed, so the last valid birth date for codes 47/48 is 3 August
-     * 1979. A birth date on or after this constant is rejected (an earlier,
-     * unsourced 1979-12-19 value was corrected to it).
+     * Exclusive legacy birth-date boundary for validation of county 48 and
+     * for explicit construction with 47 or 48. Annex 80 to HG 64/2011 dates
+     * the Bucharest reorganisation under Decree 284/1979 to 4 August 1979.
+     * Neither instrument establishes a birth-date rule for CNP allocation.
+     * Issuance support: [UNSOURCED:ro-cnp-defunct-sector-cutoff].
      */
     public const DEFUNCT_SECTOR_ABOLISHED_DATE = '1979-08-04';
 

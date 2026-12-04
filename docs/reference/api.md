@@ -19,7 +19,7 @@ Scalar validation examines at most 128 bytes of the original input, including se
 | `Type::isValid($input)` | `true` | `false` |
 | `Type::check($input)` | `null` | An enum implementing `Stdnum\Contract\InvalidReason` |
 
-Catch `Stdnum\InvalidNumberException` to handle a failure across types. Its `$reason` carries the same failure classification as `check()`. The generic reasons cover format, length, checksum, date, component and a recognized identifier class outside the selected validator’s scope. Some types distinguish more cases. For example, Romanian CNP has a specific reason for an abolished sector. A reason describes the first failed check in the scheme’s documented order. [Romanian CNP](ro.md#ro-cnp-provenance)
+Catch `Stdnum\InvalidNumberException` to handle a failure across types. Its `$reason` carries the same failure classification as `check()`. The generic reasons cover format, length, checksum, date, component and a recognized identifier class outside the selected validator’s scope. Some types distinguish more cases. For example, Romanian CNP returns `DefunctCounty` when county 48 has no birth-date reading within its legacy boundary. A reason describes the first failed check in the scheme’s documented order. [Romanian CNP](ro.md#ro-cnp-provenance)
 
 ## Reading a value
 
