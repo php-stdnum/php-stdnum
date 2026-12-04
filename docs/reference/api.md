@@ -63,8 +63,8 @@ Composer autoloads the functions in `Stdnum\RO\Cnp\Functions`. Each accepts the 
 | `isValidCnp($value, $now)` | Boolean validity. |
 | `extractBirthDate($value, $now)` | Birth date as a `DateTimeImmutable`, or null for invalid input. |
 | `extractGender($value, $now)` | A `Stdnum\RO\Cnp\Enum\Gender` case, or null for invalid input. |
-| `calculateAge($value, $now)` | Age in whole years at the reference time, or null for invalid input. |
-| `calculateAgeAt($value, $at, $now)` | Age in whole years at the required `DateTimeImmutable $at`. Returns zero before birth and null for input invalid at `$now`. |
+| `calculateAge($value, $now)` | Age in whole years on the local date of `$now`, or the current UTC day when omitted. Returns null for invalid input. |
+| `calculateAgeAt($value, $at, $now)` | Age in whole years on the local date of the required `DateTimeImmutable $at`. Returns zero before birth and null for input invalid at `$now`. |
 
 ```php
 use Stdnum\RO\Cnp\Cnp;

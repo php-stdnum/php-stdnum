@@ -17,6 +17,7 @@ use Stdnum\Laravel\Validation\Messages;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\Gender;
 use Stdnum\RO\Cnp\Exception\InvalidCnpException;
+use Stdnum\Support\Clock;
 
 /**
  * Laravel ValidationRule wrapper around `Cnp::parse` plus optional age
@@ -155,8 +156,9 @@ final class CnpRule implements ValidationRule
             return 'The :attribute must be a string.';
         }
 
+        $reference = Clock::now($this->now);
         try {
-            $cnp = Cnp::parse($value, $this->now);
+            $cnp = Cnp::parse($value, $reference);
         } catch (InvalidCnpException $exception) {
             return $exception->reason === InputRejection::TooLarge
                 ? Messages::text('ro.cnp', InputRejection::TooLarge->value)
@@ -171,7 +173,7 @@ final class CnpRule implements ValidationRule
         }
 
         if ($this->minAge !== null || $this->maxAge !== null) {
-            $age = $cnp->getAgeInYears($this->now);
+            $age = $cnp->getAgeInYears($reference);
             if ($this->minAge !== null && $age < $this->minAge) {
                 return sprintf('The :attribute must encode an age of at least %d.', $this->minAge);
             }
