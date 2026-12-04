@@ -9,17 +9,30 @@ $book = Isbn10::fake(seed: 42);
 echo $book->compact(), PHP_EOL; // 064861526X
 ```
 
-Within a package version, a selector with the same seed and options reproduces its value across supported PHP runtimes. For date-dependent generators, also supply the same reference date and timezone. The same instant can fall on different civil dates in different timezones. Exact generated strings can change between versions when an implementation or an authority rule changes. Pin the version when persisting snapshot expectations. Without a seed, each call obtains a random starting seed. Repeated values are possible.
+Without an explicit seed, each native call obtains a random starting seed. Within a package version the same seed, type options and reference clock reproduce the same value across supported PHP runtimes.
 
-## Dates and type-specific options
+## Reproduce a failed fixture
+
+Pin the package to the version that produced the fixture (for this example, `composer require php-stdnum/php-stdnum:0.1.0`). Commit the application's `composer.lock` and use `composer install` when replaying the test. A later package version can produce a different value from the same seed.
+
+Record the selector, native options, seed and, for date-dependent generators, the reference date **with its timezone** alongside the failed assertion. The same instant can fall on different civil dates in different timezones. These two fixtures can be recreated independently of the order in which the tests run.
 
 ```php
+use Stdnum\Global\Iban;
 use Stdnum\RO\Cnp\Cnp;
 
-$now = new DateTimeImmutable('2026-06-15T00:00:00Z');
-$example = Cnp::fake(seed: 42, now: $now);
-var_dump($example->compact() === Cnp::fake(seed: 42, now: $now)->compact()); // bool(true)
+$seed = 42;
+$now = new DateTimeImmutable('2026-06-15T00:00:00+00:00');
+$iban = Iban::fake(country: 'RO', seed: $seed);
+$cnp = Cnp::fake(seed: $seed, now: $now);
+
+echo $iban->compact(), PHP_EOL; // RO82PLWR6I9MVH8VQB7IOL0G
+echo $cnp->compact(), PHP_EOL;  // 2700925426704
 ```
+
+With the [FakerPHP provider](../integrations/fakerphp.md) registered, `$faker->stdnumIdentifier('ro.cnp', seed: $seed, now: $now)` reproduces the CNP above. The formatter accepts the selector, seed and reference time. Choose the native IBAN method to specify Romania, since the provider uses the native default country (Germany). For a validator-only selector such as `ch.ahv`, the provider raises `InvalidArgumentException`. Use the issuer’s worked check-digit example for a positive fixture. [Swiss AHV](../reference/ch.md#ch-ahv-provenance)
+
+## Dates and type-specific options
 
 Romanian CNP supports `gender`, `minAge`, `maxAge`, `birthDate`, `county` and `foreignResident`. Polish PESEL supports `sex`, `minAge`, `maxAge` and `birthDate`. Both default to ages 0 through 100. An explicit `birthDate` takes precedence over age-based date selection. Supplied age bounds must still be ordered and nonnegative. Impossible date requests raise `InvalidArgumentException` before the generator draws a value. [Romanian identifiers](../reference/ro.md) · [Polish identifiers](../reference/pl.md)
 
@@ -27,6 +40,6 @@ Romanian CNP supports `gender`, `minAge`, `maxAge`, `birthDate`, `county` and `f
 
 The generation catalogue identifies which selectors implement `Stdnum\Contract\Fakeable` and the construction domain for each. Some generators construct only the field's spelling. Others enforce documented components or compute specific check digits. A published specimen pool has its own permitted use, such as the payment card generator's four Visa Acceptance sandbox numbers. Validator-only types offer no `fake()` method. [Generation by identifier](../reference/faker-quality.md#registered-generation-domains)
 
-A fixture can coincide with an issued value. Generating one establishes neither uniqueness nor a holder's identity, allocation, registration or nonassignment. OIB and NIP, for example, can identify natural persons as well as other entities. Keep synthetic test data out of live issuer and verification services.
+Generated values can repeat and can coincide with issued identifiers. Generating one establishes neither uniqueness nor a holder's identity, allocation, registration or nonassignment. OIB and NIP, for example, can identify natural persons as well as other entities. Keep synthetic test data out of live issuer and verification services.
 
 For FakerPHP formatters and Laravel factories, register the optional provider. For the seed-width, call-order and clock contracts behind reproducible fixtures, see the architecture guide. [FakerPHP](../integrations/fakerphp.md) · [Deterministic generation and time](../development/architecture.md#deterministic-generation-and-time)
