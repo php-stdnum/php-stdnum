@@ -52,6 +52,28 @@ it('calculateAgeAt clamps a reference before the birth date to 0', function (): 
     expect(calculateAgeAt('1850314011238', $beforeBirth))->toBe(0);
 });
 
+it('calculates procedural age on the local calendar day', function (string $day, int $years): void {
+    $cnp = '5081204401231'; // Synthetic birth on 2008-12-04.
+    $reference = new DateTimeImmutable($day);
+    $validationDay = new DateTimeImmutable('2008-12-04 UTC');
+
+    expect(calculateAge($cnp, now: $reference))->toBe($years)
+        ->and(calculateAgeAt($cnp, at: $reference, now: $validationDay))->toBe($years);
+})->with([
+    ['2026-12-04 00:30 Europe/Bucharest', 18],
+    ['2026-12-03 23:30 America/New_York', 17],
+]);
+
+it('validates at now before measuring age at the separate reference', function (): void {
+    $cnp = '5081204401231';
+    $beforeBirth = new DateTimeImmutable('2008-12-03 UTC');
+    $birthday = new DateTimeImmutable('2026-12-04 UTC');
+
+    expect(calculateAgeAt($cnp, at: $birthday, now: $beforeBirth))->toBeNull()
+        ->and(calculateAgeAt($cnp, at: $beforeBirth, now: $birthday))->toBe(0)
+        ->and(calculateAgeAt('invalid', at: $birthday, now: $birthday))->toBeNull();
+});
+
 it('answers false when its functions file is probed as a class name, instead of declaring the functions twice', function (): void {
     // src/RO/Cnp/Functions.php is loaded by Composer's autoload.files and also sits
     // under the PSR-4 prefix, so class_exists('Stdnum\RO\Cnp\Functions') made the

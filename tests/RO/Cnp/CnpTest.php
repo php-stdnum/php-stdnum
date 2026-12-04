@@ -292,6 +292,71 @@ it('isAdult accepts a configurable threshold', function (): void {
     expect($cnp->isAdult(threshold: 18, at: $at))->toBeFalse();
 });
 
+it('uses the local civil birthday for age, eligibility and projections', function (): void {
+    // Synthetic 2008-12-04, county 40, sequence 123.
+    $cnp = Cnp::parse('5081204401231', now: new DateTimeImmutable('2010-01-01 UTC'));
+    $restored = unserialize(serialize($cnp), ['allowed_classes' => [Cnp::class, DateTimeImmutable::class]]);
+    $east = new DateTimeZone('Europe/Bucharest');
+    $early = new class ('2026-12-04 00:30', $east) extends DateTimeImmutable {
+        public function format(string $format): string
+        {
+            throw new LogicException('A presentation override cannot supply the civil date.');
+        }
+    };
+    $west = new DateTimeImmutable('2026-12-03 23:30 America/New_York');
+
+    foreach ([
+        [$early, 18, 0, 0],
+        [new DateTimeImmutable('2026-12-04 23:59', $east), 18, 0, 0],
+        [$west, 17, 11, 29],
+        [$west->setTimezone($east), 18, 0, 0], // Same instant as the previous row.
+    ] as [$at, $years, $months, $days]) {
+        $duration = ['years' => $years, 'months' => $months, 'days' => $days];
+        expect($cnp->getAge($at)->toArray())->toBe($duration)
+            ->and($cnp->getAgeAt($at)->toArray())->toBe($duration)
+            ->and($cnp->getAgeInYears($at))->toBe($years)
+            ->and($cnp->isAdult(at: $at))->toBe($years >= 18)
+            ->and($cnp->canVote($at))->toBe($years >= 18)
+            ->and($cnp->isMinor($at))->toBe($years < 18)
+            ->and($cnp->toArray($at)['age'])->toBe($years)
+            ->and($cnp->toObject($at)->age)->toBe($years)
+            ->and($restored->getAgeAt($at)->toArray())->toBe($duration);
+    }
+
+    expect($cnp->hasIdentityCard(new DateTimeImmutable('2022-12-03 23:30 America/New_York')))->toBeFalse()
+        ->and($cnp->hasIdentityCard(new DateTimeImmutable('2022-12-04 00:30', $east)))->toBeTrue();
+});
+
+it('distinguishes the local birth day from the previous day at zero age', function (): void {
+    $cnp = Cnp::parse('5081204401231', now: new DateTimeImmutable('2010-01-01 UTC'));
+    $before = new DateTimeImmutable('2008-12-03 23:30 America/New_York');
+    $birth = new DateTimeImmutable('2008-12-04 00:30 Europe/Bucharest');
+
+    foreach ([$before, $birth] as $at) {
+        expect($cnp->getAge($at)->toArray())->toBe(['years' => 0, 'months' => 0, 'days' => 0])
+            ->and($cnp->isAdult(threshold: 0, at: $at))->toBeTrue()
+            ->and($cnp->isAdult(threshold: -1, at: $at))->toBeTrue()
+            ->and($cnp->isAdult(threshold: 1, at: $at))->toBeFalse();
+    }
+    expect($cnp->isMinor($before))->toBeFalse()
+        ->and($cnp->isMinor($birth))->toBeTrue();
+});
+
+it('preserves all calendar duration components', function (string $value, string $at, int $years, int $months, int $days): void {
+    $cnp = Cnp::parse($value, now: new DateTimeImmutable('2010-01-01 UTC'));
+    expect($cnp->getAgeAt(new DateTimeImmutable($at))->toArray())
+        ->toBe(['years' => $years, 'months' => $months, 'days' => $days]);
+})->with([
+    // Synthetic 2008 births, county 40, sequence 123.
+    'leap birthday on February 28 in a common year' => ['5080229401235', '2026-02-28 23:30 America/New_York', 17, 11, 30],
+    'leap birthday on March 1 in a common year' => ['5080229401235', '2026-03-01 00:30 Europe/Bucharest', 18, 0, 0],
+    'January 31 to March 1' => ['5080131401235', '2026-03-01 00:30 Europe/Bucharest', 18, 0, 29],
+    'summer birthday in Kathmandu' => ['5080615401233', '2026-06-15 00:30 Asia/Kathmandu', 18, 0, 0],
+    'summer birthday in New York' => ['5080615401233', '2026-06-15 00:30 America/New_York', 18, 0, 0],
+    'night before the summer birthday in New York' => ['5080615401233', '2026-06-14 23:30 America/New_York', 17, 11, 30],
+    'five-digit reference year' => ['5081204401231', '+10001-07-15 UTC', 7992, 7, 11],
+]);
+
 it('a reference before the birth date yields age 0, never a positive age (DateInterval::invert)', function (): void {
     // 'S=1 M 1985 Alba 01' => 1850314011238, born 1985-03-14. A reference decades
     // before birth must not report the absolute |diff| as a positive age.
@@ -402,8 +467,7 @@ it('honours a supplied instant coherently across every age and eligibility helpe
         ->and($cnp->isMinor(at: $ref))->toBeFalse()
         ->and($cnp->canVote(at: $ref))->toBeTrue()
         ->and($cnp->hasIdentityCard(at: $ref))->toBeTrue()
-        // isMinor() consults existsAt() and isAdult(); with one instant threaded to
-        // both it is exactly the complement of isAdult once born.
+        // Once born, minority and adulthood are complementary on the same day.
         ->and($cnp->isMinor(at: $ref))->toBe(! $cnp->isAdult(18, $ref));
 
     // ...and construction-time determinism is untouched: the century resolution
@@ -411,22 +475,35 @@ it('honours a supplied instant coherently across every age and eligibility helpe
     expect($cnp->getBirthDate()->format('Y-m-d'))->toBe('2008-06-15');
 });
 
-it('answers a null-default age helper about NOW, not about the construction instant (Deterministic generation and time)', function (): void {
-    // The frozen-object regression described above. Built against 2030, asked
-    // with no argument: the answer must track the wall clock, so it is the age
-    // today and NOT the 22 that instant would give.
-    $ref = new DateTimeImmutable('2030-06-15', new DateTimeZone('UTC'));
-    $cnp = Cnp::parse(TestVectors::AGE_BOUNDARY_CNPS['18_exact'], now: $ref); // born 2008-06-15
-    $callTime = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+it('defaults age to the current UTC civil day in any server timezone', function (): void {
+    $cnp = Cnp::parse('5081204401231', now: new DateTimeImmutable('2008-12-04 UTC'));
+    $utc = new DateTimeZone('UTC');
+    $expected = static function (DateTimeImmutable $day) use ($cnp): array {
+        $diff = $cnp->getBirthDate()->diff($day);
 
-    $expected = $cnp->getBirthDate()->diff($callTime)->y;
-
-    expect($cnp->getAgeInYears())->toBe($expected)
-        ->and($cnp->getAge()->years)->toBe($expected)
-        ->and($cnp->getAgeInYears())->not->toBe(22)
-        // Every eligibility helper inherits the same call-time reference, and
-        // isMinor() stays coherent with isAdult() when BOTH default.
-        ->and($cnp->isMinor())->toBe(! $cnp->isAdult());
+        return [$diff->y, $diff->m, $diff->d];
+    };
+    $originalZone = date_default_timezone_get();
+    try {
+        foreach (['Etc/GMT+12', 'Pacific/Kiritimati'] as $zone) {
+            date_default_timezone_set($zone);
+            $before = new DateTimeImmutable('today', $utc);
+            $age = $cnp->getAge();
+            $years = $cnp->getAgeInYears();
+            $minor = $cnp->isMinor();
+            $adult = $cnp->isAdult();
+            $after = new DateTimeImmutable('today', $utc);
+            // Either UTC day is legitimate when the calls straddle midnight.
+            $possible = [$expected($before), $expected($after)];
+            $possibleYears = array_column($possible, 0);
+            expect($possible)->toContain([$age->years, $age->months, $age->days])
+                ->and($possibleYears)->toContain($years)
+                ->and(array_map(static fn (int $y): bool => $y < 18, $possibleYears))->toContain($minor)
+                ->and(array_map(static fn (int $y): bool => $y >= 18, $possibleYears))->toContain($adult);
+        }
+    } finally {
+        date_default_timezone_set($originalZone);
+    }
 });
 
 it('defaults every eligibility helper to call time, so a holder who came of age after construction is an adult now', function (): void {

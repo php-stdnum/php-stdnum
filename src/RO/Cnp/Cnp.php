@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\RO\Cnp;
 
+use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
@@ -422,27 +423,15 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
     }
 
     /**
-     * The age at `$at` (now when null).
+     * The age on the local calendar date of `$at`, or the current UTC day when omitted.
      *
-     * For S=7/8 the century is inferred ({@see $centuryIsInferred}), so this value
-     * rests on the library's reading of it and can change when the reference date
-     * passes the birthday's month and day; {@see getBirthDateCandidates()} lists
-     * every reading.
+     * For S=7/8 this uses the birth date inferred during parsing.
+     * {@see getBirthDateCandidates()} lists the possible readings.
      */
     public function getAge(?DateTimeImmutable $at = null): Duration
     {
-        // No argument means NOW — the absorbed RO surface, restored in Deterministic generation and time.
-        // Defaulting to `$this->reference`, the instant the constructor happened
-        // to run, would make a cached object report a permanently stale age. The
-        // read goes through the named seam, never inline: one resolution here,
-        // threaded to everything below, so no single call reads the clock twice.
-        $at = Clock::now($at);
-        $diff = $this->birthDate->diff($at);
+        $diff = $this->civilInterval(Clock::now($at));
 
-        // A reference instant before the birth date yields no age: DateInterval
-        // reports the absolute magnitude with $invert === 1, which — read as
-        // y/m/d — would masquerade as a positive age. The person does not yet
-        // exist, so the age is zero (never negative, never the |difference|).
         if ($diff->invert === 1) {
             return new Duration(0, 0, 0);
         }
@@ -473,34 +462,23 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
         return $this->getAgeInYears($at) >= $threshold;
     }
 
-    /**
-     * Whether the person exists at the given instant — false only when $at
-     * precedes the birth date. None of the eligibility helpers
-     * (isAdult/isMinor/canVote/hasIdentityCard) hold before birth.
-     *
-     * Takes a RESOLVED instant, deliberately non-nullable: its only caller is
-     * `isMinor()`, which must resolve once and give the same instant to both of
-     * its callees. Making the parameter required is what stops this method
-     * quietly acquiring a second clock read — the signature enforces it rather
-     * than a comment asking for it.
-     */
-    private function existsAt(DateTimeImmutable $at): bool
+    private function civilInterval(DateTimeImmutable $at): DateInterval
     {
-        return $this->birthDate->diff($at)->invert === 0;
+        // The birth date supplies midnight UTC. Copy the reference's local date onto it.
+        $day = $this->birthDate->setDate(
+            (int) date_format($at, 'Y'),
+            (int) date_format($at, 'n'),
+            (int) date_format($at, 'j'),
+        );
+
+        return $this->birthDate->diff($day);
     }
 
     public function isMinor(?DateTimeImmutable $at = null): bool
     {
-        // Resolve ONCE for this call, then hand the same instant to both callees.
-        // isMinor() is the only helper that consults two of them, so it is the
-        // only one that could straddle a midnight if each defaulted on its own.
-        $at = Clock::now($at);
+        $diff = $this->civilInterval(Clock::now($at));
 
-        // Complementary to isAdult only once born. getAgeInYears is clamped to 0
-        // before birth, which already makes isAdult/canVote/hasIdentityCard
-        // false; isMinor needs the same exists-at guard so it is false too (the
-        // person is neither adult nor minor before birth).
-        return $this->existsAt($at) && ! $this->isAdult(18, $at);
+        return $diff->invert === 0 && $diff->y < 18;
     }
 
     public function hasIdentityCard(?DateTimeImmutable $at = null): bool

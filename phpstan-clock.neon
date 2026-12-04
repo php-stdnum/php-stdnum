@@ -115,9 +115,21 @@ parameters:
             identifier: stdnum.clockRead
             path: src/Detection/Detector.php
             count: 1
-        # The CNP age helpers: getAge() and isMinor() each resolve the reference once
-        # and thread it down; existsAt() takes a resolved instant.
+        # getAge() and isMinor() each resolve the reference once per query.
         -
             identifier: stdnum.clockSeam
             path: src/RO/Cnp/Cnp.php
             count: 2
+        # Each wrapper uses one reference for both validation and age.
+        -
+            identifier: stdnum.clockSeam
+            path: src/RO/Cnp/Functions.php
+            count: 1
+        -
+            identifier: stdnum.clockSeam
+            path: src/RO/Cnp/Laravel/CnpRule.php
+            count: 1
+        -
+            identifier: stdnum.clockSeam
+            path: src/RO/Cnp/Symfony/CnpConstraintValidator.php
+            count: 1

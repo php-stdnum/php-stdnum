@@ -10,6 +10,10 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - Add worked guides to onboarding EU suppliers, importing identifiers from CSV and reproducing seeded test fixtures.
 - Document 0.1.0 performance, memory and installed footprint with a reproducible Composer consumer benchmark.
 
+### Fixed
+
+- Romanian CNP age calculations and age-based validation now use the reference's local calendar date throughout the birthday. Omitting the reference still uses the current UTC day.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

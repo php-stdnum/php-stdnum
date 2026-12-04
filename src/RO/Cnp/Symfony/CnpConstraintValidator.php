@@ -11,6 +11,7 @@ namespace Stdnum\RO\Cnp\Symfony;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Exception\InvalidCnpException;
+use Stdnum\Support\Clock;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
@@ -38,8 +39,9 @@ final class CnpConstraintValidator extends ConstraintValidator
             return;
         }
 
+        $reference = Clock::now($constraint->now);
         try {
-            $cnp = new Cnp($value, $constraint->now);
+            $cnp = new Cnp($value, $reference);
         } catch (InvalidCnpException $e) {
             $code = self::reasonCode($e->reason);
 
@@ -63,7 +65,7 @@ final class CnpConstraintValidator extends ConstraintValidator
         }
 
         if ($constraint->minAge !== null || $constraint->maxAge !== null) {
-            $age = $cnp->getAgeInYears($constraint->now);
+            $age = $cnp->getAgeInYears($reference);
 
             if ($constraint->minAge !== null && $age < $constraint->minAge) {
                 $this->context->buildViolation($constraint->minAgeMessage)

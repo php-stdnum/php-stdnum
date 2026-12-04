@@ -11,6 +11,7 @@ namespace Stdnum\RO\Cnp\Functions;
 use DateTimeImmutable;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\Gender;
+use Stdnum\Support\Clock;
 
 // Loaded once by Composer's autoload.files; the guard makes a second include a
 // no-op. The file also lies under the PSR-4 prefix, so a class_exists() probe of
@@ -43,7 +44,9 @@ if (! \function_exists(__NAMESPACE__.'\\isValidCnp')) {
         #[\SensitiveParameter] string $value,
         ?DateTimeImmutable $now = null,
     ): ?int {
-        return Cnp::tryParse($value, $now)?->getAgeInYears($now);
+        $reference = Clock::now($now);
+
+        return Cnp::tryParse($value, $reference)?->getAgeInYears($reference);
     }
 
     function calculateAgeAt(

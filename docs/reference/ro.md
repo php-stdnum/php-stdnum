@@ -50,7 +50,9 @@ assert(array_map(fn ($d) => $d->format('Y-m-d'), $cnp->getBirthDateCandidates())
     === ['2001-02-03', '1901-02-03']);
 ```
 
-`getBirthDate()` returns the selected date. Pass `at: $now` to `getAgeInYears()` to calculate age on that day. Its default is the date of the call. For presentation, `Stdnum\RO\Cnp\Enum\CnpFormat` offers `Raw` (default), `Separated` and `Masked`. A parsing failure throws `Stdnum\RO\Cnp\Exception\InvalidCnpException`. Inputs within the size limit receive a reason from `Stdnum\RO\Cnp\Enum\InvalidCnpReason`, as described below.
+`getBirthDate()` returns the selected birth date. `getAge(at: $now)` calculates years, months and days using the local calendar date in `$now`. With no reference, it uses the current UTC day. `getAgeInYears()` and age-based checks such as `isAdult()` give the same result throughout the local birthday.
+
+For presentation, `Stdnum\RO\Cnp\Enum\CnpFormat` offers `Raw` (default), `Separated` and `Masked`. A parsing failure throws `Stdnum\RO\Cnp\Exception\InvalidCnpException`. Inputs within the size limit receive a reason from `Stdnum\RO\Cnp\Enum\InvalidCnpReason`, as described below.
 
 The Ministry of Internal Affairs assigns a *cod numeric personal* (CNP) to people born in Romania and to registered foreign residents. The Romanian TIN sheet says “The Personal Code (CNP) is issued by the Ministry of Internal Affairs and it is used also by the tax administration as a TIN”. The registry exposes the Person and Tax facets. The Tax Procedure Code also identifies the CNP for income-tax and social-contribution administration. [Romania TIN sheet, 27 February 2025, §I.A and Annex 1.A][source-1] · [Tax Procedure Code, art. 82][source-2]
 

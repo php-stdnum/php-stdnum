@@ -85,6 +85,20 @@ it('passes minAge:18 for 18_exact', function (): void {
     expect($violations)->toHaveCount(0);
 });
 
+it('applies age limits on the reference calendar day', function (string $day, array $minCodes, array $maxCodes): void {
+    $cnp = '5081204401231'; // Synthetic birth on 2008-12-04.
+    $now = new DateTimeImmutable($day);
+    $validator = symfonyValidator();
+    $minimum = $validator->validate($cnp, new CnpConstraint(minAge: 18, now: $now));
+    $maximum = $validator->validate($cnp, new CnpConstraint(maxAge: 17, now: $now));
+
+    expect(array_map(fn ($violation) => $violation->getCode(), iterator_to_array($minimum)))->toBe($minCodes)
+        ->and(array_map(fn ($violation) => $violation->getCode(), iterator_to_array($maximum)))->toBe($maxCodes);
+})->with([
+    ['2026-12-04 00:30 Europe/Bucharest', [], ['max_age']],
+    ['2026-12-03 23:30 America/New_York', ['min_age'], []],
+]);
+
 it('fails maxAge for adult CNP', function (): void {
     // 1850314011238 → born 1985, adult at NOW_REFERENCE_ISO.
     $violations = symfonyValidator()->validate(

@@ -51,6 +51,17 @@ it('honours minAge constraint', function (): void {
     expect($failed)->toBeTrue();
 });
 
+it('applies age limits on the reference calendar day', function (string $day, ?string $minFailure, ?string $maxFailure): void {
+    $cnp = '5081204401231'; // Synthetic birth on 2008-12-04.
+    $now = new DateTimeImmutable($day);
+
+    expect((new CnpRule(minAge: 18, now: $now))->failureMessage($cnp))->toBe($minFailure)
+        ->and((new CnpRule(maxAge: 17, now: $now))->failureMessage($cnp))->toBe($maxFailure);
+})->with([
+    ['2026-12-04 00:30 Europe/Bucharest', null, 'The :attribute must encode an age of at most 17.'],
+    ['2026-12-03 23:30 America/New_York', 'The :attribute must encode an age of at least 18.', null],
+]);
+
 it('honours gender constraint', function (): void {
     $rule = new CnpRule(gender: Gender::Female);
     $failed = false;
