@@ -82,8 +82,11 @@ def prepare(ws, php, composer, ref, names=GRAPH):
         def references(rows):
             return {p['name']: [p['version'], p.get('source', {}).get('reference'), p['dist']['reference']]
                     for p in rows}
-        if references(installed) != references(lock) or signature(references(installed)) != GRAPH_SHA256[name]:
+        if references(installed) != references(lock):
             raise RuntimeError('Installed package metadata differs from lock')
+        if signature(references(installed)) != GRAPH_SHA256[name]:
+            raise RuntimeError(f'{name} graph differs from the pinned historical comparison. '
+                               'For the published core package, use run.py release.')
         graphs[name] = {'lock': digest(host / 'composer.lock'), 'packages': references(installed)}
     return {'graphs': graphs, 'production': signature(identity), 'composer': digest(composer), 'ref': ref}
 
@@ -105,7 +108,7 @@ def probe(ws, php, variant, opcache, mode, specimen=None, host=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog='For the published core package, use run.py release --help.')
     parser.add_argument('workspace', type=Path)
     parser.add_argument('--composer', type=Path, required=True)
     parser.add_argument('--ref', default='HEAD')
@@ -153,4 +156,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:2] == ['release']:
+        from release import run_release
+        run_release(sys.argv[2:])
+    else:
+        main()
