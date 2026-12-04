@@ -25,7 +25,7 @@ Median µs per checked `isValid()` call. Each column uses a separate input and r
 | ISBN-13 | 1.36 | 1.52 | 3.07 | 2.06 | 1.94 | 2.16 (ISMN prefix) |
 | German VAT | 1.12 | 1.35 | 2.72 | 4.27 | 2.00 | — |
 | German IBAN | 2.09 | 2.22 | 3.80 | 2.35 | 2.48 | 2.29 (unknown country) |
-| Romanian IBAN | 2.36 | 2.51 | 4.08 | 2.37 | 2.63 | — |
+| Romanian IBAN | 2.36 | 2.51 | 4.08 | 2.37 | 2.49 | — |
 | Romanian CNP | 5.20 | 5.52 | 6.72 | 2.03 | 2.06 | 3.06 (date), 5.86 (county) |
 
 A short German VAT input costs more here than a valid one. Its length guard checks for a declared unsupported identifier class before it returns the typed failure. For CNP the short and non-digit fixtures both produce the format reason. The runner checks each fixture’s reason before timing the boolean call. [German VAT implementation at 0.1.0](https://github.com/php-stdnum/php-stdnum/blob/v0.1.0/src/DE/Vat.php)
