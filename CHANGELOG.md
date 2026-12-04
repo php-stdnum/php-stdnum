@@ -4,17 +4,32 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
-### Changed
+## [0.2.0] - 2026-12-04
 
-- Link package users to the searchable catalogue and hosted documentation. Expand the IBAN, CNP, ISBN and Swiss AHV references with callable examples.
-- Add worked guides to onboarding EU suppliers, importing identifiers from CSV and reproducing seeded test fixtures.
-- Document 0.1.0 performance, memory and installed footprint with a reproducible Composer consumer benchmark.
+This release corrects how Romanian CNPs handle birth dates and age, and how four other identifiers use the reference date during detection. Applications that derive dates, make age-based decisions or rely on a unique detection match should review the [county-code migration guide](https://github.com/php-stdnum/php-stdnum/blob/v0.2.0/docs/reference/ro.md#migrating-county-code-handling-from-v010).
 
 ### Fixed
 
-- Romanian CNP age calculations and age-based validation now use the reference's local calendar date throughout the birthday. Omitting the reference still uses the current UTC day.
-- Detection now honors the supplied reference date for Chinese resident identity cards, South Korean resident registration numbers, Mexican CURPs and Taiwanese tax codes.
-- Romanian CNP validation accepts county code 47 without a historical birth-date cutoff. Inferred birth dates and detection confidence can change. County 48 retains its legacy acceptance rules, and native generation keeps its historical date limit for explicit 47 and 48. [Migration guidance](docs/reference/ro.md#migrating-county-code-handling-from-v010)
+- Romanian CNP age uses the local calendar date of an explicit reference, including throughout the birthday. With no reference, the current UTC day applies. The procedural, Laravel and Symfony age checks use one reference for parsing and age calculation. [Issue #5](https://github.com/php-stdnum/php-stdnum/issues/5) · [PR #6](https://github.com/php-stdnum/php-stdnum/pull/6)
+- Detection forwards its resolved reference to Chinese resident identity cards, South Korean resident registration numbers, Mexican CURPs and Taiwanese tax codes. Direct validation and the ranking algorithm keep their existing behaviour. [Issue #7](https://github.com/php-stdnum/php-stdnum/issues/7) · [PR #8](https://github.com/php-stdnum/php-stdnum/pull/8)
+- Romanian CNP county code 47 now follows ordinary date validation. Otherwise-valid values previously rejected by the historical cutoff may pass. Code 48 retains its admission boundary and earlier-century fallback. Native generation for explicit 47 and 48 still ends on 3 August 1979 and requires the requested birth date to parse back exactly. [Issue #9](https://github.com/php-stdnum/php-stdnum/issues/9) · [PR #10](https://github.com/php-stdnum/php-stdnum/pull/10)
+
+### Compatibility and migration
+
+- A county-47 CNP with sex category 7 or 8 can resolve to a different birth century. At 4 December 2026 UTC, synthetic `7080615471238` yields 15 June 2008 (age 18) as its preferred date. In v0.1.0 it yielded 15 June 1908 (age 118). Review cached or persisted birth dates, ages and decisions that use them. Canonical digits, serialized field layouts and geographic metadata are unchanged.
+- Detection credits county 48 with checksum and embedded-date evidence. A previously unique top candidate can now tie, in which case `best()` returns `null`. A constrained foreign-resident fixture request for county 47 can now fail if the inferred century changes the requested date. [Examples and migration steps](https://github.com/php-stdnum/php-stdnum/blob/v0.2.0/docs/reference/ro.md#migrating-county-code-handling-from-v010)
+
+### Documentation and maintenance
+
+- Added searchable catalogue links, callable examples for IBAN, CNP, ISBN and Swiss AHV, and worked guides for EU supplier onboarding, CSV imports and seeded fixtures. [PR #2](https://github.com/php-stdnum/php-stdnum/pull/2)
+- Documented reproducible performance, memory and installed-footprint measurements for **v0.1.0**. [Performance guide](https://github.com/php-stdnum/php-stdnum/blob/v0.2.0/docs/guide/performance.md) · [PR #4](https://github.com/php-stdnum/php-stdnum/pull/4)
+- Refreshed upstream coverage mappings and pinned fixture download tooling. Updated the GitHub release action. [PR #3](https://github.com/php-stdnum/php-stdnum/pull/3) · [PR #1](https://github.com/php-stdnum/php-stdnum/pull/1)
+
+### Installation and upgrade
+
+Install v0.2.x, or update an existing application's `^0.1.0` requirement to allow the new minor version, with `composer require "php-stdnum/php-stdnum:^0.2.0"`.
+
+[Full changelog from v0.1.0 to v0.2.0](https://github.com/php-stdnum/php-stdnum/compare/v0.1.0...v0.2.0)
 
 ## [0.1.0] - 2026-12-03
 
@@ -26,3 +41,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - Use Laravel validation, Eloquent casts and HTTP resources, Symfony validation, Forms and Serializer, and Doctrine DBAL types. FakerPHP applications can register an optional provider.
 - Read and store registered identifiers canonically through native PHP and framework integrations. Select a mask explicitly for display. Validation errors and diagnostic surfaces retain their input protections.
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
+
+[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.0...main
+[0.2.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/php-stdnum/php-stdnum/releases/tag/v0.1.0
