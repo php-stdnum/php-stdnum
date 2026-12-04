@@ -525,6 +525,8 @@ numeric facts and independent builders do not relicense GS1 publications.
 
 `global.isbn10` · `Stdnum\Global\Isbn10`
 
+[Parse, convert and generate ISBN-10 and ISBN-13](publication-examples.md#international-standard-book-numbers)
+
 ISBN-10 identifies the historical ten-position International Standard Book Number issued through December 2006. The National Library of Canada's 1984 *ISBN Users' Manual* identifies the field by name and specifies the modulus-11 rule. The Library of Congress distinguishes both ten- and thirteen-digit ISBNs in MARC 21 field 020. [International ISBN Agency](https://www.isbn-international.org/index.php/node/10) · [Canadian manual, pp. 3–4 and 7–8](https://publications.gc.ca/collections/collection_2024/bac-lac/SN3-207-1984-eng.pdf) · [MARC 21 field 020, September 2013](https://www.loc.gov/marc/bibliographic/bd020.html)
 
 **Input and checksum.** Preserve nine ASCII body digits and a final digit or `X` (ten). The parser trims surrounding ASCII whitespace and accepts single internal hyphens or spaces between groups. A terminal lowercase `x` becomes uppercase. Multiply all ten positions by the weights 10 through 1. The sum must be divisible by 11. After the input bound, the parser checks format, length and checksum in that order. Width, significant zeros, printed separators, arithmetic and the terminal-X meaning are **SOURCED**. [US ISBN Agency, terminal X](https://www.isbn.org/faqs_general_questions) · [RFC 3187, October 2001](https://www.rfc-editor.org/rfc/rfc3187.html) · [ISBN Users' Manual, 7th ed., §5](https://www.isbn-international.org/content/isbn-users-manual/29?lang=en)
@@ -801,6 +803,8 @@ The [User Guide](https://www.isan.org/docs/isan_user_guide.pdf), version 2.4,
 ## ISBN-13
 
 `global.isbn13` · `Stdnum\Global\Isbn13`
+
+[Parse, convert and generate ISBN-10 and ISBN-13](publication-examples.md#international-standard-book-numbers)
 
 An International Standard Book Number identifies a publication and its edition or product form. The International ISBN Agency dates thirteen-digit assignments to 1 January 2007. ISO 2108:2017, fifth edition, names the “International Standard Book Number (ISBN)”. The operational rules below are from the registration authority's manual. [ISBN Agency](https://www.isbn-international.org/index.php/node/10) · [ISO catalogue, confirmed March 2023](https://www.iso.org/standard/65483.html)
 

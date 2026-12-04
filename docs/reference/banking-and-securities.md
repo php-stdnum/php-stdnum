@@ -690,6 +690,24 @@ the corresponding `XXX` form, that does not require a parser to rewrite input.
 
 `global.iban` · `Stdnum\Global\Iban`
 
+Use `countryCode()` for the two-letter prefix and `bban()` for the national component, including leading zeros. The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` obscures the middle characters.
+
+```php
+use Stdnum\Global\Iban;
+use Stdnum\Global\IbanFormat;
+
+// Synthetic Romanian fixture in print format.
+$iban = Iban::parse('RO82 PLWR 6I9M VH8V QB7I OL0G');
+assert($iban->countryCode() === 'RO');
+assert($iban->bban() === 'PLWR6I9MVH8VQB7IOL0G');
+assert($iban->compact() === 'RO82PLWR6I9MVH8VQB7IOL0G');
+assert($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G');
+```
+
+`parse()` throws `Stdnum\Global\InvalidIbanException`. For example, `Iban::check()` returns `Stdnum\GenericInvalidReason::InvalidComponent` for an unregistered country prefix. [Shared validation methods](api.md#validation)
+
+`Iban::fake(string $country = 'DE', ?int $seed = null, ?DateTimeImmutable $now = null)` supports the exact country codes `DE` and `RO`. The clock has no effect. Other country codes raise `InvalidArgumentException`. Validation covers 89 SWIFT country profiles. [Banking examples](banking-examples.md#international-banking-identifiers)
+
 | Rule or facet | Citation and exact scope | Grade |
 |---|---|---|
 | IBAN identity, account purpose | ISO §3.4 names “international bank account number (IBAN)”; SWIFT §1.1 identifies the same scheme. | SOURCED |

@@ -30,6 +30,28 @@ ANAF assigns the *număr de identificare fiscală* to individuals who need a Rom
 
 `ro.cnp` · `Stdnum\RO\Cnp\Cnp`
 
+The constructor and [shared parsing and validation methods](api.md#validation) take an optional `now`. Supply the same reference date when reading a historic record or reproducing a fixture. For categories 7 and 8, keep the possible birth dates alongside the inferred date.
+
+```php
+use Stdnum\RO\Cnp\Cnp;
+
+$now = new DateTimeImmutable('2026-06-15 UTC');
+$fixture = Cnp::fake(
+    birthDate: new DateTimeImmutable('2001-02-03 UTC'),
+    county: '70',
+    foreignResident: true,
+    seed: 42,
+    now: $now,
+);
+$cnp = Cnp::parse($fixture->compact(), now: $now);
+assert($cnp->getCounty()->code === '70');
+assert($cnp->centuryIsInferred);
+assert(array_map(fn ($d) => $d->format('Y-m-d'), $cnp->getBirthDateCandidates())
+    === ['2001-02-03', '1901-02-03']);
+```
+
+`getBirthDate()` returns the selected date. Pass `at: $now` to `getAgeInYears()` to calculate age on that day. Its default is the date of the call. For presentation, `Stdnum\RO\Cnp\Enum\CnpFormat` offers `Raw` (default), `Separated` and `Masked`. A parsing failure throws `Stdnum\RO\Cnp\Exception\InvalidCnpException`. Inputs within the size limit receive a reason from `Stdnum\RO\Cnp\Enum\InvalidCnpReason`, as described below.
+
 The Ministry of Internal Affairs assigns a *cod numeric personal* (CNP) to people born in Romania and to registered foreign residents. The Romanian TIN sheet says “The Personal Code (CNP) is issued by the Ministry of Internal Affairs and it is used also by the tax administration as a TIN”. The registry exposes the Person and Tax facets. The Tax Procedure Code also identifies the CNP for income-tax and social-contribution administration. [Romania TIN sheet, 27 February 2025, §I.A and Annex 1.A][source-1] · [Tax Procedure Code, art. 82][source-2]
 
 **Representation and errors.** The compact form is `S YY MM DD JJ NNN C` without spaces. The parser checks the input bound first, then removes whitespace. It returns `InvalidFormat` for any other separator, nondecimal character or width other than thirteen. Subsequent checks run in the order below.
@@ -45,7 +67,18 @@ The Ministry of Internal Affairs assigns a *cod numeric personal* (CNP) to peopl
 
 For S=7/8 the parser first tries 20YY and then 19YY, using a real, nonfuture date. The interpretation is **UNSOURCED** as an issuance rule. `centuryIsInferred` marks it and `getBirthDateCandidates()` exposes alternatives. Rejecting a future date is library policy (`ro-cnp-future-date`). The 2016 TIN sheet allowed S=9, while the 2025 edition gives “In the range 1...8” for the CNP. Use the separate [ANAF NIF](#ro-nif-and-district-codes) for the tax-administration identifier.
 
-**Generation.** `fake()` accepts `gender`, `minAge`, `maxAge`, `birthDate`, `county`, `foreignResident`, `seed` and `now`. Birth dates lie within 1800–2099 and cannot be in the future. The default age range is 0–100. The generator chooses a sequence in 001–999 and computes the control. A structurally valid synthetic code may coincide with an issued one.
+**Generation.** All eight named arguments to `Cnp::fake()` default to `null`.
+
+| Argument | Type when supplied | Effect |
+| --- | --- | --- |
+| `gender` | `Stdnum\RO\Cnp\Enum\Gender` | Choose `Male` or `Female`. The default draws one. |
+| `minAge`, `maxAge` | `int` | Inclusive age range, default 0–100. |
+| `birthDate` | `DateTimeImmutable` | Fix the date instead of drawing from the age range. The range must still be valid. |
+| `county` | `string` | Two-digit district code. Historical sectors 47/48 and unresolved codes 80–83 require an explicit choice. |
+| `foreignResident` | `bool` | When omitted, the generator uses a century-specific category. Passing `true` selects 7 or 8. |
+| `seed`, `now` | `int`, `DateTimeImmutable` respectively | Fix the random draws and reference day. Omission uses a random seed and the current UTC day. |
+
+The generator constructs a date in 1800–2099 that parses back to the requested or drawn date at `now`. It chooses a sequence in 001–999 and computes the control. A future date or a combination of constraints that no CNP can carry raises `InvalidArgumentException`. A synthetic code may coincide with an issued one.
 
 **Authority and limits.**
 

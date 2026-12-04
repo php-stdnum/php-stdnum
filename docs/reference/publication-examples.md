@@ -6,20 +6,30 @@ Use the field on the publication or catalogue record. Some schemes share check-d
 
 ## International Standard Book Numbers
 
-Choose `global.isbn10` for the historical ten-position ISBN or `global.isbn13` for a thirteen-digit ISBN. To convert a historical ISBN, call `toIsbn13()` explicitly.
+Choose the class that matches the width of the catalogue field. Both use the [shared validation methods](api.md#validation).
+
+| Selector | Class | Exception from `parse()` |
+| --- | --- | --- |
+| `global.isbn10` | `Stdnum\Global\Isbn10` | `Stdnum\Global\InvalidIsbn10Exception` |
+| `global.isbn13` | `Stdnum\Global\Isbn13` | `Stdnum\Global\InvalidIsbn13Exception` |
 
 ```php
 use Stdnum\Global\Isbn10;
 use Stdnum\Global\Isbn13;
 
 $old = Isbn10::parse('0-395-36341-1'); // RFC 3187 agency illustration.
-$current = $old->toIsbn13();          // Recalculates the MOD10 control.
+assert($old->compact() === '0395363411');
+$current = $old->toIsbn13(); // Recalculates the MOD10 control.
 assert($current->compact() === '9780395363416');
 assert($current->toIsbn10()->compact() === '0395363411');
 assert(Isbn13::parse('9798000000007')->toIsbn10() === null); // Synthetic arithmetic example.
 ```
 
-ISBN-10 preserves leading zeros and a final X. ISBN-13 accepts the book prefixes 978 and 979, excluding the 9790 music-number range. Only a 978 ISBN has a mathematical ISBN-10 counterpart. Conversion recalculates the control. Separators may be tolerated without verifying official publisher or group boundaries. ISBN-13 can also match GTIN-13. Select the expected field explicitly. [ISBN-10 rules](publications-and-products.md#global-isbn10-provenance) · [ISBN-13 rules and range-data limitations](publications-and-products.md#global-isbn13-provenance)
+Each class provides `fake(?int $seed = null, ?DateTimeImmutable $now = null)`. ISBN-10 generates a group-0 body and its historical control. ISBN-13 generates a 978-0 body and its decimal control. Neither uses the clock or looks up publisher allocations.
+
+`Stdnum\Global\Isbn10Format` and `Stdnum\Global\Isbn13Format` each provide `Raw` (default) and `Masked`. Compact output removes accepted separators. ISBN-10 preserves leading zeros and uppercases a terminal x. Display hyphenation requires the official group and publisher ranges.
+
+ISBN-13 accepts the book prefixes 978 and 979, excluding the 9790 music-number range. Only a 978 ISBN has a mathematical ISBN-10 counterpart. ISBN-13 can also match GTIN-13. Select the expected field explicitly. [ISBN-10 rules](publications-and-products.md#global-isbn10-provenance) · [ISBN-13 rules and range-data limitations](publications-and-products.md#global-isbn13-provenance)
 
 ## International Standard Music Numbers
 

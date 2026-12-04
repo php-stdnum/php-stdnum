@@ -1,31 +1,10 @@
 # Identifier API and algorithms
 
-[Validation](#validation) · [Reading a value](#reading-a-value) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives)
+[Validation](#validation) · [Reading a value](#reading-a-value) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives) · [Legacy CNP functions](#legacy-romanian-cnp-functions)
 
 The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions and adapters retain their documented legacy calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [Release policy](../development/releasing.md)
 
-## Legacy Romanian CNP functions
-
-Composer autoloads the functions in `Stdnum\RO\Cnp\Functions`. Each accepts the CNP as a string and an optional `?DateTimeImmutable $now = null` for validation. For resident numbers with an ambiguous century, the date and age follow the same inference as `Cnp`.
-
-| Function | Result |
-| --- | --- |
-| `isValidCnp($value, $now)` | Boolean validity. |
-| `extractBirthDate($value, $now)` | Birth date as a `DateTimeImmutable`, or null for invalid input. |
-| `extractGender($value, $now)` | A `Stdnum\RO\Cnp\Enum\Gender` case, or null for invalid input. |
-| `calculateAge($value, $now)` | Age in whole years at the reference time, or null for invalid input. |
-| `calculateAgeAt($value, $at, $now)` | Age in whole years at the required `DateTimeImmutable $at`. Returns zero before birth and null for input invalid at `$now`. |
-
-```php
-use Stdnum\RO\Cnp\Cnp;
-use function Stdnum\RO\Cnp\Functions\calculateAgeAt;
-use function Stdnum\RO\Cnp\Functions\isValidCnp;
-
-$now = new DateTimeImmutable('2026-06-15 UTC');
-$value = Cnp::fake(seed: 42, now: $now)->value();
-isValidCnp($value, $now);              // true
-calculateAgeAt($value, $now, $now);    // 55
-```
+Start with the [ISBN quick start](../../README.md#quick-start). For type-specific methods and options, see [IBAN components](banking-and-securities.md#global-iban-provenance), [Romanian CNP dates](ro.md#ro-cnp-provenance), [ISBN conversion](publication-examples.md#international-standard-book-numbers) and [Swiss AHV validation](ch.md#ch-ahv-provenance). The [quality overview](limitations.md) explains what a successful parse establishes. The [compatibility guide](../guide/compatibility.md) lists supported runtimes and integrations.
 
 ## Validation
 
@@ -74,3 +53,26 @@ The classes in `Stdnum\Algorithm` implement arithmetic shared by several validat
 | `Iso7064Mod11_10` | Validates or constructs the decimal ISO 7064 MOD 11,10 control. |
 | `Iso7064Mod97_10` | Expands letters to decimal values and checks remainder one. `checkDigits()` produces the canonical two-character control. The caller supplies fields in the order required by the scheme. |
 | `Weighted` | `sum($digits, $weights)` returns the sum over the weighted positions. The identifier determines how to reduce the sum and handle exceptional residues. |
+
+## Legacy Romanian CNP functions
+
+Composer autoloads the functions in `Stdnum\RO\Cnp\Functions`. Each accepts the CNP as a string and an optional `?DateTimeImmutable $now = null` for validation. For resident numbers with an ambiguous century, the date and age follow the same inference as `Cnp`.
+
+| Function | Result |
+| --- | --- |
+| `isValidCnp($value, $now)` | Boolean validity. |
+| `extractBirthDate($value, $now)` | Birth date as a `DateTimeImmutable`, or null for invalid input. |
+| `extractGender($value, $now)` | A `Stdnum\RO\Cnp\Enum\Gender` case, or null for invalid input. |
+| `calculateAge($value, $now)` | Age in whole years at the reference time, or null for invalid input. |
+| `calculateAgeAt($value, $at, $now)` | Age in whole years at the required `DateTimeImmutable $at`. Returns zero before birth and null for input invalid at `$now`. |
+
+```php
+use Stdnum\RO\Cnp\Cnp;
+use function Stdnum\RO\Cnp\Functions\calculateAgeAt;
+use function Stdnum\RO\Cnp\Functions\isValidCnp;
+
+$now = new DateTimeImmutable('2026-06-15 UTC');
+$value = Cnp::fake(seed: 42, now: $now)->value();
+isValidCnp($value, $now);              // true
+calculateAgeAt($value, $now, $now);    // 55
+```
