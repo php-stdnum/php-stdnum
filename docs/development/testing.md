@@ -104,6 +104,6 @@ The CI schedule partitions eligible source across thirteen complementary selecti
 
 ## Performance
 
-Use the [performance workloads](../../tests/Performance) to measure direct validation, generation or scoped detection. Separate first-call costs from repeated calls, including lazy IBAN country-table loading. Record PHP version, extensions, SAPI, OPcache, memory limits, hardware and scope. Comparable workloads must cover equivalent validation domains.
+For the published core package, the release benchmark installs a clean Composer consumer and measures first use, warm operations, memory and installed footprint. Use its smoke mode to check the fixtures. [0.1.0 results and reproduction commands](../guide/performance.md)
 
-The Linux runner needs one pinned logical CPU, at least 1 GiB available memory, the pinned Composer 2.11.3 PHAR, a fresh external workspace and an explicit candidate revision. It also offers a separate FPM lane. The [focused IBAN comparison](../../tests/Performance/iban.py) accepts a baseline revision and candidate checkout.
+For historical comparisons, the [comparison runner](../../tests/Performance/run.py) retains its pinned path-package graphs, Composer 2.11.3 PHAR and optional FPM lane. It needs one pinned logical CPU, at least 1 GiB available memory, a fresh external workspace and a compatible revision. The focused IBAN runner compares a baseline revision with a candidate checkout. Host qualification uses separate framework workloads. [IBAN regression comparison](../../tests/Performance/iban.py) · [Framework measurement probe](../../tests/Performance/measure.php)

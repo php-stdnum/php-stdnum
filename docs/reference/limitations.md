@@ -8,6 +8,8 @@ Each rejecting rule belongs to a specific field, register and time period. A rep
 
 The grades SOURCED, CORROBORATED and UNSOURCED apply to individual rules. The provenance register lists enforced rules with incomplete evidence, what can wrongly pass or fail, and the sources behind each assessment. [Evidence grades](../development/research.md#evidence-grades) · [Residual rules](../../PROVENANCE.md)
 
+For execution time, memory and loading behavior on specific fixtures, see the versioned release measurements and their reproduction method. [Performance and memory](../guide/performance.md)
+
 ## Examples where the distinction matters
 
 - **French registrations.** A French VAT registration was observed with a non-Luhn body. No evidence establishes that INSEE issued that body as a SIREN. SIREN and SIRET retain the ordinary SIREN Luhn check. Numeric VAT-key arithmetic is CORROBORATED. Historical SIREN exceptions, alpha VAT Luhn and Monaco coverage, and the meaning of the BOFiP model remain open. The numeric VAT generator constructs a Luhn-valid SIREN subset. [French VAT](fr.md#fr-tva-provenance) · [VAT key and SIREN evidence](fr.md#fr-vat-key-width-and-siren-luhn)

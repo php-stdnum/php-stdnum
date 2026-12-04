@@ -11,6 +11,7 @@ Start with the [installation and quick start](../README.md#installation). To fin
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [Online verification](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) and handle an undetermined VIES result |
 | [Installation and compatibility](guide/compatibility.md) | Check PHP requirements and tested framework combinations |
+| [Performance and memory](guide/performance.md) | Compare direct validation, detection and streaming costs on the published release |
 
 ## Integrations
 

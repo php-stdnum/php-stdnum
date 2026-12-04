@@ -8,6 +8,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 - Link package users to the searchable catalogue and hosted documentation. Expand the IBAN, CNP, ISBN and Swiss AHV references with callable examples.
 - Add worked guides to onboarding EU suppliers, importing identifiers from CSV and reproducing seeded test fixtures.
+- Document 0.1.0 performance, memory and installed footprint with a reproducible Composer consumer benchmark.
 
 ## [0.1.0] - 2026-12-03
 

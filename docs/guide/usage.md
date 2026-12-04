@@ -96,3 +96,5 @@ if ($matches->isAmbiguous()) {
 ```
 
 Offline checks establish the rules a value satisfies. For a question about current cross-border EU VAT registration, use the separate verification client. [Online verification](online-verification.md)
+
+For batch imports, use the column schema to choose a validator when possible. The release benchmark measures the same input through direct validation and three detection scopes. [Warm operation costs](performance.md#warm-operations)
