@@ -91,7 +91,21 @@ Dated BFS/ESTV VAT observations support the distinction between the enterprise U
 
 `ch.ahv` · `Stdnum\CH\Ahv`
 
-13 ASCII digits beginning 756, nine random-field positions and EAN13 control; no alternate test-prefix mode.
+Use the modern thirteen-digit number for an AHVN13 field. The parser removes dots and whitespace and retains the fixed `756` prefix, nine random-field digits and check digit as a string. `AhvFormat::Raw` is the default. Use `Separated` for standard dotted presentation or `Masked` for display.
+
+```php
+use Stdnum\CH\Ahv;
+use Stdnum\CH\AhvFormat;
+use Stdnum\GenericInvalidReason;
+
+// BSV's worked check-digit illustration (Annex 7, cited below).
+$ahv = Ahv::parse('756.1234.5678.97');
+assert($ahv->compact() === '7561234567897');
+assert($ahv->format(AhvFormat::Separated) === '756.1234.5678.97');
+assert(Ahv::check('756.1234.5678.98') === GenericInvalidReason::InvalidChecksum);
+```
+
+`parse()` throws `Stdnum\CH\InvalidAhvException`. The [shared validation methods](api.md#validation) also support nullable parsing and a boolean check. The number encodes no birth date or sex. This type has no `fake()` method.
 
 **Validation only.** BSV WL VA/IK Rz1203 administrative own-formation guidance and approved test catalogue/purely-local generation scope remain unqualified. ZAS assignment,24 original-format test numbers and separate 900..999 reserved test identifiers do not authorize arbitrary 756 construction.
 

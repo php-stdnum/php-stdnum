@@ -6,7 +6,7 @@ It supports 606 identifier types and provides deterministic test-data generators
 
 Optional integrations are available for Laravel, Symfony, Doctrine and FakerPHP.
 
-[Find an identifier](IDENTIFIERS.md) · [Documentation](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md)
+[Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](IDENTIFIERS.md)
 
 ## Installation
 
@@ -36,7 +36,7 @@ $reason = Isbn10::check('0-395-36341-2');
 var_dump($reason === GenericInvalidReason::InvalidChecksum); // bool(true)
 ```
 
-Use the PHP class for the field you expect. The inventory pairs each class with its local name, purpose and selector, such as `global.isbn10` for integrations. [Identifier inventory](IDENTIFIERS.md)
+Use the PHP class for the field you expect. The inventory pairs each class with its local name, purpose and selector, such as `global.isbn10` for integrations. [Shared API](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md) · [ISBN conversions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/publication-examples.md#international-standard-book-numbers)
 
 | When you need | Call | Result |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ Generated values can repeat or coincide with real identifiers. Each type documen
 
 Tests use authoritative specifications and published examples where available. For some types, they also check issued organization identifiers from official registers.
 
-A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client checks online whether an eligible VAT number is registered for cross-border transactions within the EU. [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
+A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client checks online whether an eligible VAT number is registered for cross-border transactions within the EU. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
 
