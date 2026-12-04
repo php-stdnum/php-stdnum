@@ -14,11 +14,11 @@ use LogicException;
 use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\BirthDate;
@@ -34,7 +34,7 @@ use Stringable;
  * @see https://www.mof.gov.tw/eng/download/16968
  */
 #[NumberType(iso: Iso::TW, kind: Kind::Tax, name: 'Taiwanese individual Tax Code', localName: '稅籍編號', additionalKinds: [Kind::Person], id: 'tw.tax_code')]
-final readonly class TaxCode implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class TaxCode implements Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 

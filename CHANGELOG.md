@@ -13,6 +13,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Fixed
 
 - Romanian CNP age calculations and age-based validation now use the reference's local calendar date throughout the birthday. Omitting the reference still uses the current UTC day.
+- Detection now honors the supplied reference date for Chinese resident identity cards, South Korean resident registration numbers, Mexican CURPs and Taiwanese tax codes.
 
 ## [0.1.0] - 2026-12-03
 

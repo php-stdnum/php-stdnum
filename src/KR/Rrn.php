@@ -14,10 +14,10 @@ use LogicException;
 use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\BirthDate;
@@ -28,7 +28,7 @@ use Stringable;
 
 /** Korean resident registration number (docs/reference/kr.md#kr-rrn-provenance). */
 #[NumberType(iso: Iso::KR, kind: Kind::Person, name: 'Korean resident registration number', localName: '주민등록번호', abbreviation: 'RRN', additionalKinds: [Kind::Tax], id: 'kr.rrn')]
-final readonly class Rrn implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Rrn implements TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 

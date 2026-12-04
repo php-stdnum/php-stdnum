@@ -40,6 +40,8 @@ For code that crosses an application boundary, select the presentation explicitl
 
 `Stdnum\Detection\Detector::detect()` is also available through the static facade `Stdnum\Stdnum::detect()`. Supply the input and a `Scope`, with an optional reference instant. Use `Scope::country()`, `region()`, `kind()`, `of($kind, $region)` or `global()` when you know the context. `everything()` opts into a broad scan.
 
+Detection passes the same reference to every date-aware candidate, using the current UTC time when you omit `$now`. For `cn.ric`, `kr.rrn`, `mx.curp` and `tw.tax_code`, forms that check for future births use the calendar day in the reference’s time zone. A historical or future reference can therefore change which candidates match, just as it does when you call `tryParse()` directly.
+
 The iterable `CandidateList` exposes `all()`, `top()`, `best()`, `isEmpty()` and `isAmbiguous()`. Each candidate carries its class name as `$id`, its matched purpose when applicable, and the structural checks that passed. These can include a checksum, embedded date, region table or cross-field check. Equal confidence is ordered by class name for display. A tie for first place, an empty result or a broad scan spanning jurisdictions yields `null` from `best()`. [Scoped detection example](../guide/usage.md)
 
 ## Checksum primitives
