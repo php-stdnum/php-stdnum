@@ -6,10 +6,10 @@ Start with the [installation and quick start](../README.md#installation). To fin
 
 | Guide | Use it to |
 | --- | --- |
-| [Using identifiers](guide/usage.md) | Parse and format a known type, handle invalid input or detect possible types within a scope |
-| [Native generation](guide/generation.md) | Build reproducible test data with a seed, a reference date and type-specific options |
+| [Using identifiers](guide/usage.md) | [Import CSV fields](guide/usage.md#import-identifiers-from-a-csv), preserve leading zeros and handle ambiguous matches |
+| [Native generation](guide/generation.md) | [Reproduce a fixture](guide/generation.md#reproduce-a-failed-fixture) with a seed, a reference date and type-specific options |
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
-| [Online verification](guide/online-verification.md) | Check cross-border EU VAT registration and handle an undetermined result |
+| [Online verification](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) and handle an undetermined VIES result |
 | [Installation and compatibility](guide/compatibility.md) | Check PHP requirements and tested framework combinations |
 
 ## Integrations

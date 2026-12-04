@@ -4,6 +4,11 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Changed
+
+- Link package users to the searchable catalogue and hosted documentation. Expand the IBAN, CNP, ISBN and Swiss AHV references with callable examples.
+- Add worked guides to onboarding EU suppliers, importing identifiers from CSV and reproducing seeded test fixtures.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

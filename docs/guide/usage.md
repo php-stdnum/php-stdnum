@@ -29,6 +29,45 @@ var_dump(Isbn10::check($input) === GenericInvalidReason::InvalidChecksum); // bo
 
 `parse()` and the constructor throw a type-specific `Stdnum\InvalidNumberException` subclass on invalid input. Its `$reason` identifies the first failing check. Prefer `check()` when an import or form needs that reason without an exception. Some types distinguish failures such as an impossible date or a defunct administrative code. A missing required data file is an installation error and propagates through the nullable and boolean APIs too. [API contracts](../reference/api.md)
 
+## Import identifiers from a CSV
+
+A publisher supplies a headerless `titles.csv` with two fields per record, the catalogue key and an ISBN-10. That schema selects `global.isbn10` even if another identifier could accept the same digits. Keep both columns as text from the first read through the database insert. The first ISBN below is the worked example in RFC 3187. The second changes its check digit. [ISBN example in RFC 3187](https://www.rfc-editor.org/rfc/rfc3187.html)
+
+```csv
+BK-001,0-395-36341-1
+BK-002,0-395-36341-2
+```
+
+```php
+use Stdnum\Global\InvalidIsbn10Exception;
+use Stdnum\Global\Isbn10;
+
+$stream = fopen('titles.csv', 'rb');
+$save = $db->prepare('INSERT INTO titles (catalogue_key, isbn10) VALUES (?, ?)');
+$reject = $db->prepare('INSERT INTO import_errors (record_number, reason) VALUES (?, ?)');
+$record = 0;
+while (($fields = fgetcsv($stream, escape: '')) !== false) {
+    ++$record;
+    if (count($fields) !== 2) {
+        $reject->execute([$record, 'wrong_column_count']);
+        continue;
+    }
+
+    [$key, $input] = $fields;
+    try {
+        $isbn = Isbn10::parse($input);
+    } catch (InvalidIsbn10Exception $failure) {
+        $reject->execute([$record, $failure->reason->value]);
+        continue;
+    }
+
+    $save->execute([$key, $isbn->compact()]);
+}
+fclose($stream);
+```
+
+The first row stores the ten-character string `0395363411`. The second records `invalid_checksum` for record 2. A record number and reason let an operator locate a rejected row in the controlled source file without copying an identifier into logs. If a spreadsheet has already converted a field to a number, request the original text. Padding to an assumed width can produce a different identifier. [Doctrine string storage](../integrations/doctrine.md)
+
 ## Detect possible types
 
 ```php
@@ -42,6 +81,18 @@ echo $best?->id, PHP_EOL; // Stdnum\Global\Isbn10
 
 Choose `Scope::country()`, `region()`, `kind()`, `of(kind, region)` or `global()` for an international scheme. `everything()` scans every type and can match unrelated jurisdictions. Candidates expose the class in `id`, their supported purposes in `kinds`, and the successful structural checks in `corroborations`. `all()` lists every match and `top()` lists those with the highest score. A shared top score, or a broad scan spanning multiple jurisdictions, leaves `best()` null. Use the field's context to resolve ambiguous results.
 
-When both views of the same official number match, the detector can return the personal identifier with the VAT facet. This applies to Spanish DNI, Czech RČ, Bulgarian EGN and Latvian personal code. A VAT-only scope can return the VAT class itself. Finnish VAT and Business ID remain separate candidates and can tie on an unprefixed number.
+When both views of the same official number match, the detector can return the personal identifier with the VAT facet. This applies to Spanish DNI, Czech RČ, Bulgarian EGN and Latvian personal code. A VAT-only scope can return the VAT class itself. For a legacy Finnish field whose meaning is unknown, restrict detection to Finland. This synthetic input ties between Finnish VAT and Business ID. Queue the field mapping for review before choosing a storage column.
+
+```php
+use Stdnum\Detection\Scope;
+use Stdnum\Iso;
+use Stdnum\Stdnum;
+
+$matches = Stdnum::detect('30000001', Scope::country(Iso::FI));
+if ($matches->isAmbiguous()) {
+    $classes = array_column($matches->top(), 'id');
+    echo 'Review field mapping: ', implode(', ', $classes), PHP_EOL;
+}
+```
 
 Offline checks establish the rules a value satisfies. For a question about current cross-border EU VAT registration, use the separate verification client. [Online verification](online-verification.md)
