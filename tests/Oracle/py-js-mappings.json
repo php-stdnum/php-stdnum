@@ -119,8 +119,8 @@
       "php_ids": [
         "eu.vat"
       ],
-      "role": "standalone",
-      "note": "Name or alias matches; behavioral equivalence is unverified."
+      "role": "cross_country_dispatcher",
+      "note": "The Python EU VAT module reads the country prefix and delegates validation to the corresponding national module. The PHP selector covers the EU VAT field. Country coverage and accepted forms can differ."
     },
     "fi.hetu": {
       "identity": "fi.hetu",
@@ -997,7 +997,7 @@
         "si.maticna"
       ],
       "role": "standalone",
-      "note": "PHP canonicalizes seven-digit entities to ten positions and preserves numeric/alphabetic unit references. Pinned Python2.2 already accepts seven or ten positions, collapses entity suffix000 to seven, and tolerates some internal spacing; identity mapping is PARTIAL, not semantic parity. JS1.16.0 has no corresponding module. [Slovenian matična številka](../../docs/reference/si.md#si-maticna-provenance)"
+      "note": "PHP canonicalizes seven-digit entities to ten positions and preserves numeric/alphabetic unit references. Pinned Python2.2 already accepts seven or ten positions, collapses entity suffix000 to seven, and tolerates some internal spacing; identity mapping is PARTIAL, not semantic parity. stdnum-js 1.17.5 has no corresponding module. [Slovenian matična številka](../../docs/reference/si.md#si-maticna-provenance)"
     },
     "br.cnpj": {
       "identity": "br.cnpj",
@@ -1005,7 +1005,7 @@
         "br.cnpj"
       ],
       "role": "standalone",
-      "note": "Matching Brazilian identifier identity only (PARTIAL). PHP follows independently qualified RFB rules, bounded strict ASCII compact/printed input, native safe errors and local synthetic generation. CNPJ includes legacy numeric and uppercase alphanumeric bodies; controls remain decimal. Pinned Python2.2/stdnum-js1.16.0 are comparison oracles, never normative sources; observed normalization and format differences do not establish semantic parity. [Brazilian CPF: structure, controls and synthetic generation](../../docs/reference/br.md#br-cpf-provenance) · [Brazilian CNPJ, numeric and alphanumeric](../../docs/reference/br.md#br-cnpj-provenance)"
+      "note": "Matching Brazilian identifier identity only (PARTIAL). PHP follows independently qualified RFB rules, bounded strict ASCII compact/printed input, native safe errors and local synthetic generation. CNPJ includes legacy numeric and uppercase alphanumeric bodies; controls remain decimal. The committed differential fixtures record normalization and format observations for python-stdnum 2.2 and stdnum-js 1.16.0. [Brazilian CPF: structure, controls and synthetic generation](../../docs/reference/br.md#br-cpf-provenance) · [Brazilian CNPJ, numeric and alphanumeric](../../docs/reference/br.md#br-cnpj-provenance)"
     },
     "br.cpf": {
       "identity": "br.cpf",
@@ -1013,7 +1013,7 @@
         "br.cpf"
       ],
       "role": "standalone",
-      "note": "Matching Brazilian identifier identity only (PARTIAL). PHP follows independently qualified RFB rules, bounded strict ASCII compact/printed input, native safe errors and local synthetic generation. CNPJ includes legacy numeric and uppercase alphanumeric bodies; controls remain decimal. Pinned Python2.2/stdnum-js1.16.0 are comparison oracles, never normative sources; observed normalization and format differences do not establish semantic parity. [Brazilian CPF: structure, controls and synthetic generation](../../docs/reference/br.md#br-cpf-provenance) · [Brazilian CNPJ, numeric and alphanumeric](../../docs/reference/br.md#br-cnpj-provenance)"
+      "note": "Matching Brazilian identifier identity only (PARTIAL). PHP follows independently qualified RFB rules, bounded strict ASCII compact/printed input, native safe errors and local synthetic generation. CNPJ includes legacy numeric and uppercase alphanumeric bodies; controls remain decimal. The committed differential fixtures record normalization and format observations for python-stdnum 2.2 and stdnum-js 1.16.0. [Brazilian CPF: structure, controls and synthetic generation](../../docs/reference/br.md#br-cpf-provenance) · [Brazilian CNPJ, numeric and alphanumeric](../../docs/reference/br.md#br-cnpj-provenance)"
     },
     "in.pan": {
       "identity": "in.pan",
@@ -1021,7 +1021,7 @@
         "in.pan"
       ],
       "role": "standalone",
-      "note": "PAN final issuer-generated letter is opaque; published holder-type and serial0001..9999 enforced. No Faker or registry inference. PARTIAL identity coverage only; no semantic parity claimed. [Indian Permanent Account Number structure](../../docs/reference/in.md#in-pan-provenance)"
+      "note": "PHP checks the holder-type letter and serial range 0001–9999 and treats the final issuer-generated letter as opaque. Its native generator constructs a company profile. stdnum-js 1.17.5 uses the holder-type letter for its individual/company result flags. [Indian Permanent Account Number structure](../../docs/reference/in.md#in-pan-provenance)"
     },
     "in.gstin": {
       "identity": "in.gstin",

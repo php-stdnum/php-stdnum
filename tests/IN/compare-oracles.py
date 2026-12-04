@@ -31,7 +31,7 @@ def main():
         raise RuntimeError('Use a fresh temporary directory outside the repository')
     out.mkdir(parents=True, exist_ok=False)
     env = storage_environment(out, max_work_bytes=32 * 1024**2, max_output_bytes=1024**2)
-    spec = importlib.util.spec_from_file_location('pinned_inventory', ROOT / 'tests/Oracle/build-py-js-coverage.py')
+    spec = importlib.util.spec_from_file_location('pinned_inventory', ROOT / 'tests/Oracle/fixture_archives.py')
     inventory = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(inventory)
     for oracle in ['python', 'javascript']:
