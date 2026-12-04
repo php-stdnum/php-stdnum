@@ -29,7 +29,7 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     recipe = load('br_oracle_recipe', HERE / 'compare-oracles.py')
-    pins = load('br_oracle_pins', ROOT / 'tests/Oracle/build-py-js-coverage.py')
+    pins = load('br_oracle_pins', ROOT / 'tests/Oracle/fixture_archives.py')
     observed = json.loads(args.observations.read_bytes())
     if observed['pins'] != {key: pins.PINS[key] for key in ['python', 'javascript']}:
         raise ValueError('The actual observations use different package pins')

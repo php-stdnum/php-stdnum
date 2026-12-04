@@ -335,7 +335,7 @@ def main():
     parser.add_argument('--only', nargs='+', choices=MODULES, metavar='FIXTURE',
                         help='Measure only these fixture stems; defaults to all national fixtures')
     args = parser.parse_args()
-    spec = importlib.util.spec_from_file_location('inventory', ROOT / 'tests/Oracle/build-py-js-coverage.py')
+    spec = importlib.util.spec_from_file_location('inventory', ROOT / 'tests/Oracle/fixture_archives.py')
     inventory = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(inventory)
     workspace = Workspace(ROOT, args.out, max_work_bytes=64 * 1024**2, max_output_bytes=2 * 1024**2)

@@ -110,7 +110,7 @@ def main():
                 'src/BR/Internal/CnpjChecksum.php', 'tests/BR/Cpf/TestVectors.php',
                 'tests/BR/Cnpj/native.generated.json', 'tests/BR/compare-oracles.py']
     before = {name: hashlib.sha256((repo / name).read_bytes()).hexdigest() for name in consumed}
-    spec = importlib.util.spec_from_file_location('pins', repo / 'tests/Oracle/build-py-js-coverage.py')
+    spec = importlib.util.spec_from_file_location('pins', repo / 'tests/Oracle/fixture_archives.py')
     pins = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pins)
     with ThreadPoolExecutor(max_workers=2) as pool:

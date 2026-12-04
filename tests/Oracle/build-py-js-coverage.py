@@ -11,75 +11,36 @@ from __future__ import annotations
 import argparse
 import ast
 import collections
-import hashlib
 import importlib
-import io
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
-import urllib.request
+
+from fixture_archives import PINS as FIXTURE_PINS, digest, read_archive, require
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 PINS = {
-    'python': {'version': '2.2', 'commit': '52d316200c347b4f3d2b61a77ce746f3d28a3815',
-               'url': 'https://files.pythonhosted.org/packages/15/7f/96c2b9de6024353177dc6139c33730d5ac25877bc33215515d6b95b84555/python_stdnum-2.2.tar.gz',
-               'sha256': 'e95fcfa858a703d4a40130cb3eaac133c60d8808a7f3c98efeedac968c2479b9',
-               'bytes': 1311813, 'license': 'LGPL-2.1-or-later', 'expected_modules': 338, 'expected_validators': 244},
-    'javascript': {'version': '1.16.0', 'commit': 'c9b0b954ba054297733b887f875b4fefd9f8b38b',
-                   'url': 'https://registry.npmjs.org/stdnum/-/stdnum-1.16.0.tgz',
-                   'sha256': '46e3d9674de46058f19e260b0bb90ec7605857c4937d6a43fa1a1f88831c664c',
-                   'bytes': 399749, 'license': 'MIT', 'expected_modules': 520, 'expected_validators': 360},
-    'js-source': {'version': '1.16.0', 'commit': 'c9b0b954ba054297733b887f875b4fefd9f8b38b',
-                  'url': 'https://codeload.github.com/koblas/stdnum-js/tar.gz/c9b0b954ba054297733b887f875b4fefd9f8b38b',
-                  'sha256': '6ec98c26fbb33aa8d8e82a5bca2453f74df62e9484bb474a929857c51766e1c2', 'bytes': 280172, 'license': 'MIT'},
+    'python': FIXTURE_PINS['python'],
+    'javascript': {'version': '1.17.5', 'commit': '5a8329374ea09aeb6dd2828c70489d5931a0d8a1',
+                   'url': 'https://registry.npmjs.org/stdnum/-/stdnum-1.17.5.tgz',
+                   'sha256': '96e11128442c89b9c5c82c3c6a87e52758622ce4c403316654112f5d7fe6855d',
+                   'bytes': 422640, 'license': 'MIT', 'expected_modules': 520, 'expected_validators': 360},
+    'js-source': {'version': '1.17.5', 'commit': '5a8329374ea09aeb6dd2828c70489d5931a0d8a1',
+                  'url': 'https://codeload.github.com/koblas/stdnum-js/tar.gz/5a8329374ea09aeb6dd2828c70489d5931a0d8a1',
+                  'sha256': 'bf7da42499bce8955d4cbc4e0c3187ea62015be8ef3d8b3c03e77967db7bc5e1', 'bytes': 289521, 'license': 'MIT'},
     'python-source': {'version': '2.2', 'commit': '52d316200c347b4f3d2b61a77ce746f3d28a3815',
                       'url': 'https://codeload.github.com/arthurdejong/python-stdnum/tar.gz/52d316200c347b4f3d2b61a77ce746f3d28a3815',
                       'sha256': 'f0a708f4229ad408ddec75d7150cf7778f994dbd9eb423c35cd072af12ccabfc',
                       'bytes': 1298190, 'license': 'LGPL-2.1-or-later'},
 }
 
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
-
 
 def json_bytes(data):
     return (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode()
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-def archive(cache, key, download):
-    pin = PINS[key]
-    path = cache / (key + '.tar.gz')
-    if not path.exists() and download:
-        cache.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(pin['url'], headers={'User-Agent': 'php-stdnum-public-inventory/1'})
-        with urllib.request.urlopen(req, timeout=90) as response:
-            data = response.read(8_000_000)
-        require(digest(data) == pin['sha256'] and len(data) == pin['bytes'], 'Downloaded archive digest/size mismatch: ' + key)
-        path.write_bytes(data)
-    data = path.read_bytes()
-    require(digest(data) == pin['sha256'] and len(data) == pin['bytes'], 'Cached archive digest/size mismatch: ' + key)
-    files = {}
-    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
-        for member in tar.getmembers():
-            require(not member.issym() and not member.islnk(), 'Unexpected archive link')
-            if member.isfile():
-                parts = Path(member.name).parts
-                require(not Path(member.name).is_absolute() and '..' not in parts, 'Unsafe archive member')
-                name = '/'.join(parts[1:])
-                require(name not in files, 'Duplicate archive member')
-                files[name] = tar.extractfile(member).read()
-    return files
 
 
 def scan_python(base):
@@ -240,7 +201,11 @@ def coverage_gaps(validation_rows, mappings, php_ids):
 
 
 def build(cache, download, php):
-    sources = {key: archive(cache, key, download) for key in PINS}
+    sources = {}
+    for key, pin in PINS.items():
+        # Keep older differential-fixture archives usable in the same cache.
+        filename = f"{key}-{pin['version']}.tar.gz" if key in ('javascript', 'js-source') else key + '.tar.gz'
+        sources[key] = read_archive(cache / filename, pin, download)
     # Compare both actual archives; do not assume a release label means byte identity.
     py_members = [name for name in sources['python'] if name.startswith('stdnum/')]
     require(all(sources['python-source'].get(name) == sources['python'][name] for name in py_members),
@@ -257,7 +222,7 @@ def build(cache, download, php):
             module = item['module']
             source_path = ('stdnum/' + module.replace('.', '/') + '.py') if project == 'python' else ('lib/cjs/' + module.replace('.', '/') + '.js')
             raw = sources[project][source_path]
-            source_url = ('https://github.com/arthurdejong/python-stdnum/blob/' + PINS[project]['commit'] + '/' + source_path) if project == 'python' else ('https://unpkg.com/stdnum@1.16.0/' + source_path)
+            source_url = ('https://github.com/arthurdejong/python-stdnum/blob/' + PINS[project]['commit'] + '/' + source_path) if project == 'python' else (f"https://unpkg.com/stdnum@{PINS[project]['version']}/" + source_path)
             if not item['validator']:
                 records.append({'project': project, 'module': module, 'role': 'support_or_package_module', 'coverage': 'OUT_OF_SCOPE',
                                 'php_ids': [], 'source_path': source_path, 'source_sha256': digest(raw), 'source_url': source_url,

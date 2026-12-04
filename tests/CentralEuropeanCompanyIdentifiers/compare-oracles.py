@@ -43,7 +43,7 @@ def main():
     check_budget(env)
     consumed=['src/EE/Registrikood.php','src/CZ/Ico.php','src/CZ/Internal/IcoChecksum.php','src/SI/Maticna.php','src/SI/Internal/MaticnaChecksum.php','tests/EE/Registrikood/NativeTest.php','tests/CZ/Ico/native.generated.json','tests/CZ/Ico/IcoTest.php','tests/SI/Maticna/MaticnaTest.php']
     source_hashes={name:hashlib.sha256((repo/name).read_bytes()).hexdigest() for name in consumed}
-    spec=importlib.util.spec_from_file_location('pins',repo/'tests/Oracle/build-py-js-coverage.py');pins=importlib.util.module_from_spec(spec);spec.loader.exec_module(pins)
+    spec=importlib.util.spec_from_file_location('pins',repo/'tests/Oracle/fixture_archives.py');pins=importlib.util.module_from_spec(spec);spec.loader.exec_module(pins)
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=2) as pool:
      archives=dict(pool.map(lambda key:(key,pins.archive(cache,key,args.download)),['python','javascript']))
@@ -125,7 +125,7 @@ def main():
      'inputs':{k:len(v) for k,v in inputs.items()},'input_sha256':hashlib.sha256((work/'inputs.json').read_bytes()).hexdigest(),
      'modules':{k:v['modules'] for k,v in results.items()},'discrimination_controls':[list(c)+['valid→invalid'] for c in controls],
      'comparisons':{},'results':results,'network_during_validation':'Python audit hook and JavaScript socket/http/fetch overrides forbid network; no online helper invoked.',
-     'reproduction':{'definition':str(Path(__file__).resolve()),'definition_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'committed_pin_loader':'tests/Oracle/build-py-js-coverage.py:archive','inputs_from':consumed[5:]}}
+     'reproduction':{'definition':str(Path(__file__).resolve()),'definition_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'committed_pin_loader':'tests/Oracle/fixture_archives.py:archive','inputs_from':consumed[5:]}}
     for project in ['python','javascript']:
      for identity,rows in results[project]['values'].items():
       php={r['input']:r for r in results['php']['values'][identity]};diff=[{'input':r['input'],'php':php[r['input']]['valid'],'oracle':r['valid'],'oracle_error':r['error'],'oracle_compact':r['compact']} for r in rows if php[r['input']]['valid']!=r['valid']]

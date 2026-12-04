@@ -31,7 +31,7 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     recipe = load_module('central_company_oracle_recipe', HERE / 'compare-oracles.py')
-    pins = load_module('central_company_oracle_pins', ROOT / 'tests/Oracle/build-py-js-coverage.py')
+    pins = load_module('central_company_oracle_pins', ROOT / 'tests/Oracle/fixture_archives.py')
     observed = json.loads(args.observations.read_bytes())
     expected_pins = {key: pins.PINS[key] for key in ['python', 'javascript']}
     if observed['pins'] != expected_pins:
