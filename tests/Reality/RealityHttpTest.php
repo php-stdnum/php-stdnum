@@ -107,14 +107,18 @@ it('does not write a body to disk when the caller opted out of the cache', funct
         expect($http->freshness())->toBe('1 fetched, 0 served from cache, 0 unreachable');
         expect(glob($cacheDir.'/*.body') ?: [])->toBe([]);
 
+        expect(fn () => $http->get('http://127.0.0.1:'.$port.'/missing'))->toThrow(UnexpectedValueException::class, 'HTTP 404');
+        file_put_contents($root.'/unavailable.php', '<?php http_response_code(503);');
+        expect($http->get('http://127.0.0.1:'.$port.'/unavailable.php'))->toBeNull();
+
         // …and the ordinary caching path still caches, so the opt-out is doing
         // the work rather than the cache being broken outright.
         expect($http->get($url))->toBe('AUTHORITY-BODY');
         expect(glob($cacheDir.'/*.body') ?: [])->toHaveCount(1);
-        expect($http->freshness())->toBe('2 fetched, 0 served from cache, 0 unreachable');
+        expect($http->freshness())->toBe('2 fetched, 0 served from cache, 1 unreachable');
 
         expect($http->get($url))->toBe('AUTHORITY-BODY');
-        expect($http->freshness())->toBe('2 fetched, 1 served from cache, 0 unreachable');
+        expect($http->freshness())->toBe('2 fetched, 1 served from cache, 1 unreachable');
     } finally {
         proc_terminate($process);
         proc_close($process);

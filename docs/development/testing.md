@@ -86,6 +86,20 @@ Two-tree comparisons run each implementation in its own PHP process and verify b
 
 Authority corpora replay offline in ordinary CI. The separately scheduled or manually dispatched job checks live registers. Record the date of each status observation. [Corpus sources and terms](../../tests/Reality/corpora/README.md) · [Rules and evidence](research.md)
 
+A live contradiction, a failed offline replay, a local execution failure or an invalid response fails the authority job. A temporary outage produces an inconclusive result and a warning. Read the confirmation and skip counts, including on a green run. A lapsed VIES registration supplies no evidence about the identifier’s structure. [Rules and evidence](research.md)
+
+The Belfiore checker distinguishes these outcomes when run directly with `php bin/check-belfiore-freshness.php`.
+
+| Exit | Result | Maintainer action |
+| --- | --- | --- |
+| 0 | All T4 codes and names match. | Record the observation date. |
+| 1 | T4 added, removed or renamed a municipality. | Review the differences and verify the source change. |
+| 2 | T4 is unavailable. | Retry when the service recovers. |
+| 3 | T4 returned an unexpected or incomplete response. | Inspect the response and parser before refreshing. |
+| 4 | A local prerequisite or the committed input failed. | Check cURL, mbstring and the local snapshot. |
+
+For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a temporary file. Review the completed output before replacing the snapshot and regenerating the table. [Belfiore sources](../../resources/it/README.md)
+
 ## Framework hosts
 
 CI runs seven representative application hosts weekly, on demand, and for every push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)

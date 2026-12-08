@@ -22,6 +22,10 @@ const BELFIORE_T4_URL = 'https://www1.agenziaentrate.gov.it/servizi/codici/ricer
 // are empty). Foreign states (Z) are a separate, non-T4 source.
 const BELFIORE_T4_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'L', 'M'];
 
+final class BelfioreT4Unavailable extends RuntimeException
+{
+}
+
 /**
  * Fetch one code-letter page and return its `code => denominazione` rows.
  *
@@ -29,8 +33,14 @@ const BELFIORE_T4_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'L', '
  */
 function belfiore_t4_fetch_letter(string $letter): array
 {
+    if (! function_exists('curl_init')) {
+        throw new RuntimeException('cURL is required to fetch T4');
+    }
+    if (! function_exists('mb_convert_encoding')) {
+        throw new RuntimeException('mbstring is required to decode T4');
+    }
     $ch = curl_init();
-    curl_setopt_array($ch, [
+    if ($ch === false || ! curl_setopt_array($ch, [
         CURLOPT_URL => BELFIORE_T4_URL,
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => http_build_query(['ArcName' => '00T4', 'lettera' => $letter]),
@@ -38,39 +48,60 @@ function belfiore_t4_fetch_letter(string $letter): array
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_TIMEOUT => 60,
         CURLOPT_USERAGENT => 'php-stdnum belfiore importer (official T4 refresh)',
-    ]);
+    ])) {
+        throw new RuntimeException('could not configure the local cURL handle');
+    }
     $html = curl_exec($ch);
     $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $err = curl_error($ch);
-
-    if ($html === false || $status !== 200) {
-        throw new RuntimeException("T4 fetch failed for letter {$letter}: http={$status} {$err}");
-    }
-
-    $utf8 = mb_convert_encoding((string) $html, 'UTF-8', 'ISO-8859-1');
-
-    $rows = [];
-    if (preg_match_all('#<tr[^>]*>(.*?)</tr>#si', $utf8, $trs)) {
-        foreach ($trs[1] as $tr) {
-            if (! preg_match_all('#<td[^>]*>(.*?)</td>#si', $tr, $tds)) {
-                continue;
-            }
-            $cells = [];
-            foreach ($tds[1] as $cell) {
-                $text = trim(html_entity_decode(strip_tags($cell), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-                $text = trim((string) preg_replace('/\s+/u', ' ', $text));
-                if ($text !== '') {
-                    $cells[] = $text;
-                }
-            }
-            if (count($cells) >= 2 && preg_match('/\A[A-Z][0-9]{3}\z/', $cells[0]) === 1) {
-                $rows[$cells[0]] = $cells[1];
-            }
+    if ($html === false) {
+        $error = curl_errno($ch);
+        $detail = "letter {$letter}: ".curl_error($ch);
+        if (in_array($error, [CURLE_COULDNT_RESOLVE_HOST, CURLE_COULDNT_CONNECT, CURLE_OPERATION_TIMEDOUT, CURLE_SEND_ERROR, CURLE_RECV_ERROR, CURLE_GOT_NOTHING], true)) {
+            throw new BelfioreT4Unavailable($detail);
         }
+        if ($error === CURLE_PARTIAL_FILE) {
+            throw new UnexpectedValueException($detail);
+        }
+        throw new RuntimeException("cURL error {$error} for {$detail}");
+    }
+    if ($status === 408 || $status === 429 || $status >= 500) {
+        throw new BelfioreT4Unavailable("letter {$letter}: HTTP {$status}");
+    }
+    if ($status !== 200) {
+        throw new UnexpectedValueException("letter {$letter}: unexpected HTTP {$status}");
     }
 
-    if ($rows === []) {
-        throw new RuntimeException("T4 letter {$letter}: no rows parsed (endpoint markup may have changed)");
+    return belfiore_t4_parse_letter($letter, (string) $html);
+}
+
+/** @return array<string,string> */
+function belfiore_t4_parse_letter(string $letter, string $html): array
+{
+    $utf8 = mb_convert_encoding($html, 'UTF-8', 'ISO-8859-1');
+    // A truncated page can contain many valid rows and look like mass removals.
+    $header = '#<th\b[^>]*>\s*Codice Ente\s*</th>\s*<th\b[^>]*>\s*Denominazione\s*</th>\s*</tr>\s*</thead>\s*<tbody\b[^>]*>#i';
+    $table = preg_split($header, $utf8, 2);
+    $body = preg_split('#</tbody>\s*</table>#i', $table[1] ?? '', 2);
+    if (! isset($body[1])) {
+        throw new UnexpectedValueException("letter {$letter}: missing or incomplete municipality table");
+    }
+    $records = preg_split('#</tr\s*>#i', trim($body[0]));
+    if ($records === false || array_pop($records) !== '' || $records === []) {
+        throw new UnexpectedValueException("letter {$letter}: empty or incomplete municipality rows");
+    }
+    $rows = [];
+    foreach ($records as $record) {
+        if (! preg_match('#^\s*<tr\b[^>]*>\s*<td\b[^>]*>(.*?)</td>\s*<td\b[^>]*>(.*?)</td>\s*$#si', $record, $cells)
+            || preg_match('#</?(?:td|tr)\b#i', $cells[1].$cells[2])) {
+            throw new UnexpectedValueException("letter {$letter}: malformed municipality row");
+        }
+        $code = trim(strip_tags($cells[1]));
+        $name = html_entity_decode(strip_tags($cells[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $name = trim((string) preg_replace('/\s+/u', ' ', $name));
+        if (! preg_match('/\A[A-Z][0-9]{3}\z/', $code) || $code[0] !== $letter || $name === '' || isset($rows[$code])) {
+            throw new UnexpectedValueException("letter {$letter}: invalid or duplicate municipality row");
+        }
+        $rows[$code] = $name;
     }
 
     return $rows;
@@ -85,12 +116,7 @@ function belfiore_t4_fetch_all(): array
 {
     $all = [];
     foreach (BELFIORE_T4_LETTERS as $letter) {
-        foreach (belfiore_t4_fetch_letter($letter) as $code => $name) {
-            if (isset($all[$code]) && $all[$code] !== $name) {
-                throw new RuntimeException("duplicate code {$code} with differing names: '{$all[$code]}' vs '{$name}'");
-            }
-            $all[$code] = $name;
-        }
+        $all += belfiore_t4_fetch_letter($letter);
         fwrite(STDERR, "fetched {$letter}\n");
     }
     ksort($all);
@@ -115,9 +141,13 @@ function belfiore_read_tsv(string $path): array
             continue;
         }
         $parts = explode("\t", $line);
-        if (count($parts) === 2) {
-            $map[trim($parts[0])] = trim($parts[1]);
+        if (count($parts) !== 2 || ! preg_match('/\A[A-ILM][0-9]{3}\z/', $parts[0]) || trim($parts[1]) === '' || isset($map[$parts[0]])) {
+            throw new RuntimeException('invalid or duplicate row in the local comuni snapshot');
         }
+        $map[$parts[0]] = trim($parts[1]);
+    }
+    if ($map === []) {
+        throw new RuntimeException('empty local comuni snapshot');
     }
 
     return $map;

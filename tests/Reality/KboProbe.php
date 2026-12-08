@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace Stdnum\Tests\Reality;
 
+use UnexpectedValueException;
+
 /**
  * Belgian Crossroads Bank for Enterprises (KBO/BCE) probe.
  *
@@ -56,10 +58,13 @@ final class KboProbe
      */
     public function check(string $enterpriseNumber): RealityVerdict
     {
-        return self::verdict(
-            $enterpriseNumber,
-            $this->http->get(sprintf(self::ENDPOINT, rawurlencode($enterpriseNumber)), true, $this->maxCacheAgeSeconds),
-        );
+        try {
+            $body = $this->http->get(sprintf(self::ENDPOINT, rawurlencode($enterpriseNumber)), true, $this->maxCacheAgeSeconds);
+        } catch (UnexpectedValueException) {
+            return RealityVerdict::InvalidResponse;
+        }
+
+        return self::verdict($enterpriseNumber, $body);
     }
 
     /**
@@ -68,7 +73,7 @@ final class KboProbe
      */
     public static function verdict(string $enterpriseNumber, ?string $body): RealityVerdict
     {
-        if ($body === null) {
+        if ($body === null || str_contains($body, 'technische fout opgetreden bij de verbinding met KBO Mobile')) {
             return RealityVerdict::Indeterminate;
         }
 
@@ -87,7 +92,7 @@ final class KboProbe
             return RealityVerdict::Valid;
         }
 
-        return RealityVerdict::Indeterminate;
+        return RealityVerdict::InvalidResponse;
     }
 
     private static function formatted(string $enterpriseNumber): string

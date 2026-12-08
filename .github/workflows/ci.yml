@@ -480,12 +480,9 @@ jobs:
         run: python3 tests/Integration/mutation_schedule.py collect "$RUNNER_TEMP/mutation-reports"
 
   reality:
-    name: Reality gate (live authorities, non-blocking)
-    runs-on: ubuntu-latest
-    # Report live confirmations and disagreements separately from unavailable registries.
-    # Offline corpus replay remains part of every ordinary suite.
-    continue-on-error: true
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    name: Live authority checks
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -493,92 +490,79 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
+        id: php
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
           coverage: none
+          extensions: curl, mbstring
           tools: composer:v2
 
       - name: Install dependencies
+        id: install
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Live VIES + register conformance
-        # An unreachable authority is reported as INDETERMINATE and never as
-        # agreement (RealityVerdict::Indeterminate); a country whose register is
-        # entirely unreachable is reported as a SKIP saying the gate did not
-        # run. Neither is a pass and neither is a failure.
-        #
-        # A genuine disagreement -- the library rejecting a number an authority
-        # says is valid -- is written to the job summary, where it is visible
-        # without turning the build red.
+      - name: Live VIES and register conformance
         run: |
-          set -o pipefail
+          echo "## Authority checks · $(date -u +%F) UTC" >> "$GITHUB_STEP_SUMMARY"
+          log="$RUNNER_TEMP/vies.log"
+          rc=0
+          php bin/reality-check --live > "$log" 2>&1 || rc=$?
+          cat "$log"
           {
-            echo '## Reality gate'
+            echo '### VIES corpus replay'
             echo
-            echo '```'
+            sed -n -E '/^VIES (result|transport|corpus counters):|VIES-valid=|[0-9] FALSE (POSITIVE|NEGATIVE)|^Offline replay disagreement|^REALITY GATE FAILED/s/^/    /p' "$log"
           } >> "$GITHUB_STEP_SUMMARY"
-
-          # Preserve exit status and output so the summary can distinguish a disagreement,
-          # an unavailable service and an observed agreement.
-          set +e
-          out="$(./bin/reality-check --live 2>&1)"
-          rc=$?
-          set -e
-          printf '%s\n' "$out" | tee -a "$GITHUB_STEP_SUMMARY" >/dev/null
-
-          if [ "$rc" -ne 0 ]; then
-            status='DISAGREEMENT FOUND — the library contradicts an issuing authority. Investigate; this is a correctness signal, not a flake.'
-          elif printf '%s' "$out" | grep -q 'Reality gate passed:'; then
-            status='no disagreement with any issuing authority (live authorities confirmed at least one value per corpus)'
-          elif printf '%s' "$out" | grep -q 'DID NOT RUN live'; then
-            status='GATE DID NOT RUN — no authority confirmed a single value. This is NOT a pass; the live registers were unreachable.'
-          else
-            status='no contradiction, but some corpora were INCONCLUSIVE — the authority confirmed nothing for them, which is not agreement.'
+          if (( rc != 0 )); then
+            echo 'VIES check failed. See the corpus results and step log.' >> "$GITHUB_STEP_SUMMARY"
+            echo '::error::VIES check failed. See the corpus results and step log.'
+          elif grep -Eq '^VIES result: (NO LIVE EVIDENCE|PARTIAL CONFIRMATION)' "$log"; then
+            echo '::warning::VIES coverage is inconclusive. See the confirmation counts.'
           fi
-
-          {
-            echo '```'
-            echo
-            echo "**Result:** $status"
-          } >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
 
-      - name: Live VIES conformance (Pest reality-live group)
-        # The Pest half of the live gate. Reported to the job summary rather than
-        # swallowed: it does not end in `|| true`, so a false negative it catches
-        # reaches both the exit status and the log. The job is
-        # continue-on-error, so a red step here surfaces without blocking; that
-        # is the visibility this step exists for. `if: always()` so a red CLI
-        # step above never skips it.
-        if: always()
+      - name: Live VIES and KBO probes
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
-          set -o pipefail
+          log="$RUNNER_TEMP/reality-live.log"
+          rc=0
+          vendor/bin/pest --group=reality-live --colors=never --fail-on-empty-test-suite > "$log" 2>&1 || rc=$?
+          cat "$log"
           {
-            echo '## Reality gate — Pest reality-live group'
+            echo '### VIES and Belgian KBO probes'
             echo
-            echo '```'
+            sed -n -E '/KBO (candidates|controls):|Tests:|KBO controls changed|KBO returned an unrecognised response|VIES returned an unrecognised response|\(FALSE (POSITIVE|NEGATIVE)/s/^/    /p' "$log"
           } >> "$GITHUB_STEP_SUMMARY"
+          if (( rc != 0 )); then
+            echo 'Live probes failed. See the failed assertions or execution errors in the step log.' >> "$GITHUB_STEP_SUMMARY"
+            echo '::error::Live probes failed. See the failed assertions or execution errors in the step log.'
+          elif grep -Eq 'Tests:.*skipped' "$log"; then
+            echo '::warning::Some live probes were inconclusive. See the skip and confirmation counts.'
+          fi
+          exit "$rc"
 
-          vendor/bin/pest --group=reality-live 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Belfiore comuni snapshot freshness (live Agenzia T4)
-        # The CI freshness gate of it.codice_fiscale: it reports drift of the committed
-        # comuni snapshot against live T4.
-        # It exits 0 when in sync AND when the upstream is unreachable (an outage
-        # is not a drift), and exits 1 only on genuine drift; under this job's
-        # continue-on-error that surfaces the drift in the summary without turning
-        # a PR red because Italy renamed a comune. `if: always()` so a red step
-        # above never skips it.
-        if: always()
+      - name: Belfiore comuni snapshot freshness
+        if: ${{ !cancelled() && steps.php.outcome == 'success' }}
         run: |
-          set -o pipefail
+          log="$RUNNER_TEMP/belfiore.log"
+          rc=0
+          php bin/check-belfiore-freshness.php > "$log" 2>&1 || rc=$?
+          cat "$log"
           {
-            echo '## Belfiore T4 freshness'
+            echo '### Belfiore comuni and Agenzia T4'
             echo
-            echo '```'
+            sed '/^fetched [A-Z]$/d;s/^/    /' "$log"
           } >> "$GITHUB_STEP_SUMMARY"
+          if (( rc == 2 )) && grep -q '^Belfiore freshness: T4 unavailable' "$log"; then
+            echo '::warning::Agenzia T4 unavailable. Snapshot freshness is inconclusive.'
+            exit 0
+          fi
+          if (( rc != 0 )); then
+            echo '::error::Belfiore check failed. See the comparison or diagnostic in the summary.'
+          fi
+          exit "$rc"
 
-          composer check-belfiore-freshness 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
-
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Report setup failure
+        if: ${{ failure() && steps.install.outcome != 'success' }}
+        run: echo 'Local setup failed. Live checks that depend on the failed step could not run.' >> "$GITHUB_STEP_SUMMARY"

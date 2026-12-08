@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace Stdnum\Tests\Reality;
 
+use UnexpectedValueException;
+
 /**
  * Live EU VIES conformance probe — the reality gate for the national VAT types.
  *
@@ -73,27 +75,49 @@ final class ViesProbe
      */
     public function check(string $countryCode, string $nationalNumber): RealityVerdict
     {
-        $body = $this->http->get(sprintf(self::ENDPOINT, rawurlencode(self::viesCountry($countryCode)), rawurlencode($nationalNumber)), true, $this->maxCacheAgeSeconds);
+        try {
+            $body = $this->http->get(sprintf(self::ENDPOINT, rawurlencode(self::viesCountry($countryCode)), rawurlencode($nationalNumber)), true, $this->maxCacheAgeSeconds);
+        } catch (UnexpectedValueException) {
+            return RealityVerdict::InvalidResponse;
+        }
+
+        return self::verdict($body);
+    }
+
+    public static function verdict(?string $body): RealityVerdict
+    {
         if ($body === null) {
             return RealityVerdict::Indeterminate;
         }
 
         /** @var mixed $decoded */
         $decoded = json_decode($body, true);
-        if (! is_array($decoded) || ! array_key_exists('isValid', $decoded)) {
-            return RealityVerdict::Indeterminate;
+        if (! is_array($decoded)) {
+            return RealityVerdict::InvalidResponse;
         }
 
-        // The member state's register was unreachable behind the façade; the
-        // Commission answers, but the answer carries no information.
-        $userError = $decoded['userError'] ?? null;
-        if (is_string($userError) && in_array($userError, ['MS_UNAVAILABLE', 'MS_MAX_CONCURRENT_REQ', 'TIMEOUT', 'SERVICE_UNAVAILABLE', 'GLOBAL_MAX_CONCURRENT_REQ'], true)) {
+        $error = array_key_exists('userError', $decoded) ? $decoded['userError'] : '';
+        if (($decoded['actionSucceed'] ?? null) === false) {
+            $errors = $decoded['errorWrappers'] ?? null;
+            $error = is_array($errors) && count($errors) === 1 && is_array($errors[0] ?? null)
+                ? $errors[0]['error'] ?? null : null;
+        }
+        if (in_array($error, [
+            'MS_UNAVAILABLE', 'SERVICE_UNAVAILABLE', 'TIMEOUT', 'SERVER_BUSY',
+            'GLOBAL_MAX_CONCURRENT_REQ', 'GLOBAL_MAX_CONCURRENT_REQ_TIME',
+            'MS_MAX_CONCURRENT_REQ', 'MS_MAX_CONCURRENT_REQ_TIME', 'VAT_BLOCKED', 'IP_BLOCKED',
+        ], true)) {
             return RealityVerdict::Indeterminate;
         }
+        if (! is_bool($decoded['isValid'] ?? null) || ($decoded['actionSucceed'] ?? null) === false) {
+            return RealityVerdict::InvalidResponse;
+        }
 
-        return $decoded['isValid'] === true
-            ? RealityVerdict::Valid
-            : RealityVerdict::Unassigned;
+        return match ($error) {
+            '', 'VALID' => $decoded['isValid'] ? RealityVerdict::Valid : RealityVerdict::InvalidResponse,
+            'INVALID' => $decoded['isValid'] ? RealityVerdict::InvalidResponse : RealityVerdict::Unassigned,
+            default => RealityVerdict::InvalidResponse,
+        };
     }
 
     /**

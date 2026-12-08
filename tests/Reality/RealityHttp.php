@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Tests\Reality;
 
 use RuntimeException;
+use UnexpectedValueException;
 
 /**
  * Minimal dev-only HTTP transport for the reality gate.
@@ -102,15 +103,18 @@ final class RealityHttp
 
             if ($fresh) {
                 $cached = file_get_contents($cacheFile);
-                if ($cached !== false) {
-                    $this->servedFromCache++;
-
-                    return $cached;
+                if ($cached === false) {
+                    throw new RuntimeException('Unable to read the reality cache.');
                 }
+                $this->servedFromCache++;
+
+                return $cached;
             }
         }
 
-        $lastStatus = 0;
+        if (! function_exists('curl_init')) {
+            throw new RuntimeException('cURL is required for live authority requests.');
+        }
         for ($attempt = 1; $attempt <= $this->attempts; $attempt++) {
             $this->throttle();
 
@@ -119,7 +123,7 @@ final class RealityHttp
                 throw new RuntimeException('Unable to initialise curl.');
             }
 
-            curl_setopt_array($handle, [
+            if (! curl_setopt_array($handle, [
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_MAXREDIRS => 5,
@@ -127,20 +131,22 @@ final class RealityHttp
                 CURLOPT_CONNECTTIMEOUT => 10,
                 CURLOPT_USERAGENT => self::USER_AGENT,
                 CURLOPT_HTTPHEADER => ['Accept: */*'],
-            ]);
+            ])) {
+                throw new RuntimeException('Unable to configure the local cURL handle.');
+            }
 
             $body = curl_exec($handle);
             $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
 
-            if (is_string($body) && $status >= 200 && $status < 300) {
+            if (is_string($body) && $status === 200) {
                 // `useCache: false` means this body must not go to disk either.
                 // VmiRegister passes it because the Lithuanian taxpayer register
                 // it reads carries twelve-digit codes that may belong to natural
                 // persons; the write was unconditional, so the whole register
                 // body was persisted anyway, in a directory the caller had
                 // explicitly opted out of.
-                if ($useCache) {
-                    file_put_contents($cacheFile, $body);
+                if ($useCache && file_put_contents($cacheFile, $body) !== strlen($body)) {
+                    throw new RuntimeException('Unable to write the reality cache.');
                 }
 
                 $this->fetched++;
@@ -148,22 +154,22 @@ final class RealityHttp
                 return $body;
             }
 
-            $lastStatus = $status;
-
-            // 4xx other than 429 is a definitive answer from the origin; retrying
-            // will not change it.
-            if ($status >= 400 && $status < 500 && $status !== 429) {
-                $this->unreachable++;
-
-                return null;
+            if ($body === false) {
+                $error = curl_errno($handle);
+                if ($error === CURLE_PARTIAL_FILE) {
+                    throw new UnexpectedValueException('Incomplete HTTP response from the authority.');
+                }
+                if (! in_array($error, [CURLE_COULDNT_RESOLVE_HOST, CURLE_COULDNT_CONNECT, CURLE_OPERATION_TIMEDOUT, CURLE_SEND_ERROR, CURLE_RECV_ERROR, CURLE_GOT_NOTHING], true)) {
+                    throw new RuntimeException("Authority request failed with cURL error {$error}: ".curl_error($handle));
+                }
+            } elseif ($status !== 408 && $status !== 429 && $status < 500) {
+                throw new UnexpectedValueException("Unexpected HTTP {$status} from the authority.");
             }
 
             if ($attempt < $this->attempts) {
                 usleep((int) (250_000 * 2 ** $attempt));
             }
         }
-
-        unset($lastStatus);
 
         $this->unreachable++;
 
