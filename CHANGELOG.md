@@ -4,9 +4,11 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-08
+
 ### Fixed
 
-- Italian Codice Fiscale now returns `VALLECROSIA AL MARE` for birthplace code `L599` following the official rename on 14 May 2026. Existing fiscal codes retain their validity and canonical form.
+- Italian Codice Fiscale now returns `VALLECROSIA AL MARE` for birthplace code `L599` following the official rename on 14 May 2026. The updated label also applies to births before the rename. Existing fiscal codes retain their validity and canonical form. [PR #12](https://github.com/php-stdnum/php-stdnum/pull/12)
 
 ## [0.2.0] - 2026-12-04
 
@@ -46,6 +48,7 @@ Install v0.2.x, or update an existing application's `^0.1.0` requirement to allo
 - Read and store registered identifiers canonically through native PHP and framework integrations. Select a mask explicitly for display. Validation errors and diagnostic surfaces retain their input protections.
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
 
-[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.0...main
+[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.1...main
+[0.2.1]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/php-stdnum/php-stdnum/releases/tag/v0.1.0
