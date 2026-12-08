@@ -484,6 +484,7 @@ def pair_active_errors(session,source,environment,result,checked_run):
 
 
 def main():
+    from mutation_diagnostic import bind_attempt, record_failure, write_incomplete_summary
     from verification_storage import Workspace,checked_run,digest,signature,source_identity
     from mutation_resources import check_mutation_resources,validate_runtime
     parser=argparse.ArgumentParser(description=__doc__)
@@ -503,6 +504,7 @@ def main():
     workspace=Workspace(source,args.work_dir)
     try:
         before=signature(source_identity(source));lock=digest(source/'composer.lock')
+        bind_attempt(workspace, before, lock)
         command=[str(Path(php).resolve()),str(source/'vendor/bin/pest'),*flags]
         argv,env=prepare_observed_command(command,workspace.environment(),source,workspace.work)
         if args.scheduled_shard is not None:
@@ -523,12 +525,13 @@ def main():
         summary.update(kind='conservative-native-mutation',source_identity=before,lock_sha256=lock,
                        command=command,vendor_modified=False,raw_ephemeral=True)
         if not result['measurement_complete']:
+            write_incomplete_summary(workspace.work, result)
             raise RuntimeError('Incomplete native mutation measurement: '+json.dumps(summary))
+        workspace.state.pop('head', None)
         workspace.complete_external(summary,source/'composer.lock')
         print(json.dumps(summary))
     except Exception as error:
-        workspace.state.update(state='failed',result_summary={'passed':False,'reason':str(error)})
-        workspace.marker.write_text(json.dumps(workspace.state,indent=2)+'\n')
+        record_failure(workspace, error)
         print('Mutation observation unqualified: '+str(error),file=sys.stderr)
         return 1
     finally:

@@ -63,6 +63,9 @@ jobs:
       - name: Verify mutation resource limits
         run: python3 tests/Integration/test_mutation_resources.py
 
+      - name: Verify failure diagnostics
+        run: python3 tests/Integration/test_mutation_diagnostic.py
+
       - name: Share the pinned graph
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -109,7 +112,12 @@ jobs:
         run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Measure the complete shared core
-        run: composer test:mutation:core
+        id: measure
+        run: |
+          rc=0
+          composer test:mutation:core || rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
 
       - name: Stage the shared-core measurement
         shell: bash
@@ -133,6 +141,24 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Stage measurement failure diagnostics
+        id: diagnostic
+        if: ${{ (failure() || cancelled()) && (steps.measure.outcome == 'failure' || steps.measure.outcome == 'cancelled') }}
+        env:
+          SCOPE: core
+          STDNUM_MUTATION_STEP_OUTCOME: ${{ steps.measure.outcome }}
+          STDNUM_MUTATION_WRAPPER_EXIT: ${{ steps.measure.outputs.exit_code }}
+        run: python3 tests/Integration/mutation_diagnostic.py --scope "$SCOPE" --output "$RUNNER_TEMP/mutation-diagnostic.json"
+
+      - name: Retain measurement failure diagnostics
+        if: ${{ (failure() || cancelled()) && steps.diagnostic.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-diagnostic-core
+          path: ${{ runner.temp }}/mutation-diagnostic.json
+          if-no-files-found: error
+          retention-days: 7
+
   mutation-full:
     needs: mutation-plan
     name: Mutation testing -- full suite, shard ${{ matrix.shard }} of 13
@@ -140,6 +166,8 @@ jobs:
     # Each shard retains per-file counts and the identities of every non-kill for substantive review.
     if: inputs.scope == 'full'
     runs-on: ubuntu-latest
+    env:
+      STDNUM_VERIFY_ROOT: ${{ github.workspace }}/../stdnum-verification/full-${{ github.run_id }}-${{ github.run_attempt }}
     strategy:
       fail-fast: false
       matrix:
@@ -176,12 +204,16 @@ jobs:
         run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Observe the configured shard
+        id: measure
         env:
           SHARD: ${{ matrix.shard }}
         run: |
+          rc=0
           python3 tests/Integration/mutation_schedule.py run "$SHARD" \
-            --work-dir="../stdnum-verification/sessions/shard-$SHARD" \
-            --report="$RUNNER_TEMP/shard.json"
+            --work-dir="$STDNUM_VERIFY_ROOT/sessions/shard-$SHARD" \
+            --report="$RUNNER_TEMP/shard.json" || rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
 
       - name: Retain the shard measurement and non-kill identities
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -189,6 +221,24 @@ jobs:
           name: mutation-shard-${{ matrix.shard }}
           path: ${{ runner.temp }}/shard.json
           retention-days: 30
+
+      - name: Stage measurement failure diagnostics
+        id: diagnostic
+        if: ${{ (failure() || cancelled()) && (steps.measure.outcome == 'failure' || steps.measure.outcome == 'cancelled') }}
+        env:
+          SCOPE: ${{ matrix.shard }}
+          STDNUM_MUTATION_STEP_OUTCOME: ${{ steps.measure.outcome }}
+          STDNUM_MUTATION_WRAPPER_EXIT: ${{ steps.measure.outputs.exit_code }}
+        run: python3 tests/Integration/mutation_diagnostic.py --scope "$SCOPE" --output "$RUNNER_TEMP/mutation-diagnostic.json"
+
+      - name: Retain measurement failure diagnostics
+        if: ${{ (failure() || cancelled()) && steps.diagnostic.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-diagnostic-${{ matrix.shard }}
+          path: ${{ runner.temp }}/mutation-diagnostic.json
+          if-no-files-found: error
+          retention-days: 7
 
   mutation-full-score:
     name: Collect full mutation measurement
