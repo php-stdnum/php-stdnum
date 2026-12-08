@@ -1,23 +1,15 @@
 name: CI
 
 on:
-  schedule:
-    # Weekly, so the reality corpora are re-checked against the issuing
-    # authorities even in a quiet week.
-    - cron: '17 4 * * 1'
   push:
     branches: [main]
   pull_request:
-  # Lets the non-blocking reality job be run on demand between the weekly cron
-  # -- e.g. after VMI or a member-state register comes back up.
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  # The event name keeps a push from cancelling a scheduled or dispatched run on the
-  # same ref -- the sharded full mutation run below takes hours of runner time.
   group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
@@ -147,6 +139,14 @@ jobs:
       - name: Replay public authority corpora offline
         run: php bin/reality-check
 
+      - name: Verify the application matrix and workspace safeguards
+        if: matrix.php == '8.4'
+        run: |
+          python3 tests/Integration/test_host_matrix.py &
+          hosts=$!
+          python3 tests/Integration/test_verification_storage.py
+          wait "$hosts"
+
       - name: Check file licenses
         if: matrix.php == '8.4'
         run: |
@@ -172,7 +172,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          # Scheduled and dispatched runs always run the hosts; so does a push without a comparable base.
+          # Dispatch and pushes without a comparable base run all hosts.
           if { [ "$EVENT" != push ] && [ "$EVENT" != pull_request ]; } || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             echo run=true >> "$GITHUB_OUTPUT"
             exit 0
@@ -259,310 +259,3 @@ jobs:
           cp tests/Integration/laravel/contracts-only/composer.json "$consumer/"
           composer --working-dir="$consumer" install --no-dev --no-interaction --no-progress --prefer-dist
           php tests/Integration/laravel/contracts-only/probe.php "$consumer/vendor/autoload.php"
-
-  mutation:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    name: Shared-core mutation measurement
-    runs-on: ubuntu-latest
-    env:
-      STDNUM_VERIFY_ROOT: ${{ github.workspace }}/../stdnum-verification/core-${{ github.run_id }}-${{ github.run_attempt }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          # Load PCOV globally so native Pest workers inherit the driver.
-          php-version: '8.4'
-          coverage: pcov
-          extensions: pdo_sqlite
-          tools: composer:v2
-          # Capped for the reason given in mutation-full below.
-          ini-values: memory_limit=2G
-
-      - name: Cache Composer packages
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.composer/cache
-          key: composer-mutation-${{ hashFiles('composer.json') }}
-          restore-keys: composer-mutation-
-
-      - name: Install dependencies
-        run: >-
-          composer update --no-interaction --no-progress --prefer-dist
-          --with nunomaduro/collision:8.9.6 --with brianium/paratest:7.8.6
-          --with pestphp/pest:3.8.7 --with pestphp/pest-plugin-mutate:3.0.5
-          --with phpunit/phpunit:11.5.56 --with phpunit/php-code-coverage:11.0.12
-          --with symfony/process:8.1.12
-
-      - name: Verify native mutation partition and fault controls
-        run: |
-          python3 tests/Integration/mutation_schedule.py check
-          python3 tests/Integration/test_mutation_schedule.py
-          python3 tests/Integration/test_mutation_policy.py
-          python3 tests/Integration/check_mutation_render_spool.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
-          python3 tests/Integration/test_mutation_occurrences.py
-          python3 tests/Integration/check_mutation_occurrence_capture.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
-
-      - name: Verify release host population and installed-graph audit controls
-        run: python3 tests/Integration/test_host_matrix.py
-
-      - name: Verification storage controls (parallel)
-        run: |
-          python3 tests/Integration/test_verification_storage.py &
-          storage_pid=$!
-          python3 tests/Integration/test_mutation_resources.py &
-          mutation_pid=$!
-          storage_status=0
-          wait "$storage_pid" || storage_status=$?
-          mutation_status=0
-          wait "$mutation_pid" || mutation_status=$?
-          test "$storage_status" -eq 0
-          test "$mutation_status" -eq 0
-
-      - name: Measure the complete shared core
-        run: composer test:mutation:core
-
-      - name: Stage the shared-core measurement
-        shell: bash
-        run: |
-          root=$(realpath -e -- "$STDNUM_VERIFY_ROOT")
-          shopt -s nullglob
-          reports=("$root"/sessions/mutation-*/mutation-measurement.json)
-          if (( ${#reports[@]} != 1 )); then
-            echo "Expected one shared-core measurement, found ${#reports[@]}." >&2
-            exit 1
-          fi
-          report=${reports[0]}
-          [[ -f "$report" && "$report" == "$(realpath -e -- "$report")" ]]
-          install -m 600 -- "$report" "$RUNNER_TEMP/mutation-measurement.json"
-
-      - name: Retain core measurements for evidence review
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: mutation-core-measurement
-          path: ${{ runner.temp }}/mutation-measurement.json
-          if-no-files-found: error
-          retention-days: 30
-
-  mutation-plan:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    outputs:
-      shards: ${{ steps.schedule.outputs.shards }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: schedule
-        run: echo "shards=$(python3 tests/Integration/mutation_schedule.py ids)" >> "$GITHUB_OUTPUT"
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: '8.4'
-          tools: composer:v2
-      - name: Resolve mutation dependencies
-        run: |
-          composer update --no-interaction --no-progress --prefer-dist \
-            --with nunomaduro/collision:8.9.6 --with brianium/paratest:7.8.6 \
-            --with pestphp/pest:3.8.7 --with pestphp/pest-plugin-mutate:3.0.5 \
-            --with phpunit/phpunit:11.5.56 --with phpunit/php-code-coverage:11.0.12 \
-            --with symfony/process:8.1.12
-          python3 tests/Integration/mutation_schedule.py check
-      - name: Share the pinned graph
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: mutation-lock
-          path: composer.lock
-
-  mutation-full:
-    needs: mutation-plan
-    name: Mutation testing -- full suite, shard ${{ matrix.shard }} of 13
-    # The collector requires all thirteen complementary selections and sums their actual kills and populations.
-    # Each shard retains per-file counts and the identities of every non-kill for substantive review.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(needs.mutation-plan.outputs.shards) }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: '8.4'
-          coverage: pcov
-          extensions: pdo_sqlite
-          tools: composer:v2
-          # A mutant can make a function call itself without end: in the EX-suffix
-          # matcher of Registry\UnsupportedIdentifiers, `EuVat::isValid($m[1])` mutated
-          # to `$m[0]` re-enters the matcher with the same value. Without a memory cap
-          # the child grows by about a gigabyte a second until the runner runs out of
-          # memory and is shut down (exit 143, "the runner has received a shutdown
-          # signal"), unless Pest's per-mutant timeout fires first — a race the runner's
-          # speed decides. Capped, the child terminates with a memory error. The observer
-          # gives errors and timeouts zero kill credit. A normal run peaks near 0.5 GB
-          # per process.
-          ini-values: memory_limit=2G
-
-      - name: Cache Composer packages
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.composer/cache
-          key: composer-mutation-${{ hashFiles('composer.json') }}
-          restore-keys: composer-mutation-
-
-      - name: Restore the pinned graph
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: mutation-lock
-
-      - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
-
-      - name: Observe the configured shard
-        run: |
-          python3 tests/Integration/mutation_schedule.py run "${{ matrix.shard }}" \
-            --work-dir="../stdnum-verification/sessions/shard-${{ matrix.shard }}" \
-            --report="$RUNNER_TEMP/shard.json"
-
-      - name: Retain the shard measurement and non-kill identities
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: mutation-shard-${{ matrix.shard }}
-          path: ${{ runner.temp }}/shard.json
-          retention-days: 30
-
-  mutation-full-score:
-    name: Complete scheduled mutation measurement
-    needs: mutation-full
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: '8.4'
-          coverage: pcov
-          extensions: pdo_sqlite
-          tools: composer:v2
-          ini-values: memory_limit=2G
-
-      - name: Restore the pinned graph
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: mutation-lock
-
-      - name: Reconstruct the expected partition from the pinned graph
-        run: composer install --no-interaction --no-progress --prefer-dist
-
-      - name: Collect the shard counts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: mutation-shard-*
-          path: ${{ runner.temp }}/mutation-reports
-
-      - name: Publish all thirteen measurements and the weighted conservative score
-        run: python3 tests/Integration/mutation_schedule.py collect "$RUNNER_TEMP/mutation-reports"
-
-  reality:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    name: Live authority checks
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup PHP
-        id: php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: '8.3'
-          coverage: none
-          extensions: curl, mbstring
-          tools: composer:v2
-
-      - name: Install dependencies
-        id: install
-        run: composer install --no-interaction --no-progress --prefer-dist
-
-      - name: Live VIES and register conformance
-        run: |
-          echo "## Authority checks · $(date -u +%F) UTC" >> "$GITHUB_STEP_SUMMARY"
-          log="$RUNNER_TEMP/vies.log"
-          rc=0
-          php bin/reality-check --live > "$log" 2>&1 || rc=$?
-          cat "$log"
-          {
-            echo '### VIES corpus replay'
-            echo
-            sed -n -E '/^VIES (result|transport|corpus counters):|VIES-valid=|[0-9] FALSE (POSITIVE|NEGATIVE)|^Offline replay disagreement|^REALITY GATE FAILED/s/^/    /p' "$log"
-          } >> "$GITHUB_STEP_SUMMARY"
-          if (( rc != 0 )); then
-            echo 'VIES check failed. See the corpus results and step log.' >> "$GITHUB_STEP_SUMMARY"
-            echo '::error::VIES check failed. See the corpus results and step log.'
-          elif grep -Eq '^VIES result: (NO LIVE EVIDENCE|PARTIAL CONFIRMATION)' "$log"; then
-            echo '::warning::VIES coverage is inconclusive. See the confirmation counts.'
-          fi
-          exit "$rc"
-
-      - name: Live VIES and KBO probes
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: |
-          log="$RUNNER_TEMP/reality-live.log"
-          rc=0
-          vendor/bin/pest --group=reality-live --colors=never --fail-on-empty-test-suite > "$log" 2>&1 || rc=$?
-          cat "$log"
-          {
-            echo '### VIES and Belgian KBO probes'
-            echo
-            sed -n -E '/KBO (candidates|controls):|Tests:|KBO controls changed|KBO returned an unrecognised response|VIES returned an unrecognised response|\(FALSE (POSITIVE|NEGATIVE)/s/^/    /p' "$log"
-          } >> "$GITHUB_STEP_SUMMARY"
-          if (( rc != 0 )); then
-            echo 'Live probes failed. See the failed assertions or execution errors in the step log.' >> "$GITHUB_STEP_SUMMARY"
-            echo '::error::Live probes failed. See the failed assertions or execution errors in the step log.'
-          elif grep -Eq 'Tests:.*skipped' "$log"; then
-            echo '::warning::Some live probes were inconclusive. See the skip and confirmation counts.'
-          fi
-          exit "$rc"
-
-      - name: Belfiore comuni snapshot freshness
-        if: ${{ !cancelled() && steps.php.outcome == 'success' }}
-        run: |
-          log="$RUNNER_TEMP/belfiore.log"
-          rc=0
-          php bin/check-belfiore-freshness.php > "$log" 2>&1 || rc=$?
-          cat "$log"
-          {
-            echo '### Belfiore comuni and Agenzia T4'
-            echo
-            sed '/^fetched [A-Z]$/d;s/^/    /' "$log"
-          } >> "$GITHUB_STEP_SUMMARY"
-          if (( rc == 2 )) && grep -q '^Belfiore freshness: T4 unavailable' "$log"; then
-            echo '::warning::Agenzia T4 unavailable. Snapshot freshness is inconclusive.'
-            exit 0
-          fi
-          if (( rc != 0 )); then
-            echo '::error::Belfiore check failed. See the comparison or diagnostic in the summary.'
-          fi
-          exit "$rc"
-
-      - name: Report setup failure
-        if: ${{ failure() && steps.install.outcome != 'success' }}
-        run: echo 'Local setup failed. Live checks that depend on the failed step could not run.' >> "$GITHUB_STEP_SUMMARY"

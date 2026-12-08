@@ -6,6 +6,8 @@ For a single identifier, start with its tests and independent vectors. For examp
 
 ## Ordinary checks
 
+The **CI** workflow runs on pushes to `main` and on pull requests. To run the ordinary checks and all seven application hosts on demand, use **Actions → CI → Run workflow** or `gh workflow run ci.yml --ref main`. [CI workflow](../../.github/workflows/ci.yml)
+
 Use a separate compatible dependency installation for each supported 64-bit PHP runtime (8.3–8.6). Arithmetic reference tests require BCMath and the database tests use PDO SQLite. On PHP 8.6, Illuminate Support can emit an upstream `mb_split()` deprecation. The number of tests reporting it depends on the dependency versions and worker assignment.
 
 ```sh
@@ -84,9 +86,9 @@ For integration and mutation runs, set `STDNUM_VERIFY_ROOT` to a writable data v
 
 Two-tree comparisons run each implementation in its own PHP process and verify both source paths. Give the runner a disposable physical baseline. It changes a known location to prove the observation responds and verifies the restored bytes. Compare verdicts, typed reasons, formats, detection order, values and generator state. [Comparison runner](../../tests/Differential/CommonSet/README.md)
 
-Authority corpora replay offline in ordinary CI. The separately scheduled or manually dispatched job checks live registers. Record the date of each status observation. [Corpus sources and terms](../../tests/Reality/corpora/README.md) · [Rules and evidence](research.md)
+Ordinary CI replays the committed authority corpora offline. **Authority freshness** runs every Monday at 04:17 UTC and on manual dispatch. The VIES corpus replay reports confirmations, lapsed registrations and inconclusive lookups by corpus. The live Pest group also checks Belgium’s KBO register. The Belfiore check compares all T4 municipality codes and names with the committed snapshot. Each probe reports its own outcome in the job summary. [Authority workflow](../../.github/workflows/authority-freshness.yml) · [Corpus sources and terms](../../tests/Reality/corpora/README.md)
 
-A live contradiction, a failed offline replay, a local execution failure or an invalid response fails the authority job. A temporary outage produces an inconclusive result and a warning. Read the confirmation and skip counts, including on a green run. A lapsed VIES registration supplies no evidence about the identifier’s structure. [Rules and evidence](research.md)
+A live contradiction, a failed offline replay, a local execution failure or an invalid response fails the workflow. A temporary outage produces an inconclusive result and a warning. Read the confirmation and skip counts, including on a green run. A lapsed VIES registration supplies no evidence about the identifier’s structure. [Rules and evidence](research.md)
 
 The Belfiore checker distinguishes these outcomes when run directly with `php bin/check-belfiore-freshness.php`.
 
@@ -98,11 +100,11 @@ The Belfiore checker distinguishes these outcomes when run directly with `php bi
 | 3 | T4 returned an unexpected or incomplete response. | Inspect the response and parser before refreshing. |
 | 4 | A local prerequisite or the committed input failed. | Check cURL, mbstring and the local snapshot. |
 
-For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a temporary file. Review the completed output before replacing the snapshot and regenerating the table. [Belfiore sources](../../resources/it/README.md)
+For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a temporary file. Review the completed output before replacing the snapshot and regenerating the table. The weekly workflow only compares data. [Belfiore sources](../../resources/it/README.md)
 
 ## Framework hosts
 
-CI runs seven representative application hosts weekly, on demand, and for every push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+CI runs seven representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
 
 ## Mutation testing
 
@@ -114,7 +116,9 @@ composer test:mutation:core
 composer test:mutation
 ```
 
-The CI schedule partitions eligible source across thirteen complementary selections. Composer preloads the procedural CNP wrappers before Pest can instrument them. The core target covers Algorithm and Support. Pass targeted paths as one comma-separated `--path` argument. Report assertion kills over the entire eligible population. Timeouts, errors, warnings and unobserved mutants earn zero assertion-kill credit. An incomplete run cannot establish a score. Review surviving behavior and retain regressions for relevant gaps.
+For an authorized hosted measurement, open **Actions → Mutation testing → Run workflow** and select the ref and scope. The default `core` measures Algorithm and Support. Select `full` explicitly to run all thirteen complementary shards and the collector. Both modes verify the partition and tooling against the resolved lock first. A successful core measurement uploads its single JSON report for 30 days. [Mutation workflow](../../.github/workflows/mutation.yml)
+
+The collector requires a complete, verified set of shards. An interrupted or timed-out shard leaves the full population unmeasured, so there is no global score. The hosted execution time limit still applies. Composer preloads the procedural CNP wrappers before Pest can instrument them. Pass targeted paths as one comma-separated `--path` argument. Report assertion kills over the entire eligible population. Timeouts, errors, warnings and unobserved mutants earn zero assertion-kill credit. Review surviving behavior and retain regressions for relevant gaps.
 
 ## Performance
 

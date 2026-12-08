@@ -1,0 +1,119 @@
+name: Authority freshness
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: authority-freshness-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reality:
+    name: Live authority checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        id: php
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: curl, mbstring
+          tools: composer:v2
+
+      - name: Install dependencies
+        id: install
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Live VIES and register conformance
+        run: |
+          echo "## Authority checks · $(date -u +%F) UTC" >> "$GITHUB_STEP_SUMMARY"
+          log="$RUNNER_TEMP/vies.log"
+          rc=0
+          php bin/reality-check --live > "$log" 2>&1 || rc=$?
+          cat "$log"
+          {
+            echo '### VIES corpus replay'
+            echo
+            sed -n -E '/^VIES (result|transport|corpus counters):|VIES-valid=|[0-9] FALSE (POSITIVE|NEGATIVE)|^Offline replay disagreement|^REALITY GATE FAILED/s/^/    /p' "$log"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if (( rc != 0 )); then
+            echo 'VIES check failed. See the corpus results and step log.' >> "$GITHUB_STEP_SUMMARY"
+            echo '::error::VIES check failed. See the corpus results and step log.'
+          elif grep -Eq '^VIES result: (NO LIVE EVIDENCE|PARTIAL CONFIRMATION)' "$log"; then
+            echo '::warning::VIES coverage is inconclusive. See the confirmation counts.'
+          fi
+          exit "$rc"
+
+      - name: Live VIES and KBO probes
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          log="$RUNNER_TEMP/reality-live.log"
+          rc=0
+          report="$RUNNER_TEMP/reality-live.xml"
+          vendor/bin/pest --group=reality-live --colors=never --fail-on-empty-test-suite --log-junit "$report" > "$log" 2>&1 || rc=$?
+          cat "$log"
+          {
+            echo '### VIES and Belgian KBO probes'
+            echo
+            sed -n -E '/KBO (candidates|controls):|KBO controls changed|KBO returned an unrecognised response|VIES returned an unrecognised response|\(FALSE (POSITIVE|NEGATIVE)/s/^/    /p' "$log"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -s "$report" ]]; then
+            python3 - "$report" <<'PYTHON'
+          import os, sys
+          import xml.etree.ElementTree as ET
+
+          cases = ET.parse(sys.argv[1]).findall(".//testcase")
+          if not cases:
+              sys.exit("Pest produced no live test results")
+          skipped, failed, errors = (sum(case.find(tag) is not None for case in cases)
+                                     for tag in ("skipped", "failure", "error"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"\n{len(cases)} probes, {skipped} skipped, {failed} failed, {errors} errors.", file=summary)
+          if skipped:
+              print("::warning::Some live probes were inconclusive. See the skip and confirmation counts.")
+          PYTHON
+          elif (( rc == 0 )); then
+            echo 'Pest produced no live test report.' >> "$GITHUB_STEP_SUMMARY"
+            rc=1
+          fi
+          if (( rc != 0 )); then
+            echo 'Live probes failed. See the failed assertions or execution errors in the step log.' >> "$GITHUB_STEP_SUMMARY"
+            echo '::error::Live probes failed. See the failed assertions or execution errors in the step log.'
+          fi
+          exit "$rc"
+
+      - name: Belfiore comuni snapshot freshness
+        if: ${{ !cancelled() && steps.php.outcome == 'success' }}
+        run: |
+          log="$RUNNER_TEMP/belfiore.log"
+          rc=0
+          php bin/check-belfiore-freshness.php > "$log" 2>&1 || rc=$?
+          cat "$log"
+          {
+            echo '### Belfiore comuni and Agenzia T4'
+            echo
+            sed '/^fetched [A-Z]$/d;s/^/    /' "$log"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if (( rc == 2 )) && grep -q '^Belfiore freshness: T4 unavailable' "$log"; then
+            echo '::warning::Agenzia T4 unavailable. Snapshot freshness is inconclusive.'
+            exit 0
+          fi
+          if (( rc != 0 )); then
+            echo '::error::Belfiore check failed. See the comparison or diagnostic in the summary.'
+          fi
+          exit "$rc"
+
+      - name: Report setup failure
+        if: ${{ failure() && steps.install.outcome != 'success' }}
+        run: echo 'Local setup failed. Live checks that depend on the failed step could not run.' >> "$GITHUB_STEP_SUMMARY"
