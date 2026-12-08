@@ -1,0 +1,227 @@
+name: Mutation testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Measurement scope
+        required: true
+        type: choice
+        default: core
+        options:
+          - core
+          - full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  STDNUM_VERIFY_ROOT: ${{ github.workspace }}/../stdnum-verification
+
+jobs:
+  mutation-plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.schedule.outputs.shards }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: schedule
+        run: |
+          shards=$(python3 tests/Integration/mutation_schedule.py ids)
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: pcov
+          extensions: pdo_sqlite
+          ini-values: memory_limit=2G
+          tools: composer:v2
+      - name: Resolve mutation dependencies
+        run: |
+          composer update --no-interaction --no-progress --prefer-dist \
+            --with nunomaduro/collision:8.9.6 --with brianium/paratest:7.8.6 \
+            --with pestphp/pest:3.8.7 --with pestphp/pest-plugin-mutate:3.0.5 \
+            --with phpunit/phpunit:11.5.56 --with phpunit/php-code-coverage:11.0.12 \
+            --with symfony/process:8.1.12
+      - name: Verify native mutation partition and fault controls
+        run: |
+          python3 tests/Integration/mutation_schedule.py check
+          python3 tests/Integration/test_mutation_schedule.py
+          python3 tests/Integration/test_mutation_policy.py
+          python3 tests/Integration/check_mutation_render_spool.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
+          python3 tests/Integration/test_mutation_occurrences.py
+          python3 tests/Integration/check_mutation_occurrence_capture.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
+
+      - name: Verify mutation resource limits
+        run: python3 tests/Integration/test_mutation_resources.py
+
+      - name: Share the pinned graph
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-lock
+          path: composer.lock
+
+  mutation:
+    needs: mutation-plan
+    if: inputs.scope == 'core'
+    name: Shared-core mutation measurement
+    runs-on: ubuntu-latest
+    env:
+      STDNUM_VERIFY_ROOT: ${{ github.workspace }}/../stdnum-verification/core-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          # Load PCOV globally so native Pest workers inherit the driver.
+          php-version: '8.4'
+          coverage: pcov
+          extensions: pdo_sqlite
+          tools: composer:v2
+          # Bound each worker if a mutation introduces unbounded recursion.
+          ini-values: memory_limit=2G
+
+      - name: Cache Composer packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.composer/cache
+          key: composer-mutation-${{ hashFiles('composer.json') }}
+          restore-keys: composer-mutation-
+
+      - name: Restore the pinned graph
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mutation-lock
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Measure the complete shared core
+        run: composer test:mutation:core
+
+      - name: Stage the shared-core measurement
+        shell: bash
+        run: |
+          root=$(realpath -e -- "$STDNUM_VERIFY_ROOT")
+          shopt -s nullglob
+          reports=("$root"/sessions/mutation-*/mutation-measurement.json)
+          if (( ${#reports[@]} != 1 )); then
+            echo "Expected one shared-core measurement, found ${#reports[@]}." >&2
+            exit 1
+          fi
+          report=${reports[0]}
+          [[ -f "$report" && "$report" == "$(realpath -e -- "$report")" ]]
+          install -m 600 -- "$report" "$RUNNER_TEMP/mutation-measurement.json"
+
+      - name: Retain core measurements for evidence review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-core-measurement
+          path: ${{ runner.temp }}/mutation-measurement.json
+          if-no-files-found: error
+          retention-days: 30
+
+  mutation-full:
+    needs: mutation-plan
+    name: Mutation testing -- full suite, shard ${{ matrix.shard }} of 13
+    # The collector requires all thirteen complementary selections and sums their actual kills and populations.
+    # Each shard retains per-file counts and the identities of every non-kill for substantive review.
+    if: inputs.scope == 'full'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.mutation-plan.outputs.shards) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: pcov
+          extensions: pdo_sqlite
+          tools: composer:v2
+          # Contain recursive mutants within one worker. Errors and timeouts earn zero kill credit.
+          ini-values: memory_limit=2G
+
+      - name: Cache Composer packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.composer/cache
+          key: composer-mutation-${{ hashFiles('composer.json') }}
+          restore-keys: composer-mutation-
+
+      - name: Restore the pinned graph
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mutation-lock
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Observe the configured shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 tests/Integration/mutation_schedule.py run "$SHARD" \
+            --work-dir="../stdnum-verification/sessions/shard-$SHARD" \
+            --report="$RUNNER_TEMP/shard.json"
+
+      - name: Retain the shard measurement and non-kill identities
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard.json
+          retention-days: 30
+
+  mutation-full-score:
+    name: Collect full mutation measurement
+    needs: mutation-full
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: pcov
+          extensions: pdo_sqlite
+          tools: composer:v2
+          ini-values: memory_limit=2G
+
+      - name: Restore the pinned graph
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mutation-lock
+
+      - name: Reconstruct the expected partition from the pinned graph
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Collect the shard counts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: mutation-shard-*
+          path: ${{ runner.temp }}/mutation-reports
+
+      - name: Publish all thirteen measurements and the weighted conservative score
+        run: python3 tests/Integration/mutation_schedule.py collect "$RUNNER_TEMP/mutation-reports"

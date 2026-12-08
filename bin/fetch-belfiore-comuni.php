@@ -15,7 +15,7 @@ declare(strict_types=1);
  * separate, non-T4 source (resources/it/belfiore.esteri*.tsv).
  *
  * Usage:
- *   php bin/fetch-belfiore-comuni.php > resources/it/belfiore.comuni.tsv
+ *   php bin/fetch-belfiore-comuni.php > /path/to/candidate.tsv
  *
  * On any per-letter failure it aborts non-zero and writes nothing to stdout, so
  * a partial fetch can never be mistaken for a complete snapshot.

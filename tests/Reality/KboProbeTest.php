@@ -30,10 +30,13 @@ it('reads the three answers of KBO Public Search', function (string $number, str
     'allocated' => ['0403201185', '<tr><td class="QL">Ondernemingsnummer:</td><td class="QL" colspan="3">0403.201.185</td></tr>', RealityVerdict::Valid],
 ]);
 
-it('reads neither a technical-error page nor a missing page as an answer', function (?string $body): void {
+it('reports KBO transport and technical outages as inconclusive', function (?string $body): void {
     expect(KboProbe::verdict('0403201185', $body))->toBe(RealityVerdict::Indeterminate);
 })->with([
     'KBO Mobile error page' => ['Er is een technische fout opgetreden bij de verbinding met KBO Mobile, waarvoor onze excuses.'],
-    'another number echoed' => ['<td class="QL">0417.497.106</td>'],
     'nothing came back' => [null],
 ]);
+
+it('reports an incompatible KBO page separately from an outage', function (): void {
+    expect(KboProbe::verdict('0403201185', '<td class="QL">0417.497.106</td>')->value)->toBe('invalid_response');
+});

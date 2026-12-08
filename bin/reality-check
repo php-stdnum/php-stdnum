@@ -16,7 +16,7 @@ declare(strict_types=1);
  *   bin/reality-check --refresh-ie [--candidates=<file>]
  *                                     rebuild the IE corpus into build/ for review
  *
- * Exit status is 1 when the library contradicts an issuing authority.
+ * Replay and live checks exit 1 for invalid evidence or a disagreement.
  */
 
 require __DIR__.'/../vendor/autoload.php';
@@ -117,25 +117,21 @@ if ($refreshIe) {
 
 try {
     $corpora = RealityCorpus::all();
-} catch (Throwable $e) {
-    // A corpus that cannot be adjudicated is a gate failure, not a crash: it
-    // means something in tests/Reality/corpora claims provenance it does not
-    // have. Reported as such rather than as an uncaught fatal, so the exit
-    // status is the one the CI step reads.
+} catch (RuntimeException|JsonException $e) {
     fwrite(STDERR, "REALITY GATE FAILED — a committed corpus does not carry usable provenance.\n");
     fwrite(STDERR, '  '.$e->getMessage()."\n");
     exit(1);
 }
 
 if ($corpora === []) {
-    fwrite(STDERR, "No reality corpora committed.\n");
+    fwrite(STDERR, "REALITY GATE FAILED — no reality corpora committed.\n");
     exit(1);
 }
 
-$failed = false;
+$offlineFailed = false;
 
-/** @var list<string> Corpora where no value could be confirmed by the authority. */
-$inconclusive = [];
+/** Corpora where no value could be confirmed by the authority. */
+$liveInconclusive = 0;
 
 /** Corpora replayed offline against the validator they name. */
 $replayed = 0;
@@ -151,7 +147,7 @@ foreach ($corpora as $corpus) {
     $replayed++;
     fwrite(STDOUT, RealityGate::summarise($result)."\n");
     if ($result['violations'] !== []) {
-        $failed = true;
+        $offlineFailed = true;
     }
 }
 
@@ -163,92 +159,14 @@ if ($vatRouting['offlineOnly'] !== []) {
     }
 }
 
-if ($live) {
-    fwrite(STDOUT, "\nLive VIES conformance\n");
-    fwrite(STDOUT, str_repeat('-', 78)."\n");
-
-    $probe = new ViesProbe($http, $liveMaxAgeSeconds);
-
-    // Membership and implemented national capabilities both matter. Non-EU
-    // authority evidence has no live provider and enters none of these counters.
-    foreach ($vatRouting['vies'] as $corpus) {
-        /** @var class-string $class */
-        $class = $corpus->identifier;
-        $valid = $rejected = $indeterminate = $lapsed = 0;
-        $offenders = [];
-
-        foreach ($corpus->values as $value) {
-            $verdict = $probe->check($corpus->country, $value);
-
-            if ($verdict === RealityVerdict::Indeterminate) {
-                $indeterminate++;
-
-                continue;
-            }
-            if ($verdict !== RealityVerdict::Valid) {
-                $lapsed++;
-
-                continue;
-            }
-
-            $valid++;
-            if (! $class::isValid($value)) {
-                $rejected++;
-                $offenders[] = $value;
-                $failed = true;
-            }
-        }
-
-        fwrite(STDOUT, sprintf(
-            "%-4s %-26s VIES-valid=%-4d we-reject=%-3d lapsed=%-3d indeterminate=%-3d %s\n",
-            $corpus->country,
-            $corpus->identifier,
-            $valid,
-            $rejected,
-            $lapsed,
-            $indeterminate,
-            match (true) {
-                $offenders !== [] => 'FALSE NEGATIVE: '.implode(', ', $offenders),
-                // An all-indeterminate country established nothing. Printing OK
-                // there is how a summary derived from this CLI came to report "no
-                // disagreement" for a register that was never reached.
-                $valid === 0 => 'NO EVIDENCE — nothing was confirmed by the authority',
-                default => 'OK',
-            },
-        ));
-
-        if ($valid === 0) {
-            $inconclusive[] = $corpus->country.' '.$corpus->identifier;
-        } else {
-            $liveConfirmed++;
-        }
-    }
+if ($offlineFailed) {
+    fwrite(STDERR, "Offline replay disagreement with committed authority evidence.\n");
 }
 
-if ($live) {
-    fwrite(STDOUT, sprintf("\nVIES transport: %s (cached bodies older than %ds were re-fetched).\n", $http->freshness(), $liveMaxAgeSeconds));
-    fwrite(STDOUT, sprintf(
-        "VIES corpus counters: eligible=%d live-confirmed=%d live-inconclusive=%d; offline-only=%d (excluded from live counters).\n",
-        count($vatRouting['vies']),
-        $liveConfirmed,
-        count($inconclusive),
-        count($vatRouting['offlineOnly']),
-    ));
-}
-
-fwrite(STDOUT, "\n");
-if ($failed) {
-    fwrite(STDERR, "REALITY GATE FAILED — the library contradicts an issuing authority.\n");
-    exit(1);
-}
-
-// An offline run and a live run establish different things, so they must not
-// print the same sentence. The old summary — "every corpus had at least one
-// authority-confirmed value" — printed on a purely offline run that contacted
-// no authority at all, because $inconclusive is only ever appended inside the
-// live branch. Offline replay establishes AGREEMENT WITH THE COMMITTED CORPORA;
-// only a live run confirms values against an authority.
 if (! $live) {
+    if ($offlineFailed) {
+        exit(1);
+    }
     fwrite(STDOUT, sprintf(
         "Offline reality replay: the library agrees with all %d committed authority corpora. No authority was contacted; --live re-confirms only eligible EU VAT corpora against VIES. Offline-only evidence has no implemented live provider.\n",
         $replayed,
@@ -256,28 +174,89 @@ if (! $live) {
     exit(0);
 }
 
-if ($inconclusive !== []) {
-    // Not a failure — an unreachable authority is not evidence in either
-    // direction — but it must not read as a pass either.
+fwrite(STDOUT, "\nLive VIES conformance\n");
+fwrite(STDOUT, str_repeat('-', 78)."\n");
+
+$probe = new ViesProbe($http, $liveMaxAgeSeconds);
+$totalRejected = $totalInvalid = $totalUnavailable = 0;
+
+// Membership and implemented national capabilities both matter. Non-EU
+// authority evidence has no live provider and enters none of these counters.
+foreach ($vatRouting['vies'] as $corpus) {
+    /** @var class-string $class */
+    $class = $corpus->identifier;
+    $valid = $indeterminate = $invalid = $lapsed = 0;
+    $offenders = [];
+
+    foreach ($corpus->values as $value) {
+        $verdict = $probe->check($corpus->country, $value);
+
+        if ($verdict === RealityVerdict::Indeterminate) {
+            $indeterminate++;
+
+            continue;
+        }
+        if ($verdict === RealityVerdict::InvalidResponse) {
+            $invalid++;
+
+            continue;
+        }
+        if ($verdict === RealityVerdict::Unassigned) {
+            $lapsed++;
+
+            continue;
+        }
+
+        $valid++;
+        if (! $class::isValid($value)) {
+            $offenders[] = $value;
+        }
+    }
+
+    $totalRejected += count($offenders);
+    $totalInvalid += $invalid;
+    $totalUnavailable += $indeterminate;
+
     fwrite(STDOUT, sprintf(
-        "Reality gate: no contradiction found, but %d corpora were INCONCLUSIVE (no authority confirmation): %s\n",
-        count($inconclusive),
-        implode(', ', $inconclusive),
+        "%-4s %-26s VIES-valid=%-4d we-reject=%-3d lapsed=%-3d indeterminate=%-3d invalid-response=%-3d %s\n",
+        $corpus->country,
+        $corpus->identifier,
+        $valid,
+        count($offenders),
+        $lapsed,
+        $indeterminate,
+        $invalid,
+        match (true) {
+            $offenders !== [] => 'FALSE NEGATIVE: '.implode(', ', $offenders),
+            $invalid > 0 => 'INVALID RESPONSE',
+            $valid === 0 => 'NO LIVE EVIDENCE',
+            $indeterminate > 0 => 'PARTIAL CONFIRMATION',
+            default => 'OK',
+        },
     ));
-    exit(0);
+
+    if ($valid === 0) {
+        $liveInconclusive++;
+    } else {
+        $liveConfirmed++;
+    }
 }
 
-if ($liveConfirmed === 0) {
-    // Every probed corpus was inconclusive AND none produced a confirmation:
-    // the live gate reached no authority at all. "Nothing was checked" must not
-    // read as "nothing disagreed".
-    fwrite(STDOUT, "Reality gate DID NOT RUN live: no authority confirmed a single value (every corpus indeterminate). This is not a pass.\n");
-    exit(0);
-}
-
+fwrite(STDOUT, sprintf("\nVIES transport: %s (cached bodies older than %ds were re-fetched).\n", $http->freshness(), $liveMaxAgeSeconds));
 fwrite(STDOUT, sprintf(
-    "Reality gate passed: live authorities confirmed at least one value in each of %d corpora and the library rejected none; %d corpora replayed offline with no contradiction.\n",
+    "VIES corpus counters: eligible=%d live-confirmed=%d live-inconclusive=%d; offline-only=%d (excluded from live counters).\n",
+    count($vatRouting['vies']),
     $liveConfirmed,
-    $replayed,
+    $liveInconclusive,
+    count($vatRouting['offlineOnly']),
 ));
-exit(0);
+
+$result = match (true) {
+    $totalRejected > 0 => sprintf('DISAGREEMENT — the library rejected %d VIES-confirmed values.', $totalRejected),
+    $totalInvalid > 0 => sprintf('INVALID RESPONSE — %d replies could not be interpreted.', $totalInvalid),
+    $liveConfirmed === 0 => sprintf('NO LIVE EVIDENCE — %d corpora were INCONCLUSIVE. No registrations were confirmed.', $liveInconclusive),
+    $liveInconclusive > 0 || $totalUnavailable > 0 => 'PARTIAL CONFIRMATION — some lookups produced no confirmation.',
+    default => sprintf('CONFIRMED — VIES confirmed registrations in all %d eligible corpora.', $liveConfirmed),
+};
+fwrite(STDOUT, "VIES result: ".$result."\n");
+exit($offlineFailed || $totalRejected > 0 || $totalInvalid > 0 ? 1 : 0);

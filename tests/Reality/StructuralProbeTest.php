@@ -85,26 +85,37 @@ it('never accepts an enterprise number KBO calls structurally invalid', function
     expect($candidates)->not->toBeEmpty();
 
     $falsePositives = [];
-    $checked = 0;
+    $unavailable = $invalidResponses = 0;
 
     foreach ($candidates as $candidate) {
         $verdict = $probe->check($candidate);
-        if ($verdict === RealityVerdict::Indeterminate) {
-            continue;
+        if ($verdict === RealityVerdict::InvalidResponse) {
+            $invalidResponses++;
         }
-
-        $checked++;
+        if ($verdict === RealityVerdict::Indeterminate) {
+            $unavailable++;
+        }
         if ($verdict === RealityVerdict::StructurallyInvalid && Vat::isValid($candidate)) {
             $falsePositives[] = $candidate;
         }
     }
 
+    fwrite(STDOUT, sprintf(
+        "KBO candidates: classified=%d unavailable=%d invalid-response=%d false-positives=%d\n",
+        count($candidates) - $unavailable - $invalidResponses,
+        $unavailable,
+        $invalidResponses,
+        count($falsePositives),
+    ));
     expect($falsePositives)->toBe([], sprintf(
         'KBO reports these enterprise numbers structurally invalid ("Foute of ontbrekende parameter"; KBO Mobile said ONGELDIG) but the library accepts them (FALSE POSITIVE): %s',
         implode(', ', $falsePositives),
     ));
 
-    expect($checked)->toBeGreaterThan(0, 'KBO was unreachable for every candidate — this gate did not run.');
+    expect($invalidResponses)->toBe(0, 'KBO returned an unrecognised response.');
+    if ($unavailable > 0) {
+        test()->markTestSkipped(sprintf('KBO unavailable for %d of %d candidate lookups.', $unavailable, count($candidates)));
+    }
 })->group('reality-live');
 
 it('tells an allocated, an unassigned and a malformed enterprise number apart', function (): void {
@@ -114,10 +125,30 @@ it('tells an allocated, an unassigned and a malformed enterprise number apart', 
     // and the 0314590497 / 0314590400 pair of tests/BE/Vat/TestVectors.php.
     $probe = new KboProbe(new RealityHttp(RealityHttp::defaultCacheDir()), RealityHttp::LIVE_MAX_AGE_SECONDS);
 
-    $verdicts = array_map($probe->check(...), ['0403201185', '0314590497', '0314590400']);
+    $controls = [
+        ['0403201185', RealityVerdict::Valid],
+        ['0314590497', RealityVerdict::Unassigned],
+        ['0314590400', RealityVerdict::StructurallyInvalid],
+    ];
+    $unavailable = 0;
+    $unexpected = [];
+    foreach ($controls as [$number, $expected]) {
+        $verdict = $probe->check($number);
+        if ($verdict === RealityVerdict::Indeterminate) {
+            $unavailable++;
+        } elseif ($verdict !== $expected) {
+            $unexpected[] = "{$expected->value} control returned {$verdict->value}";
+        }
+    }
 
-    expect($verdicts)->toBe(
-        [RealityVerdict::Valid, RealityVerdict::Unassigned, RealityVerdict::StructurallyInvalid],
-        'KBO did not give its three answers: the probe cannot tell them apart today, so the gate above proves nothing.',
-    );
+    fwrite(STDOUT, sprintf(
+        "KBO controls: confirmed=%d unavailable=%d unexpected=%d\n",
+        count($controls) - $unavailable - count($unexpected),
+        $unavailable,
+        count($unexpected),
+    ));
+    expect($unexpected)->toBe([], 'KBO controls changed: '.implode(', ', $unexpected));
+    if ($unavailable > 0) {
+        test()->markTestSkipped(sprintf('KBO unavailable for %d of its three control lookups.', $unavailable));
+    }
 })->group('reality-live');

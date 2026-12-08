@@ -11,7 +11,7 @@ namespace Stdnum\Tests\Reality;
 /**
  * What an issuing authority says about a candidate identifier.
  *
- * The third value is the point of the enum. A gate that collapses "the
+ * A gate that collapses "the
  * authority could not be reached" into "the authority agreed" is exactly the
  * kind of self-ratifying evidence behind the Lithuanian VAT false negative: it
  * lets an unverifiable rejecting rule report a pass. {@see Indeterminate} is
@@ -34,6 +34,9 @@ enum RealityVerdict: string
      */
     case Unassigned = 'unassigned';
 
-    /** The authority could not be reached, or answered unusably. Not evidence. */
+    /** Transport failed or the authority reported that its service was unavailable. */
     case Indeterminate = 'indeterminate';
+
+    /** A received response did not match the authority's supported answer format. */
+    case InvalidResponse = 'invalid_response';
 }

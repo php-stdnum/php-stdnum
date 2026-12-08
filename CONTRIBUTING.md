@@ -24,6 +24,8 @@ For a documentation change, check affected examples, links, metadata and generat
 
 ## 3. Open a pull request
 
+Pull requests run ordinary CI, including offline authority replay. Maintainers run live authority checks weekly and request hosted mutation measurements separately. [Workflow and test commands](docs/development/testing.md)
+
 Describe the change and how you checked it. For a rule, link its primary source, quote the passages identifying the field and the rule, and include the failing and passing test results. Keep commits independently revertible, use a short [Conventional Commit](https://www.conventionalcommits.org/) subject and record user-visible changes under Unreleased in the [changelog](CHANGELOG.md).
 
 Use synthetic or explicitly fictional identifiers for people in reports, fixtures and pull requests. Report incorrect results as bugs, evidence gaps as known limitations, and vulnerabilities or personal-data exposures privately. [Security policy](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)

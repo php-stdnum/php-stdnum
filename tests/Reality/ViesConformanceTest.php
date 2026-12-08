@@ -114,7 +114,7 @@ it('is never stricter than live VIES', function (string $file): void {
     $class = $corpus->identifier;
 
     $falseNegatives = [];
-    $indeterminate = 0;
+    $indeterminate = $invalidResponses = $lapsed = 0;
     $confirmed = 0;
 
     foreach ($corpus->values as $value) {
@@ -126,8 +126,14 @@ it('is never stricter than live VIES', function (string $file): void {
             continue;
         }
 
-        if ($verdict !== RealityVerdict::Valid) {
-            // Deregistered since the corpus was built. Not a library defect.
+        if ($verdict === RealityVerdict::InvalidResponse) {
+            $invalidResponses++;
+
+            continue;
+        }
+        if ($verdict === RealityVerdict::Unassigned) {
+            $lapsed++;
+
             continue;
         }
 
@@ -143,14 +149,13 @@ it('is never stricter than live VIES', function (string $file): void {
         implode(', ', $falseNegatives),
     ));
 
-    // An all-indeterminate run proves nothing. It is reported as a SKIP, not a
-    // pass: a member state's register being down is not evidence that our rules
-    // are right, and it is not a defect in this library either. What must never
-    // happen is a green tick for a gate that did not run.
-    if ($confirmed === 0) {
+    expect($invalidResponses)->toBe(0, "VIES returned an unrecognised response for {$corpus->country}.");
+    if ($confirmed === 0 || $indeterminate > 0) {
         test()->markTestSkipped(sprintf(
-            'GATE DID NOT RUN: VIES returned no usable answer for any %s value (%d indeterminate).',
+            'Incomplete VIES conformance for %s: %d confirmed, %d lapsed, %d unavailable.',
             $corpus->country,
+            $confirmed,
+            $lapsed,
             $indeterminate,
         ));
     }
