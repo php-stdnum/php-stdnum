@@ -18,6 +18,11 @@
 
 **Generation.** Complete date 2000..2099; artificial CVCVCV surname/name consonants; sex day offset; fixed H501; ordinary control.
 
+**Birthplace names.** `getPlaceOfBirth()` reads the name from the bundled Belfiore
+snapshot. Vallecrosia became Vallecrosia al mare on 14 May 2026 and retained
+code `L599`. The getter returns `VALLECROSIA AL MARE` for that code, including
+for births before the rename. [Liguria Regional Law 1/2026, art. 1](https://lrv.regione.liguria.it/liguriass_prod/articolo?pr=idx%2C0%3Bartic%2C1%3Barticparziale%2C0&urndoc=urn%3Anir%3Aregione.liguria%3Alegge%3A2026-04-24%3B1) · [Agenzia delle Entrate Resolution 19/2026](https://www.agenziaentrate.gov.it/portale/documents/20143/9978562/Risoluzione+n+19+cambio+denominazione+VALLECROSIA_L599+del+15+maggio+2026.pdf/e0768b3e-3e55-d734-7588-cc80c3aff16b)
+
 ### Validation rules
 
 - Whitespace is stripped and the value upper-cased before any check (hyphens and other punctuation are not stripped and fail the alphabet check). **No separate grade**.
