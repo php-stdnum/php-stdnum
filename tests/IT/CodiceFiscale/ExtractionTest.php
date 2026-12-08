@@ -6,6 +6,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: MIT
  */
 
+use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\SemanticExtractor;
 use Stdnum\IT\CodiceFiscale\CodiceFiscale;
 use Stdnum\IT\CodiceFiscale\Enum\Sex;
@@ -29,6 +30,18 @@ it('extracts birth date, sex and place from the published anchors', function (st
         ->and($it->getPlaceOfBirthCode())->toBe($code)
         ->and($it->getPlaceOfBirth())->toBe($place);
 })->with(TestVectors::PUBLISHED);
+
+it('resolves L599 to its current municipality name for a birth before the rename', function (): void {
+    // Synthetic XQZ/KWY name codes. The statutory control sum is 222, giving O.
+    $value = 'XQZKWY91D08L599O';
+    $cf = new CodiceFiscale($value, extractNow());
+
+    expect($cf->getBirthDate()->format('Y-m-d'))->toBe('1991-04-08')
+        ->and($cf->getPlaceOfBirthCode())->toBe('L599')
+        ->and($cf->jsonSerialize())->toBe($value)
+        ->and($cf->corroborations())->toBe([Corroboration::Checksum, Corroboration::EmbeddedDate, Corroboration::RegionTable])
+        ->and($cf->getPlaceOfBirth())->toBe('VALLECROSIA AL MARE');
+});
 
 it('extracts a foreign country place of birth', function (): void {
     [$cf, $date, $sex, $code, $place] = TestVectors::FOREIGN;

@@ -4,6 +4,10 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Fixed
+
+- Italian Codice Fiscale now returns `VALLECROSIA AL MARE` for birthplace code `L599` following the official rename on 14 May 2026. Existing fiscal codes retain their validity and canonical form.
+
 ## [0.2.0] - 2026-12-04
 
 This release corrects how Romanian CNPs handle birth dates and age, and how four other identifiers use the reference date during detection. Applications that derive dates, make age-based decisions or rely on a unique detection match should review the [county-code migration guide](https://github.com/php-stdnum/php-stdnum/blob/v0.2.0/docs/reference/ro.md#migrating-county-code-handling-from-v010).

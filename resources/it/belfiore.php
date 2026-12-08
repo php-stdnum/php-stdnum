@@ -22,7 +22,7 @@ declare(strict_types=1);
  *
  * Belfiore comuni snapshot — Agenzia delle Entrate Tabella T4 (codici catastali dei comuni)
  * source: https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/VisualizzaTabella.php?ArcName=00T4
- * retrieved: 2026-07-13 (UTC)
+ * retrieved: 2026-12-08 (UTC)
  * cumulative: includes current and abolished/merged comuni; foreign states (Z) are a separate snapshot
  * columns: code<TAB>denominazione
  * Belfiore / codice catastale (Codice AT, Agenzia del Territorio/Entrate) for FOREIGN STATES
@@ -7635,7 +7635,7 @@ return [
     'L596' => 'VALLEBONA',
     'L597' => 'VALLE CASTELLANA',
     'L598' => 'VALLECORSA',
-    'L599' => 'VALLECROSIA',
+    'L599' => 'VALLECROSIA AL MARE',
     'L601' => 'VALLE DI CASIES .GSIES.',
     'L603' => 'VALLEDOLMO',
     'L604' => 'VALLEDORIA',
