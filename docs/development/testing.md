@@ -116,7 +116,19 @@ composer test:mutation:core
 composer test:mutation
 ```
 
-For an authorized hosted measurement, open **Actions → Mutation testing → Run workflow** and select the ref and scope. The default `core` measures Algorithm and Support. Select `full` explicitly to run all thirteen complementary shards and the collector. Both modes verify the partition and tooling against the resolved lock first. A successful core measurement uploads its single JSON report for 30 days. [Mutation workflow](../../.github/workflows/mutation.yml)
+For an authorized hosted measurement, open **Actions → Mutation testing → Run workflow** and select the ref and scope. The default `core` measures Algorithm and Support. Select `full` explicitly to run all thirteen complementary shards and the collector. Both modes verify the partition and tooling against the resolved lock first. Find the artifacts on the workflow run's summary page. [Mutation workflow](../../.github/workflows/mutation.yml)
+
+| Artifact | Contents | Retention |
+| --- | --- | --- |
+| `mutation-core-measurement` | Completed core measurement and non-kill identities | 30 days |
+| `mutation-shard-N` | Sealed `shard.json` for one completed selection | 30 days |
+| `mutation-diagnostic-core` or `mutation-diagnostic-N` | Available evidence from a failed, incomplete or cancelled measurement | 7 days |
+
+The diagnostic JSON is limited to 96 KiB. It records the measurement command’s exit separately from the native process exit. It includes available source and lock identities, category counts, up to 32 unverified mutant IDs with recognized reasons, and resource-limit evidence. Missing observations stay unknown. For example, exit 255 identifies how the child terminated. Its cause requires further evidence.
+
+The diagnostic scans the first and last 32 KiB of the retained process log for recognized PHP, PHPUnit and process messages. Arbitrary output, arguments and paths stay in the workspace. The report records available byte counts and flags truncation when the capture limit was reached or the excerpts omit the middle. An empty excerpt means the scanned bytes contained no recognized message.
+
+A worker timeout that returns control to Pest can appear in the observer’s counts. Cancellation can leave a partial log, and forced termination at the hosted limit can prevent staging or upload altogether. Only sealed shard measurements enter the collector.
 
 The collector requires a complete, verified set of shards. An interrupted or timed-out shard leaves the full population unmeasured, so there is no global score. The hosted execution time limit still applies. Composer preloads the procedural CNP wrappers before Pest can instrument them. Pass targeted paths as one comma-separated `--path` argument. Report assertion kills over the entire eligible population. Timeouts, errors, warnings and unobserved mutants earn zero assertion-kill credit. Review surviving behavior and retain regressions for relevant gaps.
 

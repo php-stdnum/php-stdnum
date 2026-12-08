@@ -194,6 +194,10 @@ class MutationScheduleTest(unittest.TestCase):
         for label, mutate, error in [
             ('missing', lambda r: r.pop(), ValueError),
             ('duplicate', lambda r: r.append(r[0]), ValueError),
+            ('diagnostic in place of a sealed shard', lambda r: r.__setitem__(4, {
+                'kind': 'mutation-failure-diagnostic', 'shard': 5, 'head': head,
+                'native_exit': 255, 'wrapper_exit': 1, 'measurement_complete': None,
+            }), KeyError),
             ('missing count', lambda r: r[0].pop('total'), KeyError),
             ('string count', lambda r: r[0].update(killed='88'), ValueError),
             ('negative count', lambda r: r[0]['counts'].update(timeout=-1), ValueError),

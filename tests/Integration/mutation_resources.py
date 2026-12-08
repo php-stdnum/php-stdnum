@@ -357,6 +357,7 @@ def check_mutation_resources(session_dir, *, marker=None):
 
 
 def main():
+    from mutation_diagnostic import bind_attempt, record_failure, write_incomplete_summary
     from verification_storage import Workspace, checked_run, digest, MIB, source_identity, signature
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--php", default=os.environ.get("STDNUM_VERIFY_PHP", "php"))
@@ -384,6 +385,7 @@ def main():
         env = workspace.environment()
         lock_before = digest(source / "composer.lock")
         source_before = signature(source_identity(source))
+        bind_attempt(workspace, source_before, lock_before)
         from mutation_observation import prepare_observed_command, summarize_observations
         score_options = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
         score_options.add_argument('--min', type=float, default=0.0)
@@ -401,6 +403,7 @@ def main():
         observation = summarize_observations(workspace.work, minimum)
         counts = {k: v for k, v in observation.items() if k != 'mutants'}
         if not observation['measurement_complete']:
+            write_incomplete_summary(workspace.work, observation)
             raise MutationResourceError("Incomplete mutation measurement: " + json.dumps(counts))
         from mutation_policy import file_measurement, project_measurement
         from mutation_schedule import EXCLUDED, populations
@@ -418,13 +421,13 @@ def main():
                   "observation": counts,
                   "inner_child_output_limit": OUTPUT_CAP, "selectors_changed": False,
                   "resource_failures_receive_no_acceptance_credit": True}
+        workspace.state.pop('head', None)
         workspace.complete_external(result, source / "composer.lock")
         print(output, end="")
         print(json.dumps(counts))
         return 0
     except Exception as error:
-        workspace.state.update(state="failed", result_summary={"passed": False, "reason": str(error)})
-        workspace.marker.write_text(json.dumps(workspace.state, indent=2) + "\n")
+        record_failure(workspace, error)
         print("Mutation run unqualified: " + str(error), file=sys.stderr)
         return 1
     finally:
