@@ -264,6 +264,8 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     name: Shared-core mutation measurement
     runs-on: ubuntu-latest
+    env:
+      STDNUM_VERIFY_ROOT: ${{ github.workspace }}/../stdnum-verification/core-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -324,12 +326,25 @@ jobs:
       - name: Measure the complete shared core
         run: composer test:mutation:core
 
+      - name: Stage the shared-core measurement
+        shell: bash
+        run: |
+          root=$(realpath -e -- "$STDNUM_VERIFY_ROOT")
+          shopt -s nullglob
+          reports=("$root"/sessions/mutation-*/mutation-measurement.json)
+          if (( ${#reports[@]} != 1 )); then
+            echo "Expected one shared-core measurement, found ${#reports[@]}." >&2
+            exit 1
+          fi
+          report=${reports[0]}
+          [[ -f "$report" && "$report" == "$(realpath -e -- "$report")" ]]
+          install -m 600 -- "$report" "$RUNNER_TEMP/mutation-measurement.json"
+
       - name: Retain core measurements for evidence review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mutation-core-measurement
-          path: ${{ github.workspace }}/../stdnum-verification/sessions/mutation-*/mutation-measurement.json
-          include-hidden-files: true
+          path: ${{ runner.temp }}/mutation-measurement.json
           if-no-files-found: error
           retention-days: 30
 
