@@ -11,14 +11,9 @@ use Stdnum\Kind;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Reality\RealityCorpus;
 use Stdnum\Tests\Reality\VatRealityRouting;
-use Stdnum\Verification\ExistenceVerifiable;
 
-// Abstract capability specimens are test-only registry entries. They never
-// validate a number or claim to have received an authority response.
+// This test-only registry entry has the national contract but no approved selector.
 abstract class RealityRoutingNationalOnly implements NationalVatNumber
-{
-}
-abstract class RealityRoutingExistenceOnly implements ExistenceVerifiable
 {
 }
 
@@ -82,7 +77,7 @@ it('partitions all issued national VAT corpora and preserves every original EU f
         ->and(array_intersect(array_map($identity, $partition['vies']), array_map($identity, $partition['offlineOnly'])))->toBe([]);
 });
 
-it('requires exact registered national VAT identity and EU scope with both live capabilities', function (): void {
+it('requires an approved national VAT selector in an EU member state', function (): void {
     expect(class_exists(VatRealityRouting::class))->toBeTrue();
     expect(VatRealityRouting::viesEligible(Stdnum\DE\Vat::class))->toBeTrue()
         ->and(VatRealityRouting::viesEligible(Stdnum\IT\PartitaIva\PartitaIva::class))->toBeTrue()
@@ -98,8 +93,9 @@ it('requires exact registered national VAT identity and EU scope with both live 
         array_replace($base, ['iso' => 'NO']),
         array_replace($base, ['iso' => 'EU']),
         array_replace($base, ['kind' => Kind::Tax->value, 'kinds' => [Kind::Tax->value]]),
-        array_replace($base, ['class' => RealityRoutingNationalOnly::class]),
-        array_replace($base, ['class' => RealityRoutingExistenceOnly::class]),
+        array_replace($base, ['class' => RealityRoutingNationalOnly::class, 'id' => 'de.other_vat']),
+        array_replace($base, ['class' => Stdnum\DE\IdNr::class]),
+        array_replace($base, ['id' => 'de.other_vat']),
     ] as $index => $entry) {
         $property->setValue(null, [$entry]);
         expect(VatRealityRouting::viesEligible($entry['class']))->toBe($index === 0);
@@ -136,7 +132,6 @@ it('retains Norwegian issued evidence offline without extending EU delegation', 
         ->and(array_values(array_filter($partition['offlineOnly'], static fn (RealityCorpus $item): bool => $item->identifier === Stdnum\NO\Vat::class)))->toBe([$corpus])
         ->and(VatRealityRouting::viesEligible(Stdnum\NO\Vat::class))->toBeFalse()
         ->and(is_a(Stdnum\NO\Vat::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Stdnum\NO\Vat::class, ExistenceVerifiable::class, true))->toBeFalse()
         ->and(Stdnum\EU\Vat::isValid('NO123456785MVA'))->toBeFalse();
 
     $summary = VatRealityRouting::offlineSummary($corpus);

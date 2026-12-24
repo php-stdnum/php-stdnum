@@ -14,7 +14,6 @@ use Stdnum\Tests\Reality\RealityHttp;
 use Stdnum\Tests\Reality\RealityVerdict;
 use Stdnum\Tests\Reality\VatRealityRouting;
 use Stdnum\Tests\Reality\ViesProbe;
-use Stdnum\Verification\ExistenceVerifiable;
 
 /*
  * The live half of the reality gate for VAT numbers.
@@ -32,7 +31,7 @@ use Stdnum\Verification\ExistenceVerifiable;
  * reject.**
  */
 
-// Build the dataset from issued corpus metadata and the service capabilities of its type.
+// Find issued EU delegate files independently of the approved selector list below.
 $dataset = [];
 $issued = [];
 foreach (glob(__DIR__.'/corpora/*.json') ?: [] as $file) {
@@ -41,8 +40,7 @@ foreach (glob(__DIR__.'/corpora/*.json') ?: [] as $file) {
         continue;
     }
     if ($raw['country'] !== null && in_array(Iso::from($raw['country']), Region::EU->members(), true)
-        && is_a($raw['identifier'], NationalVatNumber::class, true)
-        && is_a($raw['identifier'], ExistenceVerifiable::class, true)) {
+        && is_a($raw['identifier'], NationalVatNumber::class, true)) {
         $dataset[basename($file)] = [$file];
     }
     $issued[basename($file)] = [

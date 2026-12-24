@@ -47,7 +47,7 @@ def main():
     work = Path(tempfile.mkdtemp(prefix='routing-', dir=out))
     tree = work / 'package'
     shutil.copytree(source, tree, ignore=shutil.ignore_patterns('.git', 'vendor', 'build', '.temp', '.phpunit.cache', '__pycache__'))
-    shutil.copytree(source / 'vendor', tree / 'vendor', copy_function=os.link)
+    shutil.copytree(source / 'vendor', tree / 'vendor')
     env = os.environ.copy()
     shim = work / 'runtime'
     shim.mkdir()
@@ -125,7 +125,7 @@ def main():
         ('missing-italy', route, 'foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) {', "foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) { if ($corpus->country === 'IT') { continue; }", route_test, False),
         ('missing-eu-membership', route, "&& in_array(Iso::from($entry['iso']), Region::EU->members(), true)", '', route_test, False),
         ('missing-national-capability', route, '&& is_a($identifier, NationalVatNumber::class, true)', '', route_test, False),
-        ('missing-existence-capability', route, '&& is_a($identifier, ExistenceVerifiable::class, true)', '', route_test, False),
+        ('missing-approved-selector', route, "&& in_array($entry['id'], self::VIES_SELECTORS, true)", '', route_test, False),
         ('offline-counted-live', cli, "fwrite(STDOUT, VatRealityRouting::offlineSummary($corpus).\"\\n\");", "$liveConfirmed++; fwrite(STDOUT, VatRealityRouting::offlineSummary($corpus).\"\\n\");", cli_test, True),
         ('missing-no-issued-corpus', 'tests/Reality/corpora/no-vat-issued.json', None, None, 'tests/Reality/CorpusFloorTest.php', False),
         ('missing-gb-issued-corpus', 'tests/Reality/corpora/gb-vat-issued.json', None, None, 'tests/Reality/CorpusFloorTest.php', False),

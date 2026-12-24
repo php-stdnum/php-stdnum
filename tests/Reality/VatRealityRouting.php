@@ -13,11 +13,17 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
-use Stdnum\Verification\ExistenceVerifiable;
 
 /** Development-only routing: CA/CH/GB/NO evidence stays offline; VAT alone is not VIES eligibility. */
 final class VatRealityRouting
 {
+    /** Adding a new EU delegate does not authorize submitting its corpus to VIES. */
+    private const array VIES_SELECTORS = [
+        'at.vat', 'be.vat', 'bg.vat', 'cy.vat', 'cz.vat', 'de.vat', 'dk.vat', 'ee.vat', 'es.vat',
+        'fi.vat', 'fr.vat', 'gr.vat', 'hr.vat', 'hu.vat', 'ie.vat', 'it.partita_iva', 'lt.vat', 'lu.vat',
+        'lv.vat', 'mt.vat', 'nl.vat', 'pl.vat', 'pt.vat', 'ro.vat', 'se.vat', 'si.vat', 'sk.vat',
+    ];
+
     /**
      * Every issued national VAT corpus belongs to exactly one partition. Keep
      * lists of files, rather than indexing by country/type: DK and LV each have
@@ -43,7 +49,7 @@ final class VatRealityRouting
         return ['vies' => $vies, 'offlineOnly' => $offlineOnly];
     }
 
-    /** VIES serves EU member states and the national capabilities implemented for that service. */
+    /** Check the exact registered type and the separate scope of this development probe. */
     public static function viesEligible(string $identifier): bool
     {
         foreach (Registry::all() as $entry) {
@@ -55,7 +61,7 @@ final class VatRealityRouting
                 && $entry['iso'] !== null
                 && in_array(Iso::from($entry['iso']), Region::EU->members(), true)
                 && is_a($identifier, NationalVatNumber::class, true)
-                && is_a($identifier, ExistenceVerifiable::class, true);
+                && in_array($entry['id'], self::VIES_SELECTORS, true);
         }
 
         return false;
