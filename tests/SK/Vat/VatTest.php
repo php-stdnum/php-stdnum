@@ -7,13 +7,13 @@ declare(strict_types=1);
  */
 
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\SK\InvalidVatException;
 use Stdnum\SK\Vat;
 use Stdnum\SK\VatFormat;
 use Stdnum\Tests\SK\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the authority example and ten-digit bodies', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -85,18 +85,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('1122334455')
         ->and($vat->compact())->toBe('1122334455')
         ->and((string) $vat)->toBe('1122334455')
         ->and($vat->jsonSerialize())->toBe('1122334455');
 });
 
-it('exposes pure VIES inputs (SK + the ten-digit national number)', function (): void {
+it('preserves the national number under the SK prefix', function (): void {
     $vat = new Vat('1122334455');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('SK')
-        ->and($vat->existenceNationalNumber())->toBe('1122334455');
+    expect($eu->prefix)->toBe('SK')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('1122334455');
 });
 
 it('formats raw / masked / separated', function (): void {

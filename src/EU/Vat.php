@@ -32,7 +32,6 @@ use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -42,18 +41,13 @@ use Stringable;
  * An EU VAT is a two-letter country prefix followed by that member state's
  * national VAT number. This type strips and resolves the prefix (resolving the
  * Greek VAT prefix `EL` to ISO `GR`, and canonicalizing a friendly `GR` input
- * back to `EL` for the stored value and the VIES country code — gr.vat), looks
+ * back to `EL` for the stored value), looks
  * the national VAT validator up in the registry, and delegates the actual
  * validation to it. It adds **no** national logic: the checksum, length and
  * format rules live in each national `Vat` type, reachable directly as well
  * ({@see \Stdnum\IT\PartitaIva\PartitaIva}, {@see \Stdnum\DE\Vat}). New member
  * states are additive — register a national VAT type and the dispatcher routes
  * to it with no change here.
- *
- * As an {@see ExistenceVerifiable} it exposes the (country code, national
- * number) pair the VIES verifier needs, so any EU VAT is checkable against VIES
- * through the one verifier already built ({@see \Stdnum\Vies\Vies}) — the
- * facade performs no I/O itself.
  *
  * It reports, instead of a national reason, the declared Union-level classes that
  * are not VAT numbers ({@see \Stdnum\Registry\UnsupportedIdentifiers}): the OSS
@@ -73,7 +67,7 @@ use Stringable;
     localName: 'VAT identification number',
     abbreviation: 'VAT',
 )]
-final readonly class Vat implements BranchCorroborated, BranchFaceted, DispatchingDetectable, TemporalDetectable, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements BranchCorroborated, BranchFaceted, DispatchingDetectable, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -161,9 +155,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
             }
 
             // Canonicalize the Greek prefix: GR is the ISO 3166 code, but the VAT
-            // prefix sanctioned by Directive 2006/112/EC art. 215 — and the only
-            // spelling VIES accepts — is EL. Storing GR would validate offline yet
-            // make an invalid VIES request (GR → INVALID_INPUT).
+            // prefix sanctioned by Directive 2006/112/EC art. 215 is EL.
             $this->national = $national;
             $this->prefix = self::canonicalPrefix($prefix);
             $this->country = $country;
@@ -174,7 +166,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
     }
 
     /**
-     * Canonicalize a VAT prefix to the spelling the value and VIES both use:
+     * Canonicalize a VAT prefix to its fiscal spelling.
      * Greece's ISO code `GR` becomes its VAT prefix `EL`; all others are
      * unchanged.
      */
@@ -407,24 +399,6 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
     public function compact(): string
     {
         return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the VAT country prefix (pure — no I/O). VIES
-     * keys Greece under its VAT prefix `EL`, so the prefix — not the ISO code —
-     * is what the service expects.
-     */
-    public function existenceCountryCode(): string
-    {
-        return $this->prefix;
-    }
-
-    /**
-     * VIES existence-check input: the national number without the prefix.
-     */
-    public function existenceNationalNumber(): string
-    {
-        return $this->national->value();
     }
 
     public function format(VatFormat $format = VatFormat::Raw): string

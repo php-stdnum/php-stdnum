@@ -16,7 +16,6 @@ use Stdnum\Global\Gtin8;
 use Stdnum\Global\Internal\GtinChecksum;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
-use Stdnum\Verification\ExistenceVerifiable;
 
 function gtinTypes(): array
 {
@@ -68,7 +67,7 @@ it('preserves the exact immutable native GTIN width and privacy formats', functi
     $reflection = new ReflectionClass($number);
     expect($reflection->isReadOnly())->toBeTrue()->and($reflection->isFinal())->toBeTrue()
         ->and(array_map(static fn (UnitEnum $case): string => $case->name, $format::cases()))->toBe(['Raw', 'Masked'])
-        ->and($number)->not->toBeInstanceOf(ExistenceVerifiable::class)->not->toBeInstanceOf(NationalVatNumber::class);
+        ->and($number)->not->toBeInstanceOf(NationalVatNumber::class);
     foreach (['getCountry', 'country', 'countryCode', 'getManufacturer', 'manufacturer', 'companyPrefix', 'itemReference', 'productCategory', 'brand', 'owner', 'isAssigned', 'isRegistered', 'isIssued', 'isVariableMeasure', 'packagingLevel', 'containedGtin', 'verify', 'to14Digits'] as $method) {
         expect(method_exists($class, $method))->toBeFalse();
     }

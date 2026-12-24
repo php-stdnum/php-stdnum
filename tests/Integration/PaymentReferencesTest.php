@@ -24,7 +24,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers Belgian and Swiss references independently in their national Bank scopes', function (): void {
     foreach ([['be.ogm_vcs', OgmVcs::class, Iso::BE], ['ch.qr_reference', QrReference::class, Iso::CH]] as [$id, $class, $iso]) {
@@ -35,7 +34,6 @@ it('registers Belgian and Swiss references independently in their national Bank 
             ->and(Registry::idFor($class))->toBe($id)->and(Registry::resolve($class))->toBe($row)
             ->and($class::corroboration())->toBe([Corroboration::Checksum])
             ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
             ->and(array_column(Scope::country($iso)->resolve(), 'class'))->toContain($class)
             ->and(array_column(Scope::kind(Kind::Bank)->resolve(), 'class'))->toContain($class)
             ->and(array_column(Scope::global()->resolve(), 'class'))->not->toContain($class);

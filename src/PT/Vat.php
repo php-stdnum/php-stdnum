@@ -27,7 +27,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -57,7 +56,7 @@ use Stringable;
  *
  * The first digit encodes the NIF category. It is **not** a validation rule here —
  * only the non-zero constraint is enforced, matching the primary source and the
- * oracle, and category-prefix existence is left to VIES — but it does decide the
+ * oracle. The category determines the
  * `Kind::Person` facet, on the strength of Decreto-Lei 14/2013 Art. 4.º(2)
  * (*"o primeiro dígito ... pode variar entre os algarismos 1 a 4"* for a pessoa
  * singular). See {@see kinds()}.
@@ -95,7 +94,7 @@ use Stringable;
     abbreviation: 'NIF',
     additionalKinds: [Kind::Company, Kind::Person, Kind::Tax],
 )]
-final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -285,22 +284,6 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
      * Canonical form: the fixed nine digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Portugal's country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'PT';
-    }
-
-    /**
-     * VIES existence-check input: the nine-digit number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

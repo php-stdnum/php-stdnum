@@ -8,13 +8,13 @@ declare(strict_types=1);
 
 use Stdnum\Algorithm\Iso7064Mod11_10;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\DE\InvalidVatException;
 use Stdnum\DE\Vat;
 use Stdnum\DE\VatFormat;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Tests\DE\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the published and synthetic anchors', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()
@@ -52,7 +52,7 @@ it('implements the core contracts and exposes value/compact/check-digit', functi
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('135792460')
         ->and($vat->compact())->toBe('135792460')
         ->and($vat->checkDigit)->toBe(0)
@@ -67,11 +67,13 @@ it('validates the check digit through the shared ISO 7064 Mod 11,10 primitive', 
         ->and(Iso7064Mod11_10::isValid($vat->value()))->toBeTrue();
 });
 
-it('exposes pure VIES inputs (DE + national number)', function (): void {
+it('preserves the national number under the DE prefix', function (): void {
     $vat = new Vat('135792460');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('DE')
-        ->and($vat->existenceNationalNumber())->toBe('135792460');
+    expect($eu->prefix)->toBe('DE')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('135792460');
 });
 
 it('formats raw / masked / separated', function (): void {

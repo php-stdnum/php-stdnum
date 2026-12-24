@@ -24,7 +24,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\GB\CompanyNumber\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('exposes the immutable Companies House representation contract without status or checksum evidence', function (): void {
     expect(class_exists(CompanyNumber::class))->toBeTrue();
@@ -34,7 +33,7 @@ it('exposes the immutable Companies House representation contract without status
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    expect($class->implementsInterface(ExistenceVerifiable::class))->toBeFalse()->and(CompanyNumber::corroboration())->toBe([]);
+    expect(CompanyNumber::corroboration())->toBe([]);
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();
     expect($metadata->id)->toBe('gb.company_number')->and($metadata->iso)->toBe(Iso::GB)->and($metadata->kinds())->toBe([Kind::Company]);
     expect(array_map(static fn (UnitEnum $format): string => $format->name, CompanyNumberFormat::cases()))->toBe(['Raw', 'Masked']);

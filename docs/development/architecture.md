@@ -46,7 +46,7 @@ Adapters resolve the configured selector to a native type and translate validati
 
 ## VAT and online verification
 
-EU VAT routes the national portion by VAT prefix. The optional verifier receives an existence-verifiable identifier, a PSR HTTP client and request factory. Keep local parsing independent of service availability. A positive service result requires consistent affirmative evidence. A negative requires the explicit invalid service code and a false validity flag. Contradictions, service failures, timeouts and rate limits yield an undetermined result. Count optional cache read and write failures separately from the verification outcome. [Online verification](../guide/online-verification.md)
+`Stdnum\EU\Vat` routes a canonical VAT prefix to a registered national validator. `NationalVatNumber` describes offline dispatch. The [separate VIES client](../guide/online-verification.md#check-a-registration) decides which values it can submit and how to interpret the service response. Keep HTTP clients, cache policies and service eligibility out of identifier classes. Neither runtime nor development dependencies of the core include the online package.
 
 For example, the [German VAT validator](../reference/eu.md#eu-vat-provenance-and-dispatch) accepts nine digits with a valid control even when the first digit is zero. The cited format table gives no first-digit restriction. Which leading-zero numbers, if any, are assigned remains unresolved.
 

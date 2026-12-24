@@ -200,8 +200,8 @@ function exceptionInputSpellings(string $class): array
     if (is_a($class, NationalVatNumber::class, true)) {
         $sample = exceptionInputSamples()[$class];
         expect(exceptionInputReason($class, $sample))->toBeNull("The national VAT fixture for {$class} must be valid.");
-        $valid = exceptionInputCall($class, '__construct', $sample);
-        $prefix = method_exists($valid, 'existenceCountryCode') ? $valid->existenceCountryCode() : null;
+        $country = Registry::resolve($class)['iso'];
+        $prefix = $country === 'GR' ? 'EL' : $country;
     }
 
     $spellings = [];

@@ -34,7 +34,7 @@ function bgVatFakerSpec(string $body): array
 it('pins synthetic Bulgarian EIK controls independently before generation', function (string $body, int $control): void {
     expect(bgVatFakerSpec($body)[0])->toBe($control)
         ->and(Vat::parse($body.$control)->value())->toBe($body.$control)
-        ->and(EuVat::parse('BG'.$body.$control)->existenceNationalNumber())->toBe($body.$control);
+        ->and(EuVat::parse('BG'.$body.$control)->toNational()->value())->toBe($body.$control);
 })->with([['00000000', 0], ['99999999', 5], ['00000004', 7], ['00000281', 0]]);
 
 it('exposes only optional seed and clock for the Bulgarian nine digit EIK subset', function (): void {
@@ -57,7 +57,7 @@ it('checks both Bulgarian passes and every control across 2000 reproducible seed
                 || Vat::fake(seed: $seed)->value() !== $v
                 || Vat::fromNationalNumber($v)->value() !== $v
                 || Vat::parse('BG'.$v)->value() !== $v
-                || EuVat::parse('BG'.$v)->existenceNationalNumber() !== $v) {
+                || EuVat::parse('BG'.$v)->toNational()->value() !== $v) {
                 $errors[] = $seed;
             }
         } catch (Throwable $e) {

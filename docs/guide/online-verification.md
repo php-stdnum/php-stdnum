@@ -1,6 +1,8 @@
 # Verify EU VAT registration with VIES
 
-Parsing a VAT number checks its national structure offline. For an authorized check of cross-border registration, use the separate `Stdnum\Vies\Vies` client. The two examples below run locally and send **no requests to VIES**. Save each as `example.php` next to `vendor/` and run `php example.php`.
+Parsing a VAT number checks its national structure offline. VIES answers a separate question about registration for cross-border transactions within the EU. Starting with v0.6.0, use [php-stdnum/online](https://github.com/php-stdnum/online) for that check. The commands below assume the indicated versions have been released. The [v0.5.1 guide](https://github.com/php-stdnum/php-stdnum/blob/v0.5.1/docs/guide/online-verification.md) documents the original client.
+
+Both examples run locally. Save each as `example.php` next to `vendor/` and run `php example.php`.
 
 ## Onboard a supplier
 
@@ -47,15 +49,33 @@ The first line prints `DE135792460` for the synthetic supplier. Changing the las
 
 ## Check a registration
 
-Install these packages in an empty Composer project to try the verifier. Guzzle supplies the PSR-18 HTTP client and its PSR-7 package supplies the PSR-17 request factory. Symfony Cache implements the PSR-16 interface from `psr/simple-cache`. The verifier requires a cache object even if you choose to store nothing. All these packages are optional for offline validation.
+### Upgrade in two stages
+
+If you use the VIES client in v0.5.1, install the new package alongside it. The two clients have separate namespaces.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.5.0" \
-    "guzzlehttp/guzzle:^7.10" "guzzlehttp/psr7:^2.8" \
-    "symfony/cache:^7.4" "psr/simple-cache:^3.0"
+composer require "php-stdnum/php-stdnum:^0.5.1" "php-stdnum/online:^0.1"
 ```
 
-[Guzzle's mock handler](https://docs.guzzlephp.org/en/stable/testing.html#mock-handler) returns three responses in order. A fresh in-memory cache and `ttl: 0` ensure that even the first positive result cannot mask the next response. The synthetic VAT number stays inside this process.
+1. Replace `Stdnum\Vies\Vies` with `Stdnum\Online\Vies\ViesClient` in application services and container definitions. Wrap the PSR-18 client and PSR-17 request factory in `Stdnum\Online\Transport`. Use named arguments for cache and trader options. The old disclosure flag no longer enables storage by itself.
+2. Update the [result handling](#registration-results) and [cache policy](#caching-and-privacy). Migrate or invalidate sessions, queued messages and stored verification results while v0.5.1 can still read their PHP classes. After the upgrade a missing enum can make `unserialize()` return `false` for the whole payload. A session read can discard unrelated fields too. Treat a failed read as missing data and keep the check pending. Preserve the original observation time if you recorded one. Keep missing metadata distinct from a negative answer.
+3. Exercise all three verdicts, including in workers. Check serializers, reflection-based method lists and service bindings for references to the retired types. Review the lock file and test the application before changing the core dependency.
+
+Once v0.6.0 is available, declare both dependencies together, rebuild the container, restart workers and repeat the tests. Applications using core classes directly should declare the compatible series themselves so a dependency update cannot silently choose another series.
+
+```sh
+composer require "php-stdnum/php-stdnum:^0.6" "php-stdnum/online:^0.1"
+```
+
+### Try it without network access
+
+Supply your own HTTP implementation. This example uses Guzzle and its PSR-7 package.
+
+```sh
+composer require "guzzlehttp/guzzle:^7.10 || ^8.0" "guzzlehttp/psr7:^2.8 || ^3.0"
+```
+
+[Guzzle's mock handler](https://docs.guzzlephp.org/en/stable/testing.html#mock-handler) returns three synthetic replies in order. The client uses no cache by default.
 
 ```php
 <?php
@@ -66,65 +86,85 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\HttpFactory;
 use GuzzleHttp\Psr7\Response;
 use Stdnum\EU\Vat;
-use Stdnum\Vies\Vies;
-use Symfony\Component\Cache\Adapter\ArrayAdapter;
-use Symfony\Component\Cache\Psr16Cache;
+use Stdnum\Online\Transport;
+use Stdnum\Online\VerificationVerdict;
+use Stdnum\Online\Vies\ViesClient;
 
-$accepted = '{"isValid":true,"userError":"VALID"}';
-$rejected = '{"isValid":false,"userError":"INVALID"}';
 $mock = new MockHandler([
-    new Response(200, [], $accepted),
-    new Response(200, [], $rejected),
+    new Response(200, [], '{"isValid":true,"userError":"VALID"}'),
+    new Response(200, [], '{"isValid":false,"userError":"INVALID"}'),
     new Response(503),
 ]);
-
-$verifier = new Vies(
-    new Client(['handler' => $mock]),
-    new HttpFactory(),
-    new Psr16Cache(new ArrayAdapter()),
-    cacheKeySecret: random_bytes(32),
-    ttl: 0,
-);
-
+$client = new Client(['handler' => $mock]);
+$factory = new HttpFactory();
+$verifier = new ViesClient(new Transport($client, $factory, $factory));
 $vat = Vat::parse('DE 135 792 460');
+
 for ($i = 0; $i < 3; ++$i) {
     $result = $verifier->verify($vat);
-    echo $result->status->name;
-    if ($result->reason !== null) {
-        echo ' (', $result->reason->value, ')';
-    }
-    echo PHP_EOL;
+    echo match ($result->verdict) {
+        VerificationVerdict::Positive => 'Confirmed',
+        VerificationVerdict::Negative => 'Review registration',
+        VerificationVerdict::Undetermined => 'Pending',
+        default => 'Pending',
+    }, PHP_EOL;
 }
 ```
 
-Branch on `$result->status` using `Stdnum\Verification\ExistenceStatus`. The rows below show the program's three output lines and how to handle each outcome.
+The output is `Confirmed`, `Review registration` and `Pending` on separate lines. For other HTTP implementations and service-specific options, see the [VIES client guide](https://github.com/php-stdnum/online/blob/main/docs/guide/vies.md).
 
-| Output | Application decision |
+### Registration results
+
+`Stdnum\Online\VerificationResult` replaces `Stdnum\Verification\ExistenceResult`. Match `$result->verdict` using `Stdnum\Online\VerificationVerdict` in place of `$result->status` and `Stdnum\Verification\ExistenceStatus`.
+
+| Old status and predicate | New verdict | Meaning |
+| --- | --- | --- |
+| `Exists`, `isExists()` | `Positive` | VIES confirmed registration for intra-EU transactions at the time checked. |
+| `NotExists`, `isNotExists()` | `Negative` | VIES returned both `INVALID` and `false`. A domestically registered trader can receive this answer. |
+| `Undetermined`, `isUndetermined()` | `Undetermined` | Keep the verification pending. Preserve earlier completed checks. |
+
+A result object is truthy even when verification failed. Always inspect its verdict. A bare `false`, a contradictory reply or a failed request leaves registration undetermined. No verdict establishes ownership or supplies a national validation rule. If your tests used `exists()`, `notExists()` or `undetermined()` to build results, use synthetic HTTP replies as above to exercise the client too.
+
+For `Undetermined`, `$result->reason` now uses `Stdnum\Online\Outcome`. Map the old `Stdnum\Verification\UndeterminedReason` cases as follows.
+
+| Previous case | New case |
 | --- | --- |
-| `Exists` | Record confirmation of cross-border registration at the time checked. |
-| `NotExists` | Review registration. The service returned both `INVALID` and `false`. A domestically registered trader may receive this result. It supplies no structural validation rule. |
-| `Undetermined (service_unavailable)` | Keep verification pending. Use `$result->reason` to decide when to retry within a bounded backoff policy. Preserve earlier completed checks. |
+| `Timeout` | `Timeout` |
+| `RateLimited` | `Throttled` |
+| `ServiceUnavailable` | `Unavailable` for an outage, HTTP 404, 408 or 5xx, `AccessDenied` for 401 or 403, `Redirect` for 3xx, or `ServiceError` for other unexpected statuses |
+| `TransportError` | `TransportError` |
+| `MalformedResponse` | `Malformed`, `TooLarge` above 65,536 bytes or `Unavailable` for a detected length mismatch |
 
-Timeouts, rate limits, unavailable member states, malformed responses and contradictory replies also yield `Undetermined`. A bare `false` without the explicit negative code cannot settle registration. [Commission response vocabulary](https://ec.europa.eu/taxation_customs/vies/rest-api/translations?lang=en)
+`OutOfScope` and `ConfigurationError` can prevent dispatch. Repeated JSON keys, mismatched lengths and conflicting VAT echoes can now turn a previously conclusive answer into `Undetermined`. Keep unfamiliar reasons pending. Review `httpStatus` and `retryAfterSeconds` when available before deciding whether to retry. Update JSON consumers to use the explicit verdict and the new reason values. The diagnostic projection omits trader details.
 
 ### Eligible VAT types
 
-`verify()` takes a `Stdnum\Verification\ExistenceVerifiable` object. The [registry](../reference/api.md#registry-and-detection) has 28 implementing types. Use `eu.vat` or one of the following national selectors.
+Remove type hints and `instanceof` checks for `Stdnum\Verification\ExistenceVerifiable`. A remaining guard can silently evaluate to false after the upgrade and skip the check. The client accepts `Stdnum\EU\Vat` or `Stdnum\Contract\NationalVatNumber`. The national interface describes offline dispatch. The client separately checks the [registered type](../reference/api.md#registry-and-detection) against its supported selectors. Replace custom wrappers with the underlying registered object. Pass `eu.vat` or any of these 27 national types directly to `verify()`.
 
 - `at.vat`, `be.vat`, `bg.vat`, `cy.vat`, `cz.vat`, `de.vat`, `dk.vat`, `ee.vat`, `es.vat`
 - `fi.vat`, `fr.vat`, `gr.vat`, `hr.vat`, `hu.vat`, `ie.vat`, `it.partita_iva`, `lt.vat`, `lu.vat`
 - `lv.vat`, `mt.vat`, `nl.vat`, `pl.vat`, `pt.vat`, `ro.vat`, `se.vat`, `si.vat`, `sk.vat`
 
+All 28 types lose `existenceCountryCode()` and `existenceNationalNumber()`. If you also used them outside verification, read `$vat->prefix` and `$vat->toNational()->value()` from an EU VAT object. For a national object use `$national->value()` and look up its ISO code with `Stdnum\Registry\Registry::resolve($national::class)['iso']`. The Greek VAT prefix is `EL` for ISO `GR`. Keep numbers as strings to preserve leading zeros.
+
+You do not need to convert a national number before verification. `Vat::fromNational()` revalidates the input. If you need that conversion for another purpose, preserve the original reference day for the date-sensitive Bulgarian, Czech and Latvian forms.
+
 ### Network boundary
 
-In a separate application service, inject a real PSR-18 client only for an authorized lookup. With the cURL handler, for example, `new Client(['connect_timeout' => 2.0, 'timeout' => 5.0])` sets [connection and total timeouts in seconds](https://docs.guzzlephp.org/en/stable/request-options.html#connect-timeout). Choose deadlines within the application's response budget, including read timeouts where supported. Keep the mock in tests.
-
-Constructing `Vies` makes no request. With a real transport, calling `verify()` on a cache miss or read failure sends the country and VAT number in a GET URL to the European Commission. Protect request logs accordingly. The client uses the REST endpoint behind the VIES website. The Commission's contracted interface is SOAP, and the REST response can change.
-
-When recording a check, associate the supplier and canonical VAT number with the status, optional reason and receipt time. The answer may come from cache and carries no authority timestamp. The application remains responsible for tax treatment and regulatory requirements.
+Constructing a client makes no request. With a real transport, an uncached verification sends the prefix and national number in a GET URL to the European Commission. Submit only authorized values. Set finite connection and response timeouts, disable redirects and automatic retries, and protect request logs. The client uses the REST endpoint behind the VIES website. Its response format can change.
 
 ## Caching and privacy
 
-The example uses a temporary key. For a shared cache, supply a stable, nonempty secret from application configuration and keep it separate from the cache backend. Positive results are cached for one day by default. Negative results are cached only if you supply a positive `negativeTtl`. Undetermined results are never cached. A failed cache write preserves the completed result. Use `cacheReadFailures()` and `cacheWriteFailures()` or the optional `onCacheFailure` observer to monitor the store.
+To enable caching, supply a PSR-16 cache and a stable, high-entropy `cacheKeySecret` from application configuration. Keep it separate from the backend. Positive results default to 86,400 seconds. Negative results require a positive `negativeTtl`. Undetermined results are never cached. A hit sets `fromCache` and preserves `observedAt` and the original HTTP status. That time records the client's observation.
 
-The default result and cache entry omit trader names and addresses. Set `cacheTraderInfo: true` only if you are authorized to receive and retain those details. They may identify a sole trader. Configure access and retention accordingly.
+`Stdnum\Online\Vies\TraderInfo` replaces `Stdnum\Verification\TraderInfo`. The optional `$result->trader` still exposes nullable `name` and `address`. A sole trader's details may identify a person. The old `cacheTraderInfo` switch controlled both disclosure and storage. Choose them separately now.
+
+- Leave both flags off to omit trader details. This also replaces `withoutTrader()` when the caller only needs a verdict.
+- Set `includeTraderInfo: true` for authorized access without persistence. This bypasses even a configured cache, so an earlier verdict cannot hide requested details.
+- To retain those details, also set `cacheTraderInfo: true` with a configured cache and a positive `ttl`. Review access controls and retention first.
+
+Encoding the trader object itself exports its name and address. The result’s diagnostic JSON omits them. Keep raw objects out of logs.
+
+The new key namespace and data format isolate the cache from v0.5.1. Expect cold reads after migration. Let old entries expire or remove them by namespace under your retention policy. Never reuse serialized verification objects across releases. For rollback, restore the [application and lock file together](compatibility.md#upgrading-from-v051).
+
+Change `onCacheFailure` to accept only `Stdnum\Online\Vies\CacheOperation` (`Read` or `Write`) in place of `Stdnum\Vies\ViesCacheOperation` and the exception. A refused write now reports `Write` without `Stdnum\Vies\ViesCacheWriteRefusedException`. Keep using `cacheFailures()`, `cacheReadFailures()` and `cacheWriteFailures()` for counts. A failed read allows a live call. A failed write preserves the verdict.

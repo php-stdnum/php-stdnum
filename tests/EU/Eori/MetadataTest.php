@@ -19,7 +19,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers EORI as customs identification without asserting a holder or tax classification', function (): void {
     expect(class_exists(Eori::class))->toBeTrue();
@@ -40,7 +39,6 @@ it('registers EORI as customs identification without asserting a holder or tax c
         ->and(is_a(Eori::class, Fakeable::class, true))->toBeTrue()
         ->and(is_a(Eori::class, NationalVatNumber::class, true))->toBeFalse()
         ->and(is_a(Eori::class, SemanticExtractor::class, true))->toBeTrue()
-        ->and(is_a(Eori::class, ExistenceVerifiable::class, true))->toBeFalse()
         ->and(Eori::corroboration())->toBe([]);
     foreach (Kind::cases() as $kind) {
         expect(in_array('eu.eori', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Customs);

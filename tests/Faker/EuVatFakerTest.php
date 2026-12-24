@@ -55,7 +55,7 @@ it('uses Germany without a country draw and independently checks 2000 default co
     for ($seed = 0; $seed < 2000; $seed++) {
         try {
             $number = Vat::fake(seed: $seed, now: $now);
-            $national = $number->existenceNationalNumber();
+            $national = $number->toNational()->value();
             // BMF DE formation, EU VAT: independent product recurrence over
             // the eight body digits, expressed differently from the shared helper.
             $product = 10;
@@ -90,9 +90,9 @@ it('forwards the same seed and clock to every available national generator', fun
                 $national = $class::fake(seed: $seed, now: $now)->value();
                 $number = Vat::fake(country: $country, seed: $seed, now: $now);
                 if ($number->value() !== $prefix.$national
-                    || $number->existenceNationalNumber() !== $national
+                    || $number->toNational()->value() !== $national
                     || $number->country->value !== $country
-                    || $number->existenceCountryCode() !== $prefix
+                    || $number->prefix !== $prefix
                     || $number->delegateType() !== $class
                     || Vat::parse($number->value(), $now)->value() !== $number->value()) {
                     $errors[] = [$country, $date, $seed];

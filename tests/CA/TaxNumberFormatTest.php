@@ -28,7 +28,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Tests\CA\Itn\TestVectors as ItnVectors;
 use Stdnum\Tests\CA\Ttn\TestVectors as TtnVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 dataset('CRA format-only personal tax types', [
     'ITN' => [Itn::class, ItnFormat::class, InvalidItnException::class, 'ca.itn', '080000000'],
@@ -78,7 +77,7 @@ it('exposes the exact CRA format-only personal tax capability', function (string
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($reflection->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([SemanticExtractor::class, NationalVatNumber::class, ExistenceVerifiable::class] as $contract) {
+    foreach ([SemanticExtractor::class, NationalVatNumber::class] as $contract) {
         expect($reflection->implementsInterface($contract))->toBeFalse();
     }
     foreach (['verify', 'getGender', 'getBirthDate', 'getAge', 'getExpiryDate', 'getStatus', 'fromNationalNumber'] as $method) {

@@ -21,7 +21,6 @@ use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
 use Stdnum\US\Rtn;
 use Stdnum\US\RtnFormat;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('selects ABA routing numbers through US and Bank scopes with checksum evidence only', function (): void {
     expect(class_exists(Rtn::class))->toBeTrue();
@@ -30,8 +29,7 @@ it('selects ABA routing numbers through US and Bank scopes with checksum evidenc
         ->and(Registry::resolve(Rtn::class))->toBe($entry)
         ->and(Registry::idFor(Rtn::class))->toBe('us.rtn')
         ->and(Registry::kindsOf($entry))->toBe(['bank'])
-        ->and(is_a(Rtn::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Rtn::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Rtn::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('us.rtn', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Bank);
     }

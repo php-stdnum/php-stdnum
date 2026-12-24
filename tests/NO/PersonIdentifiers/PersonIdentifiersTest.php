@@ -29,7 +29,6 @@ use Stdnum\NO\InvalidFodselsnummerException;
 use Stdnum\NO\PersonalChecksumPolicy;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\NO\PersonIdentifiers\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('declares separate readonly Norwegian person types with checksum corroboration and no demographic inference', function (string $class, string $exception, string $format, string $id): void {
     expect(class_exists($class))->toBeTrue();
@@ -39,7 +38,7 @@ it('declares separate readonly Norwegian person types with checksum corroboratio
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, SemanticExtractor::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($reflection->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class, EncodesBirthDate::class, EncodesSex::class] as $contract) {
+    foreach ([NationalVatNumber::class, EncodesBirthDate::class, EncodesSex::class] as $contract) {
         expect($reflection->implementsInterface($contract))->toBeFalse();
     }
     foreach (['birthDate', 'getBirthDate', 'getGender', 'gender', 'getSex', 'sex', 'getBirthCentury', 'birthCentury', 'getAge', 'age', 'getCitizenship', 'getResidence', 'getStatus', 'isActive', 'verify'] as $method) {

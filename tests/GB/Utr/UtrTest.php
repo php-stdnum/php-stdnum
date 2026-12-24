@@ -28,7 +28,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\GB\Utr\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('declares the immutable structural UTR Tax contract and checksum evidence only', function (): void {
     expect(class_exists(Utr::class))->toBeTrue();
@@ -38,7 +37,7 @@ it('declares the immutable structural UTR Tax contract and checksum evidence onl
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class, SemanticExtractor::class] as $contract) {
+    foreach ([NationalVatNumber::class, SemanticExtractor::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeFalse();
     }
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();

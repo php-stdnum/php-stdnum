@@ -20,7 +20,6 @@ use Stdnum\MX\Clabe;
 use Stdnum\MX\ClabeFormat;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('selects CLABE through Mexico and Bank scopes with local checksum evidence', function (): void {
     expect(class_exists(Clabe::class))->toBeTrue();
@@ -29,8 +28,7 @@ it('selects CLABE through Mexico and Bank scopes with local checksum evidence', 
         ->and(Registry::resolve(Clabe::class))->toBe($entry)
         ->and(Registry::idFor(Clabe::class))->toBe('mx.clabe')
         ->and(Registry::kindsOf($entry))->toBe(['bank'])
-        ->and(is_a(Clabe::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Clabe::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Clabe::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('mx.clabe', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Bank);
     }

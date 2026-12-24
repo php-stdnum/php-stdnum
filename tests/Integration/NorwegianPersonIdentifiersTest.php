@@ -20,7 +20,6 @@ use Stdnum\NO\Fodselsnummer;
 use Stdnum\NO\PersonalChecksumPolicy;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Reality\VatRealityRouting;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('keeps Norwegian personal identifiers distinct in selected codecs', function (): void {
     expect(class_exists(Fodselsnummer::class))->toBeTrue()
@@ -88,7 +87,6 @@ it('detects Norwegian personal checksum evidence without demographic or existenc
             ->and($matches[0]->corroborations)->toBe([Corroboration::Checksum])
             ->and($matches[0]->parsed->compact())->toBe($value)
             ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
             ->and(VatRealityRouting::viesEligible($class))->toBeFalse();
     }
 });

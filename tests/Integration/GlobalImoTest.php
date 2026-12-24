@@ -23,7 +23,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers only the IMO ship identity globally in Object scopes', function (): void {
     expect(class_exists(Imo::class))->toBeTrue();
@@ -33,8 +32,7 @@ it('registers only the IMO ship identity globally in Object scopes', function ()
         ->and(Registry::resolve(Imo::class))->toBe($entry)
         ->and(Registry::idFor(Imo::class))->toBe('global.imo')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.imo')
-        ->and(is_a(Imo::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Imo::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Imo::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.imo', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Object);
     }

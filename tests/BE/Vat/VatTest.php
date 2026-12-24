@@ -10,10 +10,10 @@ use Stdnum\BE\InvalidVatException;
 use Stdnum\BE\Vat;
 use Stdnum\BE\VatFormat;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Tests\BE\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the 0-series and 1-series anchors', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -64,18 +64,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('0700000005')
         ->and($vat->compact())->toBe('0700000005')
         ->and((string) $vat)->toBe('0700000005')
         ->and($vat->jsonSerialize())->toBe('0700000005');
 });
 
-it('exposes pure VIES inputs (BE + the 10-digit national number)', function (): void {
+it('preserves the national number under the BE prefix', function (): void {
     $vat = new Vat('0700000005');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('BE')
-        ->and($vat->existenceNationalNumber())->toBe('0700000005');
+    expect($eu->prefix)->toBe('BE')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('0700000005');
 });
 
 it('formats raw / masked / separated', function (): void {

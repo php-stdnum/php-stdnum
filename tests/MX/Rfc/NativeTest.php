@@ -14,7 +14,6 @@ use Stdnum\MX\InvalidRfcException;
 use Stdnum\MX\Rfc;
 use Stdnum\MX\RfcFormat;
 use Stdnum\Support\Redact;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Rfc::class))->toBeTrue();
@@ -156,7 +155,6 @@ it('bounds RFC input before normalization and distinguishes lexical width errors
 
 it('keeps RFC independent of banking national identity and Indian tax identifiers', function (): void {
     expect(is_subclass_of(Rfc::class, NationalVatNumber::class))->toBeFalse()
-        ->and(is_subclass_of(Rfc::class, ExistenceVerifiable::class))->toBeFalse()
         ->and(is_subclass_of(Rfc::class, Fakeable::class))->toBeTrue()
         ->and(method_exists(Rfc::class, 'fake'))->toBeTrue();
     foreach (['002180032240946700', 'ABCD000101HDFXYZ09', 'AAAPA0001A', '27AAAPA0001A1Z5'] as $raw) {

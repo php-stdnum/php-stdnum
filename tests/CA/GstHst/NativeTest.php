@@ -24,7 +24,6 @@ use Stdnum\InvalidNumberException;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Tests\CA\GstHst\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('declares the exact complete Canadian GST HST format-only capability', function (): void {
     expect(class_exists(GstHst::class))->toBeTrue();
@@ -35,7 +34,7 @@ it('declares the exact complete Canadian GST HST format-only capability', functi
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $interface) {
         expect($type->implementsInterface($interface))->toBeTrue();
     }
-    foreach ([SemanticExtractor::class, NationalVatNumber::class, ExistenceVerifiable::class] as $interface) {
+    foreach ([SemanticExtractor::class, NationalVatNumber::class] as $interface) {
         expect($type->implementsInterface($interface))->toBeFalse();
     }
     foreach (['verify', 'getStatus', 'isRegistered', 'isIssued', 'getHolder', 'isCompany', 'getLegalForm', 'isSimplified', 'isOrdinary', 'getRegistrationClass', 'getTaxRegistration', 'fromNationalNumber'] as $method) {

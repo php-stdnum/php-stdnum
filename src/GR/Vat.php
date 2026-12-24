@@ -26,7 +26,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -87,7 +86,7 @@ use Stringable;
     abbreviation: 'ΑΦΜ',
     additionalKinds: [Kind::Company, Kind::Person, Kind::Tax],
 )]
-final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, Formattable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -213,23 +212,6 @@ final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, For
      * Canonical form: the fixed nine digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Greece's VIES country code, `EL` (not the ISO
-     * `GR`) — the one place the two diverge (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'EL';
-    }
-
-    /**
-     * VIES existence-check input: the nine-digit number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

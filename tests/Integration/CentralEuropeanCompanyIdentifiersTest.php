@@ -19,7 +19,6 @@ use Stdnum\Iso;
 use Stdnum\Registry\Registry;
 use Stdnum\SI\Maticna;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers the three registry identities independently of VAT and personal identities', function (): void {
     foreach ([['ee.registrikood', Registrikood::class, Iso::EE], ['cz.ico', Ico::class, Iso::CZ], ['si.maticna', Maticna::class, Iso::SI]] as [$id, $class, $iso]) {
@@ -29,7 +28,6 @@ it('registers the three registry identities independently of VAT and personal id
             ->and(Registry::idFor($class))->toBe($id)->and(Registry::resolve($class))->toBe($row)
             ->and(Registry::kindsOf($row))->toBe(['company'])
             ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
             ->and(array_column(Scope::country($iso)->resolve(), 'class'))->toContain($class);
     }
 });

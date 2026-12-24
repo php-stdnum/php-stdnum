@@ -7,13 +7,13 @@ declare(strict_types=1);
  */
 
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\CZ\InvalidVatException;
 use Stdnum\CZ\Vat;
 use Stdnum\CZ\VatFormat;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Tests\CZ\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the anchors and the algorithm synthetics', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -71,18 +71,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('81716753')
         ->and($vat->compact())->toBe('81716753')
         ->and((string) $vat)->toBe('81716753')
         ->and($vat->jsonSerialize())->toBe('81716753');
 });
 
-it('exposes pure VIES inputs (CZ + the national number)', function (): void {
-    $vat = new Vat('81716753');
+it('preserves the national number under the CZ prefix', function (): void {
+    $vat = new Vat('81716753', now: new DateTimeImmutable('2026-06-15'));
+    $eu = Stdnum\EU\Vat::fromNational($vat, now: new DateTimeImmutable('2026-06-15'));
 
-    expect($vat->existenceCountryCode())->toBe('CZ')
-        ->and($vat->existenceNationalNumber())->toBe('81716753');
+    expect($eu->prefix)->toBe('CZ')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('81716753');
 });
 
 it('formats raw / masked / separated', function (): void {

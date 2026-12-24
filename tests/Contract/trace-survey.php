@@ -31,13 +31,11 @@ declare(strict_types=1);
  *            faults      every entry point and detect(), the CNP functions, with each data
  *                        file of the copy missing, unreadable, not a table, unparsable, or a
  *                        table of the wrong shape
- *            vies        Vies::verify() with an injected client, factory, stream or cache
- *                        that fails
  *            boundary    every entry point given a value of the wrong type
  *            helpers     the instrumented copy: eligible public and non-public static
  *                        helpers called directly, including with broken preconditions
  *            entries     the instrumented copy: every frame entered on the way through
- *                        every entry point, detect(), the CNP functions, VIES and the adapters
+ *                        every entry point, detect(), the CNP functions and the adapters
  * The handler only processes levels enabled by error_reporting(). It inspects
  * deprecation frames and reports counts without interrupting the call. Other
  * reported errors throw ErrorException. The JSON includes a private source path
@@ -69,9 +67,6 @@ final class StdnumTraceSurveyProbe
 
     /** In helpers, record the first body entered. An empty string means none so far. */
     public static ?string $helper = null;
-
-    /** What the VIES observer received: kept here, not in a variable the observer captures. */
-    public static array $observed = [];
 
     /**
      * @param int $declared how many parameters the entered function declares
@@ -266,83 +261,6 @@ $classes = array_keys(InvalidInputs::SAMPLES);
 /** @return list<string> the sample of a type and its two twins (the last character moved on) */
 $valid = static fn (string $class): array => [InvalidInputs::SAMPLES[$class], ...InvalidInputs::twins($class)];
 
-$psr17 = new Nyholm\Psr7\Factory\Psr17Factory();
-$cache = static fn (?Closure $failure = null): Psr\SimpleCache\CacheInterface => new class ($failure) implements Psr\SimpleCache\CacheInterface {
-    /** @var array<string, mixed> */
-    private array $data = [];
-
-    public function __construct(private ?Closure $failure)
-    {
-    }
-
-    public function get(string $key, mixed $default = null): mixed
-    {
-        return $this->failure !== null ? throw ($this->failure)() : ($this->data[$key] ?? $default);
-    }
-
-    public function set(string $key, mixed $value, null|int|DateInterval $ttl = null): bool
-    {
-        if ($this->failure !== null) {
-            throw ($this->failure)();
-        }
-        $this->data[$key] = $value;
-
-        return true;
-    }
-
-    public function delete(string $key): bool
-    {
-        return true;
-    }
-
-    public function clear(): bool
-    {
-        return true;
-    }
-
-    public function getMultiple(iterable $keys, mixed $default = null): iterable
-    {
-        return [];
-    }
-
-    public function setMultiple(iterable $values, null|int|DateInterval $ttl = null): bool
-    {
-        return true;
-    }
-
-    public function deleteMultiple(iterable $keys): bool
-    {
-        return true;
-    }
-
-    public function has(string $key): bool
-    {
-        return false;
-    }
-};
-$client = static fn (Closure $respond): Psr\Http\Client\ClientInterface => new class ($respond) implements Psr\Http\Client\ClientInterface {
-    public function __construct(private Closure $respond)
-    {
-    }
-
-    public function sendRequest(Psr\Http\Message\RequestInterface $request): Psr\Http\Message\ResponseInterface
-    {
-        return ($this->respond)($request);
-    }
-};
-$valid200 = static fn (): Psr\Http\Message\ResponseInterface => $psr17->createResponse(200)
-    ->withBody($psr17->createStream('{"isValid":true,"userError":"VALID","name":"SURVEY TRADER","address":"SURVEY STREET"}'));
-$verify = static function (Psr\Http\Client\ClientInterface $http, Psr\Http\Message\RequestFactoryInterface $factory, Psr\SimpleCache\CacheInterface $store, ?Closure $observer = null) use ($call, $enter, $classes): void {
-    $vies = new Stdnum\Vies\Vies($http, $factory, $store, 'survey-secret', cacheTraderInfo: true, negativeTtl: 60, onCacheFailure: $observer);
-    foreach ($classes as $class) {
-        if (is_a($class, Stdnum\Verification\ExistenceVerifiable::class, true)) {
-            $input = InvalidInputs::SAMPLES[$class];
-            $subject = $enter($class, 'parse', $input);
-            $call($input, static fn () => $vies->verify($subject));
-        }
-    }
-};
-
 switch ($scenario) {
     case 'validation':
         foreach (InvalidInputs::throwingEntryPoints() as [$class, $method]) {
@@ -388,109 +306,6 @@ switch ($scenario) {
             }
         }
         $forget();
-        break;
-
-    case 'vies':
-        $verify($client(static fn () => throw new RuntimeException('the client failed')), $psr17, $cache());
-        $verify($client(static fn () => throw new TypeError('the client has a bug')), $psr17, $cache());
-        $verify($client(static fn () => throw new class ('network down') extends RuntimeException implements Psr\Http\Client\NetworkExceptionInterface {
-            public function getRequest(): Psr\Http\Message\RequestInterface
-            {
-                return (new Nyholm\Psr7\Factory\Psr17Factory())->createRequest('GET', 'https://vies.invalid/');
-            }
-        }), $psr17, $cache());
-        $verify($client($valid200), new class () implements Psr\Http\Message\RequestFactoryInterface {
-            public function createRequest(string $method, $uri): Psr\Http\Message\RequestInterface
-            {
-                throw new InvalidArgumentException('the factory failed');
-            }
-        }, $cache());
-        $verify($client(static fn () => $psr17->createResponse(200)->withBody(new class () implements Psr\Http\Message\StreamInterface {
-            public function __toString(): string
-            {
-                return '';
-            }
-
-            public function close(): void
-            {
-            }
-
-            public function detach()
-            {
-                return null;
-            }
-
-            public function getSize(): ?int
-            {
-                return null;
-            }
-
-            public function tell(): int
-            {
-                return 0;
-            }
-
-            public function eof(): bool
-            {
-                return false;
-            }
-
-            public function isSeekable(): bool
-            {
-                return false;
-            }
-
-            public function seek(int $offset, int $whence = SEEK_SET): void
-            {
-            }
-
-            public function rewind(): void
-            {
-            }
-
-            public function isWritable(): bool
-            {
-                return false;
-            }
-
-            public function write(string $string): int
-            {
-                return 0;
-            }
-
-            public function isReadable(): bool
-            {
-                return true;
-            }
-
-            public function read(int $length): string
-            {
-                throw new RuntimeException('the stream failed');
-            }
-
-            public function getContents(): string
-            {
-                return '';
-            }
-
-            public function getMetadata(?string $key = null)
-            {
-                return null;
-            }
-        })), $psr17, $cache());
-        // A failing store: its exception reaches the application through the observer.
-        // It keeps what it receives in StdnumTraceSurveyProbe, not in a variable it captures:
-        // the observer is an argument of Vies' constructor, whose frame the survey reads.
-        $observer = static function (Stdnum\Vies\ViesCacheOperation $operation, Throwable $cause): void {
-            StdnumTraceSurveyProbe::$observed[] = $cause;
-        };
-        $verify($client($valid200), $psr17, $cache(static fn () => new RuntimeException('the store failed')), $observer);
-        foreach (StdnumTraceSurveyProbe::$observed as $cause) {
-            $report['thrown']['observed '.$cause::class] = ($report['thrown']['observed '.$cause::class] ?? 0) + 1;
-            foreach ($cause->getTrace() as $i => $frame) {
-                stdnumTraceSurveyRead($frame, 'in the store\'s exception', array_slice($cause->getTrace(), $i));
-            }
-        }
         break;
 
     case 'boundary':
@@ -664,7 +479,6 @@ switch ($scenario) {
             // with :input, which Laravel fills in before it calls the replacer.
             $call($input, static fn () => $factory->make(['cnp' => $input], ['cnp' => 'cnp:minor'], ['cnp.cnp' => 'The value :input is not :requirement.'])->messages()->all());
         }
-        $verify($client($valid200), $psr17, $cache());
         $report['hits'] = StdnumTraceSurveyProbe::$hits;
         break;
 

@@ -16,7 +16,6 @@ use Stdnum\GenericInvalidReason;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\BR\Cnpj\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 function cnpjContract(Closure $checks): void
 {
@@ -166,8 +165,7 @@ it('bounds raw CNPJ input before canonicalization and redacts typed exception pa
 it('keeps CNPJ structural company identity distinct from VAT and online registration status', function (): void {
     cnpjContract(function (): void {
         expect(is_subclass_of(Cnpj::class, SemanticExtractor::class))->toBeTrue()
-            ->and(is_subclass_of(Cnpj::class, NationalVatNumber::class))->toBeFalse()
-            ->and(is_subclass_of(Cnpj::class, ExistenceVerifiable::class))->toBeFalse();
+            ->and(is_subclass_of(Cnpj::class, NationalVatNumber::class))->toBeFalse();
         foreach (['getRegion', 'getHolder', 'getCompanyName', 'isActive', 'isHeadOffice', 'isBranch', 'getRegistrationStatus'] as $method) {
             expect(method_exists(Cnpj::class, $method))->toBeFalse();
         }

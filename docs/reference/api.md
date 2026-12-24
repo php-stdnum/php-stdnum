@@ -6,6 +6,8 @@ The compatibility promise covers registered classes and selectors, their documen
 
 Start with the [ISBN quick start](../../README.md#quick-start). For type-specific methods and options, see [IBAN components](banking-and-securities.md#global-iban-provenance), [Romanian CNP dates](ro.md#ro-cnp-provenance), [ISBN conversion](publication-examples.md#international-standard-book-numbers) and [Swiss AHV validation](ch.md#ch-ahv-provenance). The [quality overview](limitations.md) explains what a successful parse establishes. The [compatibility guide](../guide/compatibility.md) lists supported runtimes and integrations.
 
+The core API is offline. `Stdnum\Contract\NationalVatNumber` supports national VAT dispatch and `Stdnum\Contract\TemporalNationalVatNumber` also accepts a reference day. For registration checks, see [migrating VIES from v0.5.1](../guide/online-verification.md#check-a-registration).
+
 ## Concepts
 
 - A **selector** is the stable identifier for a type, such as `ro.cnp`. The registry uses the key `id` for this string. A detection candidate's `$id` is the PHP class name instead.
@@ -21,6 +23,8 @@ Start with the [ISBN quick start](../../README.md#quick-start). For type-specifi
 ## Conversions
 
 The [relationships catalogue](../guide/relationships.md#find-an-operation) lists methods by task. Instance methods project a validated value. Named factories on the destination accept typed sources or explicit components. For example, `Stdnum\EU\Vat::fromNational()` returns an EU VAT object and `toNational()` returns its validated national delegate. A projection with a nullable return type can be unavailable even for a valid source. Use the documented method signature and keep additional context for reverse operations. A scoped detection match does not imply a conversion.
+
+French identifiers expose the nine digits in `Stdnum\FR\Siret::$siren` and `Stdnum\FR\Vat::$siren` as strings. A SIRET validates its SIREN component. The VAT property holds the raw body even when it cannot identify a SIREN on its own. Use `toSiren()` for a typed value. For VAT this can return `null`, including for bodies starting with `000`.
 
 ## Validation
 

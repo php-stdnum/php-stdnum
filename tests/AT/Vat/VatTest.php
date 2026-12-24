@@ -11,10 +11,10 @@ use Stdnum\AT\InvalidVatException;
 use Stdnum\AT\Vat;
 use Stdnum\AT\VatFormat;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Tests\AT\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the synthetic anchor, the BMF sample and the synthetics', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -51,18 +51,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('U12345675')
         ->and($vat->compact())->toBe('U12345675')
         ->and((string) $vat)->toBe('U12345675')
         ->and($vat->jsonSerialize())->toBe('U12345675');
 });
 
-it('exposes pure VIES inputs (AT + the U######## national number)', function (): void {
+it('preserves the national number under the AT prefix', function (): void {
     $vat = new Vat('U12345675');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('AT')
-        ->and($vat->existenceNationalNumber())->toBe('U12345675');
+    expect($eu->prefix)->toBe('AT')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('U12345675');
 });
 
 it('formats raw / masked / separated', function (): void {

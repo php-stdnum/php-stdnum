@@ -30,7 +30,6 @@ use function Stdnum\Support\modDecimalString;
 
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -93,7 +92,7 @@ use Stringable;
     abbreviation: 'n° TVA',
     additionalKinds: [Kind::Company],
 )]
-final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, NationalVatNumber, Formattable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, NationalVatNumber, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -287,23 +286,6 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
      * The canonical form has eleven characters and no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: France's country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'FR';
-    }
-
-    /**
-     * VIES existence-check input: the 11-character number (identical to the
-     * value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

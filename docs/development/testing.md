@@ -54,7 +54,7 @@ The ordinary suite includes manifest, architecture, registry, typed-failure and 
 
 ### Exception trace survey
 
-Run `vendor/bin/pest tests/Contract/ExceptionTraceSurveyTest.php --parallel` for all six scenarios. To inspect the direct helper probes alone, make an instrumented copy from the repository root with development dependencies installed.
+Run `vendor/bin/pest tests/Contract/ExceptionTraceSurveyTest.php --parallel` for all five scenarios. To inspect the direct helper probes alone, make an instrumented copy from the repository root with development dependencies installed.
 
 ```sh
 survey=$(mktemp -d)
@@ -133,7 +133,7 @@ For integration and mutation runs, set `STDNUM_VERIFY_ROOT` to a writable data v
 
 Two-tree comparisons run each implementation in its own PHP process and verify both source paths. Give the runner a disposable physical baseline. It changes a known location to prove the observation responds and verifies the restored bytes. Compare verdicts, typed reasons, formats, detection order, values and generator state. [Comparison runner](../../tests/Differential/CommonSet/README.md)
 
-Ordinary CI replays the committed authority corpora offline. The live checks use development-only probes excluded from distribution archives. They can submit a raw specimen even when a parser regression would prevent construction of a VAT object. [Routing](../../tests/Reality/VatRealityRouting.php) requires a registered national VAT delegate in an EU member state and explicit approval of its selector. Adding a parser alone cannot authorize a probe.
+Ordinary CI replays the committed authority corpora offline. The live checks use development-only probes excluded from distribution archives. They can submit a raw specimen even when a parser regression would prevent construction of a VAT object. [Routing](../../tests/Reality/VatRealityRouting.php) requires a registered national VAT delegate in an EU member state and explicit approval of its selector. Adding a parser alone cannot authorize a probe. The core tests run independently of php-stdnum/online.
 
 **Authority freshness** runs every Monday at 04:17 UTC and on manual dispatch. The VIES corpus replay reports confirmations, lapsed registrations and inconclusive lookups by corpus. The live Pest group also checks Belgium’s KBO register. The Belfiore check compares all T4 municipality codes and names with the committed snapshot. Each probe reports its own outcome in the job summary. [Authority workflow](../../.github/workflows/authority-freshness.yml) · [Corpus sources and terms](../../tests/Reality/corpora/README.md)
 

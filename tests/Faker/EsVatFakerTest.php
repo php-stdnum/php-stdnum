@@ -45,7 +45,7 @@ function esVatFakerSpec(string $value): bool
 it('pins independently constructed Spanish personal VAT formations', function (string $v): void {
     expect(esVatFakerSpec($v))->toBeTrue()->and(Vat::parse($v)->value())->toBe($v)
         ->and(Vat::parse('ES'.$v)->isNaturalPerson)->toBeTrue()
-        ->and(EuVat::parse('ES'.$v)->existenceNationalNumber())->toBe($v);
+        ->and(EuVat::parse('ES'.$v)->toNational()->value())->toBe($v);
 })->with(['00000000T', '99999999R', 'X0000000T', 'X9999999J', 'Y0000000Z', 'Y9999999G', 'Z0000000M', 'Z9999999H']);
 
 it('exposes a DNI default and the same explicit NIE selector as the national DNI Faker', function (): void {
@@ -66,7 +66,7 @@ it('independently checks all Spanish personal VAT branches across 2000 seeds eac
                 || Vat::fake(seed: $seed, niePrefix: $prefix)->value() !== $v
                 || Vat::fromNationalNumber($v)->value() !== $v
                 || Vat::parse('ES'.$v)->value() !== $v
-                || EuVat::parse('ES'.$v)->existenceNationalNumber() !== $v) {
+                || EuVat::parse('ES'.$v)->toNational()->value() !== $v) {
                 $errors[] = $seed;
             }
             $controls[$v[8]] = true;

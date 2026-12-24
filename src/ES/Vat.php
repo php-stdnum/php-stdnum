@@ -27,7 +27,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -54,7 +53,7 @@ use Stringable;
  * RO CNP) but is not primary-law-verified; and because the AEAT's per-org-type
  * mapping of "digit vs letter control" carries conflicting public information,
  * EITHER control form is accepted rather than risk a false negative (Vat and online verification,
- * es.vat) — the exact form is left to VIES.
+ * es.vat). A registration check cannot settle the rule for an entire category.
  *
  * The NIF is Spain's **universal fiscal identifier** — one number is a natural
  * person's tax ID, a company's, and the VAT number — so it registers under both
@@ -82,7 +81,7 @@ use Stringable;
     abbreviation: 'NIF',
     additionalKinds: [Kind::Company, Kind::Person, Kind::Tax],
 )]
-final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber, Formattable, ExistenceVerifiable, Fakeable, JsonSerializable, Stringable
+final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -291,23 +290,6 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
      * Canonical form: the fixed 9 characters, no separators .
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Spain's country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'ES';
-    }
-
-    /**
-     * VIES existence-check input: the 9-character number (identical to the
-     * value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

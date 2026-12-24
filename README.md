@@ -6,19 +6,19 @@ The core provides **typed validation failures** and works offline with no third-
 
 [Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](https://github.com/php-stdnum/php-stdnum/blob/main/IDENTIFIERS.md)
 
-[Guides and examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md#guides) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) · [Related identifiers](#work-with-related-identifiers) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [Online VIES verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
+[Guides and examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md#guides) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) · [Related identifiers](#work-with-related-identifiers) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [VIES migration](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 ## Installation
 
 Requires 64-bit PHP `^8.3` with the ctype and json extensions. Tested on PHP 8.3–8.6.
 
+This branch targets v0.6.0 (unreleased). For the published series, see [v0.5.1](https://github.com/php-stdnum/php-stdnum/tree/v0.5.1). After v0.6.0 is released, install the offline library with
+
 ```sh
-composer require "php-stdnum/php-stdnum:^0.5.0"
+composer require "php-stdnum/php-stdnum:^0.6"
 ```
 
-If your lock file pins v0.5.0 under `^0.5.0`, run `composer update php-stdnum/php-stdnum` and [review text snapshots](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v050).
-
-Composer keeps `^0.4` below 0.5.0. [Upgrading from v0.4.0](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v040) covers the constraint change and IMEI diagnostics.
+**Using VIES in v0.5.1?** First [migrate your verifier](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) to the separate [php-stdnum/online](https://github.com/php-stdnum/online) package. The core runs independently. Install the online package separately for registry checks. Composer keeps `^0.5` below 0.6.0. [Upgrade notes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051) cover both paths.
 
 [Upgrading from v0.3.0](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v030) covers stored values and Symfony validator caches. Moving from `^0.2` also requires a constraint change. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
 
@@ -225,7 +225,7 @@ English (`en`) and Romanian (`ro`) are the reference languages. The maintainer r
 
 Tests use authoritative specifications and published examples where available. For some types, they also check issued organization identifiers from official registers.
 
-A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client sends an eligible VAT number to the European Commission to check whether it is registered for cross-border transactions within the EU. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
+A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. For an authorized check of intra-EU VAT registration, the separate `php-stdnum/online` package can send an eligible VAT number to the European Commission through its VIES client. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
 

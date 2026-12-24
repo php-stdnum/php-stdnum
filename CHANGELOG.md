@@ -4,11 +4,16 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking change.** VIES verification moves to [php-stdnum/online](https://github.com/php-stdnum/online). This removes `Stdnum\Vies`, `Stdnum\Verification` and the `existenceCountryCode()` and `existenceNationalNumber()` methods on the 27 national VAT types and `Stdnum\EU\Vat`. [Migrate the client, verdicts and cache](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) on v0.5.1 before updating the core.
+- Offline validation, canonical values and the `NationalVatNumber` contract are unchanged. [Upgrade from v0.5.1](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051)
+
 ## [0.5.1] - 2026-12-23
 
 ### Changed
 
-- The [conversion guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/european-business.md) explains when a French VAT number yields no SIREN and which fields to keep for a reverse conversion. The [VIES guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md) distinguishes a negative registration result from an inconclusive check. Neither proves a number is malformed.
+- The [conversion guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/european-business.md) explains when a French VAT number yields no SIREN and which fields to keep for a reverse conversion. The [VIES guide](https://github.com/php-stdnum/php-stdnum/blob/v0.5.1/docs/guide/online-verification.md) distinguishes a negative registration result from an inconclusive check. Neither proves a number is malformed.
 - Review snapshots of registry explanations and the generation catalogue. The wording now distinguishes what validators accept from what generators produce. Validation, detection, conversions, seeded output and localized messages are unchanged.
 
 ### Fixed

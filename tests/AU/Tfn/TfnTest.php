@@ -25,7 +25,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\AU\Tfn\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     // An absent implementation produces an assertion failure before any invocation.
@@ -39,7 +38,7 @@ it('declares readonly structural TFN with maximal possible-use facets and checks
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class, SemanticExtractor::class] as $contract) {
+    foreach ([NationalVatNumber::class, SemanticExtractor::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeFalse();
     }
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();

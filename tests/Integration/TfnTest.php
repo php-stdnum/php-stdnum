@@ -19,7 +19,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Reality\VatRealityRouting;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Tfn::class))->toBeTrue();
@@ -81,7 +80,6 @@ it('offers no holder demographic tax-status or existence capability on TFN', fun
     $object = new Tfn('12345679');
     expect($object)->not->toBeInstanceOf(SemanticExtractor::class)
         ->and($object)->not->toBeInstanceOf(NationalVatNumber::class)
-        ->and($object)->not->toBeInstanceOf(ExistenceVerifiable::class)
         ->and(VatRealityRouting::viesEligible(Tfn::class))->toBeFalse();
     foreach (['getBirthDate', 'getGender', 'getAge', 'getNationality', 'getLegalForm', 'isIssued', 'isRegistered', 'isTaxEligible', 'isExempt', 'getPensionStatus', 'getImmigrationStatus'] as $method) {
         expect(method_exists($object, $method))->toBeFalse();

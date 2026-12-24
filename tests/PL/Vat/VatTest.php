@@ -8,13 +8,13 @@ declare(strict_types=1);
 
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\PL\InvalidVatException;
 use Stdnum\PL\Vat;
 use Stdnum\PL\VatFormat;
 use Stdnum\Tests\PL\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the published and synthetic anchors', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()
@@ -45,7 +45,7 @@ it('implements the core contracts and exposes value/compact/check-digit', functi
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('2234567895')
         ->and($vat->compact())->toBe('2234567895')
         ->and($vat->checkDigit)->toBe(5)
@@ -61,11 +61,13 @@ it('derives the check digit through the shared Weighted primitive', function ():
         ->and((new Vat('2234567895'))->checkDigit)->toBe(5);
 });
 
-it('exposes pure VIES inputs (PL + national number)', function (): void {
+it('preserves the national number under the PL prefix', function (): void {
     $vat = new Vat('2234567895');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('PL')
-        ->and($vat->existenceNationalNumber())->toBe('2234567895');
+    expect($eu->prefix)->toBe('PL')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('2234567895');
 });
 
 it('formats raw / masked / separated', function (): void {

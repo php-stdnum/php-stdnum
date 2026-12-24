@@ -42,16 +42,17 @@ it('independently verifies 2000 modern personal Latvian VAT values and EU attach
             foreach (range(2, 10) as $position) {
                 $digits[$position][(int) $value[$position]] = true;
             }
+            $eu = EuVat::parse('LV'.$value);
             if (preg_match('/^3[2-9][0-9]{9}$/D', $value) !== 1
                 || Vat::fake(seed: $seed)->value() !== $value
                 || PersonasKods::fake(seed: $seed)->value() !== $value
                 || Vat::parse($value)->value() !== $value
                 || Vat::fromNationalNumber($value)->value() !== $value
                 || Vat::parse($number->format(VatFormat::Separated))->value() !== $value
-                || EuVat::parse('LV'.$value)->value() !== 'LV'.$value
+                || $eu->value() !== 'LV'.$value
                 || $number->corroborations() !== [] || $number->compact() !== $value
                 || $number->jsonSerialize() !== $value || (string) $number !== $value
-                || $number->existenceCountryCode() !== 'LV' || $number->existenceNationalNumber() !== $value) {
+                || $eu->prefix !== 'LV' || $eu->toNational()->value() !== $value) {
                 $failures[] = $seed;
             }
         } catch (\Throwable $error) {

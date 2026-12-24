@@ -22,7 +22,6 @@ use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers SEDOL as a global security identifier with local checksum evidence', function (): void {
     expect(class_exists(Sedol::class))->toBeTrue();
@@ -33,8 +32,7 @@ it('registers SEDOL as a global security identifier with local checksum evidence
         'abbreviation' => 'SEDOL', 'id' => 'global.sedol',
     ])->and(Registry::resolve(Sedol::class))->toBe($entry)
         ->and(Registry::idFor(Sedol::class))->toBe('global.sedol')
-        ->and(is_a(Sedol::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Sedol::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Sedol::class, NationalVatNumber::class, true))->toBeFalse();
     // LSEG v8.9 section9.3: body161 plus control9 equals170.
     foreach ([Scope::global(), Scope::kind(Kind::Security), Scope::everything()] as $scope) {
         $matches = array_values(array_filter(Stdnum::detect('B1F3M59', $scope)->all(), static fn ($candidate): bool => $candidate->id === Sedol::class));

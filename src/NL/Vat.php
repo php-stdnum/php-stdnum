@@ -26,7 +26,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -47,10 +46,9 @@ use Stringable;
  * BMF's official cross-country VAT publication documents both checks and the
  * parallel schemes after 2020. The Belastingdienst's own algorithm text remains
  * unlocated; both checks are [CORROBORATED:nl-vat-checks], also reproducing the
- * government's worked example. The boundary is structure + these checks, existence deferred to
- * VIES (Vat and online verification, nl.vat). The unsourced "identifier/subnumber must be nonzero"
- * convention is **not** enforced — it is an issuance property, not a published
- * format rule — so all-zero edges validate structurally and are left to VIES.
+ * government's worked example. The unsourced "identifier/subnumber must be nonzero"
+ * convention concerns issuance. The validator accepts all-zero fields that meet
+ * the structural checks and makes no claim about registration.
  *
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `NL`
  * prefix; all are stripped to the canonical 12-character form.
@@ -75,7 +73,7 @@ use Stringable;
     localName: 'btw-identificatienummer',
     abbreviation: 'btw-id',
 )]
-final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -218,23 +216,6 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
      * Canonical form: the fixed 12 characters, no separators .
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Netherlands' country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'NL';
-    }
-
-    /**
-     * VIES existence-check input: the 12-character number (identical to the
-     * value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

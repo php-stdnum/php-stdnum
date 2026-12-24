@@ -21,7 +21,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers CVU separately under Argentina and Bank with local checksum evidence', function (): void {
     expect(class_exists(Cvu::class))->toBeTrue();
@@ -30,8 +29,7 @@ it('registers CVU separately under Argentina and Bank with local checksum eviden
         ->and(Registry::resolve(Cvu::class))->toBe($entry)
         ->and(Registry::idFor(Cvu::class))->toBe('ar.cvu')
         ->and(Registry::kindsOf($entry))->toBe(['bank'])
-        ->and(is_a(Cvu::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Cvu::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Cvu::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('ar.cvu', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Bank);
     }

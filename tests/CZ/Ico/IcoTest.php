@@ -14,7 +14,6 @@ use Stdnum\GenericInvalidReason;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\CZ\Ico\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Ico::class))->toBeTrue();
@@ -154,7 +153,6 @@ it('bounds the raw IČO input before trimming at exactly128bytes', function (): 
 it('keeps IČO distinct from DIČ VAT personal numbers and ten-digit premises identifiers', function (): void {
     try {
         expect(is_subclass_of(Ico::class, NationalVatNumber::class))->toBeFalse()
-            ->and(is_subclass_of(Ico::class, ExistenceVerifiable::class))->toBeFalse()
             ->and(Ico::check('CZ47117061'))->toBe(GenericInvalidReason::InvalidFormat)
             ->and(Ico::check('4711706100'))->toBe(GenericInvalidReason::InvalidLength)
             ->and(Ico::check('0000000000'))->toBe(GenericInvalidReason::InvalidLength)

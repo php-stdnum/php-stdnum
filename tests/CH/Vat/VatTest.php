@@ -27,7 +27,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\CH\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('exposes the distinct immutable Swiss marked VAT structural contract', function (): void {
     expect(class_exists(Vat::class))->toBeTrue();
@@ -37,7 +36,7 @@ it('exposes the distinct immutable Swiss marked VAT structural contract', functi
     foreach ([Validator::class, Detectable::class, Formattable::class, Fakeable::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, TemporalNationalVatNumber::class, ExistenceVerifiable::class] as $contract) {
+    foreach ([NationalVatNumber::class, TemporalNationalVatNumber::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeFalse();
     }
     expect(Vat::corroboration())->toBe([Corroboration::Checksum]);

@@ -8,13 +8,13 @@ declare(strict_types=1);
 
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\HU\InvalidVatException;
 use Stdnum\HU\Vat;
 use Stdnum\HU\VatFormat;
 use Stdnum\Tests\HU\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the published anchor and the algorithm synthetics', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -53,18 +53,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('71000000')
         ->and($vat->compact())->toBe('71000000')
         ->and((string) $vat)->toBe('71000000')
         ->and($vat->jsonSerialize())->toBe('71000000');
 });
 
-it('exposes pure VIES inputs (HU + the eight-digit national number)', function (): void {
+it('preserves the national number under the HU prefix', function (): void {
     $vat = new Vat('71000000');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('HU')
-        ->and($vat->existenceNationalNumber())->toBe('71000000');
+    expect($eu->prefix)->toBe('HU')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('71000000');
 });
 
 it('formats raw / masked / separated', function (): void {

@@ -19,7 +19,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers exactly one global musical work ISWC identity without recording or publication inference', function (): void {
     expect(array_column(Registry::all(), 'id'))->toContain('global.iswc');
@@ -29,8 +28,7 @@ it('registers exactly one global musical work ISWC identity without recording or
         ->and(Registry::resolve(Iswc::class))->toBe($entry)
         ->and(Registry::idFor(Iswc::class))->toBe('global.iswc')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.iswc')
-        ->and(is_a(Iswc::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Iswc::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Iswc::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.iswc', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::MusicalWork);
     }

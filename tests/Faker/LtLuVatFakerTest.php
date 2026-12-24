@@ -167,7 +167,7 @@ it('round-trips LT and LU generated values nationally and through EU VAT', funct
         $eu = EuVat::parse($country.$value);
         expect($eu->delegateType())->toBe($class)
             ->and($eu->value())->toBe($country.$value)
-            ->and($eu->existenceNationalNumber())->toBe($value)
+            ->and($eu->toNational()->value())->toBe($value)
             ->and($class::fromNationalNumber($value)->value())->toBe($value)
             ->and($class::parse($country.$value)->value())->toBe($value);
     }

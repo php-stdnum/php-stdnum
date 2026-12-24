@@ -21,7 +21,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers the container identifier globally in Object scopes without a national owner inference', function (): void {
     expect(class_exists(Iso6346::class))->toBeTrue();
@@ -31,8 +30,7 @@ it('registers the container identifier globally in Object scopes without a natio
         ->and(Registry::resolve(Iso6346::class))->toBe($entry)
         ->and(Registry::idFor(Iso6346::class))->toBe('global.iso6346')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.iso6346')
-        ->and(is_a(Iso6346::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Iso6346::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Iso6346::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.iso6346', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Object);
     }

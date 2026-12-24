@@ -25,7 +25,6 @@ use Stdnum\Kind;
 use Stdnum\Support\Mask;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\BR\Cpf\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Cpf::class))->toBeTrue();
@@ -38,9 +37,7 @@ it('declares a distinct immutable Brazilian CPF with Person Tax purpose and stru
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, SemanticExtractor::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class] as $contract) {
-        expect($class->implementsInterface($contract))->toBeFalse();
-    }
+    expect($class->implementsInterface(NationalVatNumber::class))->toBeFalse();
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();
     expect($metadata->id)->toBe('br.cpf')->and($metadata->iso)->toBe(Iso::BR)
         ->and($metadata->kind)->toBe(Kind::Person)->and($metadata->kinds())->toBe([Kind::Person, Kind::Tax])

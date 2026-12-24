@@ -15,7 +15,6 @@ use Stdnum\IN\Pan;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\IN\Gstin\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Gstin::class))->toBeTrue();
@@ -181,7 +180,6 @@ it('checks ASCII alphabet then width then numeric state prefix and original inpu
 it('exposes the bounded GSTIN generator without PAN identity or registration inference', function (): void {
     try {
         expect(is_subclass_of(Gstin::class, Fakeable::class))->toBeTrue()
-            ->and(is_subclass_of(Gstin::class, ExistenceVerifiable::class))->toBeFalse()
             ->and(method_exists(Gstin::class, 'fake'))->toBeTrue()
             ->and(method_exists(Gstin::class, 'getPan'))->toBeFalse()
             ->and(method_exists(Gstin::class, 'getTaxpayerName'))->toBeFalse()

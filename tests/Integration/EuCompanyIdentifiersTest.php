@@ -20,7 +20,6 @@ use Stdnum\PL\Regon;
 use Stdnum\Registry\Registry;
 use Stdnum\SE\Orgnr;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers each company identifier separately from its VAT neighbour', function (): void {
     foreach ([['pl.regon', Regon::class, Iso::PL], ['fi.ytunnus', Ytunnus::class, Iso::FI], ['se.orgnr', Orgnr::class, Iso::SE]] as [$id, $class, $iso]) {
@@ -31,7 +30,6 @@ it('registers each company identifier separately from its VAT neighbour', functi
             ->and(Registry::idFor($class))->toBe($id)->and(Registry::resolve($class))->toBe($row)
             ->and($class::corroboration())->toBe([Corroboration::Checksum])
             ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
             ->and(array_column(Scope::country($iso)->resolve(), 'class'))->toContain($class)
             ->and(array_column(Scope::kind(Kind::Company)->resolve(), 'class'))->toContain($class)
             ->and(array_column(Scope::global()->resolve(), 'class'))->not->toContain($class);

@@ -25,7 +25,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -64,7 +63,7 @@ use Stringable;
     abbreviation: 'UID',
     additionalKinds: [Kind::Company],
 )]
-final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -197,22 +196,6 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
      * Canonical form: the fixed `U` + 8 digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Austria's country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'AT';
-    }
-
-    /**
-     * VIES existence-check input: the `U########` number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

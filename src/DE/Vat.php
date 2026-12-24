@@ -27,7 +27,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -45,8 +44,8 @@ use Stringable;
  * apply (Romania "not beginning with 0", Belgium prepends a 0), so their absence
  * for Germany is meaningful. The oracle's rejection is therefore unsourced;
  * enforcing it would invent a false-negative rule. Per the format/existence
- * boundary (docs/development/architecture.md#vat-and-online-verification), we accept the number as structurally valid and leave
- * whether it is *assigned* to VIES ({@see ExistenceVerifiable}).
+ * boundary (docs/development/architecture.md#vat-and-online-verification), we accept the number as
+ * structurally valid. Intra-EU registration is a separate question.
  *
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `DE`
  * prefix; all are stripped to the canonical 9-digit form.
@@ -69,7 +68,7 @@ use Stringable;
     abbreviation: 'USt-IdNr.',
     additionalKinds: [Kind::Company],
 )]
-final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -225,22 +224,6 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
      * Canonical form: the fixed 9 digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Germany's country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'DE';
-    }
-
-    /**
-     * VIES existence-check input: the 9-digit number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

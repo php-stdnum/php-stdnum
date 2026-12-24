@@ -15,7 +15,6 @@ use Stdnum\Global\Orcid;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers distinct ORCID public identity without changing existing taxonomy or national scopes', function (): void {
     expect(array_column(Kind::cases(), 'value'))->toBe([
@@ -34,8 +33,6 @@ it('registers distinct ORCID public identity without changing existing taxonomy 
     foreach ([Kind::Person, Kind::Company, Kind::Tax, Kind::Vat, Kind::Product, Kind::MusicalWork, Kind::Recording] as $kind) {
         expect(array_column(Registry::byKind($kind), 'id'))->not->toContain('global.orcid');
     }
-    expect(interface_exists(ExistenceVerifiable::class))->toBeTrue();
-    expect(is_subclass_of(Orcid::class, ExistenceVerifiable::class))->toBeFalse();
     expect((new TypeGenerator())->definitions([$rows['global.orcid']]))->toBe(['stdnum_global_orcid' => [
         'id' => 'global.orcid', 'class' => Orcid::class, 'type' => 'Stdnum\\Doctrine\\Types\\Generated\\GlobalOrcidType',
     ]]);

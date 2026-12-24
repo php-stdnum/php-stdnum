@@ -20,7 +20,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers ISSN as its own global product identifier without national or VAT routing', function (): void {
     expect(array_column(Registry::all(), 'id'))->toContain('global.issn');
@@ -30,8 +29,7 @@ it('registers ISSN as its own global product identifier without national or VAT 
         ->and(Registry::resolve(Issn::class))->toBe($entry)
         ->and(Registry::idFor(Issn::class))->toBe('global.issn')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.issn')
-        ->and(is_a(Issn::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Issn::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Issn::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.issn', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Product);
     }

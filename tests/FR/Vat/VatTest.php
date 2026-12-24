@@ -10,13 +10,13 @@ use Stdnum\Algorithm\Luhn;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\FR\InvalidVatException;
 use Stdnum\FR\Vat;
 use Stdnum\FR\VatFormat;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Tests\FR\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the numeric, Monaco and alphanumeric anchors', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()
@@ -83,7 +83,7 @@ it('implements the core contracts and exposes value/compact/key/siren', function
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('73700000003')
         ->and($vat->compact())->toBe('73700000003')
         ->and($vat->key)->toBe('73')
@@ -92,11 +92,13 @@ it('implements the core contracts and exposes value/compact/key/siren', function
         ->and($vat->jsonSerialize())->toBe('73700000003');
 });
 
-it('exposes pure VIES inputs (FR + the 11-char national number)', function (): void {
+it('preserves the national number under the FR prefix', function (): void {
     $vat = new Vat('73700000003');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('FR')
-        ->and($vat->existenceNationalNumber())->toBe('73700000003');
+    expect($eu->prefix)->toBe('FR')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('73700000003');
 });
 
 it('formats raw / masked / separated', function (): void {

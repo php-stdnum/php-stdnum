@@ -20,7 +20,6 @@ use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 function isbnIntegrationSpecimens(): array
 {
@@ -39,8 +38,7 @@ it('registers separate ISBN identities in the existing global product scope', fu
         ->and($entry['scheme'])->toBe('global')->and(Registry::kindsOf($entry))->toBe(['product'])
         ->and(Registry::resolve($class))->toBe($entry)->and(Registry::idFor($class))->toBe($id)
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain($id)
-        ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array($id, array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Product);
     }

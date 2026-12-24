@@ -174,7 +174,7 @@ it('keeps Irish and Dutch date-free generation and signed seed equivalence expli
 it('round trips Irish and Dutch generated values through the national and EU parsers', function (string $class): void {
     foreach ([0, 1, 42, 1999, -1, PHP_INT_MIN, PHP_INT_MAX] as $seed) {
         $generated = $class::fake(seed: $seed);
-        $prefixed = $generated->existenceCountryCode().$generated->value();
+        $prefixed = ($class === IrishVat::class ? 'IE' : 'NL').$generated->value();
         expect($class::fromNationalNumber($generated->value())->value())->toBe($generated->value())
             ->and($class::parse($prefixed)->value())->toBe($generated->value())
             ->and(\Stdnum\EU\Vat::parse($prefixed)->value())->toBe($prefixed);

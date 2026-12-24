@@ -17,7 +17,6 @@ use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\FI\Ytunnus\TestVectors;
 use Stdnum\Tests\Oracle\FixtureCorpusRunner;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Ytunnus::class))->toBeTrue();
@@ -158,7 +157,6 @@ it('keeps Business ID checksum overlap separate from Finnish VAT registration an
     expect(Vat::isValid('FI12345671'))->toBeTrue()->and(Ytunnus::check('FI12345671'))->toBe(GenericInvalidReason::InvalidFormat)
         ->and(Vat::isValid('12345671'))->toBeTrue()->and(Ytunnus::isValid('12345671'))->toBeTrue()
         ->and(is_subclass_of(Ytunnus::class, NationalVatNumber::class))->toBeFalse()
-        ->and(is_subclass_of(Ytunnus::class, ExistenceVerifiable::class))->toBeFalse()
         ->and(Ytunnus::check('150600A905P'))->toBe(GenericInvalidReason::InvalidFormat)
         ->and(Ytunnus::check('003712345671'))->toBe(GenericInvalidReason::InvalidLength)
         ->and(Ytunnus::check('12345671' . '001'))->toBe(GenericInvalidReason::InvalidLength);

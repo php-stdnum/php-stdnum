@@ -18,7 +18,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers ISNI as exactly one global public identity without person or company classification', function (): void {
     expect(array_column(Registry::all(), 'id'))->toContain('global.isni');
@@ -28,8 +27,7 @@ it('registers ISNI as exactly one global public identity without person or compa
         ->and(Registry::resolve(Isni::class))->toBe($entry)
         ->and(Registry::idFor(Isni::class))->toBe('global.isni')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.isni')
-        ->and(is_a(Isni::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Isni::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Isni::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.isni', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::PublicIdentity);
     }

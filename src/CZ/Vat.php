@@ -28,7 +28,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -65,7 +64,7 @@ use Stringable;
  *  - The 9-digit **leading-6 special form** has a [CORROBORATED:cz-vat-vcp-leading-6]
  *    structure (only the OECD Czechia sheet states it) and an
  *    [UNSOURCED, not enforced] (reverse-engineered) check digit, so it is accepted on structure
- *    alone and deferred to VIES — python-stdnum enforces that check digit.
+ *    alone. The python-stdnum validator enforces that check digit.
  *  - The RČ form applies **future-date check** (docs/development/architecture.md#deterministic-generation-and-time): a birth date after the
  *    reference `now` is rejected, which python-stdnum does not do. `now` is
  *    injectable for deterministic tests and defaults to the current UTC time.
@@ -101,7 +100,7 @@ use Stringable;
     // facet set and {@see kinds()} reports the per-value subset (Registry and detection, Registry and detection).
     additionalKinds: [Kind::Company, Kind::Person, Kind::Tax],
 )]
-final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalDetectable, TemporalNationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalDetectable, TemporalNationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -155,7 +154,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
                 $isNaturalPerson = false;
             } elseif ($length === 9 && $normalized[0] === '6') {
                 // Individual without an RČ: [CORROBORATED] structure, [UNSOURCED, not enforced] check
-                // digit — accepted on structure alone and deferred to VIES (docs/reference/cz.md#cz-vat-provenance).
+                // digit — accepted on structure alone (docs/reference/cz.md#cz-vat-provenance).
                 // It enforces no checksum, so this branch corroborates nothing.
                 // The leading-6 form has no birth number, so it is not the RČ form:
                 // its holder may be an individual or a legal entity (kinds()).
@@ -322,22 +321,6 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
      * Canonical form: the 8, 9 or 10 digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Czech country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'CZ';
-    }
-
-    /**
-     * VIES existence-check input: the digits (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

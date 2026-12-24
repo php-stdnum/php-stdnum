@@ -36,13 +36,11 @@ $assert = static function (bool $condition, string $label) use (&$checks): void 
     }
 };
 $paths = [];
-foreach ([Orcid::class, OrcidFormat::class, Isni::class, Registry::class, Stdnum\Verification\ExistenceVerifiable::class] as $class) {
+foreach ([Orcid::class, OrcidFormat::class, Isni::class, Registry::class] as $class) {
     $path = (new ReflectionClass($class))->getFileName();
     $assert(is_string($path) && str_starts_with(realpath($path), realpath($root).'/src/'), 'own loaded source');
     $paths[$class] = $path;
 }
-$assert(interface_exists(Stdnum\Verification\ExistenceVerifiable::class), 'real existence capability interface');
-$assert(! is_subclass_of(Orcid::class, Stdnum\Verification\ExistenceVerifiable::class), 'no existence capability');
 $data = json_decode(file_get_contents($root.'/tests/Global/Orcid/native.generated.json'), true, flags: JSON_THROW_ON_ERROR);
 $assert($data['schema_version'] === 1 && $data['registry_id'] === 'global.orcid' && $data['identity'] === 'Open Researcher and Contributor ID', 'exact source identity');
 $assert($data['control_standard'] === 'ISO/IEC 7064:2003 MOD 11-2' && $data['comparison_standard'] === 'ISO 27729:2024 Annex A', 'exact control version');
@@ -112,7 +110,7 @@ foreach ([Scope::global(), Scope::kind(Kind::PublicIdentity), Scope::everything(
     $assert(array_column($matches, 'id') === [Isni::class, Orcid::class] && $list->best() === null, 'equal evidence structural ambiguity');
 }
 $assert(array_column($detector->detect($uri, Scope::global())->all(), 'id') === [Orcid::class], 'qualified URI distinction');
-foreach (['toIsni', 'toUri', 'getResearcher', 'isAuthenticated', 'isAssigned', 'exists', 'getStatus', 'getBirthDate', 'getGender'] as $method) {
+foreach (['toIsni', 'toUri', 'getResearcher', 'isAuthenticated', 'isAssigned', 'exists', 'existenceCountryCode', 'existenceNationalNumber', 'getStatus', 'getBirthDate', 'getGender'] as $method) {
     $assert(! method_exists(Orcid::class, $method), 'no unsupported identity/status/conversion API');
 }
 $oldArgs = ini_set('zend.exception_ignore_args', '0');

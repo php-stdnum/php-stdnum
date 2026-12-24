@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use Stdnum\Algorithm\Luhn;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\IT\PartitaIva\Enum\PartitaIvaFormat;
@@ -49,6 +50,7 @@ it('implements the core contracts and exposes value/compact/check-digit', functi
     $iva = new PartitaIva('70000000011');
 
     expect($iva)->toBeInstanceOf(Validator::class)
+        ->and($iva)->toBeInstanceOf(NationalVatNumber::class)
         ->and($iva)->toBeInstanceOf(Formattable::class)
         ->and($iva->value())->toBe('70000000011')
         ->and($iva->compact())->toBe('70000000011')  // identity: fixed 11 digits
@@ -92,4 +94,21 @@ it('keeps the final control distinct from the final office digit', function (): 
     $iva = PartitaIva::parse('12345670017');
     expect($iva->checkDigit)->toBe(7)
         ->and($iva->format(PartitaIvaFormat::Separated))->toBe('1234567 001 7');
+});
+
+it('preserves the national number under the IT prefix', function (): void {
+    $iva = new PartitaIva('70000000011');
+    $eu = Stdnum\EU\Vat::fromNational($iva);
+
+    expect($eu->prefix)->toBe('IT')
+        ->and($eu->toNational())->toEqual($iva)
+        ->and($eu->toNational()->value())->toBe('70000000011');
+});
+
+it('takes only the raw string in its constructor — no injected client', function (): void {
+    $params = (new ReflectionMethod(PartitaIva::class, '__construct'))->getParameters();
+
+    expect($params)->toHaveCount(1)
+        ->and($params[0]->getName())->toBe('value')
+        ->and((string) $params[0]->getType())->toBe('string');
 });
