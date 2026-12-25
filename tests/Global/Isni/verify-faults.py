@@ -75,7 +75,7 @@ def faults():
         ('invented-all-zero-body-ban', 'native', [(ISNI, replace('if (! IsniChecksum::isValid($normalized))', "if (substr($normalized, 0, 15) === '000000000000000' || ! IsniChecksum::isValid($normalized))"))]),
         ('unsupported-ORCID-hyphen-equivalence', 'native', [(STRUCT, replace("        if (str_starts_with($normalized, 'ISNI ')) {", "        $normalized = str_replace('-', '', $normalized);\n        if (str_starts_with($normalized, 'ISNI ')) {"))]),
         ('wrong-printed-block-delimiters', 'native', [(ISNI, replace("IsniFormat::Printed => 'ISNI '", "IsniFormat::Printed => 'ISNI-'"))]),
-        ('wrong-public-identity-kind', 'native', [('resources/registry/manifest.generated.php', replace("'kind' => 'public_identity'", "'kind' => 'person'"))]),
+        ('wrong-public-identity-kind', 'native', [('resources/registry/manifest.generated.php', replace("'kind' => 'public_identity',\n    'name' => 'International Standard Name Identifier'", "'kind' => 'person',\n    'name' => 'International Standard Name Identifier'"))]),
         ('person-inference-from-digits', 'native', [(ISNI, replace('    public function value(): string', "    public function isPerson(): bool { return $this->value[0] === '0'; }\n\n    public function value(): string"))]),
         ('missing-ISNI-registry-entry', 'native', [('resources/registry/manifest.generated.php', remove_registry_entry)]),
         ('false-allocation-promise', 'native', [('src/Registry/FakerQualityGenerator.php', replace("'assignment' => ['issued' => false", "'assignment' => ['issued' => true"))]),
