@@ -4,7 +4,9 @@ Use `Stdnum\Localization\ValidationMessages` to display a failure in plain PHP. 
 
 The package bundles [76 locales](../development/translations.md#bundled-locales) across 73 primary language codes, including all 24 official EU languages. Choose the reader's language independently of the identifier's country.
 
-English and Romanian are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remain unchanged through v0.5.1. The original 50 messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales.
+English and Romanian are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1. Thai (`th`) and Uzbek (`uz`) are also marked as reviewed for v0.5.1, following [feedback from a native Thai speaker](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and a [native review of the Uzbek catalogue](https://github.com/php-stdnum/php-stdnum/pull/28). The resulting corrections came after v0.5.1.
+
+The original 50 messages in the 74 locales other than English and Romanian were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales.
 
 [Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to suggest a change to one message or review a whole catalogue. The translation guide lists [open wording questions](../development/translations.md#review-and-corrections).
 
