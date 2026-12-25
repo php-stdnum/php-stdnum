@@ -156,7 +156,7 @@ For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a te
 
 ## Framework hosts
 
-CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI has 14 jobs including four library suites, the path selector and adapter analysis.
+CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `bin/check-junit.php`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI has 14 jobs including four library suites, the path selector and adapter analysis.
 
 | Application jobs | PHP | Selection |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ CI runs eight representative application hosts on manual dispatch and for each m
 
 The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
 
-Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. It compares the installed library with the checkout before and after its tests and refuses a changed, missing or additional file.
+Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. It compares the installed library with the checkout before and after its tests and refuses a changed, missing or additional file. A deprecation, notice or warning in the application tests fails the host. PHPUnit leaves out diagnostics silenced with `@`, the form in which Symfony and Doctrine announce their deprecations, so a host does not show that an adapter uses a deprecated framework API.
 
 ### Local application matrix
 

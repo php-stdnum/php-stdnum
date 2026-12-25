@@ -7,7 +7,7 @@ import stat
 import subprocess
 import xml.etree.ElementTree as ET
 
-from verification_storage import digest, signature, source_identity
+from verification_storage import CommandError, checked_run, digest, signature, source_identity
 
 def qualify_tool_changes(original, current):
     if original != current:
@@ -56,6 +56,15 @@ def physical_snapshot_identity(package, receipt):
     if changed := sorted(name for name in observed.keys() | receipt.keys() if observed.get(name) != receipt.get(name)):
         raise RuntimeError(f'Physical host snapshot differs from the original complete source receipt: {changed[0]}')
     return actual
+
+
+def require_clean_report(php, work, environment):
+    """Refuse a suite that raised a deprecation or notice. Pest prints them and passes, whatever phpunit.xml asks for."""
+    log = work/'application.log'
+    try:
+        checked_run([php, work/'package/bin/check-junit.php', work/'junit.xml', log], work, environment, work/'report.log')
+    except CommandError as error:
+        raise CommandError(f'The application suite did not pass cleanly; see {log}', log) from error
 
 
 def host_test_counts(report_path, configuration):

@@ -205,7 +205,7 @@ jobs:
             range="$BASE...$HEAD"
           fi
           changed="$(git diff --no-renames --name-only "$range")"
-          if grep -qE '^(src/|resources/|composer\.json$|\.gitattributes$|tests/Integration/|tests/Contract/TraceSurvey\.php$|tests/RO/Cnp/TestVectors\.php$|\.github/workflows/)' <<< "$changed"; then
+          if grep -qE '^(src/|resources/|composer\.json$|\.gitattributes$|bin/check-junit\.php$|tests/Integration/|tests/Contract/TraceSurvey\.php$|tests/RO/Cnp/TestVectors\.php$|\.github/workflows/)' <<< "$changed"; then
             echo run=true >> "$GITHUB_OUTPUT"
           else
             echo run=false >> "$GITHUB_OUTPUT"

@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verification_storage import add_storage_arguments, argument_identity, checked_run, run_command_line, runtime_identity, workspace_from_args
 from composer_mirror import configure_repository
-from host_source_bridge import complete_application_host, host_test_counts, verify_installed_runtime
+from host_source_bridge import complete_application_host, host_test_counts, require_clean_report, verify_installed_runtime
 
 
 def execute(command, cwd, environment, log):
@@ -177,6 +177,7 @@ def main():
     tree.write(configuration, encoding="unicode", xml_declaration=True)
     runner = [php, str(work / "vendor/bin/paratest"), "-p", str(args.processes)] if args.phpunit else [php, str(work / "vendor/bin/pest"), "--ci", "--parallel", f"--processes={args.processes}", "--compact"]
     execute(runner + ["--configuration=" + str(configuration), "--log-junit=" + str(work / "junit.xml")], fixture, environment, work / "application.log")
+    require_clean_report(php, work, environment)
     counts = host_test_counts(work / "junit.xml", tree)
     analysis = work / "phpstan.neon"
     analysis_paths = [installed / "src/Doctrine"]

@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verification_storage import add_storage_arguments, argument_identity, checked_run, run_command_line, runtime_identity, workspace_from_args
 from composer_mirror import configure_repository
-from host_source_bridge import complete_application_host, host_test_counts, verify_installed_runtime
+from host_source_bridge import complete_application_host, host_test_counts, require_clean_report, verify_installed_runtime
 
 
 def execute(command, cwd, environment, logfile):
@@ -204,6 +204,7 @@ def main():
     else:
         application = [php, str(work / "vendor/bin/pest"), "--ci", "--configuration=" + str(configuration), "--parallel", f"--processes={args.processes}", "--compact", "--log-junit=" + str(work / "junit.xml")]
     execute(application, fixture, environment, work / "application.log")
+    require_clean_report(php, work, environment)
     counts = host_test_counts(work / "junit.xml", config_tree)
     analysis = work / "phpstan.neon"
     analysis.write_text("parameters:\n    level: max\n    paths:\n"

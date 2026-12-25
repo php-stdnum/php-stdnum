@@ -8,8 +8,8 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from host_source_bridge import complete_application_host, qualify_tool_changes, physical_snapshot_identity, verify_installed_runtime
-from verification_storage import digest, signature, source_identity
+from host_source_bridge import complete_application_host, qualify_tool_changes, physical_snapshot_identity, require_clean_report, verify_installed_runtime
+from verification_storage import CommandError, digest, signature, source_identity, storage_environment
 
 
 class HostSourceBridgeTests(unittest.TestCase):
@@ -122,6 +122,25 @@ class HostSourceBridgeTests(unittest.TestCase):
         complete_application_host(storage, {'passed': True}, self.receipt)
         self.assertEqual([{'passed': True}], completed)
         self.assertEqual({'passed': True}, json.loads((self.root/'result.json').read_text()))
+
+    def test_a_suite_that_printed_a_diagnostic_does_not_pass(self):
+        (self.package/'bin').mkdir()
+        shutil.copy(Path(__file__).resolve().parents[2]/'bin/check-junit.php', self.package/'bin')
+        (self.root/'junit.xml').write_text('<testsuites><testsuite tests="1" assertions="2" errors="0" failures="0" skipped="0">'
+                                           '<testcase name="passes" class="Suite" assertions="2"/></testsuite></testsuites>')
+        log = self.root/'application.log'
+        environment = storage_environment(self.root/'work', self.root, reserve_bytes=16*1024*1024)
+        for summary, clean in [('  Tests:    1 passed (2 assertions)', True), ('OK (1 test, 2 assertions)', True),
+                               ('  Tests:    1 deprecated, 0 passed (2 assertions)', False), ('  Tests:    1 notice, 0 passed (2 assertions)', False),
+                               ('OK, but there were issues!\nTests: 1, Assertions: 2, Deprecations: 1.', False)]:
+            with self.subTest(summary=summary):
+                log.write_text(summary+'\n')
+                if clean:
+                    require_clean_report(shutil.which('php'), self.root, environment)
+                    continue
+                with self.assertRaisesRegex(CommandError, 'did not pass cleanly') as caught:
+                    require_clean_report(shutil.which('php'), self.root, environment)
+                self.assertEqual(log, caught.exception.log)
 
     def test_changed_tool_cannot_bridge_an_explicit_failed_result(self):
         storage = self.completion_storage()

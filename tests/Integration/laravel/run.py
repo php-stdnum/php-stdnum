@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verification_storage import add_storage_arguments, argument_identity, checked_run, run_command_line, runtime_identity, workspace_from_args
 from composer_mirror import configure_repository
-from host_source_bridge import complete_application_host, host_test_counts, verify_installed_runtime
+from host_source_bridge import complete_application_host, host_test_counts, require_clean_report, verify_installed_runtime
 
 
 def run(command, cwd, environment, logfile):
@@ -117,6 +117,7 @@ def main():
         file.text = str(fixture / file.text)
     xml.write(configuration, encoding="utf-8", xml_declaration=True)
     run([php, str(work / "vendor/bin/paratest"), "-p", str(args.processes), "-c", str(configuration), "--log-junit=" + str(work / "junit.xml")], work, environment, work / "application.log")
+    require_clean_report(php, work, environment)
     counts = host_test_counts(work / "junit.xml", xml)
     # Analyze against this actual framework major, without loading optional Symfony glue.
     analysis = "parameters:\n    level: max\n    paths:\n        - vendor/php-stdnum/php-stdnum/src/Laravel\n        - vendor/php-stdnum/php-stdnum/src/RO/Cnp/Laravel\n    tmpDir: phpstan-cache\n"
