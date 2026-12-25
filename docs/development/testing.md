@@ -171,7 +171,7 @@ Each host checks its actual dependency graph, PHP platform, loaded sources, fixt
 
 ### Local application matrix
 
-The [local runner](../../tests/Integration/run-host-matrix.py) defines 51 application profiles. Eight cover Laravel, 14 Symfony and 29 Doctrine. The standard Laravel profiles pin 12.77.0 on PHP 8.3–8.5 and 13.46.0 on PHP 8.3–8.6. A separate PHP 8.4 profile resolves Laravel 13 with FakerPHP 1.24.1. CI resolves the requested Laravel majors independently.
+The [local runner](../../tests/Integration/run-host-matrix.py) defines 53 application profiles. Eight cover Laravel, 15 Symfony and 30 Doctrine. The standard Laravel profiles pin 12.77.0 on PHP 8.3–8.5 and 13.46.0 on PHP 8.3–8.6. A separate PHP 8.4 profile resolves Laravel 13 with FakerPHP 1.24.1. On PHP 8.6 there is one Symfony profile with version 8.1, Forms and Serializer, and one Doctrine profile with DBAL 4.5 and ORM 3 on SQLite. CI resolves the requested Laravel majors independently.
 
 For one profile, set up a [workspace](#workspaces) and run the following commands. Use a fresh directory for each run. The runner needs only the selected PHP binaries and their SQLite extensions. Use `--sqlite86` with a directory containing matching `pdo_sqlite.so` and `sqlite3.so` modules if PHP 8.6 does not load them by default.
 

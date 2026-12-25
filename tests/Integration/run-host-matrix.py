@@ -67,7 +67,7 @@ def graphs():
                 '--framework='+major, '--framework-version='+version)
     add('laravel13-faker-php8.4', 'laravel', '8.4', '--framework=13', '--fakerphp=1.24.1')
     for version, runtimes in [('6.4', ['8.3', '8.4', '8.5']),
-                              ('7.4', ['8.3', '8.4', '8.5']), ('8.1', ['8.4', '8.5']),
+                              ('7.4', ['8.3', '8.4', '8.5']), ('8.1', ['8.4', '8.5', '8.6']),
                               ('8.2', ['8.4'])]:
         for php in runtimes:
             add(f'current{version}-php{php}', 'symfony', php, '--symfony='+version,
@@ -104,7 +104,8 @@ def graphs():
     add('minimum-orm3', 'doctrine', '8.3', '--dbal=3.10', '--orm-version=3.7.0', '--with-package=doctrine/dbal:3.10.0')
     add('orm3-dbal3-php83', 'doctrine', '8.3', '--dbal=3.10')
     add('orm3-dbal4-php85', 'doctrine', '8.5', '--dbal=4.5')
-    expected = {'laravel': 8, 'symfony': 14, 'doctrine': 29}
+    add('orm3-dbal4-php86', 'doctrine', '8.6', '--dbal=4.5')
+    expected = {'laravel': 8, 'symfony': 15, 'doctrine': 30}
     if len({r['name'] for r in rows}) != sum(expected.values()) or {k: sum(r['kind'] == k for r in rows) for k in expected} != expected:
         raise RuntimeError('The supported release graph definition is incomplete or duplicated')
     return rows
