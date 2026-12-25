@@ -165,7 +165,9 @@ CI runs eight representative application hosts on manual dispatch and for each m
 | Symfony | 8.4 | 6.4, 7.4 and 8.2 |
 | Doctrine | 8.4 | Symfony 8.2 and a pinned DBAL 4.6.0 graph on Symfony 8.1 |
 
-The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+
+Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. It compares the installed library with the checkout before and after its tests and refuses a changed, missing or additional file.
 
 ### Local application matrix
 

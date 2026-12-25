@@ -124,9 +124,6 @@ def main():
     run([php, str(work / "vendor/bin/phpstan"), "analyse", "--no-progress", "--memory-limit=1G"], work, environment, work / "phpstan.log")
     run([php, composer, "validate", "--strict"], work, environment, work / "validate.log")
     run([php, composer, "check-platform-reqs"], work, environment, work / "platform.log")
-    for relative, expected in receipt.items():
-        if hashlib.sha256((package / relative).read_bytes()).hexdigest() != expected:
-            raise RuntimeError(f"Tested source changed: {relative}")
     packages = json.loads((work / "vendor/composer/installed.json").read_text())["packages"]
     versions = {p["name"]: p["version"] for p in packages}
     actual_major = versions["laravel/framework"].lstrip("v").split(".")[0]
@@ -140,7 +137,6 @@ def main():
     (work / "dependencies.json").write_text(json.dumps(inventory, indent=2) + "\n")
     source_identity = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode()).hexdigest()
     result = {"php": version, "php_binary": str(Path(php).resolve()), "laravel": versions["laravel/framework"], "framework_constraint": framework_constraint, "console_constraint": args.console_version, "prefer_lowest": args.prefer_lowest, "resolution_command": resolution, "lock_sha256": hashlib.sha256((work / "composer.lock").read_bytes()).hexdigest(), "dependencies": versions, "source_sha256": source_identity, "counts": counts, "source_files": len(receipt), "production_files": production, "types": int(loaded), "sqlite": True, "source": str(installed / "src"), "phpstan": "passed", "platform": "passed", "composer_strict": "passed", "features": ["discovery", "discovery-opt-out", "manual-provider-file", "legacy-coexistence", "validation", "form-request-http", "eloquent-sqlite", "http-resource", "en-ro", "privacy-traces"]}
-    (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     complete_application_host(storage, result, receipt)
     storage.close()
     print(json.dumps(result))

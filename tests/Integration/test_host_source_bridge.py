@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Physical hosts bind source bytes and modes."""
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import tempfile
@@ -76,7 +77,7 @@ class HostSourceBridgeTests(unittest.TestCase):
         changed = self.package/'src/Example.php'
         changed.write_bytes(b'physical snapshot fault\n')
         self.assertEqual(changed.read_bytes(), b'physical snapshot fault\n')
-        with self.assertRaises(RuntimeError): physical_snapshot_identity(self.package, self.receipt)
+        with self.assertRaisesRegex(RuntimeError, 'src/Example.php'): physical_snapshot_identity(self.package, self.receipt)
 
     def test_generated_configuration_is_refused_inside_the_package(self):
         name = 'tests/Integration/symfony/config/reference.php'
@@ -92,6 +93,35 @@ class HostSourceBridgeTests(unittest.TestCase):
         return SimpleNamespace(work=self.root, source=self.source, state={'source_identity': signature(self.original)},
                                reuse=reuse, previous={'lock_sha256': 'a'*64}, complete=normal_completion,
                                complete_external=lambda result, lock: None)
+
+    def test_a_host_completes_only_while_its_installed_library_is_unchanged(self):
+        installed = self.root/'vendor/php-stdnum/php-stdnum'
+        shutil.copytree(self.source/'src', installed/'src')
+        example = installed/'src/Example.php'
+        original = example.read_bytes()
+        completed = []
+        storage = SimpleNamespace(work=self.root, source=self.source, state={'source_identity': signature(self.original)},
+                                  reuse=False, complete=completed.append)
+        faults = {
+            'changed': lambda: example.write_bytes(b'changed\n'),
+            'removed': example.unlink,
+            'added': (installed/'src/Added.php').touch,
+            'added below resources': lambda: ((installed/'resources').mkdir(), (installed/'resources/added.json').touch()),
+            'replaced by a link': lambda: (example.unlink(), example.symlink_to(self.source/'src/Example.php')),
+        }
+        for name, change in faults.items():
+            with self.subTest(fault=name):
+                change()
+                with self.assertRaisesRegex(RuntimeError, 'Installed runtime source'):
+                    complete_application_host(storage, {'passed': True}, self.receipt)
+                self.assertEqual([], completed)
+                self.assertFalse((self.root/'result.json').exists())
+                shutil.rmtree(installed)
+                shutil.copytree(self.source/'src', installed/'src')
+        self.assertEqual(original, example.read_bytes())
+        complete_application_host(storage, {'passed': True}, self.receipt)
+        self.assertEqual([{'passed': True}], completed)
+        self.assertEqual({'passed': True}, json.loads((self.root/'result.json').read_text()))
 
     def test_changed_tool_cannot_bridge_an_explicit_failed_result(self):
         storage = self.completion_storage()

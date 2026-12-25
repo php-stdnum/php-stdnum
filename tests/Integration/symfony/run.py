@@ -170,8 +170,7 @@ def main():
     execute([php, composer, "validate", "--strict"], work, environment, work / "composer-validate.log")
     execute([php, composer, "check-platform-reqs"], work, environment, work / "platform.log")
     installed = work / "vendor/php-stdnum/php-stdnum"
-    runtime = verify_installed_runtime(source, package, installed, receipt)
-    production_files = len(runtime)
+    production_files = len(verify_installed_runtime(source, package, installed, receipt))
     if production_files < 300:
         raise RuntimeError(f"Incomplete production source population: {production_files}")
     fixture = package / "tests/Integration/symfony"
@@ -218,12 +217,6 @@ def main():
     execute([php, str(work / "vendor/bin/phpstan"), "analyse", "-c", str(analysis), "--no-progress"], work, environment, work / "phpstan.log")
     packages = json.loads((work / "vendor/composer/installed.json").read_text())["packages"]
     versions = {p["name"]: p["version"] for p in packages if p["name"].startswith("symfony/")}
-    for relative, digest in receipt.items():
-        if hashlib.sha256((package / relative).read_bytes()).hexdigest() != digest:
-            raise RuntimeError(f"Application execution modified package snapshot: {relative}")
-        if relative in runtime:
-            if hashlib.sha256((installed / relative).read_bytes()).hexdigest() != digest:
-                raise RuntimeError(f"Application execution modified installed production file: {relative}")
     inventory = {p["name"]: {"version": p["version"], "reference": p.get("dist", {}).get("reference", p.get("source", {}).get("reference")), "require": p.get("require", {})} for p in packages}
     (work / "installed-packages.json").write_text(json.dumps(inventory, indent=2) + "\n")
     result = {"php": version, "php_binary": php, "frameworks": versions, "translation": not args.without_translation, "forms": args.with_forms, "serializer": args.with_serializer, "validator": not args.without_validator, "installation_only": args.installation_only, "prefer_lowest": args.prefer_lowest, "test_runner": f"ParaTest {args.processes}" if args.phpunit else f"Pest {args.processes}", **counts, "source_files": len(receipt), "production_files": production_files,
@@ -231,7 +224,6 @@ def main():
               "lock_sha256": hashlib.sha256((work / "composer.lock").read_bytes()).hexdigest(),
               "source_sha256": hashlib.sha256(json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
               "dependency_inventory": str(work / "installed-packages.json"), "resolution": resolution}
-    (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     complete_application_host(storage, result, receipt)
     storage.close()
     print(json.dumps(result))
