@@ -28,11 +28,6 @@ final class Belfiore
     /** @var array<string, string>|null */
     private static ?array $map = null;
 
-    public static function exists(#[\SensitiveParameter] string $code): bool
-    {
-        return isset(self::map()[$code]);
-    }
-
     public static function name(#[\SensitiveParameter] string $code): ?string
     {
         return self::map()[$code] ?? null;

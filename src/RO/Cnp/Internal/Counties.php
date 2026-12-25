@@ -68,18 +68,6 @@ final class Counties
     }
 
     /**
-     * Ordered list of every valid JJ as a zero-padded string. Always
-     * returns string values regardless of PHP's int-key coercion so the
-     * Faker can iterate deterministically.
-     *
-     * @return list<string>
-     */
-    public static function codes(): array
-    {
-        return array_map(static fn (County $c): string => $c->code, array_values(self::map()));
-    }
-
-    /**
      * @return array<string, County>
      */
     private static function map(): array

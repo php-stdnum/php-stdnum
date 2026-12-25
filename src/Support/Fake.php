@@ -182,24 +182,6 @@ final class Fake
     }
 
     /**
-     * Draw a uniform birth date whose age at $now lies in [minAge, maxAge],
-     * returned at midnight UTC. Consumes one call to {@see Random::nextInt()}.
-     *
-     * @throws InvalidArgumentException when the full age window has no representable UTC calendar endpoints
-     */
-    public static function birthDateInAgeRange(Random $rng, DateTimeImmutable $now, int $minAge, int $maxAge): DateTimeImmutable
-    {
-        $range = self::drawRange($now, $minAge, $maxAge) ?? throw new InvalidArgumentException(sprintf(
-            'Faker cannot draw a birth date for the age window [%d, %d] at %s: it has no 64-bit timestamp form.',
-            $minAge,
-            $maxAge,
-            date_format($now, 'Y-m-d'),
-        ));
-
-        return self::draw($rng, $range[0], $range[1]);
-    }
-
-    /**
      * The part of the age window [minAge, maxAge] at `$now` that an identifier
      * can carry, as its first and last day — or null when it carries none of it.
      *
@@ -305,7 +287,7 @@ final class Fake
         $now = self::toUtcMidnight($now);
         [$year, $month, $day] = self::FIRST_DAY;
         // If the day before FIRST_DAY is still in range, the full window cannot be drawn.
-        if ($minAge < 0 || $minAge > $maxAge || $maxAge >= self::civilAge($now, $year, $month, $day - 1)) {
+        if ($maxAge >= self::civilAge($now, $year, $month, $day - 1)) {
             return null;
         }
 
