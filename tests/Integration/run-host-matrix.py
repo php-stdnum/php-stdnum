@@ -221,7 +221,8 @@ class PrivateDatabases:
             self.run([self.pg_bin/'initdb', '-D', self.pg_data, '-A', 'trust', '-U', 'stdnum'], 'pg-init')
             self.launch('pg', [self.pg_bin/'postgres', '-D', self.pg_data, '-h', '', '-k', self.pg_socket,
                               '-p', '55439', '-c', 'logging_collector=off', '-c', 'log_min_messages=error'],
-                        [self.pg_bin/'pg_isready', '-h', self.pg_socket, '-p', '55439', '-U', 'stdnum'],
+                        # Without a database name the server logs that the one named after the user is missing.
+                        [self.pg_bin/'pg_isready', '-h', self.pg_socket, '-p', '55439', '-U', 'stdnum', '-d', 'postgres'],
                         self.pg_data/'postmaster.pid', self.pg_data)
             self.run([self.pg_bin/'createdb', '-h', self.pg_socket, '-p', '55439', '-U', 'stdnum', 'stdnum'], 'pg-createdb')
             self.configs['pg'] = {'driver': 'pdo_pgsql', 'host': str(self.pg_socket), 'port': 55439, 'user': 'stdnum', 'dbname': 'stdnum'}
@@ -231,7 +232,7 @@ class PrivateDatabases:
             server = ['mariadbd', '--no-defaults', '--datadir='+str(self.maria_data),
                       '--socket='+str(self.maria_socket), '--pid-file='+str(self.work/'mariadb.pid'),
                       '--skip-networking', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci',
-                      '--innodb-buffer-pool-size=64M', '--log-error=/dev/stderr']
+                      '--innodb-buffer-pool-size=64M']
             self.launch('mariadb', server,
                         ['mariadb-admin', '--no-defaults', '--protocol=SOCKET', '--socket='+str(self.maria_socket), '--user=root', 'ping'],
                         self.work/'mariadb.pid', self.maria_data)

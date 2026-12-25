@@ -8,6 +8,7 @@ import json
 import os
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -376,6 +377,31 @@ finally:
                     db.servers['pg'][0].join(5)
                     sentinel.terminate()
                     sentinel.wait(timeout=3)
+
+    @unittest.skipIf(os.geteuid() == 0, 'Database servers refuse to run as root')
+    def test_real_servers_start_and_stop_without_errors_in_their_logs(self):
+        try:
+            socket.socket(socket.AF_UNIX).close()
+        except OSError:
+            self.skipTest('This environment does not allow Unix sockets')
+        pg_bin = Path('/usr/lib/postgresql/16/bin')
+        servers = {'pg': (pg_bin/'initdb').exists(), 'mariadb': shutil.which('mariadb-install-db') is not None}
+        if not any(servers.values()):
+            self.skipTest('No supported database server is installed')
+        for name in [name for name, installed in servers.items() if installed]:
+            # Unix socket paths are limited to 107 bytes, so do not follow TMPDIR.
+            with self.subTest(database=name), tempfile.TemporaryDirectory(dir='/tmp') as folder:
+                root = Path(folder)
+                english = dict(os.environ, LC_ALL='C.UTF-8')
+                env = storage_environment(root/'hosts', root, base=english, reserve_bytes=16*1024*1024)
+                db = host_matrix.PrivateDatabases(root/'db', env, pg_bin)
+                try:
+                    db.start({name})
+                finally:
+                    db.close()
+                log = (db.work/(name+'-server.log')).read_text()
+                self.assertIn('ready', log)
+                self.assertNotRegex(log, "FATAL|ERROR|Can't")
 
     def test_failed_service_stop_prevents_passing(self):
         db, _ = self.database(1)
