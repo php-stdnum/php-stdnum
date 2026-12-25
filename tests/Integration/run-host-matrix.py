@@ -196,7 +196,7 @@ class PrivateDatabases:
                 if errors or not thread.is_alive() or time.monotonic() >= deadline:
                     reason = '; '.join(errors) or last_error or ('startup timed out' if thread.is_alive() else 'server exited')
                     raise CommandError(f'Private database did not become ready: {name} {reason}', self.work/(name+'-server.log'))
-                if datadir in self.owners and pid_file.exists():
+                if datadir in self.owners and pid_file.exists() and pid_file.stat().st_size:
                     self.own_pid(pid_file, datadir)
                     try:
                         self.run(ready_command, name+'-ready', deadline=deadline)

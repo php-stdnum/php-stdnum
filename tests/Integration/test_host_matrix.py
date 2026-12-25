@@ -353,7 +353,9 @@ if sys.argv[2] == 'crash':
 try:
     if sys.argv[2] != 'missing':
         pid = sys.argv[3] if sys.argv[2] in ('foreign', 'same-directory') else os.getpid()
-        (Path(sys.argv[1])/'postmaster.pid').write_text(str(pid))
+        with open(Path(sys.argv[1])/'postmaster.pid', 'w') as file:
+            time.sleep(.5)  # A server creates this file before it writes its number.
+            file.write(str(pid))
     while not Path('finish').exists():
         time.sleep(.05)
 finally:
