@@ -25,7 +25,7 @@ Counts by `Stdnum\Kind` facet overlap because a number can serve several purpose
 
 ## Stable integration IDs
 
-Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](docs/reference/api.md#comparing-personal-fields).
+Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields).
 
 ### National and EU identifiers
 

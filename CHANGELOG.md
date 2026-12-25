@@ -9,6 +9,10 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - **Breaking change.** VIES verification moves to [php-stdnum/online](https://github.com/php-stdnum/online). This removes `Stdnum\Vies`, `Stdnum\Verification` and the `existenceCountryCode()` and `existenceNationalNumber()` methods on the 27 national VAT types and `Stdnum\EU\Vat`. [Migrate the client, verdicts and cache](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) on v0.5.1 before updating the core.
 - Offline validation, canonical values and the `NationalVatNumber` contract are unchanged. [Upgrade from v0.5.1](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051)
 
+### Fixed
+
+- `IDENTIFIERS.md` now links to the published API guide. The Composer package does not contain the file it pointed to.
+
 ## [0.5.1] - 2026-12-23
 
 ### Changed

@@ -108,7 +108,7 @@ final class InventoryDoc
         $lines[] = '';
         $lines[] = '## Stable integration IDs';
         $lines[] = '';
-        $lines[] = 'Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](docs/reference/api.md#comparing-personal-fields).';
+        $lines[] = 'Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields).';
         foreach (['National and EU identifiers', 'Global schemes'] as $group) {
             $lines[] = '';
             $lines[] = '### '.$group;
