@@ -11,10 +11,12 @@ import tempfile
 import threading
 import unittest
 from unittest import mock
+import xml.etree.ElementTree as ET
 
 spec = importlib.util.spec_from_file_location('host_matrix', Path(__file__).with_name('run-host-matrix.py'))
 host_matrix = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(host_matrix)
+from host_source_bridge import host_test_counts
 from verification_storage import storage_environment
 
 
@@ -43,6 +45,20 @@ class HostMatrixTests(unittest.TestCase):
                 packages.write_text(intact)
                 self.assertEqual(packages.read_text(), intact)
                 self.assertEqual(host_matrix.installed_lock(app), expected)
+
+    def test_host_report_needs_an_assertion_in_every_test(self):
+        configuration = ET.fromstring('<phpunit><testsuites><testsuite><file>Suite.php</file></testsuite></testsuites></phpunit>')
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary)/'junit.xml'
+            for second in (2, 0):
+                report.write_text(f'''<testsuites><testsuite tests="2" assertions="{1 + second}" failures="0" errors="0" skipped="0">
+                    <testcase class="Suite" name="first" assertions="1"/><testcase class="Suite" name="second" assertions="{second}"/>
+                    </testsuite></testsuites>''')
+                if second:
+                    self.assertEqual(3, host_test_counts(report, configuration)['assertions'])
+                    continue
+                with self.assertRaisesRegex(RuntimeError, r"without assertions \['second'\]"):
+                    host_test_counts(report, configuration)
 
     def test_supported_application_population(self):
         rows = host_matrix.graphs()

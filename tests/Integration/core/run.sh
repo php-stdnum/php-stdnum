@@ -34,13 +34,12 @@ cat "$consumer_dir/probe.json"
 if [[ -n "$tooling_dir" ]]; then
     # The test runner stays outside the production dependency graph.
     tooling_dir="$(cd "$tooling_dir" && pwd)"
-    if [[ -f "$tooling_dir/vendor/bin/pest" ]]; then
-        STDNUM_CORE_CONSUMER="$consumer_dir" "$php_bin" "$tooling_dir/vendor/bin/pest" \
-            --parallel --processes=28 -c "$fixture_dir/phpunit.xml" --bootstrap "$tooling_dir/vendor/autoload.php" \
-            --log-junit="$consumer_dir/isolation.junit.xml"
-    else
-        STDNUM_CORE_CONSUMER="$consumer_dir" "$php_bin" "$tooling_dir/vendor/bin/paratest" \
-            -p28 -c "$fixture_dir/phpunit.xml" --bootstrap "$tooling_dir/vendor/autoload.php" \
-            --log-junit="$consumer_dir/isolation.junit.xml"
+    runner=("$tooling_dir/vendor/bin/pest" --ci --parallel --processes=28)
+    if [[ ! -f "${runner[0]}" ]]; then
+        runner=("$tooling_dir/vendor/bin/paratest" -p28)
     fi
+    STDNUM_CORE_CONSUMER="$consumer_dir" "$php_bin" "${runner[@]}" \
+        -c "$fixture_dir/phpunit.xml" --bootstrap "$tooling_dir/vendor/autoload.php" \
+        --log-junit="$consumer_dir/isolation.junit.xml" 2>&1 | tee "$consumer_dir/isolation.log"
+    "$php_bin" "$source_dir/bin/check-junit.php" "$consumer_dir/isolation.junit.xml" "$consumer_dir/isolation.log"
 fi

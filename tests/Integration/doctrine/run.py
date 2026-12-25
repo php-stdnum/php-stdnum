@@ -175,7 +175,7 @@ def main():
             suite.remove(testfile)
         ET.SubElement(suite, "file").text = str(fixture / "BundleCompatibilitySuite.php")
     tree.write(configuration, encoding="unicode", xml_declaration=True)
-    runner = [php, str(work / "vendor/bin/paratest"), "-p", str(args.processes)] if args.phpunit else [php, str(work / "vendor/bin/pest"), "--parallel", f"--processes={args.processes}", "--compact"]
+    runner = [php, str(work / "vendor/bin/paratest"), "-p", str(args.processes)] if args.phpunit else [php, str(work / "vendor/bin/pest"), "--ci", "--parallel", f"--processes={args.processes}", "--compact"]
     execute(runner + ["--configuration=" + str(configuration), "--log-junit=" + str(work / "junit.xml")], fixture, environment, work / "application.log")
     counts = host_test_counts(work / "junit.xml", tree)
     analysis = work / "phpstan.neon"

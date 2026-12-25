@@ -24,16 +24,17 @@ bash tests/Integration/laravel/install-components.sh "$major"
 composer check-platform-reqs
 composer --no-cache audit
 composer --no-cache audit --locked
-vendor/bin/pest --parallel --processes=4 --display-deprecations
+report=$(mktemp -d)
+set -o pipefail
+vendor/bin/pest --ci --parallel --processes=4 --display-deprecations --log-junit="$report/suite.xml" 2>&1 | tee "$report/pest.log" \
+    && php bin/check-junit.php "$report/suite.xml" "$report/pest.log"
 ```
+
+Without `--ci`, a forgotten `->only()` replaces the suite with one test. Pest also exits with 0 after a skipped, incomplete or risky test. The last command rejects those, any test without an assertion and any difference between the printed summary and the JUnit report. Run the suite as an ordinary user, because one test is skipped for root. [Report check](../../bin/check-junit.php)
 
 The library does not track `composer.lock`. With no lock, the script uses [temporary Composer constraints](https://getcomposer.org/doc/03-cli.md#update-u-upgrade) on Contracts, Support, Translation and Validation. It installs an existing lock as written and checks all four installed majors in either case. A plain `composer install` without a lock can select Illuminate 13 on any supported PHP. Use a fresh checkout to change families. The adapter analysis job keeps Illuminate 12 on PHP 8.3. The contracts-only consumer has its own production manifest.
 
-For every commit proposed for release, run the full Pest suite on all seven pairs, including changes to tests, documentation and CI. Repeat the matrix on every new commit ID after rewriting a series. Compare the Pest summary with JUnit counts and review every warning, skipped or risky case before accepting a run. On PHP 8.3–8.5 repeat the installation with `major=13` in a fresh checkout. For a local machine with enough workers, use
-
-```sh
-vendor/bin/pest --parallel --processes=28 --display-deprecations
-```
+For every commit proposed for release, run the full Pest suite on all seven pairs, including changes to tests, documentation and CI. Repeat the matrix on every new commit ID after rewriting a series. Check both reports of every run in the same way and review each rejected case. On PHP 8.3–8.5 repeat the installation with `major=13` in a fresh checkout. On a machine with enough workers, change `--processes=4` to `--processes=28`.
 
 On PHP 8.6.1, [Illuminate Support 12.78.0](https://github.com/laravel/framework/blob/v12.78.0/src/Illuminate/Support/Str.php#L1720-L1732) calls the deprecated `mb_split()` from `Str::studly()`. Worker assignment and the per-process cache affect which tests report it. Using a supported pair in CI leaves that upstream call unchanged. To reassess a new 12.x patch, repeat the suite on PHP 8.6 with each major in separate checkouts and `error_reporting=-1` in the CLI configuration inherited by workers. Compare reported locations and the ten validation callbacks. Check standalone `Str::studly()`, container closure construction and HTTP session handling separately.
 

@@ -203,7 +203,7 @@ def main():
     if args.phpunit:
         application = [php, str(work / "vendor/bin/paratest"), "-p", str(args.processes), "--configuration=" + str(configuration), "--log-junit=" + str(work / "junit.xml")]
     else:
-        application = [php, str(work / "vendor/bin/pest"), "--configuration=" + str(configuration), "--parallel", f"--processes={args.processes}", "--compact", "--log-junit=" + str(work / "junit.xml")]
+        application = [php, str(work / "vendor/bin/pest"), "--ci", "--configuration=" + str(configuration), "--parallel", f"--processes={args.processes}", "--compact", "--log-junit=" + str(work / "junit.xml")]
     execute(application, fixture, environment, work / "application.log")
     counts = host_test_counts(work / "junit.xml", config_tree)
     analysis = work / "phpstan.neon"

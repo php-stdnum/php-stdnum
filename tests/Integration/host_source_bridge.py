@@ -52,15 +52,16 @@ def physical_snapshot_identity(package, receipt):
 
 
 def host_test_counts(report_path, configuration):
-    """Require executed assertions in every configured host suite, including Pest datasets."""
+    """Require an assertion in every test and a test in every configured host suite. Pest passes a risky test."""
     report = ET.parse(report_path).getroot()
     counts = {key: sum(int(s.get(key, '0')) for s in report.findall('testsuite'))
               for key in ('tests', 'assertions', 'failures', 'errors', 'skipped')}
     suites = {case.get('class', '').split('\\')[-1] for case in report.iter('testcase')
               if int(case.get('assertions', '0')) > 0}
+    idle = [case.get('name') for case in report.iter('testcase') if int(case.get('assertions', '0')) == 0]
     expected = {Path(file.text).stem for file in configuration.findall('testsuites/testsuite/file')}
-    if not expected or expected - suites or any(counts[key] for key in ('failures', 'errors', 'skipped')):
-        raise RuntimeError(f'Host tests incomplete: missing {sorted(expected - suites)}, counts {counts}')
+    if not expected or idle or expected - suites or any(counts[key] for key in ('failures', 'errors', 'skipped')):
+        raise RuntimeError(f'Host tests incomplete: missing {sorted(expected - suites)}, without assertions {idle}, counts {counts}')
     return counts
 
 
