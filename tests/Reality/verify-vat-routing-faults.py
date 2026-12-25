@@ -88,14 +88,17 @@ def main():
         expect($output)->toContain('gb-vat-issued.json');
         expect($output)->not->toContain('Reality gate passed:');
         expect(substr_count($output, ' checked  '))->toBe(64);
+        expect($output)->toContain('VIES probe exists for files=29 ran-on=29; values asked=1813 answered=0.', 'KBO probe exists for files=1 ran-on=0; values asked=0 answered=0.');
     });
     ''')
     def run(label, selection, cli=False, red=False):
         if cli:
-            Path(env['STDNUM_ROUTING_CALLS']).unlink(missing_ok=True)
+            Path(env['STDNUM_ROUTING_CALLS']).write_bytes(b'')
             proc = subprocess.run([php, 'bin/reality-check', '--live'], cwd=tree, env=env, capture_output=True)
             Path(env['STDNUM_ROUTING_OUTPUT']).write_bytes(proc.stdout + proc.stderr)
-            if proc.returncode:
+            # The command refuses a route that contradicts the declared one before its first request.
+            refused = red and b'REALITY GATE FAILED' in proc.stderr
+            if proc.returncode and not refused:
                 raise RuntimeError('Technical CLI crashed: ' + str(proc.returncode))
         junit = out / (label + '.xml')
         log = out / (label + '.log')
@@ -134,6 +137,7 @@ def main():
         ('missing-no-issued-corpus', 'tests/Reality/corpora/no-vat-issued.json', None, None, 'tests/Reality/CorpusFloorTest.php', False),
         ('missing-gb-issued-corpus', 'tests/Reality/corpora/gb-vat-issued.json', None, None, 'tests/Reality/CorpusFloorTest.php', False),
         ('offline-row-hidden', cli, "fwrite(STDOUT, VatRealityRouting::offlineSummary($corpus).\"\\n\");", '/* offline evidence omitted */', cli_test, True),
+        ('probe-run-not-recorded', cli, '$routing->record($corpus, $probe->check($corpus->country, $value))', '$probe->check($corpus->country, $value)', cli_test, True),
     ]
     results = []
     try:
