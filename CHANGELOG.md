@@ -13,6 +13,12 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 - `IDENTIFIERS.md` now links to the published API guide. The Composer package does not contain the file it pointed to.
 
+### Upgrade notes
+
+- **Remove every condition on the retired names.** `instanceof ExistenceVerifiable`, `method_exists()`, `class_exists()` and registry filters that refer to them become false without an error. The application then skips the VIES check and nothing reports it. [Find these conditions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#eligible-vat-types)
+- **Convert stored verification results while v0.5.1 is installed.** Without the old classes, `unserialize()` can return `false` for a whole payload and `session_start()` can discard the session. Check queues, sessions and your own storage. Restart workers after the update.
+- **Keep a way back.** Commit the application with its `composer.json` and `composer.lock` at each step. To roll back, restore all three, run `composer install` and restart workers.
+
 ## [0.5.1] - 2026-12-23
 
 ### Changed

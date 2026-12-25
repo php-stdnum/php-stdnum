@@ -61,7 +61,7 @@ composer require "php-stdnum/php-stdnum:^0.5.1" "php-stdnum/online:^0.1"
 2. Update the [result handling](#registration-results) and [cache policy](#caching-and-privacy). Migrate or invalidate sessions, queued messages and stored verification results while v0.5.1 can still read their PHP classes. After the upgrade a missing enum can make `unserialize()` return `false` for the whole payload. A session read can discard unrelated fields too. Treat a failed read as missing data and keep the check pending. Preserve the original observation time if you recorded one. Keep missing metadata distinct from a negative answer.
 3. Exercise all three verdicts, including in workers. Check serializers, reflection-based method lists and service bindings for references to the retired types. Review the lock file and test the application before changing the core dependency.
 
-Once v0.6.0 is available, declare both dependencies together, rebuild the container, restart workers and repeat the tests. Applications using core classes directly should declare the compatible series themselves so a dependency update cannot silently choose another series.
+Once v0.6.0 is available, declare both dependencies together, rebuild the container, restart workers and repeat the tests. A worker started before the update keeps the classes it has loaded and fails when it needs another retired one. Applications using core classes directly should declare the compatible series themselves so a dependency update cannot silently choose another series.
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6" "php-stdnum/online:^0.1"
@@ -139,7 +139,20 @@ For `Undetermined`, `$result->reason` now uses `Stdnum\Online\Outcome`. Map the 
 
 ### Eligible VAT types
 
-Remove type hints and `instanceof` checks for `Stdnum\Verification\ExistenceVerifiable`. A remaining guard can silently evaluate to false after the upgrade and skip the check. The client accepts `Stdnum\EU\Vat` or `Stdnum\Contract\NationalVatNumber`. The national interface describes offline dispatch. The client separately checks the [registered type](../reference/api.md#registry-and-detection) against its supported selectors. Replace custom wrappers with the underlying registered object. Pass `eu.vat` or any of these 27 national types directly to `verify()`.
+Remove type hints for `Stdnum\Verification\ExistenceVerifiable` and every condition on a retired name. After the upgrade such a condition is false without an error or a log entry, so the application skips the check. Look for these forms.
+
+- `$vat instanceof ExistenceVerifiable`, `is_a()`, `is_subclass_of()` and `class_implements()`
+- `method_exists($vat, 'existenceCountryCode')` and `is_callable()` on either retired method
+- `class_exists(Vies::class)` and `interface_exists(ExistenceVerifiable::class)`
+- a filter over `Registry::all()` that selects implementations of the old interface
+
+This search lists them together with imports and string references. Replace `src` with your own directories. Names below `Stdnum\Online` belong to the new client. If an import gives a class another name, search for that name too.
+
+```sh
+grep -rnwE 'Vies|Stdnum\\+Verification|Existence(Verifiable|Result|Status)|existence(CountryCode|NationalNumber)' src
+```
+
+The client accepts `Stdnum\EU\Vat` or `Stdnum\Contract\NationalVatNumber`. The national interface describes offline dispatch. The client separately checks the [registered type](../reference/api.md#registry-and-detection) against its supported selectors. Replace custom wrappers with the underlying registered object. Pass `eu.vat` or any of these 27 national types directly to `verify()`.
 
 - `at.vat`, `be.vat`, `bg.vat`, `cy.vat`, `cz.vat`, `de.vat`, `dk.vat`, `ee.vat`, `es.vat`
 - `fi.vat`, `fr.vat`, `gr.vat`, `hr.vat`, `hu.vat`, `ie.vat`, `it.partita_iva`, `lt.vat`, `lu.vat`
