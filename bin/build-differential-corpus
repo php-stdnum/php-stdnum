@@ -42,6 +42,27 @@ $add = static function (string $v) use (&$values): void {
     $values[$v] = true;
 };
 
+// The input strings of one JSON file. A file that does not decode, or that has none,
+// is refused by name. Skipping it would shrink the corpus without a word, and a zero
+// measured over the rest would look the same.
+$inputs = static function (string $path, bool $fixture = false): array {
+    $json = json_decode((string) file_get_contents($path), true);
+    $error = json_last_error() === JSON_ERROR_NONE ? 'no input values' : json_last_error_msg();
+    $nodes = is_array($json) ? ($fixture ? $json : [$json['values'] ?? null]) : [];
+    $strings = [];
+    array_walk_recursive($nodes, static function (mixed $value, string|int $key) use ($fixture, &$strings): void {
+        if (is_string($value) && (! $fixture || $key === 'input')) {
+            $strings[] = $value;
+        }
+    });
+    if ($strings === []) {
+        fwrite(STDERR, "could not read inputs from {$path}: {$error}\n");
+        exit(1);
+    }
+
+    return $strings;
+};
+
 // 1. Every single- or double-quoted string literal in every tests/**/*.php that
 //    looks like an identifier candidate (letters/digits/separators only).
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/tests', FilesystemIterator::SKIP_DOTS));
@@ -62,36 +83,16 @@ foreach ($it as $file) {
 
 // 2. Every value in every reality corpus (real issued numbers).
 foreach (glob($root.'/tests/Reality/corpora/*.json') ?: [] as $path) {
-    $json = json_decode((string) file_get_contents($path), true);
-    if (! is_array($json)) {
-        continue;
+    foreach ($inputs($path) as $value) {
+        $add($value);
     }
-    $walk = static function (mixed $node) use (&$walk, $add): void {
-        if (is_string($node)) {
-            $add($node);
-
-            return;
-        }
-        if (is_array($node)) {
-            foreach ($node as $child) {
-                $walk($child);
-            }
-        }
-    };
-    $walk($json['values'] ?? []);
 }
 
 // 3. Every fixture input in the oracle fixtures.
 foreach (glob($root.'/tests/Oracle/fixtures/*.json') ?: [] as $path) {
-    $json = json_decode((string) file_get_contents($path), true);
-    if (! is_array($json)) {
-        continue;
+    foreach ($inputs($path, fixture: true) as $value) {
+        $add($value);
     }
-    array_walk_recursive($json, static function (mixed $v, string|int $k) use ($add): void {
-        if ($k === 'input' && is_string($v)) {
-            $add($v);
-        }
-    });
 }
 
 $seeds = array_map('strval', array_keys($values));
@@ -173,11 +174,8 @@ foreach (['2004567890', '1122334455', '0000000000'] as $base) {
 //    for one change of a rule, so that the change is measured, not just asserted
 //    (each corpus says what it covers and is built by the script beside it).
 foreach (glob($root.'/tests/Differential/corpora/*.json') ?: [] as $path) {
-    $json = json_decode((string) file_get_contents($path), true);
-    foreach (is_array($json) && is_array($json['values'] ?? null) ? $json['values'] : [] as $v) {
-        if (is_string($v)) {
-            $add($v);
-        }
+    foreach ($inputs($path) as $value) {
+        $add($value);
     }
 }
 
