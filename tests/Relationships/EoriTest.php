@@ -317,3 +317,37 @@ it('keeps every route argument out of exception traces', function (): void {
         ini_set('zend.exception_ignore_args', (string) $original);
     }
 });
+
+it('keeps the argument names of every route', function (): void {
+    $names = [];
+    foreach ((new ReflectionClass(Eori::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+        if (preg_match('/\A(?:from|to|with)[A-Z]/', $method->name) === 1 && $method->getNumberOfParameters() > 0) {
+            $names[$method->name] = array_map(static fn (ReflectionParameter $parameter): string => $parameter->getName(), $method->getParameters());
+        }
+    }
+    expect($names)->toEqual([
+        'fromEuVat' => ['vat'],
+        'toEuVatCandidate' => ['now'],
+        'fromPolishRegistration' => ['nip', 'regon'],
+        'toLocalRegonCandidate' => ['parent'],
+        'fromSlovenianTaxNumber' => ['taxNumber', 'individual'],
+        'fromSiren' => ['siren'],
+        'fromSiret' => ['siret'],
+        'fromYtunnus' => ['businessId'],
+        'fromCnp' => ['cnp'],
+        'toCnp' => ['now'],
+        'fromRomanianForeignReference' => ['establishment', 'reference'],
+        'fromLatvianForeignReference' => ['country', 'reference'],
+        'fromRegistrikood' => ['registration'],
+        'fromIsikukood' => ['personalCode'],
+        'fromPersonasKods' => ['personalCode'],
+        'fromRsin' => ['rsin'],
+        'fromOrgnr' => ['organisation'],
+        'fromPersonnummer' => ['personalNumber'],
+        'fromCodiceFiscale' => ['code'],
+        'toCodiceFiscale' => ['now'],
+        'fromSlovakIco' => ['ico', 'marker'],
+        'fromGbVat' => ['vat', 'suffix'],
+        'withUkPrefix' => ['prefix'],
+    ]);
+});
