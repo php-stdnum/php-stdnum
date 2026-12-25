@@ -47,9 +47,11 @@ use Stdnum\Support\Mod97Complement;
 use Stdnum\Support\VatSeparators;
 
 /**
- * The curated register of **real, issued identifiers this library deliberately
- * does not validate** — the "out-of-scope ≠ invalid" declaration required by
- * docs/development/architecture.md#validation-and-typed-failures.
+ * The curated register of **real, issued identifiers outside the scope of a
+ * neighbouring type** — the "out-of-scope ≠ invalid" declaration required by
+ * docs/development/architecture.md#validation-and-typed-failures. Most of them
+ * have no validator in this library. Where an identifier has gained its own type,
+ * such as `de.svnr`, the reason names that type.
  *
  * A narrowing fix can correctly refuse a value that is a *different, real*
  * identifier (a foreigner code, a waiting number). Refusing it is right; leaving
