@@ -132,7 +132,7 @@ def main():
         ('invented-status-getter', native, b'    public function value(): string',
          b'    public function getStatus(): string { return "active"; }\n\n    public function value(): string', capability, False),
     ]
-    entry = re.search(rb'  \d+ => \n  array \(\n    \'class\' => \'Stdnum\\\\CA\\\\BusinessNumber\',.*?\n  \),\n', originals[manifest], re.S)
+    entry = re.search(rb'  array \(\n    \'class\' => \'Stdnum\\\\CA\\\\BusinessNumber\',.*?\n  \),\n', originals[manifest], re.S)
     require(entry is not None, 'Exact generated BN manifest entry is absent')
     faults.append(('missing-Registry-entry', manifest, entry[0], b'', None, True))
     control, all_names = run('control')
