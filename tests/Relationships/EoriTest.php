@@ -95,6 +95,7 @@ it('selects only the supplied national registration category for customs', funct
         ->and(Eori::fromIsikukood(new Isikukood('36805287350', $now))->value())->toBe('EE36805287350')
         ->and(Eori::fromPersonasKods(new PersonasKods('16117512867', $now))->value())->toBe('LV16117512867')
         ->and(Eori::fromPersonasKods(new PersonasKods('32000000000', $now))->value())->toBe('LV32000000000')
+        ->and(Eori::fromPersonasKods(new PersonasKods('01010000018', $now))->value())->toBe('LV01010000018')
         ->and(Eori::fromRsin(new Rsin('001212126'))->value())->toBe('NL001212126')
         ->and(Eori::fromOrgnr(new Orgnr('16002000-0006'))?->value())->toBe('SE0020000006')
         ->and(Eori::fromPersonnummer(new Personnummer('198803208472', $now))->value())->toBe('SE8803208472');
@@ -104,6 +105,10 @@ it('can read a Swedish assignment explicitly even when the factory declines the 
     expect(Eori::fromOrgnr(new Orgnr($number)))->toBeNull()
         ->and(Eori::parse('SE'.$number)->nationalIdentifier())->toBe($number);
 })->with(['4440000000', '5020000005', '5164000001']);
+
+it('declines only the documented Swedish series and not their neighbours', function (string $number): void {
+    expect(Eori::fromOrgnr(new Orgnr($number))?->value())->toBe('SE'.$number);
+})->with(['4430000002', '4450000007', '5030000003', '5160000005', '5165000000']);
 
 // Slovak Financial Administration, EORI and the 26 November 2020 FAQ, p. 7.
 it('requires zero and capital I for the Slovak IČO route while keeping envelope parsing independent', function (): void {
@@ -242,8 +247,9 @@ it('requires the UK customs suffix and retains all twelve digits across GB and X
         ->and((new Eori('XI012345620007009'))->withUkPrefix('GB'))->toBeNull()
         ->and((new Eori('SE012345620007'))->withUkPrefix('GB'))->toBeNull()
         ->and((new Eori('SEGB012345620007'))->withUkPrefix('GB'))->toBeNull()
-        ->and(fn () => $gb->withUkPrefix('UK'))->toThrow(InvalidArgumentException::class);
-    foreach (['7', ' 07', '００７', "007\n"] as $suffix) {
+        ->and(fn () => $gb->withUkPrefix('UK'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => $gb->withUkPrefix('xi'))->toThrow(InvalidArgumentException::class);
+    foreach (['7', ' 07', '0070', '００７', "007\n"] as $suffix) {
         expect(fn () => Eori::fromGbVat(new GbVat('GB012345620'), $suffix))->toThrow(InvalidArgumentException::class);
     }
 });
