@@ -5,6 +5,10 @@
 The independent oracle runs each original term separately. A private qualified
 XML renderer only records actual TestCase::nameWithDataSet(), avoiding a hand
 reconstruction of names. Listings and faults earn no mutation-score credit.
+
+Record a session with mutation_observation.py, choose a mutant whose recorded
+argument names a transported filter, and list the tests of the same source with
+vendor/bin/pest --list-tests-xml=FILE for --baseline-xml.
 """
 import argparse
 import hashlib
@@ -54,8 +58,12 @@ def main():
             + "if (class_exists('PHPUnit\\\\TextUI\\\\Command\\\\ListTestsAsXmlCommand', false)) throw new RuntimeException('Renderer loaded too early');\n"
             + "spl_autoload_register(static function(string $class): void { if ($class === 'PHPUnit\\\\TextUI\\\\Command\\\\ListTestsAsXmlCommand') require " + literal(private_renderer) + "; }, true, true);\n")
         patterns = record['selected_filters']
-        native_argument = next(a for a in record['argv'] if a.startswith('--filter='))
-        assert native_argument == '--filter="' + '|'.join(patterns) + '"'
+        native_argument = '--filter="' + '|'.join(patterns) + '"'
+        # The child received a marker in place of this argument. The session keeps what the marker names.
+        recorded = next(a for a in record['argv'] if a.startswith('--filter='))
+        assert recorded.startswith('--filter="STDNUM_MUTATION_FILTER_'), 'Choose a mutant with a transported filter'
+        payload = observation.parent / 'filters' / (recorded.split('STDNUM_MUTATION_FILTER_', 1)[1].rstrip('"') + '.json')
+        assert json.loads(payload.read_text()) == {'kind': 'native-pest-or-v1', 'argument': native_argument, 'patterns': patterns}
         original = observation / 'sources' / (record['original_sha256'] + '.php')
         assert digest(original) == record['original_sha256'] == digest(record['file'])
         env.update(PEST_MUTATION_TESTING=record['file'], PEST_MUTATION_FILE=str(original), STDNUM_MUTATION_CHILD_ID=args.id)
@@ -72,7 +80,6 @@ def main():
             return result
 
         baseline = rows(args.baseline_xml)
-        assert len(baseline) == 14215
 
         def listing(label, selected_patterns=None, *, expect_failure=False):
             child = dict(env)
@@ -151,7 +158,7 @@ $rows=json_decode(file_get_contents($argv[1]),true,512,JSON_THROW_ON_ERROR);
 $patterns=json_decode(file_get_contents($argv[2]),true,512,JSON_THROW_ON_ERROR);
 $terms=[];foreach($patterns as $i=>$p){if(preg_match('/\A([A-Za-z0-9]+)::/',$p,$m)!==1)throw new RuntimeException('Unknown native prefix');$terms[]=[$i,$m[1].'::','"'.$p.'"'];}
 $selected=[];$unique=[];foreach($rows as $row){$matched=[];foreach($terms as [$i,$prefix,$regex]){if(!str_contains($row['runtimeName'],$prefix))continue;$r=preg_match($regex,$row['runtimeName']);if($r===false)throw new RuntimeException('Invalid original term');if($r===1)$matched[]=$i;}if($matched!==[])$selected[]=$row['id'];if(count($matched)===1)$unique[$matched[0]][]=$row['id'];}
-echo json_encode(['selected'=>$selected,'unique'=>$unique],JSON_THROW_ON_ERROR);
+echo json_encode(['selected'=>$selected,'unique'=>(object)$unique],JSON_THROW_ON_ERROR);
 ''')
         expected = json.loads(checked_run([php, str(oracle), str(names), str(patterns_file)], source, env, workspace.work / 'oracle.log'))
         filtered = listing('filtered', patterns)
