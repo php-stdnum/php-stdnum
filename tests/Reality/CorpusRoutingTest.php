@@ -114,6 +114,47 @@ it('refuses a corpus from an unknown country', function (): void {
     );
 });
 
+it('ends the command with 1 only when a corpus is missing or one of its numbers is refused', function (Closure $damage, int $exit, string $expected): void {
+    withDamagedCorpora($damage, static function (string $tests) use ($exit, $expected): void {
+        // Both classes look for the corpora beside their own file.
+        $load = '<?php';
+        foreach (['RealityCorpus', 'CorpusRouting'] as $class) {
+            copy(__DIR__."/{$class}.php", "{$tests}/Reality/{$class}.php");
+            $load .= " require __DIR__.'/Reality/{$class}.php';";
+        }
+        file_put_contents($tests.'/load.php', $load);
+        // Without --live the command asks no authority.
+        $command = [PHP_BINARY, '-d', 'auto_prepend_file='.$tests.'/load.php', dirname(__DIR__, 2).'/bin/reality-check'];
+        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+        $output = (string) stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+
+        expect(proc_close($process))->toBe($exit, $output)
+            ->and($output)->toContain($expected);
+    });
+})->with([
+    'complete corpora' => [
+        static function (): void {
+        },
+        0,
+        'the library agrees with all',
+    ],
+    'a refused number' => [
+        static function (string $corpora): void {
+            rewriteCorpus($corpora.'/de-vat-issued.json', static fn (array $data): array => ['values' => ['122265873']] + $data);
+        },
+        1,
+        'Offline replay disagreement with committed authority evidence.',
+    ],
+    'a missing corpus' => [
+        static function (string $corpora): void {
+            unlink($corpora.'/cz-ico-issued.json');
+        },
+        1,
+        'REALITY GATE FAILED — cz-ico-issued.json is declared but missing.',
+    ],
+]);
+
 it('reports a VAT type that lost its approved selector', function (): void {
     $entries = Registry::all();
     foreach ($entries as $index => $entry) {
