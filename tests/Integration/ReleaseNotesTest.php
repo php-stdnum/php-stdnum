@@ -30,7 +30,7 @@ it('has publishable notes for every dated version', function (): void {
 
 it('prints exactly the section for the requested version', function (string $notes, string $mark = ''): void {
     $section = "## [1.2.0] - 2028-02-29".$mark."\n\n".$notes;
-    $changelog = "# Changelog\n\n## [Unreleased]\n\n- Later.\n\n".$section."\n\n## [1.1.0] - 2027-01-01\n\n- Earlier.\n";
+    $changelog = "# Changelog\n\n## [Unreleased]\n\n- Later.\n\n".$section."\n\n## [1.1.0] - 2027-01-01\n\n- Earlier.\n\n```\ncomposer update\n```\n";
 
     expect(releaseNotes('1.2.0', $changelog))->toBe([0, $section."\n"])
         ->and(releaseNotes('1.2.0', str_replace("\n", "\r\n", $changelog)))->toBe([0, $section."\n"]);
@@ -38,6 +38,12 @@ it('prints exactly the section for the requested version', function (string $not
     'list' => ["### Added\n\n- A new type."],
     'paragraph' => ['This release changes documentation only.'],
     'yanked' => ["### Fixed\n\n- A correction.", ' [YANKED]'],
+    'version heading in a code block' => ["- A sample.\n\n```md\n## [1.1.0] - 2027-01-01\n```\n\n- A note after it."],
+    'code block inside a longer one' => ["~~~~\n~~~\n## [1.2.0] - 2028-02-29\n~~~\n~~~~\n\n- A note after it."],
+    'code block that starts a list item' => ["- ```sh\n  composer update\n  ```\n- A note after it."],
+    'code block that starts a numbered item' => ["1. ```sh\n   composer update\n   ```\n2. A note after it."],
+    'inline code at the start of a line' => ["```composer update``` installs it."],
+    'text about a placeholder' => ["- Todo lists no longer count.\n- Remove the TODO.\n\n```php\n// TODO\n```"],
 ]);
 
 it('refuses a section that is not ready to publish', function (string $section, string $reason): void {
@@ -57,4 +63,7 @@ it('refuses a section that is not ready to publish', function (string $section, 
     'empty' => ["## [1.2.0] - 2028-02-29\n", 'has no notes'],
     'only headings and links' => ["## [1.2.0] - 2028-02-29\n\n### Added\n\n[docs]: https://example.org\n", 'has no notes'],
     'only a comment and an empty bullet' => ["## [1.2.0] - 2028-02-29\n\n<!-- Write\nthe notes. -->\n\n- \n", 'has no notes'],
+    'only a placeholder' => ["## [1.2.0] - 2028-02-29\n\n### Added\n\n- TODO\n", 'placeholder line'],
+    'a placeholder after a note' => ["## [1.2.0] - 2028-02-29\n\n- Note.\n- **tbd**.\n", 'placeholder line'],
+    'a numbered placeholder' => ["## [1.2.0] - 2028-02-29\n\n1. Note.\n2. TODO\n", 'placeholder line'],
 ]);
