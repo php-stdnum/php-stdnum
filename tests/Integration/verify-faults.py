@@ -71,8 +71,8 @@ def main():
         if resolved != tree / "src/Registry/Registry.php" or resolved == source / "src/Registry/Registry.php":
             raise RuntimeError("The copied arm did not execute its own source.")
         faults = [
-            ("missing-id", "resources/registry/manifest.generated.php", "'id' => 'at.vat',", "", "tests/Registry/IdentifierResolutionTest.php", "pins all initial"),
-            ("duplicate-id", "resources/registry/manifest.generated.php", "'id' => 'at.vnr',", "'id' => 'at.vat',", "tests/Registry/IdentifierResolutionTest.php", "pins all initial"),
+            ("missing-id", "resources/registry/manifest.generated.php", "'id' => 'at.vat',", "", "tests/Registry/IdentifierResolutionTest.php", "pins every stable external ID"),
+            ("duplicate-id", "resources/registry/manifest.generated.php", "'id' => 'at.vnr',", "'id' => 'at.vat',", "tests/Registry/IdentifierResolutionTest.php", "pins every stable external ID"),
             ("unsafe-autoload", "src/Registry/Registry.php", "public static function resolve(string $selector): array\n    {", "public static function resolve(string $selector): array\n    {\n        class_exists($selector);", "tests/Registry/IdentifierResolutionTest.php", "rejects unsafe unknown"),
             ("wrong-object", "src/Integration/IdentifierCodec.php", "if ($value::class !== $this->class)", "if ($value::class !== $this->class && ! in_array($value::class, array_column(Registry::all(), 'class'), true))", "tests/Integration/CodecTest.php", "rejects wrong PHP"),
             ("reason-mapping", "src/Integration/ReasonCode.php", "'invalid_format', 'invalid_length', 'invalid_checksum', 'invalid_date',", "'invalid_format', 'invalid_length', 'removed_checksum', 'invalid_date',", "tests/Integration/CodecTest.php", "maps every current reason"),
@@ -80,8 +80,9 @@ def main():
             ("option-autoload", "src/Integration/IdentifierCodec.php", "if ($type === null || (is_object($value) && is_callable($value)))", "if ($type === null || is_callable($value))", "tests/Integration/CodecTest.php", "rejects callback-shaped options"),
             ("missing-fixture", "tests/Integration/Fixtures/IdentifierSamples.php", "        $rows = [", "        $rows = [", "tests/Integration/IdentifierSamplesTest.php", "pins the complete integration fixture population"),
             ("rule-registration", "src/Laravel/StdnumServiceProvider.php", "$factory->extend('stdnum',", "$factory->extend('unregistered_stdnum',", "tests/Integration/LaravelValidationTest.php", "registers the generic extension and message replacer"),
-            ("failed-child-accepted", "tests/Differential/Runner.php", "if ($status !== 0 || $stderr !== '')", "if ($stderr !== '')", "tests/Differential/RunnerSafetyTest.php", "refuses failed or incomplete children"),
+            ("failed-child-accepted", "tests/Differential/Runner.php", "if ($status !== 0 || ! rewind(", "if (! rewind(", "tests/Differential/RunnerSafetyTest.php", "refuses failed or incomplete children"),
             ("truncated-child-accepted", "tests/Differential/Runner.php", "$observed <= 0 || $completion['expected'] !== $observed || $completion['observations'] !== $observed", "$observed <= 0", "tests/Differential/RunnerSafetyTest.php", "refuses failed or incomplete children"),
+            ("global-scope-uncounted", "tests/Differential/Runner.php", """ + (getenv("STDNUM_COMPARE_GLOBAL_SCOPE") === "1" ? 1 : 0)""", "", "tests/Differential/RunnerSafetyTest.php", "independently counts the explicit global detection scope"),
         ]
         if config.only:
             if not set(config.only) <= {row[0] for row in faults}:
