@@ -273,7 +273,7 @@ switch ($scenario) {
     case 'faults':
         // One process for every fault: each table is dropped from memory before the next.
         $forget = static function (): void {
-            foreach ([[Registry::class, 'entries'], [Stdnum\IT\CodiceFiscale\Internal\Belfiore::class, 'map']] as [$class, $property]) {
+            foreach ([[Registry::class, 'entries'], [Registry::class, 'found'], [Stdnum\IT\CodiceFiscale\Internal\Belfiore::class, 'map']] as [$class, $property]) {
                 (new ReflectionProperty($class, $property))->setValue(null, null);
             }
         };

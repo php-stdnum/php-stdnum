@@ -44,6 +44,14 @@ final class Registry
     private static ?array $entries = null;
 
     /**
+     * Entries already found, by canonical ID and by class. Adapters select a type for every
+     * value they convert, and walking the manifest again costs more than most conversions.
+     *
+     * @var array<'class'|'id', array<string, ManifestEntry>>|null
+     */
+    private static ?array $found = null;
+
+    /**
      * Every registered number type.
      *
      * @return list<ManifestEntry>
@@ -69,27 +77,17 @@ final class Registry
         $class = str_starts_with($selector, '\\') ? substr($selector, 1) : $selector;
         $id = strtolower($selector);
         $isId = preg_match('/\\A(?:[a-z]{2}|global)\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*\\z/D', $id) === 1;
-        foreach (self::all() as $entry) {
-            if (($isId && $entry['id'] === $id) || $entry['class'] === $class) {
-                return $entry;
-            }
-        }
 
-        throw new InvalidArgumentException('Unknown or malformed registered identifier selector.');
+        return ($isId ? self::find('id', $id) : self::find('class', $class))
+            ?? throw new InvalidArgumentException('Unknown or malformed registered identifier selector.');
     }
 
     /** The stable external ID of an exact registered FQCN. */
     public static function idFor(string $registeredClass): string
     {
-        if (strlen($registeredClass) <= 256) {
-            foreach (self::all() as $entry) {
-                if ($entry['class'] === $registeredClass) {
-                    return $entry['id'];
-                }
-            }
-        }
+        $entry = strlen($registeredClass) <= 256 ? self::find('class', $registeredClass) : null;
 
-        throw new InvalidArgumentException('The identifier class is not registered.');
+        return $entry['id'] ?? throw new InvalidArgumentException('The identifier class is not registered.');
     }
 
     /**
@@ -178,6 +176,26 @@ final class Registry
     public static function flush(): void
     {
         self::$entries = null;
+        self::$found = null;
+    }
+
+    /**
+     * @param 'class'|'id' $field
+     *
+     * @return ManifestEntry|null
+     */
+    private static function find(string $field, string $value): ?array
+    {
+        if (isset(self::$found[$field][$value])) {
+            return self::$found[$field][$value];
+        }
+        foreach (self::all() as $entry) {
+            if ($entry[$field] === $value) {
+                return self::$found[$field][$value] = $entry;
+            }
+        }
+
+        return null;
     }
 
     /**

@@ -136,6 +136,7 @@ final class TraceSurvey
         ['Stdnum\\US\\Internal\\Naics2022Catalog', 'labels'],
         ['Stdnum\\Registry\\UnsupportedIdentifiers', 'entries'],
         ['Stdnum\\Registry\\Registry', 'entries'],
+        ['Stdnum\\Registry\\Registry', 'found'],
         ['Stdnum\\RO\\Cnp\\Internal\\Counties', 'map'],
         ['Stdnum\\IT\\CodiceFiscale\\Internal\\Belfiore', 'map'],
     ];

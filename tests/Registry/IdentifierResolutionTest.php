@@ -636,6 +636,29 @@ it('rejects unsafe unknown aliases and malformed selectors before autoloading', 
     expect($loaderWorks)->toBeTrue()->and($accepted)->toBe([])->and($attempts)->toBe([])->and($rejected)->toBe(17);
 });
 
+it('keeps ID and class selectors apart after an earlier lookup', function (): void {
+    $entry = Registry::resolve('ro.cnp');
+
+    expect(Registry::resolve('RO.CNP'))->toBe($entry)
+        ->and(Registry::resolve('\\Stdnum\\RO\\Cnp\\Cnp'))->toBe($entry)
+        ->and(Registry::idFor('Stdnum\\RO\\Cnp\\Cnp'))->toBe('ro.cnp')
+        // An ID is not a class name, not even one that has just been found.
+        ->and(fn () => Registry::idFor('ro.cnp'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Registry::resolve('\\ro.cnp'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Registry::resolve('stdnum\\ro\\cnp\\cnp'))->toThrow(InvalidArgumentException::class);
+});
+
+it('forgets found entries when the registry is flushed', function (): void {
+    Registry::resolve('ro.cnp');
+    Registry::idFor('Stdnum\\RO\\Cnp\\Cnp');
+    Registry::flush();
+    // Use an empty process-local manifest. Pest resets it before every test.
+    (new ReflectionProperty(Registry::class, 'entries'))->setValue(null, []);
+
+    expect(fn () => Registry::resolve('ro.cnp'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Registry::idFor('Stdnum\\RO\\Cnp\\Cnp'))->toThrow(InvalidArgumentException::class);
+});
+
 it('applies the 256-byte lookup limit even to registered classes', function (): void {
     $generator = new ManifestGenerator();
     $class = str_pad('Stdnum\\DE\\Boundary', 256, 'a');
