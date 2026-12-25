@@ -450,7 +450,12 @@ final readonly class Eori implements SemanticExtractor, Detectable, Fakeable, Fo
         return preg_match('/\ASK0I[0-9]{8}\z/D', $this->value) === 1 ? Ico::tryParse(substr($this->value, 4)) : null;
     }
 
-    /** UK VAT-registered route. The customs suffix must be supplied separately. */
+    /**
+     * UK VAT-registered route. The customs suffix must be supplied separately.
+     * Return null for a VAT number with a three-digit suffix, even 000, and for the GD and HA series.
+     *
+     * @throws InvalidArgumentException unless the suffix has three ASCII digits.
+     */
     public static function fromGbVat(#[\SensitiveParameter] GbVat $vat, #[\SensitiveParameter] string $suffix): ?self
     {
         if (preg_match('/\A[0-9]{3}\z/D', $suffix) !== 1) {
@@ -461,7 +466,12 @@ final readonly class Eori implements SemanticExtractor, Detectable, Fakeable, Fo
         return $number !== null && $vat->suffix() === null ? new self('GB'.$number.$suffix) : null;
     }
 
-    /** Ordinary twelve-digit profile only. XI eligibility requires separate confirmation. */
+    /**
+     * Ordinary twelve-digit profile only. XI eligibility requires separate confirmation.
+     * Return null for another issuer or width.
+     *
+     * @throws InvalidArgumentException for any prefix except GB or XI in capital letters.
+     */
     public function withUkPrefix(#[\SensitiveParameter] string $prefix): ?self
     {
         if ($prefix !== 'GB' && $prefix !== 'XI') {
