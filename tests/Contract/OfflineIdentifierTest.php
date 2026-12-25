@@ -7,6 +7,7 @@ declare(strict_types=1);
  */
 
 use PhpParser\Node\Expr\FuncCall;
+use PhpParser\Node\Expr\Include_;
 use PhpParser\Node\Expr\ShellExec;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\GroupUse;
@@ -17,8 +18,10 @@ use PhpParser\ParserFactory;
 use Stdnum\Registry\Registry;
 
 /**
- * Known transports, service caches and PHP functions that can reach another system.
- * Names are resolved first, so aliases and grouped imports count while comments and strings do not.
+ * Known transports, service caches and PHP features that can reach another system.
+ * PHP opens http:// and ftp:// addresses through most classes and functions that accept a file name, even is_file(),
+ * so all of them count. Names are resolved first, so aliases and grouped imports count while comments and strings do not.
+ * A name that exists only at run time, such as a string used as a callable, stays out of reach.
  *
  * @return list<string>
  */
@@ -41,13 +44,21 @@ function externalReferences(string $source): array
     if ($finder->findFirstInstanceOf($nodes, ShellExec::class) !== null) {
         $functions[] = 'shell_exec';
     }
+    $includes = array_map(static fn (Include_ $node): string => 'include', $finder->findInstanceOf($nodes, Include_::class));
 
     return [
         ...preg_grep('~\A(?:Psr/(?:Http|SimpleCache|Cache)|Http/(?:Client|Discovery)|GuzzleHttp|Stdnum/Online'
-            .'|Symfony/(?:Component|Contracts)/(?:HttpClient|Cache|Process|Mailer)|Illuminate/(?:Http/Client|(?:Contracts/)?Cache|Process|Redis|Mail)'
-            .'|Illuminate/Support/Facades/(?:Http|Cache|Process|Redis|Mail)|SoapClient|SplFileObject|PDO|mysqli|Redis|Memcached)(?:/|\z)~i', str_replace('\\', '/', $types)),
-        ...preg_grep('~\A(?:curl_\w+|p?fsockopen|(?:stream_)?socket_\w+|dns_\w+|checkdnsrr|getmxrr|gethostby\w+|get_headers|get_meta_tags|ftp_\w+|(?:mb_send_)?mail'
-            .'|fopen|gzopen|(?:gz)?file|(?:md5|sha1|hash|simplexml_load)_file|getimagesize|file_get_contents|readfile|copy|(?:pcntl_)?exec|shell_exec|system|passthru|popen|proc_open)\z~i', $functions),
+            .'|Symfony/(?:Component|Contracts)/(?:HttpClient|Cache|Filesystem|Process|Mailer)|Illuminate/(?:Http/Client|(?:Contracts/)?(?:Cache|Filesystem)|Process|Redis|Mail)'
+            .'|Illuminate/Support/Facades/(?:Http|Cache|File|Process|Redis|Mail|Storage)|Redis|Memcached|PDO|mysqli|SNMP|Soap(?:Client|Server)'
+            .'|Dom|DOM(?:Document|Implementation)|SimpleXML(?:Element|Iterator)|XML(?:Reader|Writer)|XSLTProcessor'
+            .'|SplFile(?:Info|Object)|(?:Recursive)?DirectoryIterator|FilesystemIterator|ZipArchive|finfo)(?:/|\z)~i', str_replace('\\', '/', $types)),
+        ...preg_grep('~\A(?:(?:curl|dns|exif|ftp|ldap|mysqli|odbc|pg|simplexml|socket)_\w+|stream_(?:context|socket|wrapper)_\w+|snmp\w+|p?fsockopen'
+            .'|checkdnsrr|getmxrr|gethostby\w+|get_headers|get_meta_tags|(?:mb_send_)?mail|error_log|(?:pcntl_)?exec|shell_exec|system|passthru|popen|proc_open'
+            .'|(?:bz|f|gz)open|(?:gz)?file|read(?:gz)?file|file_(?:get|put)_contents|(?:md5|sha1|hash|hash_hmac|hash_update|finfo|parse_ini|highlight)_file'
+            .'|show_source|php_strip_whitespace|getimagesize|imagecreatefrom\w+|mime_content_type|xmlwriter_open_uri'
+            .'|copy|rename|touch|unlink|mkdir|rmdir|opendir|scandir|dir|file(?:_exists|[acm]time|group|inode|owner|perms|size|type)'
+            .'|is_(?:dir|executable|file|link|readable|write?able)|l?stat)\z~i', $functions),
+        ...$includes,
     ];
 }
 
@@ -69,21 +80,24 @@ it('keeps the library free of known transports, service caches and outgoing call
     $references = [];
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
         if ($file->getExtension() === 'php') {
-            foreach (externalReferences((string) file_get_contents($file->getPathname())) as $name) {
-                $references[] = substr($file->getPathname(), strlen($root)).' '.$name;
+            $names = externalReferences((string) file_get_contents($file->getPathname()));
+            if ($names !== []) {
+                sort($names);
+                $references[substr($file->getPathname(), strlen($root))] = implode(' ', $names);
             }
         }
     }
-    sort($references);
+    ksort($references);
 
-    // Messages reads a bundled catalogue. The generators work on a checkout and are not distributed.
+    // BundledData and Messages read files that ship with the package. The generators work on a checkout and do not ship.
     expect($references)->toBe([
-        'Doctrine/TypeGenerator.php file_get_contents',
-        'Registry/FakerQualityGenerator.php file_get_contents',
-        'Registry/InventoryDoc.php file_get_contents',
-        'Registry/ManifestGenerator.php file_get_contents',
-        'Registry/ProvenanceDoc.php file_get_contents',
-        'Symfony/Serializer/Messages.php file_get_contents',
+        'Doctrine/TypeGenerator.php' => 'file_get_contents file_put_contents is_dir is_dir is_file mkdir unlink',
+        'Registry/FakerQualityGenerator.php' => 'file_get_contents',
+        'Registry/InventoryDoc.php' => 'file_get_contents file_put_contents',
+        'Registry/ManifestGenerator.php' => 'file_get_contents file_put_contents is_dir is_dir is_dir is_dir mkdir scandir',
+        'Registry/ProvenanceDoc.php' => 'file_get_contents file_put_contents',
+        'Support/BundledData.php' => 'include is_file is_readable',
+        'Symfony/Serializer/Messages.php' => 'file_get_contents is_file is_readable',
     ]);
 });
 
@@ -105,7 +119,33 @@ it('finds a listed name however the source spells it', function (string $code, s
     'aliased function' => ['use function stream_socket_client as open; open("tcp://example.org:80");', 'stream_socket_client'],
     'first-class callable' => ['$read = file_get_contents(...);', 'file_get_contents'],
     'backtick operator' => ['`curl https://example.org`;', 'shell_exec'],
+    'namespaced document class' => ['use Dom\HTMLDocument; HTMLDocument::createFromFile("https://example.org");', 'Dom/HTMLDocument'],
+    'document class' => ['(new \DOMDocument())->load("https://example.org");', 'DOMDocument'],
+    'database driver class' => ['new \Pdo\Mysql("mysql:host=example.org");', 'Pdo/Mysql'],
+    'framework file reader' => ['use Symfony\Component\Filesystem\Filesystem;', 'Symfony/Component/Filesystem/Filesystem'],
+    'framework file storage' => ['use Illuminate\Support\Facades\Storage;', 'Illuminate/Support/Facades/Storage'],
+    'include' => ['include "https://example.org";', 'include'],
+    'require inside an expression' => ['$table = (static fn (string $path) => require_once $path)("https://example.org");', 'include'],
 ]);
+
+it('finds the PHP classes and functions that open an address', function (): void {
+    $classes = [
+        'DOMDocument', 'DOMImplementation', 'Dom\HTMLDocument', 'Dom\XMLDocument', 'SimpleXMLElement', 'SimpleXMLIterator', 'XMLReader', 'XMLWriter',
+        'XSLTProcessor', 'SoapClient', 'SoapServer', 'SplFileInfo', 'SplFileObject', 'DirectoryIterator', 'FilesystemIterator', 'RecursiveDirectoryIterator',
+        'ZipArchive', 'finfo', 'PDO', 'Pdo\Pgsql', 'SNMP', 'mysqli', 'Redis', 'Memcached',
+    ];
+    $functions = [
+        'copy', 'rename', 'touch', 'unlink', 'mkdir', 'rmdir', 'opendir', 'scandir', 'dir', 'fopen', 'gzopen', 'bzopen', 'file', 'gzfile', 'readfile', 'readgzfile',
+        'file_get_contents', 'file_put_contents', 'md5_file', 'sha1_file', 'hash_file', 'hash_hmac_file', 'hash_update_file', 'finfo_file', 'parse_ini_file',
+        'highlight_file', 'show_source', 'php_strip_whitespace', 'mime_content_type', 'getimagesize', 'imagecreatefromjpeg', 'exif_imagetype', 'exif_read_data',
+        'exif_thumbnail', 'simplexml_load_file', 'simplexml_load_string', 'xmlwriter_open_uri', 'stream_context_create', 'stream_wrapper_register', 'file_exists',
+        'fileatime', 'filectime', 'filemtime', 'filegroup', 'fileinode', 'fileowner', 'fileperms', 'filesize', 'filetype', 'is_dir', 'is_executable', 'is_file',
+        'is_link', 'is_readable', 'is_writable', 'is_writeable', 'stat', 'lstat', 'error_log', 'ldap_connect', 'mysqli_connect', 'odbc_connect', 'pg_connect', 'snmpget',
+    ];
+
+    expect(array_filter($classes, static fn (string $class): bool => externalReferences('<?php new \\'.$class.'($address);') === []))->toBe([])
+        ->and(array_filter($functions, static fn (string $function): bool => externalReferences('<?php '.$function.'($address);') !== [$function]))->toBe([]);
+});
 
 it('ignores comments, strings and methods that share a name', function (): void {
     expect(externalReferences(<<<'PHP'
@@ -113,6 +153,7 @@ it('ignores comments, strings and methods that share a name', function (): void 
 
         namespace Stdnum\XX;
 
+        use DomainException;
         use Stdnum\Contract\NationalVatNumber;
         use Symfony\Component\HttpKernel\Bundle\Bundle;
 
@@ -120,11 +161,16 @@ it('ignores comments, strings and methods that share a name', function (): void 
         final class Example
         {
             // file_get_contents('https://example.org');
-            public const TEXT = 'Psr\Http\Client\ClientInterface, curl_init()';
+            public const TEXT = 'Psr\Http\Client\ClientInterface, curl_init(), DOMDocument, include "https://example.org"';
 
             public function copy(NationalVatNumber $file, Bundle $bundle): self
             {
-                return $file->copy($file, $bundle) ?? self::file($file);
+                return $file->copy($file, $bundle) ?? self::file($file) ?? $file->load($file)->open($bundle->include);
+            }
+
+            public function open(): never
+            {
+                throw new DomainException(filename: $this->is_file());
             }
         }
         PHP))->toBe([]);
