@@ -134,7 +134,7 @@ it('exposes only requested public registry data and branch facets', function ():
     // ES VAT's corporate branch must not acquire Person from its maximal facets.
     $entity = \Stdnum\ES\Vat::parse('A00000000');
     expect($presenter->metadata($entity, ['kinds']))->toBe(['kinds' => ['vat', 'tax', 'company']]);
-    foreach ([['getBirthDate'], ['getGender'], ['getCounty'], ['toArray'], ['value'], ['unknown'], [0 => 'type', 2 => 'iso'], ['type' => true]] as $selection) {
+    foreach ([['getBirthDate'], ['getGender'], ['getCounty'], ['toArray'], ['value'], ['class'], ['unknown'], [0 => 'type', 2 => 'iso'], ['type' => true]] as $selection) {
         expect(fn () => $presenter->metadata($cnp, $selection))->toThrow(InvalidArgumentException::class);
     }
     expect(json_encode($presenter->metadata($cnp, $fields), JSON_THROW_ON_ERROR))
