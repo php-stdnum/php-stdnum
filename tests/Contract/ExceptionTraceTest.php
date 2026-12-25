@@ -51,10 +51,11 @@ function exceptionTraceRun(string $file, string ...$args): array
 
 it('keeps the input out of every frame of every exception an entry point throws', function (): void {
     [$status, $out] = exceptionTraceRun(__DIR__.'/trace-probe.php', dirname(__DIR__, 2));
+    // A probe that stops early prints its reason, not a report.
+    expect($status)->toBe(0, $out);
     $report = json_decode($out, true, 512, JSON_THROW_ON_ERROR);
 
-    expect($status)->toBe(0)
-        ->and($report['exception_ignore_args'])->toBe('0')
+    expect($report['exception_ignore_args'])->toBe('0')
         // The control: an unmarked argument is in the trace and is found.
         ->and($report['control'])->toBe('7319482650137')
         ->and($report['thrown'])->toBeGreaterThanOrEqual(17_000)
