@@ -20,7 +20,7 @@ import threading
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verification_storage import Workspace, checked_run, digest, source_identity, MIB
+from verification_storage import CommandError, Workspace, checked_run, digest, run_command_line, source_identity, MIB
 from host_source_bridge import qualify_tool_changes
 
 
@@ -194,7 +194,7 @@ class PrivateDatabases:
             while True:
                 if errors or not thread.is_alive() or time.monotonic() >= deadline:
                     reason = '; '.join(errors) or last_error or ('startup timed out' if thread.is_alive() else 'server exited')
-                    raise RuntimeError(f'Private database did not become ready: {name} {reason}')
+                    raise CommandError(f'Private database did not become ready: {name} {reason}', self.work/(name+'-server.log'))
                 if datadir in self.owners and pid_file.exists():
                     self.own_pid(pid_file, datadir)
                     try:
@@ -388,6 +388,12 @@ def main():
     selected_databases = {part.split('=', 1)[1] for row in rows for part in row['arguments'] if part.startswith('--database=')}
     database_locks = {name: threading.Lock() for name in selected_databases}
     results = []
+    stopping = threading.Event()
+
+    def supervise(pid):
+        if stopping.is_set():
+            raise RuntimeError('The matrix stopped before this host finished')
+
     with matrix_session(manager, databases) as summary:
         configs = databases.start(selected_databases) if selected_databases else {}
         def run_graph(row):
@@ -400,28 +406,28 @@ def main():
             command = [sys.executable, str(source/'tests/Integration'/row['kind']/'run.py'), '--work-dir='+str(work), '--php='+php, *arguments]
             if args.cached_repository: command.append('--cached-repository='+str(args.cached_repository.resolve()))
             if args.repository_url: command.append('--repository-url='+args.repository_url)
-            checked_run(command, source, env, manager.work/(row['name']+'.log'))
+            checked_run(command, source, env, manager.work/(row['name']+'.log'), supervise=supervise, grace=15)
             result = json.loads((work/'result.json').read_bytes())
             if result['php'] != version or Path(result['php_binary']).resolve() != Path(php).resolve():
                 raise RuntimeError('The application used a different PHP runtime: '+row['name'])
             audit = None
             if row['kind'] in ['laravel', 'symfony']:
-                checked_run([sys.executable, str(source/'tests/Integration/laravel/audit.py'), '--app-dir='+str(work), '--out='+str(work/'actual-audit'), '--php='+php], source, env, manager.work/(row['name']+'-audit.log'))
+                checked_run([sys.executable, str(source/'tests/Integration/laravel/audit.py'), '--app-dir='+str(work), '--out='+str(work/'actual-audit'), '--php='+php], source, env, manager.work/(row['name']+'-audit.log'), supervise=supervise)
                 audit = json.loads((work/'actual-audit/result.json').read_bytes())
                 qualify_audit(audit)
             return {'graph': row, 'command': command, 'result': result, 'audit': audit, 'lock_sha256': installed_lock(work)}
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             futures = {pool.submit(run_graph_isolated, row, run_graph, database_locks): row for row in rows}
-            for future in as_completed(futures):
-                row = futures[future]
-                try:
-                    result = future.result()
-                except BaseException:
-                    for pending in futures: pending.cancel()
-                    raise
-                results.append(result)
-                (manager.work/'progress.json').write_text(json.dumps(results, indent=2)+'\n')
-                print(json.dumps({'completed': len(results), 'selected': len(rows), 'graph': row['name']}), flush=True)
+            try:
+                for future in as_completed(futures):
+                    results.append(future.result())
+                    (manager.work/'progress.json').write_text(json.dumps(results, indent=2)+'\n')
+                    print(json.dumps({'completed': len(results), 'selected': len(rows), 'graph': futures[future]['name']}), flush=True)
+            except BaseException:
+                # Nothing can pass any more. Do not wait for hosts that still run or that the pool starts next.
+                for pending in futures: pending.cancel()
+                stopping.set()
+                raise
         cores = []
         if not args.only:
             for runtime in consumers:
@@ -431,7 +437,7 @@ def main():
                 php, env, expected_php = runtime_env[runtime]
                 work = manager.work/('core'+version)
                 command = [sys.executable, str(source/'tests/Integration/verification_storage.py'), 'core', '--php='+php, '--work-dir='+str(work), '--tooling-dir='+str(tooling.resolve())]
-                checked_run(command, source, env, manager.work/('core'+version+'.log'))
+                checked_run(command, source, env, manager.work/('core'+version+'.log'), grace=15)
                 result = json.loads((work/'result.json').read_bytes())
                 if result['php'] != expected_php: raise RuntimeError('The consumer used a different PHP runtime: '+runtime)
                 audit = checked_run([php, shutil.which('composer'), 'audit', '--locked', '--format=json'], work, dict(env, COMPOSER_DISABLE_NETWORK='0'), manager.work/('core'+version+'-audit.log'))
@@ -454,4 +460,4 @@ def cli():
 
 
 if __name__ == '__main__':
-    cli()
+    run_command_line(cli)

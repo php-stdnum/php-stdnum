@@ -5,10 +5,14 @@ import importlib.util
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 import xml.etree.ElementTree as ET
@@ -156,6 +160,68 @@ class HostMatrixTests(unittest.TestCase):
         for backends in [['mariadb', 'pg'], [None, None]]:
             with self.subTest(backends=backends):
                 self.assertEqual(self.concurrent_graph_peak(backends), 2)
+
+
+class CommandLineTests(unittest.TestCase):
+    """Run the real orchestrator with a stand-in for PHP and for the Laravel runner."""
+    hosts = ['laravel12-php8.4-current', 'laravel13-php8.4-current']
+
+    def orchestrate(self, behavior, *arguments):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        source = root/'source/tests/Integration'
+        (source/'laravel').mkdir(parents=True)
+        for name in ['run-host-matrix.py', 'verification_storage.py', 'host_source_bridge.py']:
+            shutil.copy2(Path(__file__).with_name(name), source/name)
+        subprocess.run(['git', 'init', '--quiet', str(root/'source')], check=True)
+        php = root/'php'
+        php.write_text('#!/bin/sh\necho \'["8.4.0",true,true]\'\n')
+        php.chmod(0o755)
+        (source/'laravel/run.py').write_text(f"""import os, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from verification_storage import checked_run, run_command_line
+
+def main():
+    work = Path(next(part for part in sys.argv if part.startswith('--work-dir=')).split('=', 1)[1])
+    work.mkdir()
+    child = 'import os, time; print(os.getpid(), flush=True); ' + {behavior!r}
+    checked_run([sys.executable, '-c', child], work, os.environ.copy(), work/'application.log')
+
+run_command_line(main)
+""")
+        self.work = root/'work'
+        process = subprocess.Popen([sys.executable, str(source/'run-host-matrix.py'), '--work-dir='+str(self.work), '--php84='+str(php),
+                                    *('--only='+name for name in self.hosts), *arguments],
+                                   env=dict(os.environ, STDNUM_VERIFY_ROOT=str(root/'storage')),
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.addCleanup(process.communicate)
+        self.addCleanup(process.kill)
+        return process
+
+    def test_a_signal_stops_the_running_host_and_skips_the_others(self):
+        process = self.orchestrate('time.sleep(60)')
+        log = self.work/self.hosts[0]/'application.log'
+        deadline = time.monotonic()+10
+        while not (log.is_file() and log.read_text().endswith('\n')) and process.poll() is None and time.monotonic() < deadline:
+            time.sleep(.02)
+        child = Path('/proc')/log.read_text().strip()
+        self.assertTrue(child.exists())
+        process.send_signal(signal.SIGTERM)
+        _, errors = process.communicate(timeout=20)
+        self.assertEqual((-signal.SIGTERM, 'Stopped by SIGTERM\n'), (process.returncode, errors))
+        self.assertFalse(child.exists())
+        self.assertFalse((self.work/self.hosts[1]).exists())
+        self.assertFalse((self.work/'execution-summary.json').exists())
+
+    def test_a_failed_host_ends_the_run_and_shows_the_output_of_its_own_command(self):
+        process = self.orchestrate('raise SystemExit("the reason") if "laravel12" in os.getcwd() else time.sleep(60)')
+        output, errors = process.communicate(timeout=20)
+        log = self.work/self.hosts[0]
+        self.assertEqual((1, ''), (process.returncode, output))
+        self.assertRegex(errors, f'^[0-9]+\nthe reason\nCommand exited 1; see {log}/application.log\nCommand exited 1; see {log}.log\n$')
+        self.assertFalse((self.work/'execution-summary.json').exists())
 
 
 class MonitorTests(unittest.TestCase):

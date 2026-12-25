@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verification_storage import Workspace, checked_run, digest, runtime_identity, signature, source_identity
+from verification_storage import Workspace, checked_run, digest, run_command_line, runtime_identity, signature, source_identity
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -155,4 +155,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    run_command_line(main)

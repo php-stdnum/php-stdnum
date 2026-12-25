@@ -184,6 +184,8 @@ python3 tests/Integration/run-host-matrix.py \
 
 Omit `--only` for the full run. Supply `--tooling83`, `--tooling84` and `--tooling85` pointing to compatible development installations for the three separate no-dev consumers. Choose a short work path for the private database sockets. By default Composer uses cached downloads. Audits still require Packagist access. Check `passed` and `complete_matrix` in `execution-summary.json` after successful shutdown. A selected run skips the three consumers and leaves `complete_matrix` false.
 
+A failed host stops the remaining ones. The runner then prints the last lines of the log that explains the failure. The exit status is 1 after a failure and 3 if every host passed but a private database did not stop cleanly. On SIGINT or SIGTERM a runner stops its child processes and databases first and then ends with that signal.
+
 ## Mutation testing
 
 The Composer commands run native Pest mutations in parallel. Enable PCOV for PHP and child processes and limit CPU affinity to the available worker budget. The observer checks the installed versions and source bytes of the components it instruments.

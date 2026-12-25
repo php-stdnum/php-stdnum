@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from host_source_bridge import complete_application_host, verify_installed_runtime
-from verification_storage import Workspace, checked_run, runtime_identity
+from verification_storage import Workspace, checked_run, run_command_line, runtime_identity
 
 
 RELEASES = {
@@ -87,4 +87,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    run_command_line(main)

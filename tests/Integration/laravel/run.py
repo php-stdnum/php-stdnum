@@ -19,7 +19,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verification_storage import add_storage_arguments, argument_identity, checked_run, runtime_identity, workspace_from_args
+from verification_storage import add_storage_arguments, argument_identity, checked_run, run_command_line, runtime_identity, workspace_from_args
 from composer_mirror import configure_repository
 from host_source_bridge import complete_application_host, host_test_counts, verify_installed_runtime
 
@@ -143,8 +143,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (RuntimeError, subprocess.CalledProcessError) as error:
-        print(error, file=sys.stderr)
-        sys.exit(1)
+    run_command_line(main)
