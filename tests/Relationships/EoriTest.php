@@ -282,3 +282,38 @@ it('never reads an identical national body under another issuer', function (): v
         ->and((new Eori('NL0I00135791'))->toSlovakIco())->toBeNull()
         ->and((new Eori('NL223456789512347'))->toLocalRegonCandidate(new Regon('123456785')))->toBeNull();
 });
+
+it('keeps every route argument out of exception traces', function (): void {
+    $customs = new Eori('GB012345620007');
+    $calls = [
+        fn () => Eori::fromRomanianForeignReference(Iso::US, 'synthetic reference'),
+        fn () => Eori::fromLatvianForeignReference(Iso::US, 'synthetic reference'),
+        fn () => Eori::fromSlovakIco(new Ico('00135791'), 'synthetic marker'),
+        fn () => Eori::fromGbVat(new GbVat('GB012345620'), 'synthetic suffix'),
+        fn () => $customs->withUkPrefix('synthetic prefix'),
+    ];
+    // A wrong type stops each typed route at its own boundary, with every argument in the trace.
+    foreach ((new ReflectionClass(Eori::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+        if (preg_match('/\A(?:from|to|with)[A-Z]/', $method->name) === 1 && $method->getNumberOfParameters() > 0) {
+            $arguments = array_fill(0, $method->getNumberOfParameters(), new stdClass());
+            $calls[] = fn () => $method->invoke($method->isStatic() ? null : $customs, ...$arguments);
+        }
+    }
+    $original = ini_set('zend.exception_ignore_args', '0');
+    try {
+        foreach ($calls as $call) {
+            try {
+                $call();
+                test()->fail('Expected an exception at the route boundary.');
+            } catch (InvalidArgumentException|TypeError $error) {
+                $frames = array_filter($error->getTrace(), static fn (array $frame): bool => ($frame['class'] ?? null) === Eori::class);
+                expect($frames)->not->toBeEmpty();
+                foreach ($frames as $frame) {
+                    expect($frame['args'])->not->toBeEmpty()->each->toBeInstanceOf(SensitiveParameterValue::class);
+                }
+            }
+        }
+    } finally {
+        ini_set('zend.exception_ignore_args', (string) $original);
+    }
+});
