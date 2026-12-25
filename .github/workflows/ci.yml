@@ -284,6 +284,7 @@ jobs:
 
       - name: Test standalone Laravel validation rules with contracts only
         run: |
+          set -o pipefail
           consumer="$(mktemp -d "$RUNNER_TEMP/laravel-contracts.XXXXXX")"
           git archive --prefix=package/ HEAD | tar -xf - -C "$consumer"
           cp tests/Integration/laravel/contracts-only/composer.json "$consumer/"
