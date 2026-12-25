@@ -97,7 +97,7 @@ def main():
                  "every actual registry ID exactly once")
     source_fault("empty-policy-population", lambda data: data.update(rows=[]),
                  "empty population")
-    source_fault("unknown-rule-grade", lambda data: data["rows"][0]["control_rules"][0].update(evidence_grade="OFFICIAL"),
+    source_fault("unknown-rule-grade", lambda data: next(row for row in data["rows"] if row["control_rules"])["control_rules"][0].update(evidence_grade="OFFICIAL"),
                  "Unknown Faker quality rule grade")
     source_fault("wrong-availability", lambda data: data["rows"][0].update(missing_generation_reason="absent"),
                  "capability and documented generation availability differ")
@@ -106,7 +106,7 @@ def main():
     fault("stale-manifest", manifest, original[manifest] + b" ",
           "artifact is missing or stale")
     fault("stale-guide-overview", guide,
-          original[guide].replace(b"77 Fakers", b"76 Fakers", 1),
+          original[guide].replace(b" Fakers**", b"0 Fakers**", 1),
           "artifact is missing or stale")
     restored = {p.relative_to(physical).as_posix(): p.read_bytes()
                 for p in physical.rglob("*") if p.is_file()}
