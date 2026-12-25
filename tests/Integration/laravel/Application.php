@@ -8,12 +8,22 @@ declare(strict_types=1);
 
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Bootstrap\HandleExceptions;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\ServiceProvider;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 use Symfony\Component\HttpFoundation\Response;
+
+final class DeprecatedFixtureProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        trigger_error('Raised while booting.', E_USER_DEPRECATED);
+    }
+}
 
 final class IdentifierFixtureRequest extends FormRequest
 {
@@ -58,9 +68,27 @@ function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative'
     $app->instance('identifier.fixture.type', $type);
     $app->instance('identifier.fixture.mode', $mode);
     $app->instance('identifier.fixture.presence', $presence);
+    $phpunit = currentErrorHandler();
+    // Laravel discards deprecations while it runs tests. Give them to PHPUnit, whose handler it replaces.
+    $app->afterBootstrapping(HandleExceptions::class, static function () use ($phpunit): void {
+        $laravel = currentErrorHandler();
+        set_error_handler(static function (int $level, string $message, string $file, int $line) use ($phpunit, $laravel): mixed {
+            $handler = in_array($level, [E_DEPRECATED, E_USER_DEPRECATED], true) ? $phpunit : $laravel;
+
+            return $handler === null ? false : $handler($level, $message, $file, $line);
+        });
+    });
     $app->make(Kernel::class)->bootstrap();
 
     return $app;
+}
+
+function currentErrorHandler(): ?callable
+{
+    $handler = set_error_handler(null);
+    restore_error_handler();
+
+    return $handler;
 }
 
 function submitIdentifierRequest(Application $app, array $data): Response
@@ -76,7 +104,7 @@ function submitIdentifierRequest(Application $app, array $data): Response
 function removeIdentifierTestApp(Application $app, \PHPUnit\Framework\TestCase $test): void
 {
     $base = $app->basePath();
-    \Illuminate\Foundation\Bootstrap\HandleExceptions::flushState($test);
+    HandleExceptions::flushState($test);
     \Illuminate\Foundation\Bootstrap\RegisterProviders::flushState();
     $app->flush();
     Facade::clearResolvedInstances();

@@ -20,6 +20,23 @@ use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
 final class ApplicationSuite extends TestCase
 {
+    public function testDeprecationsInsideTheApplicationReachTheTestRunner(): void
+    {
+        $messages = [];
+        set_error_handler(static function (int $level, string $message) use (&$messages): bool {
+            $messages[] = $message;
+
+            return true;
+        }, E_USER_DEPRECATED);
+        $app = identifierTestApp(manual: true, providers: [DeprecatedFixtureProvider::class]);
+        try {
+            trigger_error('Raised after the boot.', E_USER_DEPRECATED);
+        } finally {
+            removeIdentifierTestApp($app, $this);
+        }
+        self::assertSame(['Raised while booting.', 'Raised after the boot.'], $messages);
+    }
+
     public function testPersonalRequirementsInApplicationValidation(): void
     {
         $app = identifierTestApp('pl.pesel');
