@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use Stdnum\Contract\Corroboration;
 use Stdnum\FR\InvalidSiretException;
+use Stdnum\FR\Siren;
 use Stdnum\FR\Siret;
 use Stdnum\FR\SiretFormat;
 use Stdnum\GenericInvalidReason;
@@ -85,6 +86,22 @@ it('accepts only qualified La Poste alternate controls in their exact SIREN scop
     }
 });
 
+it('accepts exactly the La Poste establishments with a Luhn control or a digit sum divisible by five', function (): void {
+    frenchEnterpriseRequire(Siret::class);
+    $accepted = 0;
+    $wrong = [];
+    for ($nic = 0; $nic < 100_000; $nic++) {
+        $value = '356000000'.sprintf('%05d', $nic);
+        $expected = frenchEnterpriseLuhn($value) % 10 === 0 || array_sum(str_split($value)) % 5 === 0;
+        $accepted += (int) $expected;
+        if (Siret::isValid($value) !== $expected) {
+            $wrong[] = $value;
+        }
+    }
+    // 10,000 pass the Luhn control, 20,000 have the digit sum and 2,000 meet both rules.
+    expect(array_slice($wrong, 0, 5))->toBe([])->and($accepted)->toBe(28_000);
+});
+
 it('normalizes only exact SIRET grouping and bounded six outer ASCII whitespace bytes', function (string $value): void {
     frenchEnterpriseRequire(Siret::class);
     expect(Siret::parse($value)->compact())->toBe('00123456600014');
@@ -133,6 +150,18 @@ it('reports safe typed SIRET failures with bounded original input', function (st
 it('constructs exact independently frozen ordinary SIRETs over 2000 seeds and signed extremes', function (): void {
     frenchEnterpriseFaker(Siret::class, 'siret');
 });
+
+it('generates both ends of each range and never a La Poste establishment', function (int $seed, string $siren, string $siret): void {
+    expect(Siren::fake(seed: $seed)->compact())->toBe($siren)
+        ->and(Siret::fake(seed: $seed)->compact())->toBe($siret);
+})->with([
+    // SirenSiret/find-witnesses.mjs finds these rare seeds without calling the library.
+    'lowest SIREN' => [52932901, '100000009', '10000000961613'],
+    'highest SIREN' => [52078625, '999999998', '99999999841070'],
+    'lowest sequence' => [4771, '888291481', '88829148100008'],
+    'highest sequence' => [27233, '245829536', '24582953699997'],
+    'La Poste is replaced' => [436763587, '356000000', '35600001850896'],
+]);
 
 it('preserves the single stream SIRET Faker signature ignored clocks and exact global MT state', function (): void {
     frenchEnterpriseFakerContract(Siret::class, 'siret');
