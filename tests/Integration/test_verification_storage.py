@@ -89,7 +89,7 @@ class StorageTest(unittest.TestCase):
     def interruptible(self, name, mode='', ignored=''):
         """Start a command line whose child has a worker that ignores SIGTERM.
 
-        A stubborn child ignores SIGTERM too. A nested one runs below a second command line.
+        A stubborn child ignores SIGTERM too. A silent one closes its output. A nested one runs below a second command line.
         """
         work = self.root / 'sessions' / name
         program = self.base / (name + '.py')
@@ -102,10 +102,11 @@ spec = importlib.util.spec_from_file_location('verification_storage', helper)
 storage = importlib.util.module_from_spec(spec); spec.loader.exec_module(storage)
 child = """import os, signal, subprocess, sys, time
 stubborn = 'import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); print(1, flush=True); time.sleep(60)'
-worker = subprocess.Popen([sys.executable, '-c', stubborn], stdout=subprocess.PIPE)
+worker = subprocess.Popen([sys.executable, '-c', stubborn], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
 worker.stdout.readline()
 if sys.argv[1] == 'stubborn': signal.signal(signal.SIGTERM, signal.SIG_IGN)
 print(os.getpid(), worker.pid, flush=True)
+if sys.argv[1] == 'silent': os.closerange(1, 3)
 time.sleep(60)
 """
 def main():
@@ -166,6 +167,34 @@ storage.run_command_line(main)
         process.communicate(timeout=15)
         self.assertStopped(pids)
         self.assertEqual(-signal.SIGTERM, process.returncode)
+
+    def test_a_signal_stops_a_command_that_closed_its_output(self):
+        process, pids, _ = self.interruptible('silent', 'silent')
+        time.sleep(.5)
+        process.send_signal(signal.SIGTERM)
+        process.communicate(timeout=10)
+        self.assertStopped(pids)
+        self.assertEqual(-signal.SIGTERM, process.returncode)
+
+    def test_a_killed_command_leaves_no_worker_behind(self):
+        work, env = self.environment()
+        source = self.root / 'source'
+        for package in storage.MUTATION_PACKAGES:
+            (source / 'vendor/pestphp' / package).mkdir(parents=True)
+        mutation = storage.mutation_storage_environment(source, work, env)
+        for name, output, environment in [('quiet', 'subprocess.DEVNULL', env), ('writing', 'None', env), ('mutation', 'subprocess.DEVNULL', mutation)]:
+            with self.subTest(worker=name):
+                child = f'''import os, signal, subprocess, sys
+worker = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(20)'], stdout={output}, stderr={output})
+print(worker.pid, flush=True)
+os.kill(os.getpid(), signal.SIGKILL)
+'''
+                log = work / (name + '.log')
+                start = time.monotonic()
+                with self.assertRaisesRegex(storage.CommandError, 'was stopped by signal 9'):
+                    storage.checked_run([sys.executable, '-c', child], work, environment, log)
+                self.assertLess(time.monotonic() - start, 10)
+                self.assertStopped([int(log.read_text())])
 
     def test_an_ignored_signal_stays_ignored(self):
         process, pids, _ = self.interruptible('nohup', ignored='SIGHUP')

@@ -331,6 +331,12 @@ def _exited(pid):
     return os.waitid(os.P_PID, pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
 
 
+def _killed(pid, options=0):
+    # Observe the child in the same way. Only a signal can end it without an exit status.
+    state = os.waitid(os.P_PID, pid, os.WEXITED | os.WNOWAIT | options)
+    return state is not None and state.si_code != os.CLD_EXITED
+
+
 def _cancel_session(process, grace):
     # Only the spawning thread waits or signals. Its unreaped child pins
     # the fresh session even if the leader exits before a worker.
@@ -376,6 +382,8 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
             while selector.get_map() or (supervise and not _exited(process.pid)):
                 if supervise:
                     supervise(process.pid)
+                if _killed(process.pid, os.WNOHANG):
+                    _cancel_session(process, grace)  # A worker can hold the output open.
                 for key, _ in selector.select(.25):
                     block = os.read(key.fileobj.fileno(), 65536)
                     if not block:
@@ -394,6 +402,8 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
                     allocated_peak = max(allocated_peak,allocated)
                 if time.monotonic() - last_size >= 5:
                     last_size = time.monotonic()
+            if _killed(process.pid):  # A command can close its output before it ends.
+                _cancel_session(process, grace)
             if MUTATION_STORAGE in environment:
                 process.wait()
                 allocated_final = check_budget(environment)
