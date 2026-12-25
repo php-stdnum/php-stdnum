@@ -114,7 +114,7 @@ function exceptionMessageInputs(string $class): array
     return array_values(array_unique($inputs));
 }
 
-it('keeps every part of the input out of the message and carries it in $value', function (string $class, string $method): void {
+it('keeps every part of the input out of the message and carries it in the value property', function (string $class, string $method): void {
     $thrown = 0;
     $leaks = [];
     foreach (exceptionMessageInputs($class) as $input) {
@@ -204,7 +204,7 @@ it('gives the same message to two inputs rejected for the same reason at the sam
         ->and($eb->value)->toBe(is_a($class, \Stdnum\Contract\SensitiveIdentifier::class, true) ? '[redacted]' : $b);
 })->with(array_keys(InvalidInputs::SAMPLES));
 
-it('keeps an over-length input out of the message and carries its preview in $value', function (string $class, string $method): void {
+it('keeps an over-length input out of the message and carries its preview in the value property', function (string $class, string $method): void {
     $input = '7319482650'.str_repeat('4', InputBound::MAX_INPUT_LENGTH).'5501826947';
     $e = exceptionMessageThrow($class, $method, $input);
 

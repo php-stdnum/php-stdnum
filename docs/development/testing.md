@@ -30,7 +30,7 @@ vendor/bin/pest --ci --parallel --processes=4 --display-deprecations --log-junit
     && php bin/check-junit.php "$report/suite.xml" "$report/pest.log"
 ```
 
-Without `--ci`, a forgotten `->only()` replaces the suite with one test. Pest also exits with 0 after a skipped, incomplete or risky test. The last command rejects those, any test without an assertion and any difference between the printed summary and the JUnit report. Run the suite as an ordinary user, because one test is skipped for root. [Report check](../../bin/check-junit.php)
+Without `--ci`, a forgotten `->only()` replaces the suite with one test. Pest also exits with 0 after a skipped, incomplete or risky test. The last command rejects those, any test without an assertion, any two tests with the same name and any difference between the printed summary and the JUnit report. Run the suite as an ordinary user, because one test is skipped for root. [Report check](../../bin/check-junit.php)
 
 The library does not track `composer.lock`. With no lock, the script uses [temporary Composer constraints](https://getcomposer.org/doc/03-cli.md#update-u-upgrade) on Contracts, Support, Translation and Validation. It installs an existing lock as written and checks all four installed majors in either case. A plain `composer install` without a lock can select Illuminate 13 on any supported PHP. Use a fresh checkout to change families. The adapter analysis job keeps Illuminate 12 on PHP 8.3. The contracts-only consumer has its own production manifest.
 
