@@ -78,7 +78,7 @@ def main():
         ('width-fourteen', b'strlen($normalized) !== 15', b'strlen($normalized) !== 14'),
         ('state-seven-excluded', b'[0-9]{2}[A-Z0-9]{13}', b'[0-6]{2}[A-Z0-9]{13}'),
         ('ordinary-pan-z-imposed', b'[0-9]{2}[A-Z0-9]{13}', b'[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[A-Z0-9]'),
-        ('separate-uin-accepted', b'if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized))', b'if (false && UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized))'),
+        ('separate-uin-accepted', b'if (GstinUin::matches($normalized))', b'if (false && GstinUin::matches($normalized))'),
         ('opaque-control-restricted', b'$this->value = $normalized;', b"if ($normalized[14] !== '0') { throw InvalidGstinException::invalidFormat($normalized); } $this->value = $normalized;"),
         ('mask-discloses-gstin', b'GstinFormat::Masked => Mask::window($this->value)', b'GstinFormat::Masked => $this->value'),
     ]

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use Stdnum\BE\Vat as BeVat;
 use Stdnum\BG\Vat as BgVat;
+use Stdnum\Contract\Fakeable;
 use Stdnum\CZ\Rc as CzRc;
 use Stdnum\DE\IdNr as DeIdNr;
 use Stdnum\DE\Svnr as DeSvnr;
@@ -29,6 +30,7 @@ use Stdnum\NL\Bsn as NlBsn;
 use Stdnum\PL\Vat as PlVat;
 use Stdnum\PT\CitizenCard;
 use Stdnum\PT\Vat as PtVat;
+use Stdnum\Registry\Registry;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\VatSeparators;
 
@@ -440,4 +442,23 @@ it('builds the gap table once, so a refusal does not rebuild and re-sort it', fu
     // table made a refusal that reaches it about nine times slower than the 19-entry
     // one did. The same closure instances on a second call show it was built once.
     expect(UnsupportedIdentifiers::all())->toBe(UnsupportedIdentifiers::all());
+});
+
+it('does not build the gap table to accept a value', function (): void {
+    $table = new ReflectionProperty(UnsupportedIdentifiers::class, 'entries');
+    $now = new DateTimeImmutable('2026-06-15');
+    $readers = [];
+
+    foreach (Registry::all() as $entry) {
+        if (! is_subclass_of($entry['class'], Fakeable::class)) {
+            continue;
+        }
+        $entry['class']::fake(seed: 42, now: $now);
+        if ($table->getValue() !== null) {
+            $readers[] = $entry['id'];
+            $table->setValue(null, null);
+        }
+    }
+
+    expect($readers)->toBe([]);
 });

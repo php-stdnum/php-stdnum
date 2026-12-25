@@ -74,10 +74,11 @@ final readonly class Utr implements Detectable, Fakeable, Formattable, JsonSeria
             } elseif (str_ends_with($normalized, 'K')) {
                 $normalized = substr($normalized, 0, -1);
             }
-            if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
-                throw InvalidUtrException::unsupportedPresentation($normalized);
-            }
             if (strlen($normalized) !== 10) {
+                if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
+                    throw InvalidUtrException::unsupportedPresentation($normalized);
+                }
+
                 throw InvalidUtrException::invalidLength($normalized);
             }
             if (! UtrChecksum::isValid($normalized)) {

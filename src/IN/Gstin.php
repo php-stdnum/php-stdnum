@@ -18,9 +18,9 @@ use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
+use Stdnum\IN\Internal\GstinUin;
 use Stdnum\Iso;
 use Stdnum\Kind;
-use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
@@ -66,7 +66,8 @@ final readonly class Gstin implements Detectable, Fakeable, SemanticExtractor, F
             if (preg_match('/\A[0-9]{2}[A-Z0-9]{13}\z/D', $normalized) !== 1) {
                 throw InvalidGstinException::invalidFormat($normalized);
             }
-            if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
+            // The UIN and notified-person forms also fit the GSTIN pattern.
+            if (GstinUin::matches($normalized)) {
                 throw InvalidGstinException::unsupportedIdentifier($normalized);
             }
             $this->value = $normalized;
