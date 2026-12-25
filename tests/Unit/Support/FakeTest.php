@@ -127,42 +127,6 @@ it('resolveAgeRange rejects a nonsensical window with the documented message', f
     'min above max' => [30, 20],
 ]);
 
-it('birthDateInAgeRange is deterministic and lands at midnight UTC', function (): void {
-    $date = Fake::birthDateInAgeRange(new Random(42), fakeNow(), 0, 100);
-
-    expect($date->format('Y-m-d H:i:s'))->toBe('1986-03-02 00:00:00')
-        ->and($date->getTimezone()->getName())->toBe('UTC')
-        ->and(Fake::birthDateInAgeRange(new Random(42), fakeNow(), 0, 100)->format('Y-m-d'))->toBe('1986-03-02');
-});
-
-it('birthDateInAgeRange keeps the age within the requested window', function (int $seed): void {
-    $now = fakeNow();
-    $date = Fake::birthDateInAgeRange(new Random($seed), $now, 20, 30);
-    $age = $date->diff($now)->y;
-
-    expect($date <= $now)->toBeTrue()
-        ->and($age)->toBeGreaterThanOrEqual(20)->toBeLessThanOrEqual(30);
-})->with(range(1, 25));
-
-it('does not leak the age bound on a leap-day now', function (): void {
-    // On 2024-02-29 with minAge=maxAge=18 the window is exactly
-    // [2005-03-01 .. 2006-02-28]: someone born 2006-02-28 has turned 18, someone
-    // born 2006-03-01 has not. The old code did `-18 years` on Feb 29, which PHP
-    // overflows to 2006-03-01, admitting a 17-year-old.
-    $leapNow = new DateTimeImmutable('2024-02-29', new DateTimeZone('UTC'));
-    $latest = new DateTimeImmutable('2006-02-28', new DateTimeZone('UTC'));
-    $earliest = new DateTimeImmutable('2005-03-01', new DateTimeZone('UTC'));
-
-    // This seed probes the upper boundary when the reference day is February 29.
-    $probe = Fake::birthDateInAgeRange(new Random(471), $leapNow, 18, 18);
-    expect($probe >= $earliest && $probe <= $latest)->toBeTrue();
-
-    foreach (range(1, 60) as $seed) {
-        $date = Fake::birthDateInAgeRange(new Random($seed), $leapNow, 18, 18);
-        expect($date >= $earliest && $date <= $latest)->toBeTrue();
-    }
-});
-
 /*
  * The carried draw (Deterministic generation and time): a birth date the identifier can carry, for every seed
  * of a request some seed can satisfy, with the old single draw kept wherever it worked.
@@ -203,7 +167,7 @@ it('carriedAgeWindow is the age window clipped to the dates the identifier can c
         : array_map(static fn (DateTimeImmutable $day): string => $day->format('Y-m-d'), $dates);
     $window = static fn (int $min, int $max, string $until, Closure $carries): ?array => $days(Fake::carriedAgeWindow($now, $min, $max, $from, fakeNow($until), $carries));
 
-    expect($window(0, 100, '2099-12-31', $always))->toBe(['1925-06-16', '2026-06-15'])      // the window birthDateInAgeRange draws from
+    expect($window(0, 100, '2099-12-31', $always))->toBe(['1925-06-16', '2026-06-15'])      // the complete age window
         ->and($window(0, 100, '1979-08-03', $always))->toBe(['1925-06-16', '1979-08-03'])
         ->and($window(0, PHP_INT_MAX, '2099-12-31', $always))->toBe(['1800-01-01', '2026-06-15']) // clipped, never computed
         ->and($window(227, 300, '2099-12-31', $always))->toBeNull()                       // every admitted birth is before 1800
@@ -265,8 +229,7 @@ it('carriedBirthDateInAgeRange keeps a first draw that lands on either end of th
     assert($window !== null);
 
     foreach ([879806 => '1925-06-16', 226882 => '2026-06-15'] as $seed => $day) {
-        expect(Fake::carriedBirthDateInAgeRange(new Random($seed), $now, 0, 100, $window, $always)->format('Y-m-d'))->toBe($day)
-            ->and(Fake::birthDateInAgeRange(new Random($seed), $now, 0, 100)->format('Y-m-d'))->toBe($day);
+        expect(Fake::carriedBirthDateInAgeRange(new Random($seed), $now, 0, 100, $window, $always)->format('Y-m-d'))->toBe($day);
     }
 });
 
@@ -306,11 +269,15 @@ it('carriedBirthDateInAgeRange keeps the old single draw, and its one PRNG step,
     $carries = carriesFrom('1950-01-01');
     $window = Fake::carriedAgeWindow($now, 0, 100, fakeNow('1800-01-01'), fakeNow('2099-12-31'), $carries);
     assert($window !== null);
+    // The single draw is one uniform day of the complete age window, 1925-06-16 to 2026-06-15.
+    $epoch = fakeNow('1970-01-01');
+    $firstDay = -(int) fakeNow('1925-06-16')->diff($epoch)->days;
+    $lastDay = (int) $epoch->diff($now)->days;
 
     $kept = 0;
     foreach (range(0, 199) as $seed) {
         $reference = new Random($seed);
-        $old = Fake::birthDateInAgeRange($reference, $now, 0, 100);
+        $old = $epoch->modify(sprintf('%+d days', $reference->nextInt($firstDay, $lastDay)));
         if (! $carries($old)) {
             continue;
         }
@@ -346,25 +313,6 @@ it('carriedBirthDateInAgeRange draws uniformly over the carried part of the wind
         ->and($early)->toBeGreaterThan(1850)->toBeLessThan(2150);
 });
 
-it('birthDateInAgeRange refuses an age window with no 64-bit timestamp form with InvalidArgumentException', function (): void {
-    expect(fn () => Fake::birthDateInAgeRange(new Random(1), fakeNow(), 0, PHP_INT_MAX))
-        ->toThrow(InvalidArgumentException::class, 'it has no 64-bit timestamp form');
-});
-
-it('refuses a partially representable raw age window before consuming a draw', function (string $reference, int $min, int $max): void {
-    $now = new DateTimeImmutable($reference, new DateTimeZone('UTC'));
-    $rng = new Random(42);
-
-    expect(fn () => Fake::birthDateInAgeRange($rng, $now, $min, $max))
-        ->toThrow(InvalidArgumentException::class, 'it has no 64-bit timestamp form')
-        ->and($rng->nextFloat())->toBe((new Random(42))->nextFloat());
-})->with([
-    'formerly collapsed to one instant' => ['2026-06-15', 30, 35197752967722426],
-    'wrapped into a span of PHP_INT_MAX seconds' => ['2026-06-15 Europe/Dublin', 0, 265032421776328647],
-    'oldest endpoint outside the timestamp domain' => ['2026-06-15', 292277024683, 292277024683],
-    'one representable day of a partial age window' => ['2026-01-28', 292277024683, 292277024683],
-]);
-
 it('draws over representable UTC endpoints whose distance in seconds exceeds PHP_INT_MAX', function (): void {
     $now = fakeNow('2026-01-27');
     $floor = fakeNow('-292277022657-01-28');
@@ -376,8 +324,10 @@ it('draws over representable UTC endpoints whose distance in seconds exceeds PHP
     }
 
     // Epoch days -106751991167300..20480, with seed 42 selecting -18909837958524.
-    expect(Fake::birthDateInAgeRange(new Random(42), $now, 0, 292277024682))->toEqual($expected)
-        ->and(Fake::carriedBirthDateInAgeRange(new Random(42), $now, 0, PHP_INT_MAX, $window, $carries))->toEqual($expected);
+    // The first maximum age is drawn from the complete window, the second from the carried one.
+    foreach ([292277024682, PHP_INT_MAX] as $maxAge) {
+        expect(Fake::carriedBirthDateInAgeRange(new Random(42), $now, 0, $maxAge, $window, $carries))->toEqual($expected);
+    }
 });
 
 it('resolveAgeRange accepts a window of exactly age 0', function (): void {

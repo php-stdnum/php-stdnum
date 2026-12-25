@@ -8,7 +8,9 @@ declare(strict_types=1);
 
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\CountyKind;
+use Stdnum\RO\Cnp\Enum\Gender;
 use Stdnum\RO\Cnp\Internal\Counties;
+use Stdnum\Support\Random;
 use Stdnum\Tests\RO\Cnp\TestVectors;
 
 it('exposes 55 district codes (39 counties + Bucharest + 6 sectors + 2 defunct + Calarasi + Giurgiu + Unified + 4 unresolved)', function (): void {
@@ -73,14 +75,18 @@ it('returns null for codes outside the valid set', function (string $code): void
     expect(Counties::find($code))->toBeNull();
 })->with(['00', '49', '50', '53', '69', '71', '99']);
 
-it('has stable iteration order matching insertion (needed for the deterministic faker)', function (): void {
-    $codes = Counties::codes();
-    expect($codes[0])->toBe('01');
-    expect($codes[38])->toBe('39');
-    expect($codes[39])->toBe('40');
-    expect($codes[48])->toBe('51');
-    expect($codes[49])->toBe('52');
-    expect($codes[50])->toBe('70');
+it('draws the counties in the order of the official list, so a seed keeps its county', function (): void {
+    $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO.' UTC');
+    $birthDate = new DateTimeImmutable('1990-01-01 UTC');
+    $drawn = [];
+    // With the sex and the birth date given, the first random number selects one of 49 counties.
+    for ($seed = 0; $seed < 1000 && count($drawn) < 49; $seed++) {
+        $position = (int) floor((new Random($seed))->nextFloat() * 49);
+        $drawn[$position] = Cnp::fake(gender: Gender::Male, birthDate: $birthDate, seed: $seed, now: $now)->getCounty()->code;
+    }
+    ksort($drawn);
+
+    expect($drawn)->toBe(array_map(static fn (int $code): string => sprintf('%02d', $code), [...range(1, 46), 51, 52, 70]));
 });
 
 it('builds the county table once, so a lookup does not rebuild it', function (): void {

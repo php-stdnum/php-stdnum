@@ -6,29 +6,37 @@ declare(strict_types=1);
  * SPDX-License-Identifier: MIT
  */
 
-use Stdnum\IT\CodiceFiscale\Internal\Belfiore;
+use Stdnum\IT\CodiceFiscale\CodiceFiscale;
 
-it('resolves a known municipality code to its official denominazione', function (): void {
-    expect(Belfiore::exists('F205'))->toBeTrue()
-        ->and(Belfiore::name('F205'))->toBe('MILANO')
-        ->and(Belfiore::name('H501'))->toBe('ROMA');
-});
+/** A synthetic code for a birth on 8 April 1991 in the given place, completed with its control character. */
+function codiceFiscaleFrom(string $place): CodiceFiscale
+{
+    $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
+    foreach (range('A', 'Z') as $control) {
+        $code = CodiceFiscale::tryParse('XQZKWY91D08'.$place.$control, $now);
+        if ($code !== null) {
+            return $code;
+        }
+    }
 
-it('resolves a foreign-country (Z) code', function (): void {
-    expect(Belfiore::exists('Z100'))->toBeTrue()
-        ->and(Belfiore::name('Z100'))->toBe('ALBANIA');
-});
+    throw new LogicException("No control character completes a code for {$place}.");
+}
 
-it('reports an unknown code as absent', function (): void {
-    expect(Belfiore::exists('X999'))->toBeFalse()
-        ->and(Belfiore::name('X999'))->toBeNull();
-});
+it('names the place of birth from the official table', function (string $place, string $name): void {
+    expect(codiceFiscaleFrom($place)->getPlaceOfBirth())->toBe($name);
+})->with([
+    'the first code of the table' => ['A001', 'ABANO TERME'],
+    'Genoa' => ['D969', 'GENOVA'],
+    'Milan' => ['F205', 'MILANO'],
+    'Rome' => ['H501', 'ROMA'],
+    'a municipality created in 2017' => ['M376', 'ABETONE CUTIGLIANO'],
+    'a foreign country' => ['Z100', 'ALBANIA'],
+    'a country independent since 2011' => ['Z907', 'SUD SUDAN'],
+]);
 
-it('loads the full official table', function (): void {
-    // Sanity floor: the official Agenzia T4 + ISTAT table has thousands of codes,
-    // including recently-minted comuni the previous stale snapshot lacked.
-    expect(Belfiore::exists('A001'))->toBeTrue()
-        ->and(Belfiore::exists('D969'))->toBeTrue()
-        ->and(Belfiore::exists('M376'))->toBeTrue()   // Abetone Cutigliano (2017) — was missing
-        ->and(Belfiore::exists('Z907'))->toBeTrue();  // Sud Sudan (2011) — was missing
+it('accepts a place that the table does not contain and leaves it unnamed', function (): void {
+    $code = codiceFiscaleFrom('X999');
+
+    expect($code->getPlaceOfBirthCode())->toBe('X999')
+        ->and($code->getPlaceOfBirth())->toBeNull();
 });

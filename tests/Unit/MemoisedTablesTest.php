@@ -63,7 +63,7 @@ it('builds each memoised table when a test reads it', function (): void {
     IbanProfiles::forCountry('DE');
     Fields::recognized('00');
     Counties::all();
-    Belfiore::exists('F205');
+    Belfiore::name('F205');
     IdentifierTypeRegistry::assertCompatible(new TypeRegistry());
     Registry::resolve('ro.cnp');
     UnsupportedIdentifiers::all();
