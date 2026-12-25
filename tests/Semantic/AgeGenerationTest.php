@@ -69,12 +69,12 @@ it('honours an explicit birthday even when the valid age bounds have no syntheti
         return true;
     });
     try {
-        $draw = fn () => $class::fake(birthDate: $birth, minAge: 300, maxAge: 300, seed: 7, now: $at);
-        expect($draw)->not->toThrow(InvalidArgumentException::class);
+        $value = $class::fake(birthDate: $birth, minAge: 300, maxAge: 300, seed: 7, now: $at);
     } finally {
         restore_error_handler();
     }
-    expect($diagnostic)->toBeFalse();
+    expect($diagnostic)->toBeFalse()
+        ->and($value->compact())->toBe($class::fake(birthDate: $birth, seed: 7, now: $at)->compact());
 })->with($schemes);
 
 it('intersects Belgian age draws with complete unambiguous years and preserves explicit dates', function (string $class): void {
