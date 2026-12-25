@@ -659,6 +659,37 @@ it('forgets found entries when the registry is flushed', function (): void {
         ->and(fn () => Registry::idFor('Stdnum\\RO\\Cnp\\Cnp'))->toThrow(InvalidArgumentException::class);
 });
 
+it('lists the entries of every country in registry order, also when it is asked again', function (): void {
+    $expected = [];
+    foreach (Registry::all() as $entry) {
+        if ($entry['iso'] !== null) {
+            $expected[$entry['iso']][] = $entry;
+        }
+    }
+
+    // Ask for every country before repeating any, so entries kept under a wrong country would show.
+    foreach (['first', 'second'] as $lookup) {
+        foreach (Iso::cases() as $iso) {
+            expect(Registry::byIso($iso))->toBe($expected[$iso->value] ?? [], "{$lookup} lookup of {$iso->value}");
+        }
+    }
+});
+
+it('walks the manifest once for each country until the registry is flushed', function (): void {
+    $entries = Registry::byIso(Iso::RO);
+    $manifest = new ReflectionProperty(Registry::class, 'entries');
+    // Use an empty process-local manifest. Pest resets it before every test.
+    $manifest->setValue(null, []);
+
+    expect($entries)->not->toBeEmpty()
+        ->and(Registry::byIso(Iso::RO))->toBe($entries)
+        ->and(Registry::byIso(Iso::FR))->toBe([]);
+
+    Registry::flush();
+    $manifest->setValue(null, []);
+    expect(Registry::byIso(Iso::RO))->toBe([]);
+});
+
 it('applies the 256-byte lookup limit even to registered classes', function (): void {
     $generator = new ManifestGenerator();
     $class = str_pad('Stdnum\\DE\\Boundary', 256, 'a');

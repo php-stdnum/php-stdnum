@@ -44,10 +44,10 @@ final class Registry
     private static ?array $entries = null;
 
     /**
-     * Entries already found, by canonical ID and by class. Adapters select a type for every
-     * value they convert, and walking the manifest again costs more than most conversions.
+     * Entries already found, by canonical ID, by class and by country. Adapters select a type
+     * for every value they convert, and walking the manifest again costs more than most conversions.
      *
-     * @var array<'class'|'id', array<string, ManifestEntry>>|null
+     * @var array{id?: array<string, ManifestEntry>, class?: array<string, ManifestEntry>, iso?: array<string, list<ManifestEntry>>}|null
      */
     private static ?array $found = null;
 
@@ -97,6 +97,9 @@ final class Registry
      */
     public static function byIso(#[\SensitiveParameter] Iso $iso): array
     {
+        if (isset(self::$found['iso'][$iso->value])) {
+            return self::$found['iso'][$iso->value];
+        }
         $matches = [];
         foreach (self::all() as $entry) {
             if ($entry['iso'] === $iso->value) {
@@ -104,7 +107,7 @@ final class Registry
             }
         }
 
-        return $matches;
+        return self::$found['iso'][$iso->value] = $matches;
     }
 
     /**
