@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
-// Independent fixture reader: node tests/Global/Isbn/verify-independent.mjs PACKAGE_ROOT
+// Independent fixture reader: node tests/Global/Isbn/verify-independent.mjs [PACKAGE_ROOT]
 import fs from 'node:fs';
 import path from 'node:path';
-const root=path.resolve(process.argv[2]);const dir=path.join(root,'tests/Global/Isbn');
+const root=path.resolve(process.argv[2]??'.');const dir=path.join(root,'tests/Global/Isbn');
 const native=JSON.parse(fs.readFileSync(path.join(dir,'native.generated.json'))), faker=JSON.parse(fs.readFileSync(path.join(dir,'faker.generated.json'),'utf8').replace(/(\"seed\"\s*:\s*)(-?\d+)/g,'$1\"$2\"'));
 let count=0;function requireTrue(ok,context){count++;if(!ok)throw new Error('Independent ISBN assertion: '+context);}
 function oldControl(v){if(!/^[0-9]{9}[0-9X]$/.test(v))return false;return [...v].reduce((n,c,i)=>n+(i+1)*(c==='X'?10:Number(c)),0)%11===0;}

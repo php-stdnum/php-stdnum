@@ -132,6 +132,15 @@ jobs:
           php tests/Global/RfCreditorReference/verify-standalone.php "$PWD" native
           php tests/Global/RfCreditorReference/verify-standalone.php "$PWD" runtime
 
+      - name: Check the test vectors with independent JavaScript readers
+        if: matrix.php == '8.4'
+        run: |
+          shopt -s globstar
+          for reader in tests/**/verify-independent.mjs; do
+            echo "$reader"
+            node "$reader"
+          done
+
       - name: Canadian lexical Faker expectations are up to date
         run: python3 tests/Faker/CaLexical/build-expectations.py --check
 
