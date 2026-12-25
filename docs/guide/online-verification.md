@@ -131,11 +131,13 @@ For `Undetermined`, `$result->reason` now uses `Stdnum\Online\Outcome`. Map the 
 | --- | --- |
 | `Timeout` | `Timeout` |
 | `RateLimited` | `Throttled` |
-| `ServiceUnavailable` | `Unavailable` for an outage, HTTP 404, 408 or 5xx, `AccessDenied` for 401 or 403, `Redirect` for 3xx, or `ServiceError` for other unexpected statuses |
+| `ServiceUnavailable` | `Unavailable` for an outage, an unknown code or HTTP 404, 408 or 5xx. `AccessDenied` for `IP_BLOCKED`, `VAT_BLOCKED` or HTTP 401 or 403. `ServiceError` for `INVALID_INPUT`, an `INVALID_REQUESTER_*` code or another unexpected status. `Redirect` for 3xx |
 | `TransportError` | `TransportError` |
-| `MalformedResponse` | `Malformed`, `TooLarge` above 65,536 bytes or `Unavailable` for a detected length mismatch |
+| `MalformedResponse` | `Malformed`, `TooLarge` above 65,536 bytes or `Unavailable` for an incomplete body |
 
-`OutOfScope` and `ConfigurationError` can prevent dispatch. Repeated JSON keys, mismatched lengths and conflicting VAT echoes can now turn a previously conclusive answer into `Undetermined`. Keep unfamiliar reasons pending. Review `httpStatus` and `retryAfterSeconds` when available before deciding whether to retry. Update JSON consumers to use the explicit verdict and the new reason values. The diagnostic projection omits trader details.
+The client reads these codes from the `userError` field of an HTTP 200 reply, so the status alone does not show that a check completed. A reply that reports a failed action gives `Unavailable`, whatever else it says. It has `actionSucceed` set to false or a nonempty `errorWrappers` list.
+
+`OutOfScope` and `ConfigurationError` can prevent dispatch. Repeated JSON keys, mismatched lengths, conflicting VAT echoes and a reported failure can now turn a previously conclusive answer into `Undetermined`. That includes a French number whose two-character key is `FR`, if VIES repeats the number without its key. Any exception from the HTTP client now gives `TransportError`. The v0.5.1 client let exceptions outside PSR-18 reach your code, so watch this reason where you relied on that. Keep unfamiliar reasons pending. Review `httpStatus` and `retryAfterSeconds` when available before deciding whether to retry. Update JSON consumers to use the explicit verdict and the new reason values. The diagnostic projection omits trader details.
 
 ### Eligible VAT types
 
@@ -180,4 +182,4 @@ Encoding the trader object itself exports its name and address. The result’s d
 
 The new key namespace and data format isolate the cache from v0.5.1. Expect cold reads after migration. Let old entries expire or remove them by namespace under your retention policy. Never reuse serialized verification objects across releases. For rollback, restore the [application and lock file together](compatibility.md#upgrading-from-v051).
 
-Change `onCacheFailure` to accept only `Stdnum\Online\Vies\CacheOperation` (`Read` or `Write`) in place of `Stdnum\Vies\ViesCacheOperation` and the exception. A refused write now reports `Write` without `Stdnum\Vies\ViesCacheWriteRefusedException`. Keep using `cacheFailures()`, `cacheReadFailures()` and `cacheWriteFailures()` for counts. A failed read allows a live call. A failed write preserves the verdict.
+Change `onCacheFailure` to accept only `Stdnum\Online\Vies\CacheOperation` (`Read` or `Write`) in place of `Stdnum\Vies\ViesCacheOperation` and the exception. An observer that still requires two arguments or declares the old enum stops reporting without an error, although the counters keep working. A refused write now reports `Write` without `Stdnum\Vies\ViesCacheWriteRefusedException`. Keep using `cacheFailures()`, `cacheReadFailures()` and `cacheWriteFailures()` for counts. A failed read allows a live call. A failed write preserves the verdict.
