@@ -77,6 +77,7 @@ it('restores the Italian control over the original fifteen positions including o
     $customs = Eori::fromCodiceFiscale($cf);
     expect($customs->value())->toBe($text)
         ->and($customs->toCodiceFiscale($now)?->value())->toBe($code)
+        ->and($customs->toCodiceFiscale(new DateTimeImmutable('1990-06-15')))->toBeNull()
         ->and(Eori::fromCodiceFiscale((new Eori($text))->toCodiceFiscale($now)))->toEqual($customs)
         ->and($customs->toEuVatCandidate($now))->toBeNull();
 })->with([
@@ -117,6 +118,7 @@ it('requires zero and capital I for the Slovak IČO route while keeping envelope
         ->and($numeric->toSlovakIco())->toBeNull()
         ->and(fn () => Eori::fromSlovakIco($ico, '01'))->toThrow(InvalidArgumentException::class)
         ->and((new Eori('SK0I135791'))->toSlovakIco())->toBeNull()
+        ->and((new Eori('SK0I001357910001'))->toSlovakIco())->toBeNull()
         ->and((new Eori('SK0i00135791'))->toSlovakIco())->toBeNull()
         ->and(fn () => Eori::fromSlovakIco($ico, '0i'))->toThrow(InvalidArgumentException::class);
 });
@@ -208,6 +210,7 @@ it('uses all five Polish local-unit positions and requires a separately supplied
         ->and($branchEori->toLocalRegonCandidate($branch))->toBeNull()
         ->and((new Eori('PL223456789512348'))->toLocalRegonCandidate($parent))->toBeNull()
         ->and((new Eori('PL223456789412347'))->toLocalRegonCandidate($parent))->toBeNull()
+        ->and((new Eori('PL2234567895'))->toLocalRegonCandidate($parent))->toBeNull()
         ->and((new Eori('SK223456789512347'))->toLocalRegonCandidate($parent))->toBeNull();
 });
 
@@ -238,6 +241,7 @@ it('requires the UK customs suffix and retains all twelve digits across GB and X
         ->and((new Eori('GB0123456200070'))->withUkPrefix('XI'))->toBeNull()
         ->and((new Eori('XI012345620007009'))->withUkPrefix('GB'))->toBeNull()
         ->and((new Eori('SE012345620007'))->withUkPrefix('GB'))->toBeNull()
+        ->and((new Eori('SEGB012345620007'))->withUkPrefix('GB'))->toBeNull()
         ->and(fn () => $gb->withUkPrefix('UK'))->toThrow(InvalidArgumentException::class);
     foreach (['7', ' 07', '００７', "007\n"] as $suffix) {
         expect(fn () => Eori::fromGbVat(new GbVat('GB012345620'), $suffix))->toThrow(InvalidArgumentException::class);
@@ -259,4 +263,16 @@ it('requires a separate country and the chosen foreign reference, retaining only
         expect(fn () => Eori::fromRomanianForeignReference(Iso::US, $text))->toThrow(InvalidArgumentException::class)
             ->and(fn () => Eori::fromLatvianForeignReference(Iso::US, $text))->toThrow(InvalidArgumentException::class);
     }
+});
+
+it('never reads an identical national body under another issuer', function (): void {
+    // Any EU issuer accepts these bodies in the envelope. They imply no Dutch convention.
+    $now = new DateTimeImmutable('2026-06-15');
+    expect((new Eori('NL001234566'))->toSiren())->toBeNull()
+        ->and((new Eori('NL00123456600014'))->toSiret())->toBeNull()
+        ->and((new Eori('NL3000000-1'))->toYtunnus())->toBeNull()
+        ->and((new Eori('NL1850327414665'))->toCnp($now))->toBeNull()
+        ->and((new Eori('NLXQZKWY91D08F205'))->toCodiceFiscale($now))->toBeNull()
+        ->and((new Eori('NL0I00135791'))->toSlovakIco())->toBeNull()
+        ->and((new Eori('NL223456789512347'))->toLocalRegonCandidate(new Regon('123456785')))->toBeNull();
 });
