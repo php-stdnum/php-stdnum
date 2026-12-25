@@ -172,12 +172,12 @@ class HostSourceBridgeTests(unittest.TestCase):
 
     def test_changed_tool_cannot_bridge_an_explicit_failed_result(self):
         storage = self.completion_storage()
-        with self.assertRaises(RuntimeError): complete_application_host(storage, {'passed': False}, self.receipt)
+        with self.assertRaisesRegex(RuntimeError, 'Failed application checks'): complete_application_host(storage, {'passed': False}, self.receipt)
 
     def test_changed_tool_cannot_bridge_a_changed_reused_dependency_lock(self):
         storage = self.completion_storage(reuse=True)
         self.assertNotEqual(digest(storage.work/'composer.lock'), storage.previous['lock_sha256'])
-        with self.assertRaises(RuntimeError): complete_application_host(storage, {'passed': True}, self.receipt)
+        with self.assertRaisesRegex(RuntimeError, 'reused dependency lock changed'): complete_application_host(storage, {'passed': True}, self.receipt)
 
 
 if __name__ == '__main__': unittest.main()
