@@ -8,7 +8,7 @@ For a single identifier, start with its tests and independent vectors. For examp
 
 The **CI** workflow runs on pushes to `main` and on pull requests. To run the ordinary checks and all eight application hosts on demand, use **Actions → CI → Run workflow** or `gh workflow run ci.yml --ref main`. [CI workflow](../../.github/workflows/ci.yml)
 
-Use a separate checkout for each 64-bit PHP runtime. The arithmetic reference tests require BCMath and the database tests use PDO SQLite. The library tests install individual Illuminate components. The [application hosts](#framework-hosts) install the full framework separately.
+Use a separate checkout for each 64-bit PHP runtime. Do not put it below a folder named `tests`. Doctrine then reports its own deprecated calls too, and one conversion test fails. The arithmetic reference tests require BCMath and the database tests use PDO SQLite. The library tests install individual Illuminate components. The [application hosts](#framework-hosts) install the full framework separately.
 
 | PHP | Full Pest suite in CI | Additional local full suites |
 | --- | --- | --- |
