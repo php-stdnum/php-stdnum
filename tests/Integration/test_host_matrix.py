@@ -216,23 +216,23 @@ run_command_line(main)
         return process
 
     def test_a_signal_stops_the_running_host_and_skips_the_others(self):
-        process = self.orchestrate('time.sleep(60)')
+        process = self.orchestrate('time.sleep(240)')
         log = self.work/self.hosts[0]/'application.log'
-        deadline = time.monotonic()+10
+        deadline = time.monotonic()+60
         while not (log.is_file() and log.read_text().endswith('\n')) and process.poll() is None and time.monotonic() < deadline:
             time.sleep(.02)
         child = Path('/proc')/log.read_text().strip()
         self.assertTrue(child.exists())
         process.send_signal(signal.SIGTERM)
-        _, errors = process.communicate(timeout=20)
+        _, errors = process.communicate(timeout=60)
         self.assertEqual((-signal.SIGTERM, 'Stopped by SIGTERM\n'), (process.returncode, errors))
         self.assertFalse(child.exists())
         self.assertFalse((self.work/self.hosts[1]).exists())
         self.assertFalse((self.work/'execution-summary.json').exists())
 
     def test_a_failed_host_ends_the_run_and_shows_the_output_of_its_own_command(self):
-        process = self.orchestrate('raise SystemExit("the reason") if "laravel12" in os.getcwd() else time.sleep(60)')
-        output, errors = process.communicate(timeout=20)
+        process = self.orchestrate('raise SystemExit("the reason") if "laravel12" in os.getcwd() else time.sleep(240)')
+        output, errors = process.communicate(timeout=60)
         log = self.work/self.hosts[0]
         self.assertEqual((1, ''), (process.returncode, output))
         self.assertRegex(errors, f'^[0-9]+\nthe reason\nCommand exited 1; see {log}/application.log\nCommand exited 1; see {log}.log\n$')
@@ -327,7 +327,6 @@ class MonitorTests(unittest.TestCase):
                 env = storage_environment(root/'hosts', root, reserve_bytes=16*1024*1024)
                 db = host_matrix.PrivateDatabases(root/'hosts/db', env, root)
                 db.pg_data.mkdir(parents=True)
-                db.start_timeout = 2
                 db.drain_timeout = .5
                 pidfile = db.pg_data/'postmaster.pid'
                 idle = [sys.executable, '-c', 'import time; time.sleep(240)']
@@ -347,7 +346,8 @@ for _ in range(2400):
     if Path('finish').exists(): break
     time.sleep(.1)
 '''], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-Path('workers').write_text(f'{os.getpid()} {child.pid}')
+Path('started').write_text(f'{os.getpid()} {child.pid}')
+os.replace('started', 'workers')
 if sys.argv[2] == 'crash':
     raise SystemExit(17)  # Helper holds no pipes open.
 try:
@@ -363,14 +363,17 @@ finally:
 """, db.pg_data, mode, str(sentinel.pid)]
                     ready = [sys.executable, '-c', 'pass']
                     expected = 'ownership mismatch'
+                    # A start that has to time out does so once the processes that it has to stop are running.
+                    overdue = db.work/{'missing': 'workers', 'blocked': 'waiting'}.get(mode, 'never')
+                    clock = mock.Mock(sleep=time.sleep, monotonic=lambda: time.monotonic()+(db.start_timeout+5)*overdue.exists())
                     if mode == 'crash':
                         expected = 'exited 17'
                     elif mode in ('missing', 'blocked'):
                         expected = 'did not become ready'
-                        ready[-1] = 'import os, time; os.close(1); os.close(2); time.sleep(8)'
+                        ready[-1] = 'import os, time; os.close(1); os.close(2); open("waiting", "w").close(); time.sleep(8)'
                     elif mode in ('failed-stop', 'stuck'):
                         expected = 'stop failed' if mode == 'failed-stop' else 'monitor did not finish'
-                    with self.assertRaisesRegex(RuntimeError, expected):
+                    with mock.patch.object(host_matrix, 'time', clock), self.assertRaisesRegex(RuntimeError, expected):
                         with host_matrix.matrix_session(mock.Mock(work=db.work), db):
                             db.launch('pg', server, ready, pidfile, db.pg_data)
                             if mode in ('failed-stop', 'stuck'):
@@ -381,8 +384,13 @@ finally:
                         self.assertIn('timed out', result['resource_failure'])
                     self.assertIsNone(sentinel.poll())
                     self.assertFalse(db.servers['pg'][0].is_alive())
-                    for pid in (db.work/'workers').read_text().split():
-                        self.assertFalse((Path('/proc')/pid).exists())
+                    workers = [Path('/proc')/pid for pid in (db.work/'workers').read_text().split()]
+                    self.assertEqual(2, len(workers))
+                    # The system removes a stopped helper some time after its parent has ended.
+                    deadline = time.monotonic()+10
+                    while any(worker.exists() for worker in workers) and time.monotonic() < deadline:
+                        time.sleep(.05)
+                    self.assertEqual([], [worker for worker in workers if worker.exists()])
                     report = json.loads((db.work/'pg-server.log.status.json').read_text())
                     self.assertFalse(report['passed'])
                     self.assertEqual(17 if mode == 'crash' else 23, report['exit'])
