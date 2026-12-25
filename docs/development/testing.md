@@ -130,6 +130,8 @@ From the consumer, run `composer update --no-dev` and `composer check-platform-r
 
 For integration and mutation runs, set `STDNUM_VERIFY_ROOT` to a writable data volume outside the checkout. The default is a sibling directory named `stdnum-verification`. Give each run a fresh workspace under that root. The manager sets child temporary directories, shares download caches and checks available space, inodes and output budgets. Keep incompatible runtimes, dependency graphs and databases separate. Inspect completion status and remove disposable installations after review once child processes have exited. [Workspace manager](../../tests/Integration/verification_storage.py)
 
+After changing a Python tool in `tests/Integration/`, run its test file, for example `python3 tests/Integration/test_host_matrix.py`. The PHP 8.4 job in CI runs the tests of the host runners, workspace manager, package mirror, archive check and corpus builders. The mutation workflow runs the tests of the mutation tools.
+
 ## Behavioral comparisons and authority checks
 
 Two-tree comparisons run each implementation in its own PHP process and verify both source paths. Give the runner a disposable physical baseline. It changes a known location to prove the observation responds and verifies the restored bytes. Compare verdicts, typed reasons, formats, detection order, values and generator state. [Comparison runner](../../tests/Differential/CommonSet/README.md)

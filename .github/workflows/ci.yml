@@ -158,12 +158,16 @@ jobs:
       - name: Replay public authority corpora offline
         run: php bin/reality-check
 
-      - name: Verify the application matrix and workspace safeguards
+      - name: Verify the integration tools and corpus builders
         if: matrix.php == '8.4'
         run: |
           python3 tests/Integration/test_host_matrix.py &
           hosts=$!
           python3 tests/Integration/test_verification_storage.py
+          python3 tests/Integration/test_host_source_bridge.py
+          python3 tests/Integration/test_composer_mirror.py
+          python3 tests/Integration/test_distribution.py
+          python3 -m unittest discover -s tests/Reality/builders
           wait "$hosts"
 
       - name: Check file licenses

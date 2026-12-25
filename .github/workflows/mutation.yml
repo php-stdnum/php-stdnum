@@ -56,6 +56,7 @@ jobs:
           python3 tests/Integration/mutation_schedule.py check
           python3 tests/Integration/test_mutation_schedule.py
           python3 tests/Integration/test_mutation_policy.py
+          python3 tests/Integration/test_mutation_observation.py
           python3 tests/Integration/check_mutation_render_spool.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
           python3 tests/Integration/test_mutation_occurrences.py
           python3 tests/Integration/check_mutation_occurrence_capture.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
