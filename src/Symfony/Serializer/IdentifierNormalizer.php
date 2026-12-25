@@ -109,9 +109,15 @@ final readonly class IdentifierNormalizer implements DenormalizerInterface, Norm
 
     private function registered(#[\SensitiveParameter] string $type): bool
     {
-        // Reading the allowlist does not call class_exists or an autoloader for
+        // The lookup compares names. It does not call class_exists or an autoloader for
         // the supplied target, including when it is an unrelated application type.
-        return in_array($type, array_column(Registry::all(), 'class'), true);
+        try {
+            Registry::idFor($type);
+        } catch (InvalidArgumentException) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
