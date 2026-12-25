@@ -65,6 +65,19 @@ class HostMatrixTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, r"without assertions \['second'\]"):
                     host_test_counts(report, configuration)
 
+    def test_host_report_needs_a_test_from_every_configured_suite(self):
+        configuration = ET.fromstring('<phpunit><testsuites><testsuite><file>First.php</file><file>Second.php</file></testsuite></testsuites></phpunit>')
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary)/'junit.xml'
+            for suites in (['First', 'Second'], ['First']):
+                cases = ''.join(f'<testcase class="Tests\\{suite}" name="passes" assertions="1"/>' for suite in suites)
+                report.write_text(f'<testsuites><testsuite tests="{len(suites)}" assertions="{len(suites)}" failures="0" errors="0" skipped="0">{cases}</testsuite></testsuites>')
+                if len(suites) == 2:
+                    self.assertEqual(2, host_test_counts(report, configuration)['tests'])
+                    continue
+                with self.assertRaisesRegex(RuntimeError, r"missing \['Second'\]"):
+                    host_test_counts(report, configuration)
+
     def test_supported_application_population(self):
         rows = host_matrix.graphs()
         self.assertEqual(53, len(rows))
