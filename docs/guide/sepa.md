@@ -66,9 +66,11 @@ valid. See the [CI parser and field definitions](../reference/banking-and-securi
 
 - `$businessCode` is a required string where shown. Use `'ZZZ'` for an unused
   code. Supply exactly three characters from `A–Z`, `0–9` and the punctuation
-  `/ ? : ( ) . , ' + -`. Spaces and `//` are forbidden. Malta accepts only
-  letters and digits. On a qualifying route, an invalid code such as `K0!`
-  throws `InvalidArgumentException`. The Italian SEDA service specifies `SED` and
+  `/ ? : ( ) . , ' + -`. Spaces and `//` are forbidden. The Maltese factory
+  accepts only letters and digits. The parser has that restriction only for
+  Germany, so an imported Maltese CI can contain punctuation in its code. On
+  a qualifying route, an invalid code such as `K0!` throws
+  `InvalidArgumentException`. The Italian SEDA service specifies `SED` and
   extraction requires that designation.
 - Supply PSP fields as exact canonical strings. A malformed additional field
   on a qualifying route throws `InvalidArgumentException`. Do not invent a
