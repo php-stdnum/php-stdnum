@@ -75,6 +75,8 @@ def main():
     assert sources == [str(package / p) for p in definitions], sources
     (output / 'own-sources.json').write_text(json.dumps({'php': version, 'sources': sources}, indent=2) + '\n')
 
+    totals = {}     # The first, untouched run of each kind sets the number of tests for the later ones.
+
     def run(kind, label):
         log, xml = output / (label + '.log'), output / (label + '.xml')
         if kind == 'schema':
@@ -94,14 +96,15 @@ def main():
             cases = list(root.iter('testcase'))
             result = {'exit': child.returncode, 'tests': len(cases), 'assertions': sum(int(c.get('assertions', 0)) for c in cases),
                       'failures': len(root.findall('.//failure')), 'errors': len(root.findall('.//error')), 'skips': len(root.findall('.//skipped'))}
-            assert result['tests'] == (22 if kind == 'schema' else 49), (label, result)
+            assert result['tests'] == totals.setdefault(kind, result['tests']) > 0, (label, result)
             assert result['assertions'] > 0 and result['errors'] == result['skips'] == 0, (label, result)
             return result
         if kind == 'unit':
-            assert re.search(r'Ran 3 tests? in ', text), (label, text)
+            ran = re.search(r'Ran ([0-9]+) tests? in ', text)
+            assert ran and int(ran.group(1)) == totals.setdefault(kind, int(ran.group(1))) > 0, (label, text)
             assert '\nERROR:' not in text and 'FAILED (errors=' not in text, (label, 'Errors cannot qualify')
             count = re.search(r'FAILED \(failures=([0-9]+)\)', text)
-            return {'exit': child.returncode, 'tests': 3, 'failures': int(count.group(1)) if count else 0}
+            return {'exit': child.returncode, 'tests': totals[kind], 'failures': int(count.group(1)) if count else 0}
         diagnostics = ['French organisation corpus is missing or stale', 'Four bounded French organisation observations are required']
         assert not any(token in text for token in ['SyntaxError:', 'ImportError:', 'ModuleNotFoundError:']), (label, 'Bootstrap cannot qualify')
         return {'exit': child.returncode, 'strict_data_rejection': child.returncode != 0 and any(message in text for message in diagnostics)}

@@ -47,8 +47,7 @@ own = json.loads(subprocess.check_output([
 assert own == [str(tree / path) for path in paths], own
 
 
-def run(label, *, red=False, selection=None, expected_names=None,
-        test_path='tests/CH/Uid', expected_total=121):
+def run(label, *, red=False, selection=None, expected_names=None, test_path='tests/CH/Uid'):
     junit = out / (label + '.xml')
     command = [args.php, 'vendor/bin/pest', test_path, '--parallel', '--processes=28',
                '--log-junit=' + str(junit)]
@@ -64,8 +63,6 @@ def run(label, *, red=False, selection=None, expected_names=None,
                   skipped=sum(len(c.findall('skipped')) for c in cases))
     assert counts['tests'] > 0 and counts['assertions'] > 0, (label, counts)
     assert counts['errors'] == counts['skipped'] == 0, (label, counts)
-    if selection is None:
-        assert counts['tests'] == expected_total, (label, counts)
     if expected_names is not None:
         assert names == expected_names, (label, names, expected_names)
     assert (process.returncode != 0 and counts['failures'] > 0) if red else (
@@ -115,13 +112,14 @@ for label, path, before, after, selection in faults:
         target.write_bytes(original)
     assert target.read_bytes() == original
     restored, _ = run(label + '-restored', expected_names=all_names)
+    assert restored == control, (label, restored, control)
     row = dict(fault=label, file=path, applied_sha256=hashlib.sha256(changed).hexdigest(),
                restored_sha256=hashlib.sha256(original).hexdigest(), read_back=True,
                exact_restoration=True, failed=failed, restored=restored)
     results.append(row)
     print(json.dumps(row), flush=True)
 trace_test = 'tests/Contract/ExceptionTraceSurveyTest.php'
-trace_control, trace_names = run('trace-control', test_path=trace_test, expected_total=11)
+trace_control, trace_names = run('trace-control', test_path=trace_test)
 trace_selection = 'keeps the input out of the trace when a data file of the library is damaged'
 trace_expected = sorted(name for name in trace_names if trace_selection in name)
 assert len(trace_expected) == 1
@@ -141,8 +139,8 @@ for relative in ['src/Stdnum.php', 'src/Detection/Detector.php']:
     finally:
         path.write_bytes(original)
     assert path.read_bytes() == original
-    restored, _ = run(label + '-restored', test_path=trace_test,
-                      expected_total=len(trace_names), expected_names=trace_names)
+    restored, _ = run(label + '-restored', test_path=trace_test, expected_names=trace_names)
+    assert restored == trace_control, (label, restored, trace_control)
     row = dict(fault=label, file=relative, applied_sha256=hashlib.sha256(changed).hexdigest(),
                restored_sha256=hashlib.sha256(original).hexdigest(), read_back=True,
                exact_restoration=True, failed=failed, restored=restored)
