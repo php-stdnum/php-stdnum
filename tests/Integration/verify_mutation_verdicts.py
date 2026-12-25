@@ -112,6 +112,7 @@ def native_case(workspace, tooling, php, name):
                       '<directory>tests</directory></testsuite></testsuites><source><include>'
                       '<directory>subject</directory></include></source></phpunit>')
     env = workspace.environment()
+    env['STDNUM_VERIFY_WORKSPACE'] = str(case)  # each case accounts for its own mutation session
     ini = case / 'ini'
     ini.mkdir()
     (ini / '99-subject.ini').write_text('pcov.directory=' + str(source) + '\n')
@@ -123,7 +124,13 @@ def native_case(workspace, tooling, php, name):
     check_mutation_resources(case)
     aggregate = summarize_observations(case, 88)
     row, = aggregate['mutants']
-    if (name != 'timeout' and not row['child_proof_verified']) or Path(row['file']) != subject:
+    if name == 'incomplete':
+        # A child that stops inside a test cannot complete its proof, but it must have run the mutant.
+        proof = json.loads((case / 'mutation-resources/child-proofs' / (row['id'] + '.json')).read_bytes())
+        loaded = not row['child_proof_verified'] and proof['effective_source_sha256_at_exit'] == row['modified_sha256']
+    else:
+        loaded = row['child_proof_verified'] or name == 'timeout'
+    if not loaded or Path(row['file']) != subject:
         raise RuntimeError('The native worker did not load the observed subject.')
     capture = case / 'mutation-resources/observations' / row['id'] / 'record.json'
     record = json.loads(capture.read_bytes())
