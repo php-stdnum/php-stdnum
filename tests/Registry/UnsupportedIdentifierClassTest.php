@@ -10,11 +10,13 @@ use Stdnum\BE\Vat as BeVat;
 use Stdnum\BG\Vat as BgVat;
 use Stdnum\CZ\Rc as CzRc;
 use Stdnum\DE\IdNr as DeIdNr;
+use Stdnum\DE\Svnr as DeSvnr;
 use Stdnum\DE\Vat as DeVat;
 use Stdnum\DK\Cpr as DkCpr;
 use Stdnum\ES\Vat as EsVat;
 use Stdnum\EU\Vat as EuVat;
 use Stdnum\FI\Hetu as FiHetu;
+use Stdnum\GB\Vat as GbVat;
 use Stdnum\GenericInvalidReason;
 use Stdnum\GR\Amka as GrAmka;
 use Stdnum\HU\Adoazonosito as HuAdoazonosito;
@@ -25,6 +27,7 @@ use Stdnum\LU\LegalMatricule;
 use Stdnum\LU\Matricule as LuMatricule;
 use Stdnum\NL\Bsn as NlBsn;
 use Stdnum\PL\Vat as PlVat;
+use Stdnum\PT\CitizenCard;
 use Stdnum\PT\Vat as PtVat;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\VatSeparators;
@@ -370,6 +373,40 @@ it('agrees with the type check() across a separator sweep (COHERENCE)', function
     'PT Cartão de Cidadão document number (VatSeparators, PT prefix)' => [PtVat::class, 'PT000000000ZZ4', 11],
     'EU cross-border SME EX number (VatSeparators, before EX)' => [EuVat::class, 'DE135792460EX', 11],
 ]);
+
+it('recognises a neighbouring identifier exactly when its own validator accepts it', function (): void {
+    $alphabet = str_split('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    $reports = static fn (string $type, string $value): bool => $type::check($value) === GenericInvalidReason::UnsupportedIdentifierClass;
+    $counts = ['DE' => 0, 'PT' => 0, 'XI' => 0];
+
+    // Every area number with every check digit.
+    foreach (range(0, 999) as $n) {
+        $value = sprintf('%02d231158K27%d', intdiv($n, 10), $n % 10);
+        expect($reports(DeIdNr::class, $value))->toBe(DeSvnr::isValid($value), $value);
+        $counts['DE'] += (int) DeSvnr::isValid($value);
+    }
+
+    // Every single-character change to the published specimen.
+    foreach (range(0, 11) as $position) {
+        foreach ($alphabet as $character) {
+            $value = substr_replace('000000000ZZ4', $character, $position, 1);
+            expect($reports(PtVat::class, $value))->toBe(CitizenCard::isValid($value), $value);
+            $counts['PT'] += (int) CitizenCard::isValid($value);
+        }
+    }
+
+    // Northern Ireland uses the GB control under its own prefix.
+    foreach (range(0, 99) as $control) {
+        $body = sprintf('1234567%02d', $control);
+        expect($reports(EuVat::class, 'XI'.$body))->toBe(GbVat::isValid('GB'.$body), $body);
+        $counts['XI'] += (int) GbVat::isValid('GB'.$body);
+    }
+
+    // 54 permitted areas with one check digit each. The specimen once per position,
+    // plus nine version characters that weigh the same as its Z. One control from each
+    // of HMRC's two formulas.
+    expect($counts)->toBe(['DE' => 54, 'PT' => 21, 'XI' => 2]);
+});
 
 it('declares the EORI number without a matcher, as a reused VAT number is the VAT number', function (): void {
     // Implementing Regulation (EU) 2015/2447, Annex 12-01: a country code and up to 15
