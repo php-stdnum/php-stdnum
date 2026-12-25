@@ -659,6 +659,22 @@ it('forgets found entries when the registry is flushed', function (): void {
         ->and(fn () => Registry::idFor('Stdnum\\RO\\Cnp\\Cnp'))->toThrow(InvalidArgumentException::class);
 });
 
+it('reads the manifest again after a flush', function (): void {
+    (new ReflectionProperty(Registry::class, 'entries'))->setValue(null, []);
+    Registry::flush();
+
+    expect(Registry::resolve('ro.cnp')['class'])->toBe('Stdnum\\RO\\Cnp\\Cnp');
+});
+
+it('does not remember a name that it does not know', function (): void {
+    foreach (['ro.unknown', 'Stdnum\\RO\\Unknown'] as $name) {
+        expect(fn () => Registry::resolve($name))->toThrow(InvalidArgumentException::class)
+            ->and(fn () => Registry::idFor($name))->toThrow(InvalidArgumentException::class);
+    }
+
+    expect((new ReflectionProperty(Registry::class, 'found'))->getValue())->toBeNull();
+});
+
 it('lists the entries of every country in registry order, also when it is asked again', function (): void {
     $expected = [];
     foreach (Registry::all() as $entry) {
