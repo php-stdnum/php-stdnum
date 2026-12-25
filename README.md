@@ -85,8 +85,8 @@ use Stdnum\Semantic\CivilAge;
 use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Semantic\RequirementFailure;
 
-$day = new DateTimeImmutable('2026-03-01 UTC');
-$code = Pesel::fake(birthDate: new DateTimeImmutable('2006-03-02 UTC'), seed: 42, now: $day);
+$day = new \DateTimeImmutable('2026-03-01 UTC');
+$code = Pesel::fake(birthDate: new \DateTimeImmutable('2006-03-02 UTC'), seed: 42, now: $day);
 echo $code->encodedBirthDate()->format('Y-m-d'), PHP_EOL; // 2006-03-02
 echo CivilAge::years($code, $day), PHP_EOL;              // 19
 
@@ -199,9 +199,12 @@ In [plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/loc
 
 require __DIR__.'/vendor/autoload.php';
 
-$reason = Stdnum\Global\Isbn10::check('0-395-36341-2');
+use Stdnum\Global\Isbn10;
+use Stdnum\Localization\ValidationMessages;
+
+$reason = Isbn10::check('0-395-36341-2');
 if ($reason !== null) {
-    echo (new Stdnum\Localization\ValidationMessages('ro'))->message($reason), PHP_EOL;
+    echo (new ValidationMessages('ro'))->message($reason), PHP_EOL;
     // Suma de control a identificatorului este incorectă.
 }
 ```

@@ -45,7 +45,9 @@ Only the two age IDs accept parameters. Supply exactly one integer named `min_ag
 
 require __DIR__.'/vendor/autoload.php';
 
-$messages = new Stdnum\Localization\ValidationMessages('en', [
+use Stdnum\Localization\ValidationMessages;
+
+$messages = new ValidationMessages('en', [
     'en' => ['cnp.min_age' => 'Minimum age in years is {{ min_age }}.'],
 ]);
 echo $messages->message('cnp.min_age', ['min_age' => 21]), PHP_EOL;

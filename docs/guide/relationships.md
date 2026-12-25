@@ -105,7 +105,7 @@ require __DIR__.'/vendor/autoload.php';
 
 use Stdnum\CA\BusinessNumber;
 
-$business = BusinessNumber::fake(seed: 42, now: new DateTimeImmutable('2026-06-15'));
+$business = BusinessNumber::fake(seed: 42, now: new \DateTimeImmutable('2026-06-15'));
 $account = $business->toGstHst('0001');
 var_dump($account->toBusinessNumber()->value() === $business->value()); // bool(true)
 echo $account->referenceNumber(), PHP_EOL; // 0001

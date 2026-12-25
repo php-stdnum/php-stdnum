@@ -22,7 +22,7 @@ use Faker\Factory;
 use Stdnum\FakerPHP\IdentifierProvider;
 use Stdnum\Global\Imo;
 
-$now = new DateTimeImmutable('2026-06-15T00:00:00Z');
+$now = new \DateTimeImmutable('2026-06-15T00:00:00Z');
 $native = Imo::fake(seed: 42, now: $now);
 
 $faker = Factory::create('en_US');
@@ -51,11 +51,13 @@ Call the native generator in the factory when the fixture needs [age bounds](../
 <?php
 require __DIR__.'/vendor/autoload.php';
 
+use Faker\Factory;
+use Faker\Generator;
 use Stdnum\EE\Isikukood;
 use Stdnum\Semantic\CivilAge;
 use Stdnum\Semantic\EncodedSex;
 
-$factory = static function (Faker\Generator $faker, DateTimeImmutable $day): array {
+$factory = static function (Generator $faker, \DateTimeImmutable $day): array {
     $id = Isikukood::fake(
         seed: 42, now: $day, sex: EncodedSex::Female,
         minAge: 21, maxAge: 30,
@@ -64,8 +66,8 @@ $factory = static function (Faker\Generator $faker, DateTimeImmutable $day): arr
     return ['name' => $faker->name(), 'personal_code' => $id->compact()];
 };
 
-$faker = Faker\Factory::create('en_US');
-$now = new DateTimeImmutable('2026-06-15 UTC');
+$faker = Factory::create('en_US');
+$now = new \DateTimeImmutable('2026-06-15 UTC');
 $person = $factory($faker, $now);
 $id = Isikukood::parse($person['personal_code'], now: $now);
 $age = CivilAge::years($id, $now);
@@ -92,7 +94,7 @@ use Stdnum\FR\Siret;
 
 $faker = Factory::create('en_US');
 $faker->addProvider(new IdentifierProvider());
-$site = $faker->stdnumIdentifier('fr.siret', seed: 42, now: new DateTimeImmutable('2026-06-15'));
+$site = $faker->stdnumIdentifier('fr.siret', seed: 42, now: new \DateTimeImmutable('2026-06-15'));
 var_dump($site instanceof Siret); // bool(true)
 $company = $site->toSiren();
 var_dump($company->toSiret($site->nic)->value() === $site->value()); // bool(true)

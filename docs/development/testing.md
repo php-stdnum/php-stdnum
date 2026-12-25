@@ -1,6 +1,6 @@
 # Testing and generated files
 
-For a single identifier, start with its tests and independent vectors. For example, run `vendor/bin/pest tests/DE/VatTest.php --parallel`. Check documentation-only edits through the affected examples, links, generators and export rules. The [contribution guide](../../CONTRIBUTING.md) covers local setup.
+For a single identifier, start with its tests and independent vectors. For example, run `vendor/bin/pest tests/DE/VatTest.php --parallel`. Check documentation-only edits through the affected examples, links, generators and export rules. `vendor/bin/pest tests/Integration/GuideExamplesTest.php --parallel` runs the complete PHP programs of the README and the guides below a namespace. It leaves out those that need a package or file missing from a development checkout, and checks how many there are. Import the classes they use and start PHP's own classes, such as `\DateTimeImmutable`, with a backslash. The [contribution guide](../../CONTRIBUTING.md) covers local setup.
 
 [Ordinary checks](#ordinary-checks) · [Generated files](#generated-files-and-fixtures) · [Local package installation](#test-a-local-package) · [Workspaces](#workspaces) · [Comparisons](#behavioral-comparisons-and-authority-checks) · [Framework hosts](#framework-hosts) · [Mutation testing](#mutation-testing) · [Performance](#performance) · [Identifier relationships](#identifier-relationships)
 

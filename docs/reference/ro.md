@@ -44,9 +44,9 @@ require __DIR__.'/vendor/autoload.php';
 
 use Stdnum\RO\Cnp\Cnp;
 
-$now = new DateTimeImmutable('2026-06-15 UTC');
+$now = new \DateTimeImmutable('2026-06-15 UTC');
 $fixture = Cnp::fake(
-    birthDate: new DateTimeImmutable('2001-02-03 UTC'),
+    birthDate: new \DateTimeImmutable('2001-02-03 UTC'),
     county: '70',
     foreignResident: true,
     seed: 42,

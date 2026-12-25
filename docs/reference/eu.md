@@ -234,9 +234,9 @@ require __DIR__.'/vendor/autoload.php';
 
 use Stdnum\EU\Vat;
 
-$eu = Vat::fromNational(new Stdnum\RO\Vat('11111110'));
+$eu = Vat::fromNational(new \Stdnum\RO\Vat('11111110'));
 echo $eu->value(), PHP_EOL; // RO11111110
-var_dump($eu->toNational() instanceof Stdnum\RO\Vat); // bool(true)
+var_dump($eu->toNational() instanceof \Stdnum\RO\Vat); // bool(true)
 ```
 
 

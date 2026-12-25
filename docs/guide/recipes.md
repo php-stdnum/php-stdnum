@@ -70,7 +70,7 @@ use Stdnum\RO\Cnp\Cnp;
 use Stdnum\Semantic\CivilAge;
 use Stdnum\RO\Cnp\Enum\InvalidCnpReason;
 
-$now = new DateTimeImmutable('2026-03-01 Europe/Bucharest');
+$now = new \DateTimeImmutable('2026-03-01 Europe/Bucharest');
 $code = Cnp::tryParse('2700611426707', now: $now);
 echo $code?->mask(), PHP_EOL; // 2*********707
 if ($code !== null) {

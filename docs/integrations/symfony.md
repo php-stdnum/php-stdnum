@@ -313,7 +313,7 @@ use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Symfony\Validator\Identifier;
 use Symfony\Component\Validator\Validation;
 
-$day = new DateTimeImmutable('2026-03-01 UTC');
+$day = new \DateTimeImmutable('2026-03-01 UTC');
 $rule = new Identifier(
     type: 'fi.hetu',
     now: $day,

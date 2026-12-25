@@ -21,7 +21,7 @@ use Stdnum\EU\Eori;
 use Stdnum\EU\Vat;
 use Stdnum\RO\Vat as Cui;
 
-$day = new DateTimeImmutable('2026-06-15');
+$day = new \DateTimeImmutable('2026-06-15');
 $cui = new Cui('11111110');
 $expected = Eori::fromEuVat(Vat::fromNational($cui));
 echo $expected?->value(), PHP_EOL; // RO11111110

@@ -13,9 +13,11 @@ The register and field name determine which selector to use. A taxpayer, a busin
 
 require __DIR__.'/vendor/autoload.php';
 
-$ico = Stdnum\CZ\Ico::parse('47117061'); // government worked example
+use Stdnum\CZ\Ico;
+
+$ico = Ico::parse('47117061'); // government worked example
 var_dump($ico->hasValidChecksum()); // bool(true): ordinary ADDO control
-$synthetic = Stdnum\CZ\Ico::fake(seed: 42); // '64861520'
+$synthetic = Ico::fake(seed: 42); // '64861520'
 ```
 
 The ROS documentation includes historical assignments that fail the ordinary checksum. The parser therefore accepts an eight-digit mismatch and detection supplies no checksum evidence. The generator constructs the ordinary ADDO subset. A mismatch alone cannot identify a historical assignment. [IČO sources and exceptions](cz.md#cz-ico-provenance)
@@ -29,8 +31,10 @@ The ROS documentation includes historical assignments that fail the ordinary che
 
 require __DIR__.'/vendor/autoload.php';
 
+use Stdnum\EE\Registrikood;
+
 // structural example only
-$code = Stdnum\EE\Registrikood::parse('00000000');
+$code = Registrikood::parse('00000000');
 echo $code->getCode(), PHP_EOL; // '00000000'
 ```
 
@@ -169,14 +173,16 @@ Some storage systems append five zeros to an entity number. Every fourteen-digit
 
 require __DIR__.'/vendor/autoload.php';
 
+use Stdnum\SI\Maticna;
+
 // synthetic arithmetic example
-$entity = Stdnum\SI\Maticna::parse('0000019');
+$entity = Maticna::parse('0000019');
 echo $entity->compact(), PHP_EOL; // '0000019000'
 echo $entity->getEntityNumber(), PHP_EOL; // '0000019'
 echo $entity->getUnitReference(), PHP_EOL; // '000'
-$unit = Stdnum\SI\Maticna::parse('0000019A01');
+$unit = Maticna::parse('0000019A01');
 echo $unit->compact(), PHP_EOL; // '0000019A01', distinct from the entity
-$synthetic = Stdnum\SI\Maticna::fake(seed: 42); // '2684284000'
+$synthetic = Maticna::fake(seed: 42); // '2684284000'
 ```
 
 Under the ordinary PRS formation, the six body digits use MOD 11 weights 7 to 2. Remainder 1 maps to control 0. A body with remainder 0 has no valid control. A letter plus two digits in the unit reference is a broad structural allowance. Some registered principals and units fall outside this checksum profile. The historical allocation method for each such number and the coverage of non-ASCII unit letters remain uncertain. [Slovenian registration number](si.md#si-maticna-provenance)

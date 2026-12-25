@@ -32,7 +32,7 @@ use Stdnum\Global\Iban;
 use Stdnum\RO\Cnp\Cnp;
 
 $seed = 42;
-$now = new DateTimeImmutable('2026-06-15T00:00:00+00:00');
+$now = new \DateTimeImmutable('2026-06-15T00:00:00+00:00');
 $iban = Iban::fake(country: 'RO', seed: $seed);
 $cnp = Cnp::fake(seed: $seed, now: $now);
 
@@ -58,7 +58,7 @@ require __DIR__.'/vendor/autoload.php';
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\ZA\Idnr;
 
-$number = Idnr::fake(seed: 42, now: new DateTimeImmutable('2026-03-01 UTC'), sex: EncodedSex::Female);
+$number = Idnr::fake(seed: 42, now: new \DateTimeImmutable('2026-03-01 UTC'), sex: EncodedSex::Female);
 var_dump($number->encodedSex() === EncodedSex::Female); // bool(true)
 ```
 
@@ -99,7 +99,7 @@ require __DIR__.'/vendor/autoload.php';
 use Stdnum\FI\Hetu;
 use Stdnum\Semantic\CivilAge;
 
-$at = new DateTimeImmutable('2026-03-01 UTC');
+$at = new \DateTimeImmutable('2026-03-01 UTC');
 $code = Hetu::fake(sex: 'female', seed: 42, now: $at, minAge: 24, maxAge: 24);
 var_dump(CivilAge::years($code, $at) === 24); // bool(true)
 ```

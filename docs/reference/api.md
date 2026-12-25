@@ -169,7 +169,7 @@ use Stdnum\Semantic\CivilAge;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
 
-$at = new DateTimeImmutable('2026-03-01 UTC');
+$at = new \DateTimeImmutable('2026-03-01 UTC');
 $value = Pesel::fake(
     sex: Sex::Female, minAge: 20, maxAge: 20, seed: 7, now: $at,
 );
@@ -358,7 +358,7 @@ use Stdnum\RO\Cnp\Cnp;
 use function Stdnum\RO\Cnp\Functions\calculateAgeAt;
 use function Stdnum\RO\Cnp\Functions\isValidCnp;
 
-$now = new DateTimeImmutable('2026-06-15 UTC');
+$now = new \DateTimeImmutable('2026-06-15 UTC');
 $value = Cnp::fake(seed: 42, now: $now)->value();
 var_dump(isValidCnp($value, $now));
 echo calculateAgeAt($value, $now, $now), PHP_EOL;
