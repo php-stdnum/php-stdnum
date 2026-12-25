@@ -137,7 +137,8 @@ it('exposes only requested public registry data and branch facets', function ():
     foreach ([['getBirthDate'], ['getGender'], ['getCounty'], ['toArray'], ['value'], ['unknown'], [0 => 'type', 2 => 'iso'], ['type' => true]] as $selection) {
         expect(fn () => $presenter->metadata($cnp, $selection))->toThrow(InvalidArgumentException::class);
     }
-    expect(json_encode($presenter->metadata($cnp, $fields), JSON_THROW_ON_ERROR))->not->toContain('1850327414665', 'birth', 'gender', 'county');
+    expect(json_encode($presenter->metadata($cnp, $fields), JSON_THROW_ON_ERROR))
+        ->not->toContain('1850327414665')->not->toContain('birth')->not->toContain('gender')->not->toContain('county');
 });
 
 it('validates native formats and parser configuration separately from invalid input', function (): void {

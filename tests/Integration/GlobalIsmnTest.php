@@ -23,7 +23,7 @@ use Stdnum\Stdnum;
 
 it('registers exactly one global product ISMN identity for both representations', function (): void {
     $ids = array_column(Registry::all(), 'id');
-    expect($ids)->toContain('global.ismn')->not->toContain('global.ismn10', 'global.ismn13');
+    expect($ids)->toContain('global.ismn')->not->toContain('global.ismn10')->not->toContain('global.ismn13');
     $entry = Registry::resolve('global.ismn');
     expect($entry['class'])->toBe(Ismn::class)->and($entry['iso'])->toBeNull()
         ->and($entry['scheme'])->toBe('global')->and(Registry::kindsOf($entry))->toBe(['product'])

@@ -163,11 +163,10 @@ it('keeps offline-only evidence out of an unavailable live technical probe', fun
             };
         }
     }
+    foreach (['AD', 'BA', 'BH', 'CA', 'CH', 'EG', 'FO', 'GB', 'IN', 'IS', 'JP', 'NO', 'OM', 'ZA'] as $country) {
+        expect(array_column($calls, 0))->not->toContain($country);
+    }
     expect($calls)->toHaveCount(1813)
-        ->and(array_column($calls, 0))->not->toContain('NO')
-        ->and(array_column($calls, 0))->not->toContain('CH')
-        ->and(array_column($calls, 0))->not->toContain('GB')
-        ->and(array_column($calls, 0))->not->toContain('AD', 'BA', 'BH', 'CA', 'EG', 'FO', 'IS', 'JP', 'OM', 'ZA')
         ->and($liveConfirmed)->toBe(0)
         ->and($liveInvalid)->toBe(0)
         ->and($liveIndeterminate)->toBe(1813);

@@ -85,7 +85,7 @@ def main():
             require(child.returncode != 0 and counts['failures'] > 0, label + ': defect escaped')
         else:
             require(child.returncode == 0 and counts['failures'] == 0 and counts['tests'] == 138
-                    and counts['assertions'] == 20368, label + ': incomplete restored GREEN: ' + repr(counts))
+                    and counts['assertions'] == 20379, label + ': incomplete restored GREEN: ' + repr(counts))
         return dict(exit=child.returncode, **counts), names
 
     native, _, exception, faker, checksum = paths

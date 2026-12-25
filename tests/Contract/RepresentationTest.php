@@ -68,8 +68,10 @@ it('preserves the supplied civil day and revalidates the dated payload', functio
             $target->__unserialize($payload);
             test()->fail('A malformed reference day or invalid identifier must be rejected.');
         } catch (InvalidArgumentException|\Stdnum\TW\InvalidTaxCodeException $error) {
-            expect($error->getMessage())->not->toContain('21000301QX', 'bad-dated-input')
-                ->and($error->getPrevious())->toBeNull();
+            foreach (['21000301QX', 'bad-dated-input'] as $input) {
+                expect(\Stdnum\Tests\Contract\InvalidInputs::leak($error->getMessage(), $input))->toBeNull();
+            }
+            expect($error->getPrevious())->toBeNull();
         }
     }
 });
