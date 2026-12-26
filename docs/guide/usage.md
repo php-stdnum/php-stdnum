@@ -19,7 +19,7 @@ echo $book->compact(), PHP_EOL; // 0395363411
 echo $book->format(Isbn10Format::Masked), PHP_EOL; // 0********1
 ```
 
-Pass a string so leading zeros survive. The scalar byte budget is 128 bytes before any trimming or normalization. Above it, the reason is `input_too_large`. Each type defines its input spelling, permitted separators and formats. An ISBN accepts separators, checks its control digit and preserves the leading zero. The mask is for display. Keep the original value or authorized canonical text when the field must round-trip. [Presentation and serialization](serialization.md)
+Pass a string so leading zeros survive. The scalar byte budget is 128 bytes before any trimming or normalization. Above it, the reason is `input_too_large`. Each type defines its input spelling, permitted separators and formats. Some types ignore spaces around the value and others refuse them, so trim text that people type or copy. An ISBN accepts separators, checks its control digit and preserves the leading zero. The mask is for display. Keep the original value or authorized canonical text when the field must round-trip. [Presentation and serialization](serialization.md)
 
 ## Read an encoded field
 
