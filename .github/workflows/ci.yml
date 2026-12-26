@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@2001cd3148dcbaf467b7fa06cd7155ebb6d4cacf # PHP 8.6 stable support
+        uses: shivammathur/setup-php@03f1790a3e1665de6b6f61cf3d7c08852bad595a # PHP 8.6 stable support
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -232,7 +232,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup PHP
-        uses: shivammathur/setup-php@2001cd3148dcbaf467b7fa06cd7155ebb6d4cacf
+        uses: shivammathur/setup-php@03f1790a3e1665de6b6f61cf3d7c08852bad595a
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -255,7 +255,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.3'
           coverage: none
