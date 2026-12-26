@@ -12,7 +12,7 @@ use Stdnum\Integration\ReasonCode;
 use Stdnum\MissingResourceException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/** Serializer errors use the validators catalogue and its type/reason/fallback order. */
+/** @internal Serializer errors use the validators catalogue and its type/reason/fallback order. */
 final class Messages
 {
     public static function text(?string $type, string $reason, #[\SensitiveParameter] ?TranslatorInterface $translator = null): string

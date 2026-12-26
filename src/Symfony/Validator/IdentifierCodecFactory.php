@@ -12,7 +12,7 @@ use DateTimeImmutable;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Semantic\PersonalRequirements;
 
-/** Stateless configuration boundary shared by standalone and container validation. */
+/** @internal Stateless configuration boundary shared by standalone and container validation. */
 final class IdentifierCodecFactory
 {
     /** @param array<string, mixed> $options */

@@ -13,7 +13,7 @@ use Symfony\Component\Config\Definition\Builder\NodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
-/** Optional validation, form, Serializer and Doctrine feature configuration. */
+/** @internal Optional validation, form, Serializer and Doctrine feature configuration. */
 final class Configuration implements ConfigurationInterface
 {
     public function getConfigTreeBuilder(): TreeBuilder

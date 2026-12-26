@@ -181,7 +181,10 @@ final class Registry
     }
 
     /**
-     * Drop the in-memory cache. Primarily a test seam.
+     * Drop the in-memory cache, for the tests of this library. The registry does not
+     * change while a process runs. After an update, restart the workers instead.
+     *
+     * @internal
      */
     public static function flush(): void
     {

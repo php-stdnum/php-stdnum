@@ -27,6 +27,7 @@ use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 use Symfony\Component\Validator\Constraint;
 
+/** @internal Container definitions of StdnumBundle. */
 final class StdnumExtension extends Extension implements PrependExtensionInterface
 {
     /** @param array<array<string, mixed>> $configs */

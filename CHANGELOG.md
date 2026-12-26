@@ -13,6 +13,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 - Accepting a UK VAT number, a UTR, a Czech birth number, a Lithuanian personal code or an Indian GSTIN no longer loads the catalogue of unsupported identifiers. Results are unchanged.
 - Framework adapters, EU VAT validation and detection in one country no longer search the whole registry for every value. Results are unchanged.
+- Seven classes behind the framework adapters and the method `Registry::flush()` now carry `@internal`. No guide documents them. Static analysis can report code that uses them. The compatibility promise is unchanged.
 
 ### Fixed
 
