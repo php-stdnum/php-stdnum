@@ -15,8 +15,7 @@ use Stdnum\InvalidNumberException;
  * Every Lithuanian asmens kodas (AK) validation failure. Extends the base
  * {@see InvalidNumberException} and carries a {@see GenericInvalidReason}: the
  * asmens kodas's failure modes are all in the shared set (format / length /
- * component / date / checksum), so no LT-specific reason enum is introduced
- *.
+ * component / date / checksum), so no LT-specific reason enum is introduced.
  *
  * `invalidComponent` covers a leading digit of `0` (which names no century and
  * is not the `9` serial code). `invalidDate` covers both a non-calendar date and

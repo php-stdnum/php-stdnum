@@ -53,7 +53,7 @@ use Stringable;
  * many valid modern numbers fail it. The rejection of sequence `0000` is
  * [CORROBORATED:dk-cpr-reject-0000] (docs/reference/eu.md#national-civil-number-rules): it falls in none of the published allocation intervals,
  * but the document states no prohibition. Enforcing mod-11 would false-negative those
- * legitimate numbers (Vat and online verification, dk.cpr), so validity is **structure + a valid,
+ * legitimate numbers (dk.cpr), so validity is **structure + a valid,
  * non-future date only**. The number is nonetheless the individual tax number, so
  * it registers under both {@see Kind::Person} and {@see Kind::Tax} (docs/development/architecture.md#privacy-and-disclosure).
  *
@@ -113,7 +113,7 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
             }
 
             // The sequence falls outside every published allocation interval when it is
-            // 0000 (CPR-kontoret's century/sequence table; Civil number component and presentation limits).
+            // 0000 (CPR-kontoret's century/sequence table).
             if (substr($normalized, 6, 4) === '0000') {
                 throw InvalidCprException::invalidComponent($normalized);
             }

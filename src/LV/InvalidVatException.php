@@ -16,8 +16,7 @@ use Stdnum\InvalidNumberException;
  * the number validates on the shared set (format / length / checksum), plus — for
  * the old personal form — a birth date that must be a real calendar date
  * (`InvalidComponent`, matching the oracle) and not in the future
- * (`InvalidDate`, the future-date rule). No LV-specific reason enum is introduced
- *.
+ * (`InvalidDate`, the future-date rule). No LV-specific reason enum is introduced.
  */
 final class InvalidVatException extends InvalidNumberException
 {

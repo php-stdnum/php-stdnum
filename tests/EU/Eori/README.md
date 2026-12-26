@@ -1,7 +1,7 @@
 # EORI independent fixtures
 
 `source-vectors.json` distinguishes four fully acquired official illustrations
-(EC Polish/Czech TIR examples HMRC's GB example and Finnish Customs' hyphenated FI example) from five explicitly
+(the EC's Polish example and Czech TIR example, HMRC's GB example and Finnish Customs' hyphenated FI example) from five explicitly
 constructed structural examples. The XI example follows HMRC's prefix rule;
 it is not labelled an independently published XI specimen. Romanian foreign/TIR
 examples follow Article 12 of the 2023 technical norms; no validity of an embedded

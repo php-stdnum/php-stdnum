@@ -49,7 +49,7 @@ final class TestVectors
      * Sequence `0000` -> InvalidComponent. Every allocation interval CPR-kontoret
      * publishes starts at `0001` or a round thousand, so `0000` falls in none of
      * them. The document states no prohibition in words -- the exclusion is derived
-     * from an exhaustive table, which Civil number component and presentation limits records honestly.
+     * from an exhaustive table (docs/reference/dk.md#dk-cpr-provenance).
      */
     public const SEQUENCE_ZERO = ['0101900000', '2902160000'];
 

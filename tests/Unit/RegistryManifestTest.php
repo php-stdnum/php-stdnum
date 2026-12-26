@@ -260,7 +260,7 @@ it('registers the RO VAT (CIF/CUI) under its own ISO and the Vat kind', function
         // the maximal set — the set records what the identifier is ISSUED for, not
         // what a value proves. The residual (ro-vat-person-possibility) still records
         // that no offline discriminator exists, so a caller cannot read `person` off
-        // a given CUI. Before Registry and detection RO/SK/HR withheld it while CZ/ES/GR/PL/PT/SI
+        // a given CUI. RO/SK/HR once withheld it while CZ/ES/GR/PL/PT/SI
         // declared it on identical authority verdicts.
         'kinds' => ['vat', 'person', 'tax'],
         'name' => 'Romanian VAT',
@@ -530,7 +530,7 @@ it('registers the ES VAT (NIF) under its own ISO and the Vat kind', function ():
         'class' => SpanishVat::class,
         'iso' => 'ES',
         'kind' => 'vat',
-        // Registry and detection: the NIF is also the fiscal number. Registry and detection adds Person to the
+        // Registry and detection: the NIF is also the fiscal number. Person belongs to the
         // MAXIMAL set -- the family covers natural persons (DNI/NIE/K/L/M) as well
         // as companies -- and BranchFaceted narrows it per value, so a CIF is never
         // reported as a person.
@@ -567,7 +567,7 @@ it('registers the BE BIS number as a Person-only number, distinct from the RRN',
 
     // The BIS stays out of Kind::Tax. The authority record is ambiguous (OECD names
     // the RRN as the Belgian TIN; an FPS Finance page mentions the bis number
-    // alongside), so Registry and detection declines to add the facet (residual be-bis-tax-ambiguous).
+    // alongside), so the type does not declare the facet (residual be-bis-tax-ambiguous).
     expect(Registry::byKind(Kind::Tax))->not->toContain($be[0]);
 });
 
@@ -956,7 +956,7 @@ it('registers the CZ VAT (DIČ) under its own ISO and the Vat kind', function ()
         'class' => CzechVat::class,
         'iso' => 'CZ',
         'kind' => 'vat',
-        // Registry and detection/Registry and detection: the DIČ is a VAT + tax number for all forms and — in its
+        // Registry and detection: the DIČ is a VAT + tax number for all forms and — in its
         // RČ form — a natural person's (§130(3) daňového řádu; person=T, tax=T). The
         // holder class IS discriminable by length, so this is the MAXIMAL set and
         // BranchFaceted::kinds() reports the per-value subset (entity RČ-less forms
@@ -1092,7 +1092,7 @@ it('registers the SI VAT (ID za DDV) under its own ISO and the Vat kind', functi
         'class' => SlovenianVat::class,
         'iso' => 'SI',
         'kind' => 'vat',
-        // Registry and detection: the davčna is Slovenia's universal tax number (tax=T). Registry and detection:
+        // Registry and detection: the davčna is Slovenia's universal tax number (tax=T).
         // FURS says it "defines the taxpayer (individuals and legal entities)"
         // (person=T) with no offline discriminator, so Person joins the maximal set
         // as a declared-residual possibility (si-vat-person-possibility).

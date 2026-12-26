@@ -66,7 +66,7 @@ use Stringable;
  * `32…` codes, which is an untested common-mode error rejecting ~90% of valid new
  * codes; the primary statute governs.
  *
- * **future-date check**: the old personal form embeds a real birth date, so a future-dated
+ * **Future-date check**: the old personal form embeds a real birth date, so a future-dated
  * one is rejected as `InvalidDate` (`python-stdnum` carries the same unfixed TODO;
  * the other divergence). `now` is injectable and defaults to the current UTC time.
  * The check applies only to the old personal form — the legal and new forms carry

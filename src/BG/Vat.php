@@ -52,9 +52,9 @@ use Stringable;
  * not by the issuer, and the "other" term [CORROBORATED:bg-vat-other-checksum], by
  * python-stdnum alone (the "other" form most weakly —
  * kept regardless, since as an additive OR term dropping it would risk a
- * false-negative, Vat and online verification). No leading-digit rule is imposed (none is sourced).
+ * false negative). No leading-digit rule is imposed (none is sourced).
  *
- * The one divergence from `python-stdnum` is **future-date check**: the EGN embeds a real
+ * The one divergence from `python-stdnum` is the **future-date check**: the EGN embeds a real
  * birth date, so a future-dated EGN is rejected — folded into the EGN term only,
  * so a number rejected as a future EGN but valid as a PNF or "other" number still
  * validates. `python-stdnum` has an explicit unfixed TODO for exactly this future

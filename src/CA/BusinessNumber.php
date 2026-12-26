@@ -120,7 +120,8 @@ final readonly class BusinessNumber implements Detectable, Fakeable, Formattable
      * LEXICAL_ONLY: one nonzero decimal draw padded to nine ASCII digits.
      * Unknown issuer controls remain unverified; values can coincide with issued
      * identifiers. No assignment, reservation, uniqueness or status guarantee.
-     * now is ignored. See docs/guide/generation.md and Deterministic generation and time for exact limits.
+     * now is ignored. The exact limits are in docs/guide/generation.md and
+     * docs/development/architecture.md#deterministic-generation-and-time.
      */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {

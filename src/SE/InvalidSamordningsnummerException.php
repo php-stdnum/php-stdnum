@@ -15,8 +15,8 @@ use Stdnum\InvalidNumberException;
  * Every samordningsnummer validation failure. Extends the base
  * {@see InvalidNumberException} and carries a {@see GenericInvalidReason}: the
  * samordningsnummer's failure modes are all in the shared set (length / format /
- * component / date / checksum), so no SE-specific reason enum is introduced
- *. A day field outside the coordination-number band `61..91` is an
+ * component / date / checksum), so no SE-specific reason enum is introduced.
+ * A day field outside the coordination-number band `61..91` is an
  * ordinary personnummer (or garbage), reported as
  * {@see GenericInvalidReason::InvalidComponent} — exactly as {@see \Stdnum\BE\Bis}
  * reports a non-BIS month field.

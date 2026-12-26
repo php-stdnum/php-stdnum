@@ -136,7 +136,7 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
             // $this->reference must date this value against a SINGLE instant: reading
             // the clock twice would let a New-Year race resolve the century against
             // one day while getBirthDateCandidates() answered against another
-            // (getAge() reads its own instant, Deterministic generation and time). With $now supplied this
+            // (getAge() reads its own instant). With $now supplied this
             // reads no clock at all.
             $reference = $now ?? new DateTimeImmutable('now', new DateTimeZone('UTC'));
 
@@ -275,7 +275,7 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
     /**
      * Non-throwing reason probe. Returns null when the
      * value is a valid CNP under the given options, otherwise the typed
-     * {@see InvalidCnpReason} describing the first failure. The flat, granular
+     * {@see \Stdnum\RO\Cnp\Enum\InvalidCnpReason} describing the first failure. The flat, granular
      * complement to the component `isValid*` diagnostics.
      */
     public static function check(

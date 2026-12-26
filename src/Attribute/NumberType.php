@@ -14,8 +14,7 @@ use Stdnum\Kind;
 
 /**
  * Declares, once per number type, what a class identifies: the single source of
- * truth for its ISO country, its {@see Kind} facet(s), and display metadata
- *.
+ * truth for its ISO country, its {@see Kind} facet(s), and display metadata.
  *
  * A type usually has one kind. Some carry several: a personal ID that is also
  * the individual tax number is both {@see Kind::Person} and {@see Kind::Tax}

@@ -19,7 +19,7 @@ use Stdnum\Support\VatSeparators;
  * entry point, whatever separators it is written with.
  *
  * The cases come from the issued corpora. The registry check covers every registered
- * national VAT type, crossed with every separator promised by Vat and online verification. The
+ * national VAT type, crossed with every documented separator. The
  * previous drift test hard-coded DE, FR and IE and therefore could not see that
  * IT\PartitaIva stripped a different set from the dispatcher -- `IT0636.3391001`
  * was valid dispatched and invalid nationally, and detection under

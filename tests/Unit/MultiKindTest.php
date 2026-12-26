@@ -13,7 +13,7 @@ use Stdnum\Registry\ManifestGenerator;
 use Stdnum\Registry\Registry;
 
 /*
- * Multi-kind support (Privacy and disclosure): a number type may declare several Kind facets —
+ * Multi-kind support (Registry and detection): a number type may declare several Kind facets —
  * a personal ID that is also the individual tax number is Person AND Tax. The
  * mechanism must be behaviour-preserving for every existing single-kind number:
  * their manifest entries stay byte-for-byte (no `kinds` key), and the registry

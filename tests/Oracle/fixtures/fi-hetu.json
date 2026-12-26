@@ -13,7 +13,7 @@
   { "input": "010200-002?", "valid": false, "reason": "invalid_format", "note": "Invalid control character. InvalidFormat." },
 
   { "input": "131052-001W", "valid": false, "reason": "invalid_component", "note": "Individual number 001 < 002 (reserved). fi/hetu InvalidComponent." },
-  { "input": "131052-900W", "valid": false, "reason": "invalid_component", "note": "Individual number 900 is the artificial/test range (keinotunnus, HE 132/2022), rejected unless allowArtificial. fi/hetu InvalidComponent (allow_temporary defaults False) -- python-stdnum uses the same misnomer the option was renamed away from (Civil number component and presentation limits)." },
+  { "input": "131052-900W", "valid": false, "reason": "invalid_component", "note": "Individual number 900 is the artificial/test range (keinotunnus, HE 132/2022), rejected unless allowArtificial. fi/hetu InvalidComponent (allow_temporary defaults False) -- python-stdnum uses the same misnomer the option was renamed away from." },
 
   { "input": "310200A002N", "valid": false, "reason": "invalid_date", "note": "DIVERGENCE (reason): Feb 31 is not a calendar date. We report invalid_date (via Support\\BirthDate); python-stdnum InvalidComponent. Same verdict." },
 

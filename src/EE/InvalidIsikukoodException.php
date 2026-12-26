@@ -15,8 +15,7 @@ use Stdnum\InvalidNumberException;
  * Every Estonian isikukood (IK) validation failure. Extends the base
  * {@see InvalidNumberException} and carries a {@see GenericInvalidReason}: the
  * isikukood's failure modes are all in the shared set (format / length /
- * component / date / checksum), so no EE-specific reason enum is introduced
- *.
+ * component / date / checksum), so no EE-specific reason enum is introduced.
  *
  * `invalidComponent` covers a leading digit outside `1`–`6` (which names no
  * century/sex). `invalidDate` covers both a non-calendar date and the future-date check

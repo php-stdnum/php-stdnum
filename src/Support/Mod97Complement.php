@@ -24,7 +24,7 @@ namespace Stdnum\Support;
  * It lives in `Support` beside {@see modDecimalString()} — which it **reuses**, so
  * the 32-bit-safe digit fold is shared, not re-implemented — rather than in
  * `Stdnum\Algorithm`, which is deliberately self-contained (it depends on nothing
- * in `Support`). Portability and shared primitives.
+ * in `Support`).
  *
  * Mechanism only (docs/development/architecture.md#portability-and-shared-primitives): each caller keeps its own **policy** — how it builds
  * `body` (the French Corsica `2A`/`2B` letter substitution; the Belgian century's

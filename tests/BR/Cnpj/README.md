@@ -14,7 +14,7 @@ remainders, every A-Z/digit body position, significant zeros, repeated nonzero
 bodies and all-zero boundaries. `TestVectors::hasControls` separately maps a
 literal character alphabet to its RFB values and checks two whole-code equations.
 The independent builder freezes 140 numeric/alphanumeric Faker expectations using
-unsigned 32 PRNG arithmetic.
+unsigned 32-bit PRNG arithmetic.
 
 Numeric generation uses twelve decimal draws; its otherwise impossible all-zero
 body is mapped to `000000000001`. Alphanumeric generation uses a first uppercase

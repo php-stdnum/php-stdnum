@@ -151,7 +151,7 @@ final class Registry
 
     /**
      * The kind facets an entry participates in: its full `kinds` list when it
-     * declares several (a personal ID that is also the tax number — Privacy and disclosure),
+     * declares several (a personal ID that is also the tax number),
      * else its lone primary `kind`. This is what {@see byKind()} indexes on.
      *
      * @param  ManifestEntry  $entry

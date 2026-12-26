@@ -14,8 +14,8 @@ use Stdnum\InvalidNumberException;
 /**
  * Every Cypriot VAT (Αριθμός Εγγραφής Φ.Π.Α.) validation failure. Carries a
  * {@see GenericInvalidReason}: the number validates on the shared set only
- * (format / length / check letter), so no CY-specific reason enum is introduced
- *. A wrong trailing letter — or a trailing digit where a
+ * (format / length / check letter), so no CY-specific reason enum is introduced.
+ * A wrong trailing letter — or a trailing digit where a
  * letter is expected — fails as `InvalidChecksum`.
  */
 final class InvalidVatException extends InvalidNumberException

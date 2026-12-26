@@ -44,7 +44,7 @@ final class IdentifierValidator extends ConstraintValidator
 
     /**
      * Symfony passes value and constraint. The constraint can carry application
-     * payload, so both arguments receive the input protection of Privacy and disclosure.
+     * payload, so both arguments are marked as sensitive.
      */
     public function validate(#[\SensitiveParameter] mixed $value, #[\SensitiveParameter] Constraint $constraint): void
     {

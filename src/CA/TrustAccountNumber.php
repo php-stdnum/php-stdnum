@@ -123,7 +123,8 @@ final readonly class TrustAccountNumber implements Detectable, Fakeable, Formatt
      * LEXICAL_ONLY: one suffix draw 1..99,999,999 padded after T.
      * T00000000 remains parser-positive but is never generated. Unknown serial
      * controls, assignment, reservation, uniqueness and status are unverified.
-     * now is ignored. See docs/guide/generation.md and Deterministic generation and time for exact limits.
+     * now is ignored. The exact limits are in docs/guide/generation.md and
+     * docs/development/architecture.md#deterministic-generation-and-time.
      */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {

@@ -46,10 +46,10 @@ use Stringable;
  * the underlying string is a valid CF. The Belfiore place code is *resolved*,
  * not gated: a well-formed code absent from the bundled (official, but frozen-
  * at-release) T4/ISTAT snapshot yields an unresolved `placeOfBirth` (null) and a
- * shallower corroboration, never a rejection — see {@see getPlaceOfBirth()},
- * it.codice_fiscale and Vat and online verification. This models the 16-character alphanumeric CF only; the
+ * shallower corroboration, never a rejection — see {@see getPlaceOfBirth()}
+ * and it.codice_fiscale. This models the 16-character alphanumeric CF only; the
  * 11-**digit** numeric forms are separate — the company Partita IVA
- * ({@see \Stdnum\IT\PartitaIva}) and the *provisional numeric* CF the Agenzia
+ * ({@see \Stdnum\IT\PartitaIva\PartitaIva}) and the *provisional numeric* CF the Agenzia
  * delle Entrate issues to a natural person when the alphabetic CF cannot be formed
  * (a declared gap, {@see \Stdnum\Registry\UnsupportedIdentifiers}); neither is
  * validated here.

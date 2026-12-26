@@ -350,7 +350,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
     }
 
     /**
-     * Branch-level facets (Registry and detection): the facade advertises exactly what its
+     * Branch-level facets: the facade advertises exactly what its
      * routed delegate is. A dispatcher has **no identity of its own** — it
      * validates a member state's national number, not an identifier of the
      * Union — so it carries the

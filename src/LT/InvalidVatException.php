@@ -14,8 +14,7 @@ use Stdnum\InvalidNumberException;
 /**
  * Every Lithuanian VAT (PVM) validation failure. Carries a
  * {@see GenericInvalidReason}: the number validates on the shared set only
- * (format / length / checksum), so no LT-specific reason enum is introduced
- *.
+ * (format / length / checksum), so no LT-specific reason enum is introduced.
  */
 final class InvalidVatException extends InvalidNumberException
 {

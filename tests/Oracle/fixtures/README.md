@@ -617,7 +617,7 @@ export independent lexical expectations from each country’s committed
 `tests/Oracle/build-passport-fixtures.php` exports them without calling a PHP or
 JavaScript validator or Faker. Oversized-input cases remain in native tests.
 
-identifier references [Dutch passport numbers](../../../docs/reference/nl.md#nl-passport-provenance),
+The identifier references for [Dutch passport numbers](../../../docs/reference/nl.md#nl-passport-provenance),
 [Irish passport books](../../../docs/reference/ie.md#ie-passport-provenance),
 [Polish passport numbers](../../../docs/reference/pl.md#pl-passport-provenance) and
 [Belgian passport numbers](../../../docs/reference/be.md#be-passport-provenance) identify the exact issuer
@@ -668,8 +668,8 @@ expectations from their committed independent builders. The respective
 source scopes are documented in [Greek passport numbers](../../../docs/reference/gr.md#gr-passport-provenance), [Austrian passport numbers](../../../docs/reference/at.md#at-passport-provenance), [Hungarian passport numbers](../../../docs/reference/hu.md#hu-passport-provenance), [Luxembourg passport](../../../docs/reference/lu.md#lu-passport-provenance), [Slovenian passport numbers](../../../docs/reference/si.md#si-passport-provenance). The Greek
 233-case fixture corrects one diagnostic reason after implementation: eight-byte
 `GR123456` is InvalidLength under the established length-before-shape policy,
-without changing rejection. The export omits only input-over 128-byte bound
-probes. No external oracle verdict, issued-holder status or current exhaustive
+without changing rejection. The export omits only the probes with more
+than 128 bytes of input. No external oracle verdict, issued-holder status or current exhaustive
 coverage is implied; Luxembourg and Slovenia retain bounded historical families.
 The Latvian citizen-passport series has separate fixtures below.
 

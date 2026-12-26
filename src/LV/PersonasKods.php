@@ -45,7 +45,7 @@ use Stringable;
  *    alone (docs/reference/lv.md#lv-personas-kods-provenance).
  *
  * The two forms corroborate different depths, reported branch-level
- * ({@see BranchCorroborated}, Registry and detection): the old form clears the checksum and the
+ * ({@see BranchCorroborated}): the old form clears the checksum and the
  * embedded date; the new form clears neither, so it is a structure-only match. The
  * personas kods **is** the individual TIN, so it registers under both
  * {@see Kind::Person} and {@see Kind::Tax} (docs/reference/lv.md#lv-personas-kods-provenance); it is distinct from the

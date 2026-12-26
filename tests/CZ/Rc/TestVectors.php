@@ -126,7 +126,7 @@ final class TestVectors
     public const HISTORICAL_REMAINDER_10 = ['8405011330', '8405010010', '5401150030', '8512310060', '7006200070'];
 
     /**
-     * Same shape, born after 1985 — **also accepted** (Civil number component and presentation limits).
+     * Same shape, born after 1985 — **also accepted** (docs/reference/cz.md#cz-rc-provenance).
      *
      * MZ ČR explicitly allows exceptions after 1985: *"není
      * vyloučeno, že se v minimálním počtu vyskytly **i po tomto roce**"* —

@@ -90,9 +90,9 @@ it('of(kind, region) intersects both facets', function (): void {
     // Person ∩ EU = every Person-faceted type (all issuers are EU, RegionTest): the
     // personal IDs + the RO ANAF NIF + every national VAT number the authority also
     // assigns to natural persons, whose MAXIMAL set therefore carries Person.
-    // Registry and detection made that last group uniform: HR, RO and SK were withholding Person on
-    // the same authority verdict under which CZ, ES, GR, PL, PT and SI declared it,
-    // so all three are now here. The per-value uncertainty is unchanged and is still
+    // That last group is uniform. HR, RO and SK once withheld Person on the same
+    // authority verdict under which CZ, ES, GR, PL, PT and SI declared it, and all
+    // three are now here. The per-value uncertainty is unchanged and is still
     // carried by the `*-vat-person-possibility` residuals.
     // Element-identity gate (was toHaveCount + hand toContain): pin the
     // WHOLE intersection so swapping any member fails, as the Vat∩EU half does below.

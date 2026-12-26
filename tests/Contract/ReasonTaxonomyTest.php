@@ -20,15 +20,15 @@ use Throwable;
  * The standing sweep for one defect class: "reason taxonomy depends on per-type
  * check order".
  *
- * Repairs the CLASS, not an instance. Validation and typed failures fixes one canonical guard
- * order for every type: empty / whitespace / separator-only / out-of-alphabet →
+ * Repairs the CLASS, not an instance. One canonical guard order holds for every
+ * type: empty / whitespace / separator-only / out-of-alphabet →
  * InvalidFormat; a well-formed value of the wrong length → InvalidLength; then
  * component/date; then checksum. This sweep generates the defect corpus below
  * and pins, for every alphabet-**independent** defect class, that all 606 registered
  * types answer the SAME canonical category — so a future type that reintroduces a
  * guard-order divergence fails the build.
  *
- * The expected category of each class is the Validation and typed failures DECISION, written here from the
+ * The expected category of each class is the documented DECISION, written here from the
  * canonical order — NOT read back from the code under test. Two historical types and one fixed-token grammar need explicit treatment:
  *
  *   - RO\Cnp — its absorbed InvalidCnpReason enum, kept byte-for-byte (typed rejection reasons),

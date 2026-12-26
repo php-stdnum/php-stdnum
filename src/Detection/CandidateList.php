@@ -14,8 +14,8 @@ use IteratorAggregate;
 use Traversable;
 
 /**
- * The ranked result of `detect()`: candidates ordered highest-confidence-first
- *. Ranking is intrinsic — the constructor sorts by
+ * The ranked result of `detect()`: candidates ordered highest-confidence-first.
+ * Ranking is intrinsic — the constructor sorts by
  * corroboration depth descending, with a deterministic tie-break on the
  * number-type id, so iteration order never depends on scope-resolution order.
  *

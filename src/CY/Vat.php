@@ -167,7 +167,7 @@ final readonly class Vat implements BranchFaceted, Detectable, Fakeable, Nationa
     }
 
     /**
-     * Branch-level facets (Registry and detection, Registry and detection). Person means a possibility, not
+     * Branch-level facets. Person means a possibility, not
      * proven individual ownership. The TIN-derived 0/6/9 mapping and absence of
      * Tax retain existing behavior; neither resolves exact VAT/TIN identity.
      * That applicability remains an evidence gap in cy.vat and the declared
@@ -290,7 +290,7 @@ final readonly class Vat implements BranchFaceted, Detectable, Fakeable, Nationa
 
     /**
      * The check letter over the eight leading digits: odd-position digits (0-based
-     * even indices 0,2,4,6) are mapped through {@see ODD_TRANSFORM}, the others are
+     * even indices 0,2,4,6) are mapped through {@see self::ODD_TRANSFORM}, the others are
      * summed as-is, and `Σ mod 26` indexes `A…Z` (docs/reference/cy.md#cy-vat-provenance).
      */
     private static function checkLetter(#[\SensitiveParameter] string $body): string

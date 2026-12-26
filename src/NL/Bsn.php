@@ -190,8 +190,7 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
     }
 
     /**
-     * Canonical form: the 9-digit representation, leading zeros restored
-     *.
+     * Canonical form: the 9-digit representation, leading zeros restored.
      */
     public function compact(): string
     {

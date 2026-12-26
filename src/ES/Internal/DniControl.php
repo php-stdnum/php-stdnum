@@ -14,7 +14,7 @@ namespace Stdnum\ES\Internal;
  * The Spanish mod-23 control letter — the check-letter mechanism shared by the
  * DNI/NIE personal identity number ({@see \Stdnum\ES\Dni}) and the same letter
  * as it appears inside the NIF-based VAT ({@see \Stdnum\ES\Vat}). Two genuine
- * callers, so the mechanism is extracted (Portability and shared primitives: share the mechanism, keep the
+ * callers, so the mechanism is extracted (share the mechanism, keep the
  * body-selection policy local — a DNI feeds its 8 digits, a NIE feeds the
  * X/Y/Z→0/1/2 substitution plus 7 digits).
  *

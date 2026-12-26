@@ -49,7 +49,7 @@ use Stringable;
  * Provenance: the recorded issuer-guide, legal and technical sources do not
  * supply the VAT equation. The checksum stays [CORROBORATED:mt-vat-checksum]:
  * dependent implementation agreement and finite issued examples are not the
- * competent issuer formation instruction (mt.vat, Authority and scope). **No
+ * competent issuer formation instruction (mt.vat). **No
  * leading-digit rule** is imposed: `python-stdnum`/jsvat reject a leading zero
  * but `stdnum-js`/vat-validator do not, no obtained issuer rule forbids it, and enforcing an
  * unsourced rule on which the oracles disagree would risk a false negative

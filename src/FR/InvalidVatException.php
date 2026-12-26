@@ -14,8 +14,7 @@ use Stdnum\InvalidNumberException;
 /**
  * Every French VAT (n° TVA) validation failure. Carries a
  * {@see GenericInvalidReason}: the number validates on the shared set only
- * (format / length / checksum), so no FR-specific reason enum is introduced
- *.
+ * (format / length / checksum), so no FR-specific reason enum is introduced.
  */
 final class InvalidVatException extends InvalidNumberException
 {

@@ -44,7 +44,7 @@ use Stringable;
  * informacije … s obveznikom"* and are *"nekazujući"*: no holder class is derivable
  * from the value. Reporting every OIB as `person` is therefore a **false positive**
  * — a published legal-entity OIB is returned under `Scope::kind(Kind::Person)`.
- * Registry and detection put `Kind::Person` in the maximal set because the authority issues the OIB
+ * The maximal set has `Kind::Person` because the authority issues the OIB
  * to natural persons, so that false positive is the declared cost: the facet is a
  * possibility, [UNSOURCED:hr-vat-person-possibility], never a per-value fact and never
  * a discriminator. The statute specifies a random assignment.

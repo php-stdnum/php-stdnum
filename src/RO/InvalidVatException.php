@@ -14,9 +14,9 @@ use Stdnum\InvalidNumberException;
 /**
  * Every Romanian VAT (CIF/CUI) validation failure. Carries a
  * {@see GenericInvalidReason}: the number validates on the shared set only
- * (format / length / checksum), so no RO-VAT-specific reason enum is introduced
- *. The distinct Romanian CNP is a separate number type with
- * its own reason enum ({@see \Stdnum\RO\Cnp\InvalidCnpReason}) — it is not a VAT
+ * (format / length / checksum), so no RO-VAT-specific reason enum is introduced.
+ * The distinct Romanian CNP is a separate number type with
+ * its own reason enum ({@see \Stdnum\RO\Cnp\Enum\InvalidCnpReason}) — it is not a VAT
  * number.
  */
 final class InvalidVatException extends InvalidNumberException

@@ -2466,7 +2466,7 @@ final class Provenance
             // A national VAT/general-TIN number whose authority marks person=T (for
             // DK\Vat, tax=T for one holder class) but whose value carries no offline
             // discriminator between an entity and a natural person. The facet (where
-            // declared in the maximal set, Registry and detection) is a per-value POSSIBILITY, not a
+            // declared in the maximal set) is a per-value POSSIBILITY, not a
             // fact; inventing a discriminator would lack an authority basis, so the exposure is
             // recorded here instead.
             [
