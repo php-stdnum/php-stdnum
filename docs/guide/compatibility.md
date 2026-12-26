@@ -30,6 +30,13 @@ Composer keeps `^0.6` below 0.7.0, so you decide when to move to the next minor 
 - **Seeds** reproduce a value within one package version. A later version can generate a different value. [Reproduce a fixture](generation.md#reproduce-a-failed-fixture)
 - **Security fixes** go to the latest release only. [Security policy](../../SECURITY.md)
 
+### Write code that survives an update
+
+- **Compare the class and `value()`.** Use `$a::class === $b::class && $a->value() === $b->value()`. The `==` operator also compares internal state. Two `Stdnum\RO\Cnp\Cnp` objects parsed from the same text differ, because each keeps its reference time.
+- **Add a `default` arm to a `match` on an enum.** A minor release can add a case, such as a new failure reason or format.
+- **Decide on `$reason` or the violation code, not on the message.** The wording of exception messages and translations can change. Message keys are part of the promise, including the English phrases that serve as keys in [Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides).
+- **Catch exceptions, do not create them.** Their constructors and factory methods serve the library. `Stdnum\RO\Cnp\Exception\InvalidCnpException` is the only concrete one that you can extend.
+
 Contributors apply the [version and compatibility policy](../development/releasing.md#version-and-compatibility-policy).
 
 ## Upgrading from v0.5.1

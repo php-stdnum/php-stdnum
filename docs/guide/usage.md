@@ -91,7 +91,7 @@ $policy = new PersonalRequirements($day, minAge: 18, maxAge: 30, sex: EncodedSex
 $outcome = match ($policy->failure($rrn)) {
     null => 'matches',
     RequirementFailure::Mismatch => 'different',
-    RequirementFailure::Unavailable => 'insufficient information',
+    default => 'insufficient information',
 };
 echo $outcome, PHP_EOL; // different
 ```
