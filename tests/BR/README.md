@@ -7,9 +7,9 @@ python3 tests/BR/compare-oracles.py --source=HEAD_TREE --out=ORACLE_OUTPUT --cac
 python3 tests/BR/export-oracle-fixtures.py --observations=ORACLE_OUTPUT/result.json --check
 ```
 
-The source-first expectations cover43CPF and147CNPJ rows, including all121
+The source-first expectations cover 43 CPF and 147 CNPJ rows, including all 121
 CNPJ remainder pairs. External labels annotate the comparison and cannot choose
-PHP's expected answer. Python2.2 and stdnum-js1.16.0 both already accept the
+PHP's expected answer. Python 2.2 and stdnum-js 1.16.0 both already accept the
 uppercase alphanumeric CNPJ specimens. Observed differences concern broader
 case/separator/Unicode normalization, CPF repeated sequences, JS's all-zero CNPJ
 acceptance and its rejection of the complete six-ASCII-whitespace envelope.

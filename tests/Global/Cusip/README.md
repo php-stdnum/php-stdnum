@@ -6,21 +6,21 @@
 securities dataset. Its explicit character conversion map and grouped odd/even contributions follow
 CGS's public *Inside the CGS Identification System* (2024), printed pp8–9.
 It enumerates all ten complete-number congruences to choose the control.
-Published `837649128` and `392690QT3` each complete the body contribution to50;
+Published `837649128` and `392690QT3` each complete the body contribution to 50;
 CGS's current identifier illustrations independently supply `303075105`,
 `023135106` and `008911703`. A changed final control and the independently calculated `1E3456786` boundary
 prove the builder rejects corrupted arithmetic. The latter detects a wrong
-contribution for E at a doubled position (14×2=28, decimal sum10).
+contribution for E at a doubled position (14×2=28, decimal sum 10).
 
 CGS's linked 2023 Private Placement Numbers factsheet qualifies `*`, `@`, `#`
-only at positions6–8 as a PPN-compatible formation branch. Tests preserve that
-scope and reject recomputed controls with symbols at positions1–5. No PPN
+only at positions 6–8 as a PPN-compatible formation branch. Tests preserve that
+scope and reject recomputed controls with symbols at positions 1–5. No PPN
 allocation, CINS identity or conversion to ISIN is inferred. The complete source
 and limitation record is [global cusip provenance](../../../docs/reference/banking-and-securities.md#global-cusip-provenance).
 
-Bounded expectations contain five public illustrations,297 position/character
+Bounded expectations contain five public illustrations, 297 position/character
 rows, ten controls, twelve numeric historical shapes, four edges, fifteen
-forbidden symbol positions, two explicit CINS structural overlaps and72 numeric
+forbidden symbol positions, two explicit CINS structural overlaps and 72 numeric
 Faker seeds.
 Generation and validation are independently checked: Faker agreement with its
 own validator is not evidence. Numeric generation deliberately selects a narrow

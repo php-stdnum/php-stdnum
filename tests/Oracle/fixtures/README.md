@@ -68,8 +68,8 @@ only constraint is a check digit.
 
 `be-ogmvcs.json` (122 rows) and `ch-qrreference.json` (365 rows) export independently
 constructed expectations from the builders beside their native
-unit tests. Febelfin AOS1v1.2 Final (27July2017) supplies010806817183; SIX QR-bill
-Implementation Guidelines2.3/2.4 supply000008207791225857421286694 and
+unit tests. Febelfin AOS1 v1.2 Final (27 July 2017) supplies 010806817183; SIX QR-bill
+Implementation Guidelines 2.3/2.4 supply 000008207791225857421286694 and
 210000000003139471430009017. The remaining vectors enumerate documented arithmetic
 and explicit boundary cases. These published illustrations are not invoice or
 payment records. Python/JavaScript verdicts were not used to construct them.
@@ -123,7 +123,7 @@ CORROBORATED current procedure continuity. No synthetic value is issuance eviden
 
 ### International ISIN
 
-`global-isin.json` contains730 source-adjudicated formation/prefix/control cases,
+`global-isin.json` contains 730 source-adjudicated formation/prefix/control cases,
 rebuilt by `python3 tests/Oracle/build-global-isin.py`. The independent source
 fixtures preceded the validator; published Deutsche Börse control illustrations
 are separate from synthetic bodies. This does not record an external oracle run
@@ -132,7 +132,7 @@ See [global isin provenance](../../../docs/reference/banking-and-securities.md#g
 
 ### CFI and MIC
 
-`global-cfi.json` contains16 manually curated primary-source and explicit lexical
+`global-cfi.json` contains 16 manually curated primary-source and explicit lexical
 policy expectations, authored from the independent CFI vectors. SIX/ISO specimen
 ESVUFR, X/M scope, normalization, width and alphabet boundaries are replayed by
 `tests/Global/Cfi/CfiTest.php`. No Python/JavaScript verdict was measured or claimed.
@@ -177,14 +177,14 @@ No device registry or live lookup is used; no allocation or identity is implied.
 
 ### Digital object identifier
 
-`global-doi.json` contains347 source-adjudicated observations: six minimal
+`global-doi.json` contains 347 source-adjudicated observations: six minimal
 ISO/DOI Foundation illustrations plus independently constructed prefix, Graphic,
 ASCII-equivalence, significant-space, punctuation, strict-proxy, encoding and
 input-safety cases. These are not competitor or live registry verdicts.
 `python3 tests/Oracle/build-global-doi.py --check` reproduces the exact population
 without importing any validator or Faker. [global doi provenance](../../../docs/reference/publications-and-products.md#global-doi-provenance)
-qualifies ISO26324:2025 sample access, September2025 Handbook pp37–41, the
-nonempty-suffix interpretation and API-only representation/128byte limits.
+qualifies ISO 26324:2025 sample access, September 2025 Handbook pp37–41, the
+nonempty-suffix interpretation and API-only representation/128 byte limits.
 No DOI is resolved or registered and no assignment/existence claim follows.
 
 ### International Standard Musical Work Code
@@ -192,11 +192,11 @@ No DOI is resolved or registered and no assignment/existence claim follows.
 `global-iswc.json` replays the frozen ISO/RA structural illustration,
 independent complete weighted aggregates, all ten controls, significant zeroes,
 positive-domain boundaries and exact ASCII envelope policies. These are local
-source-adjudicated expectations, not python-stdnum verdicts: its official2.2
+source-adjudicated expectations, not python-stdnum verdicts: its official 2.2
 release has no ISWC module. `python3 tests/Oracle/build-global-iswc.py --check`
 reproduces the rows without importing any implementation. The exact control is
 CORROBORATED by Teppo Vuori's technical description and a separately executed
-Django Music Publisher26.9.1 witness; the ISO preview ends before Annex B.
+Django Music Publisher 26.9.1 witness; the ISO preview ends before Annex B.
 [global iswc provenance](../../../docs/reference/publications-and-products.md#global-iswc-provenance) states this residual,
 the RA usage illustration discrepancy and the separate minimal public-work
 observations. No structural vector asserts assigned, unassigned or reserved status.
@@ -207,9 +207,9 @@ observations. No structural vector asserts assigned, unassigned or reserved stat
 `global-gtin14.json` contain 37/36/42/38 source-adjudicated cases derived from the
 independent GTIN fixtures: all ten controls, significant zeroes,
 unclassified allocation shapes, GS1 published examples, wrong controls/widths
-and ASCII grammar failures. GS1 General Specifications26.0 section7.9.1 and the
-retail guideline1.1.0 table4-2 source the facts; [global gtin family](../../../docs/reference/publications-and-products.md#global-gtin-family)
-records scope. `python3 tests/Oracle/build-global-gtin.py --check` rebuilds all153
+and ASCII grammar failures. GS1 General Specifications 26.0 section 7.9.1 and the
+retail guideline 1.1.0 table 4-2 source the facts; [global gtin family](../../../docs/reference/publications-and-products.md#global-gtin-family)
+records scope. `python3 tests/Oracle/build-global-gtin.py --check` rebuilds all 153
 rows without calling PHP, python-stdnum or stdnum-js. No external-oracle run or
 product assignment is claimed; the separate regulator observation remains in
 the native fixture directory.
@@ -219,24 +219,24 @@ the native fixture directory.
 `global-issn.json` contains 97 source-adjudicated rows, rebuilt by
 `python3 tests/Oracle/build-global-issn.py --check`. Five isolated official
 illustrations come from the ISSN International Centre identification page and
-Manual edition December2024, current compilation4November2026 (the supplied
-15May2025 compilation agrees in the inspected control sections). Other values
+Manual edition December 2024, current compilation 4 November 2026 (the supplied
+15 May 2025 compilation agrees in the inspected control sections). Other values
 are independent arithmetic constructions. No third-party oracle execution,
-assignment or current-publication claim is made. GS1's printed0174736X is a
-negative control; constructed01747363 is not asserted assigned, while its
+assignment or current-publication claim is made. GS1's printed 0174736X is a
+negative control; constructed 01747363 is not asserted assigned, while its
 9770174736005 commercial illustration separately passes GS1 MOD10. No substantial
 ISSN Portal dataset or protected manual text is distributed. See [International Standard Serial Number (ISSN)](../../../docs/reference/publications-and-products.md#global-issn-provenance).
 
 ### ISAN and V-ISAN checked text
 
-`global-isan.json` and `global-visan.json` contain1592/1718 source-adjudicated rows.
+`global-isan.json` and `global-visan.json` contain 1592/1718 source-adjudicated rows.
 Rebuild with `python3 tests/Oracle/build-global-isan.py --check`. Their numeric
 source fixtures contain primary illustrations, all 36
 control alternatives, hexadecimal positions and version boundaries. A separate
-external python-stdnum2.2 execution checks arithmetic without distributing its
+external python-stdnum 2.2 execution checks arithmetic without distributing its
 implementation; these two replay files include deliberate checked-text grammar
 decisions rather than pretending to contain raw third-party verdicts.
-ISO2023 governs private-version interpretation; the old guide's contrary external
+ISO 2023 governs private-version interpretation; the old guide's contrary external
 wording and four arithmetically defective source illustrations are documented in
 [International Standard Audiovisual Number](../../../docs/reference/publications-and-products.md#global-isan-provenance), [ISAN version identifier](../../../docs/reference/publications-and-products.md#global-visan-provenance) and the numeric fixture. No issued/unique/registered work or version
 claim is made.
@@ -245,10 +245,10 @@ claim is made.
 
 ### Canadian GST/HST complete format-only observations
 
-`ca-gsthst.json` contains79 observations from the independent vectors:
-15 positive complete-account presentations and64 negative envelopes, widths and
+`ca-gsthst.json` contains 79 observations from the independent vectors:
+15 positive complete-account presentations and 64 negative envelopes, widths and
 character/grouping cases. CRA's [Program accounts you may need](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html),
-page2026-09-03, illustrates `123456789 RT 0001` as a GST/HST program account.
+page 2026-09-03, illustrates `123456789 RT 0001` as a GST/HST program account.
 The remaining positive strings are structural constructions, including leading
 zeros and `000000000RT0000`; none proves issuance, checksum or registration.
 `php tests/Oracle/build-ca-gst-hst.php --check` reproduces the fixture without
@@ -309,7 +309,7 @@ only in the separate reality corpus. See [ch uid provenance](../../../docs/refer
 
 `ch-vat.json` replays 112 independent VAT-context vectors:
 ESTV supplies the marked layouts; [Swiss enterprise UID structural validation and generation](../../../docs/reference/ch.md#ch-uid-provenance)'s independently frozen UID scalar
-products supply numeric controls. The official ending789 illustration is layout
+products supply numeric controls. The official ending 789 illustration is layout
 only, not a checksum-valid anchor. MWST/TVA/IVA canonical policy, suffix-required
 scope, leading zeros, unusable residues, grouping and exact reason identities
 are explicit. This is source-adjudicated evidence, not a measured external oracle
@@ -341,20 +341,21 @@ periods, neighbouring registers and historical/existence limits.
 
 `gb-vat.json` holds 96 source-adjudicated rows from the independent pre-code
 GB VAT vectors. The [BMF November 2020 publication](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf),
-printed pages8-9, supplies weights8 through2, both MOD97/MOD9755 congruences,
+printed pages 8-9, supplies weights 8 through 2, both MOD97/MOD9755 congruences,
 nine/twelve-digit forms and GD000-499/HA500-999 historical series. Its published
-434031494 illustration has MOD97 remainder0 and MOD9755 remainder55. The supplied
-562235945 and562235987 arithmetic anchors establish no issued registration;
-the positive MOD9755 sum149+87+55=291 is independently calculated, not a second
+434031494 illustration has MOD97 remainder 0 and MOD9755 remainder 55. The supplied
+562235945 and 562235987 arithmetic anchors establish no issued registration;
+the positive MOD9755 sum 149+87+55=291 is independently calculated, not a second
 BMF worked example. Other positive control boundaries are constructed specimens.
 
 Historical numeric allocation exclusions are not timeless parser bans. Control
-pairs97/98/99 pass when they satisfy the stated two-digit equations. BMF describes positive
-branch suffixes only. The parser also preserves a supplied 000. Native GB canonicalization,
-bounded grouping, masks and XI unsupported-context refusal are explicit library
-policies. No exhaustive history, holder identity, assignment or current status is
-inferred. Issuer-confirmed corporate observations remain in the separate reality
-corpus. No external Python/JavaScript measurement is claimed by this fixture.
+pairs 97/98/99 pass when they satisfy the stated two-digit equations. BMF
+describes positive branch suffixes only. The parser also preserves a supplied 000.
+Native GB canonicalization, bounded grouping, masks and XI
+unsupported-context refusal are explicit library policies. No exhaustive
+history, holder identity, assignment or current status is inferred.
+Issuer-confirmed corporate observations remain in the separate reality corpus.
+No external Python/JavaScript measurement is claimed by this fixture.
 
 `php tests/Oracle/build-gb-vat.php` reads the frozen vectors without invoking the
 new validator or Faker; `--check` verifies complete generated bytes. See
@@ -365,9 +366,9 @@ structural scope, accepted-domain exposure and the separate future XI dependency
 
 `gb-utr.json` is rebuilt by `../build-gb-utr.php` from the independently authored,
 pre-production `tests/GB/Utr/TestVectors.php`. Its 111 rows cover every remainder
-0–10 in the exact HMRC modulus11 lookup, asymmetric body weights, all-zero and
-leading-zero bodies, ASCII/width/whitespace boundaries, one boundaryK and explicit
-unsupported13-digit presentations. The builder calls no UTR parser, checksum helper
+0–10 in the exact HMRC modulus 11 lookup, asymmetric body weights, all-zero and
+leading-zero bodies, ASCII/width/whitespace boundaries, one boundary K and explicit
+unsupported 13-digit presentations. The builder calls no UTR parser, checksum helper
 or Faker. Its `--check` mode refuses drift.
 
 HMRC's [Reference Checker README](https://github.com/hmrc/reference-checker/blob/9947ea00053ebfd91b8a7968262baabc25f345b1/README.md)
@@ -379,13 +380,13 @@ remainder vectors are independently constructed. No real-person UTR corpus or
 live generated-number query is made.
 
 The issuer-maintained [UTR checker](https://github.com/hmrc/reference-checker/blob/9947ea00053ebfd91b8a7968262baabc25f345b1/src/main/scala/uk/gov/hmrc/referencechecker/ReferenceChecker.scala)
-is technical formation evidence; its Apache2.0 implementation is neither copied
-nor linked. The independently published [python-stdnum2.2 documentation](https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.gb.utr)
+is technical formation evidence; its Apache 2.0 implementation is neither copied
+nor linked. The independently published [python-stdnum 2.2 documentation](https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.gb.utr)
 corroborates the ten-digit core and first control position. These new rows are
 source-adjudicated expectations, not a claimed executed python/stdnum-js verdict
 capture. K presentation is qualified by HMRC's Self Assessment checker and current
 [UTR input guidance](https://design.tax.service.gov.uk/hmrc-design-patterns/unique-taxpayer-reference/).
-That guidance mentions13 digits but supplies no exact extra-component semantics;
+That guidance mentions 13 digits but supplies no exact extra-component semantics;
 those presentations remain unsupported and are never truncated into a checksum
 core. [gb utr provenance](../../../docs/reference/gb.md#gb-utr-provenance) records periods, grades,
 normalization, privacy and public-existence-oracle limits.
@@ -426,12 +427,12 @@ vectors without calling the SIN validator, helper or Faker. The CRA
 presentation illustration ending 789 is shape evidence, not a checksum-positive
 or issued-person anchor. No real-person corpus or measured external-oracle
 execution is claimed. [ca sin provenance](../../../docs/reference/ca.md#ca-sin-provenance) records
-current Modulus10, exact-orientation corroboration and broader prefix policy.
+current Modulus 10, exact-orientation corroboration and broader prefix policy.
 
 ### Australian TFN structural observations
 
-`au-tfn.json` contains107 independent source-adjudicated rows:13 nine-digit
-MOD11 constructions, three direct eight-digit constructions,11 presentations,
+`au-tfn.json` contains 107 independent source-adjudicated rows: 13 nine-digit
+MOD11 constructions, three direct eight-digit constructions, 11 presentations,
 79 grammar/width/component/checksum negatives and the original-input bound.
 `php tests/Oracle/build-au-tfn.php --check` rebuilds it from the frozen
 pre-production tables without invoking the TFN validator or Faker. Both widths
@@ -493,8 +494,8 @@ is submitted to INSEE, the government directory or VIES.
 
 ### Brazil CPF and CNPJ
 
-`br-cpf.json` has43 source-adjudicated rows and `br-cnpj.json` has147, including
-all121 independent CNPJ control-remainder pairs. Primary sources and limits are
+`br-cpf.json` has 43 source-adjudicated rows and `br-cnpj.json` has 147, including
+all 121 independent CNPJ control-remainder pairs. Primary sources and limits are
 [br cpf provenance](../../../docs/reference/br.md#br-cpf-provenance) and
 [br cnpj provenance](../../../docs/reference/br.md#br-cnpj-provenance). CPF uses the RFB e-Financeira
 arithmetic illustration and synthetic sparse bodies; it contains no person records.
@@ -502,7 +503,7 @@ CNPJ includes RFB's numeric/alpha technical illustrations and its explicitly
 published first alphanumeric `00.000.000/E08G-12`, without collecting a company dataset.
 Other cases are independently constructed controls and explicit input-policy probes.
 
-`tests/BR/compare-oracles.py` observes pinned Python2.2/stdnum-js1.16.0 with
+`tests/BR/compare-oracles.py` observes pinned Python 2.2/stdnum-js 1.16.0 with
 validation-time network forbidden, independently expected native reasons and four
 valid/invalid oracle controls. Both releases already support alphanumeric CNPJ.
 Their observed case/separator/Unicode/repeated-sequence differences remain labels,
@@ -514,13 +515,13 @@ ordinary tests use no Python/Node dependency or online lookup.
 
 `in-pan.json` (7 rows), `in-gstin.json` (31 rows) and `mx-rfc.json` (33 rows)
 export independently authored fixed source expectations. Each row also retains
-the actual pinned Python2.2 and stdnum-js1.16.0 boolean observations for that exact
+the actual pinned Python 2.2 and stdnum-js 1.16.0 boolean observations for that exact
 input, read from the separate executed comparison recipes. The expected PHP
 verdict comes from the source vectors, never an external verdict or the native
 validator. These are structural contracts with deliberately unqualified controls,
 not issued identities, existence observations or a claim of semantic parity.
 
-`php8.5 tests/Oracle/build-india-mexico.php --check` reproduces all71 rows from
+`php8.5 tests/Oracle/build-india-mexico.php --check` reproduces all 71 rows from
 the independent `TestVectors` classes and the minimal frozen measured labels in
 the builder. It invokes no validator, Faker or external implementation. Refresh
 the labels by running `tests/IN/compare-oracles.py` and
@@ -542,7 +543,7 @@ or fiscal eligibility. See [in pan provenance](../../../docs/reference/in.md#in-
 
 `ee-registrikood.json` (29 rows), `cz-ico.json` (24 rows) and `si-maticna.json`
 (26 rows) retain independently authored primary-source/explicit-policy cases and
-actual pinned Python2.2/JS1.16.0 comparison labels. They are replayed by
+actual pinned Python 2.2/JS 1.16.0 comparison labels. They are replayed by
 `tests/CentralEuropeanCompanyIdentifiers/CorpusTest.php`; the comparison/export
 recipes live alongside that test. The Estonian parser and Faker have a lexical contract; CZ historical-safe acceptance is broader than ordinary ADDO;
 SI keeps canonical ten positions and distinct numeric/letter unit references.
@@ -599,8 +600,8 @@ personal-data reality gaps are recorded in
 
 The Romanian set includes `ro-passport.json`: 244 independent FORMAT_ONLY expectations exported
 from the Romanian fixture. Two input-bound probes remain in
-native tests. The DGP2019 illustration is isolated as `050000028`, excluding its
-separate MRZ control9 and all holder fields; other values are synthetic lexical
+native tests. The DGP 2019 illustration is isolated as `050000028`, excluding its
+separate MRZ control 9 and all holder fields; other values are synthetic lexical
 boundaries. Microsoft corroborates an eight/nine-digit DLP envelope, not an
 exhaustive issuing grammar. The exporter and independent seed builder never call
 the Romanian validator/Faker to choose expectations. [ro passport qualification](../../../docs/reference/ro.md#ro-passport-qualification)
@@ -628,34 +629,34 @@ These fixtures adjudicate the stated local contracts, not issuance or allocation
 
 The ES/FI/PT passport fixtures are exported by `build-passport-fixtures.php`
 from independent `tests/{ES,FI,PT}/Passport/` builders.
-ES has544 replay rows, FI189 and PT293 (the native input-too-large cases are
+ES has 544 replay rows, FI 189 and PT 293 (the native input-too-large cases are
 kept in the unit fixtures). They contain synthetic grammar boundaries and
 independent RNG anchors, with no measured external-oracle or real-holder claim.
 [Spanish passport booklet numbers](../../../docs/reference/es.md#es-passport-provenance), [Finnish passport numbers](../../../docs/reference/fi.md#fi-passport-provenance), [Portuguese passport numbers](../../../docs/reference/pt.md#pt-passport-provenance) distinguish sourced shape, historical/class gaps and alphabet/
-allocation residuals. ES's2015 complete serial scheme remains unqualified.
+allocation residuals. ES's 2015 complete serial scheme remains unqualified.
 
 LT/CY passport fixtures are exported by `../build-passport-fixtures.php` from the
-independent country builders. LT has183 ordinary-width rows
+independent country builders. LT has 183 ordinary-width rows
 (plus two native oversized cases), all synthetic from the issuer eight-digit
-rule. CY has438 ordinary-width rows (plus two oversized cases); ESMA E/K
-illustrations, PRADO J-series notation and the issuer2020 L00000000 SPECIMEN
+rule. CY has 438 ordinary-width rows (plus two oversized cases); ESMA E/K
+illustrations, PRADO J-series notation and the issuer 2020 L00000000 SPECIMEN
 are distinguished from constructed lexical boundaries. No issued-holder dataset
 or external passport validation is used. [Lithuanian passport numbers](../../../docs/reference/lt.md#lt-passport-provenance), [Cypriot passport numbers](../../../docs/reference/cy.md#cy-passport-provenance), [Czech passport numbers](../../../docs/reference/cz.md#cz-passport-qualification) record generation limits,
 the unresolved Cypriot series and the Czech historical and current subsets.
 
 
 EE/SE/DK passport fixtures are exported from the independent country
-builders:185,578 and200 replay rows respectively, with two oversized cases per
+builders: 185, 578 and 200 replay rows respectively, with two oversized cases per
 country retained in native tests. EE's KG family follows the bilingual
-[PPA20February2026 communication](https://dokumendiregistrid.karlerss.com/dokumendid/938161/teatis);
+[PPA 20 February 2026 communication](https://dokumendiregistrid.karlerss.com/dokumendid/938161/teatis);
 its numerical probes are synthetic and historical prefixes remain unqualified.
-SE's published illustrative fields59000001 andXA0000001 come from the actual
+SE's published illustrative fields 59000001 and XA0000001 come from the actual
 [previous Police security sheet](https://polisen.se/52d0c99bb684866e203e44787c6d7959/contentassets/773823ae7ffd403abff84fbfce490661/kontroll-pass.pdf)
-and the [January2022 sheet](https://polisen.se/6d1763c8c5f100deaa40c14acccb5c27/contentassets/773823ae7ffd403abff84fbfce490661/hp2022-bilder-info.pdf).
+and the [January 2022 sheet](https://polisen.se/6d1763c8c5f100deaa40c14acccb5c27/contentassets/773823ae7ffd403abff84fbfce490661/hp2022-bilder-info.pdf).
 Other SE positives are broad lexical probes, without an allocation claim.
 DK probes are synthetic under the historical nine-digit rule in the
 [1997 ministry instruction](https://www.retsinformation.dk/eli/retsinfo/1997/21001);
-current2021 serial completeness is unqualified. [Estonian citizen passport numbers](../../../docs/reference/ee.md#ee-passport-provenance), [Swedish passport numbers](../../../docs/reference/se.md#se-passport-provenance), [Danish passport numbers](../../../docs/reference/dk.md#dk-passport-provenance) distinguish these
+current 2021 serial completeness is unqualified. [Estonian citizen passport numbers](../../../docs/reference/ee.md#ee-passport-provenance), [Swedish passport numbers](../../../docs/reference/se.md#se-passport-provenance), [Danish passport numbers](../../../docs/reference/dk.md#dk-passport-provenance) distinguish these
 sources, provenance limits and personal reality gaps. No personal corpus,
 authenticated lookup or measured external-oracle verdict is represented here.
 
@@ -667,7 +668,7 @@ expectations from their committed independent builders. The respective
 source scopes are documented in [Greek passport numbers](../../../docs/reference/gr.md#gr-passport-provenance), [Austrian passport numbers](../../../docs/reference/at.md#at-passport-provenance), [Hungarian passport numbers](../../../docs/reference/hu.md#hu-passport-provenance), [Luxembourg passport](../../../docs/reference/lu.md#lu-passport-provenance), [Slovenian passport numbers](../../../docs/reference/si.md#si-passport-provenance). The Greek
 233-case fixture corrects one diagnostic reason after implementation: eight-byte
 `GR123456` is InvalidLength under the established length-before-shape policy,
-without changing rejection. The export omits only input-over128-byte bound
+without changing rejection. The export omits only input-over 128-byte bound
 probes. No external oracle verdict, issued-holder status or current exhaustive
 coverage is implied; Luxembourg and Slovenia retain bounded historical families.
 The Latvian citizen-passport series has separate fixtures below.
@@ -675,11 +676,11 @@ The Latvian citizen-passport series has separate fixtures below.
 ### Bulgarian, Croatian, Czech, Slovak and Latvian passports
 
 BG/HR/CZ/SK/LV fixtures export independently authored country expectations through
-`build-passport-fixtures.php`, omitting only over128-byte resource probes. BG is
-a corroborated historical2013 receiving-format envelope; HR2009/2015 ordinary
-numbering is sourced, including the issuer's fictional SPECIMEN007007007. CZ
+`build-passport-fixtures.php`, omitting only over 128-byte resource probes. BG is
+a corroborated historical 2013 receiving-format envelope; HR 2009/2015 ordinary
+numbering is sourced, including the issuer's fictional SPECIMEN 007007007. CZ
 separates the historical regional seven/eight-digit forms and the qualified
-central eight-digit subset; SK is the historical2008 B+seven-digit subset; LV is
+central eight-digit subset; SK is the historical 2008 B+seven-digit subset; LV is
 the independently qualified historical citizen two-letter/seven-digit envelope.
 None claims complete current generations, all passport classes or allocation.
 [Czech passport numbers](../../../docs/reference/cz.md#cz-passport-qualification), [Latvian citizen passport](../../../docs/reference/lv.md#lv-passport-qualification), [Bulgarian passport](../../../docs/reference/bg.md#bg-passport-provenance), [Croatian ordinary passport numbers](../../../docs/reference/hr.md#hr-passport-provenance), [Slovak passport](../../../docs/reference/sk.md#sk-passport-provenance) record exact scopes, grades and personal-oracle gaps.
@@ -696,9 +697,9 @@ seed anchors remain in the country fixtures; no Faker chooses parser expectation
 
 Passport fixtures (`li`, `al`, `ba`, `me`) export the independently authored
 country builders. [Liechtenstein passport numbers](../../../docs/reference/li.md#li-passport-provenance), [Albanian passport](../../../docs/reference/al.md#al-passport-provenance), [Bosnia and Herzegovina passport](../../../docs/reference/ba.md#ba-passport-provenance), [Montenegrin passport numbers](../../../docs/reference/me.md#me-passport-provenance) limit LI to a historical uppercase
-letter/five-decimal receiving envelope (3February2026 numbering unqualified),
+letter/five-decimal receiving envelope (3 February 2026 numbering unqualified),
 AL to a corroborated receiving envelope with an official historical specimen,
-BA to historical W, and ME to the historical2008 nine-alphanumeric envelope.
+BA to historical W, and ME to the historical 2008 nine-alphanumeric envelope.
 ME has a reported custom national control whose equation/position/applicability
 remain unqualified; no national control is enforced. All are FORMAT_ONLY;
 independent Faker anchors remain LEXICAL_ONLY. No personal holder records or

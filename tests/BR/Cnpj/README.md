@@ -4,17 +4,17 @@ Sources and limits are in [br cnpj provenance](../../../docs/reference/br.md#br-
 The RFB/SERPRO technical construction `12.ABC.345/01DE-35` and the
 RFB FAQ numeric illustration `12.345.678/0001-95` are official illustrations.
 `00.000.000/E08G-12` is the single minimal issued specimen RFB expressly
-published in its31July2026 announcement. No registration request or company
+published in its 31 July 2026 announcement. No registration request or company
 dataset is used. Every other body and seed is synthetic, with no claim about
 assignment, nonassignment, uniqueness, a company or establishment authority.
 
 `build-expectations.py` imports no PHP or comparison oracle. It independently
-selects each control by a full-code congruence, covers all121 paired MOD11
+selects each control by a full-code congruence, covers all 121 paired MOD11
 remainders, every A-Z/digit body position, significant zeros, repeated nonzero
 bodies and all-zero boundaries. `TestVectors::hasControls` separately maps a
 literal character alphabet to its RFB values and checks two whole-code equations.
-The independent builder freezes140 numeric/alphanumeric Faker expectations using
-unsigned32 PRNG arithmetic.
+The independent builder freezes 140 numeric/alphanumeric Faker expectations using
+unsigned 32 PRNG arithmetic.
 
 Numeric generation uses twelve decimal draws; its otherwise impossible all-zero
 body is mapped to `000000000001`. Alphanumeric generation uses a first uppercase

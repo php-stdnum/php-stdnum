@@ -10,12 +10,12 @@ vendor/bin/pest tests/Global/Gtin --parallel
 ```
 
 `native.generated.json` separates eight published GS1 illustrations from
-constructed values: General Specifications26.0.0 §2.1.7.2/table2-17/page98 and
-2D-in-retail1.1.0 §4.3/table4-2. The latter supplies95200002,012345000058,
+constructed values: General Specifications 26.0.0 §2.1.7.2/table 2-17/page 98 and
+2D-in-retail 1.1.0 §4.3/table 4-2. The latter supplies 95200002, 012345000058,
 9521101530001 and all three zero-filled fourteen-character forms. Every width
 has all ten controls, independent position/parity vectors, leading/all zeros
-and special-prefix shapes. `faker.generated.json` freezes2008 outputs per width,
-including seeds0..1999 and signed/extreme normalized seeds.
+and special-prefix shapes. `faker.generated.json` freezes 2008 outputs per width,
+including seeds 0..1999 and signed/extreme normalized seeds.
 
 `observed-products.json` is one regulator-published real GS1 device identifier,
 read at its attributed FDA GUDID/NLM URL/version/retrieval time. It is separate
@@ -23,7 +23,7 @@ from illustrative and generated samples. Only public product identifier,
 labeler/brand/model and source facts are retained, without current status,
 clinical claims, contacts, private/customer data or a universal allocation rule.
 
-The UPC-E text01234558 is the GS1 guideline's compressed GTIN-12 example and
+The UPC-E text 01234558 is the GS1 guideline's compressed GTIN-12 example and
 also passes eight-digit MOD10. Numeric text alone cannot select its symbology.
 Explicit Gtin8 preserves that text as a structural eight-digit string; Gtin12
 requires the separately provided twelve digits. No barcode conversion occurs.

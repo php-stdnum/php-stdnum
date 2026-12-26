@@ -213,13 +213,13 @@ licence or ISO relicensing is claimed. See [global isin provenance](../../../doc
 
 `fr-siren-issued.json` holds three public administrative/corporate legal units:
 INSEE, SNCF and La Poste. `fr-siret-issued.json` holds their four establishments,
-including La Poste00048 (ordinary Luhn) and00051 (the sourced alternate-control
+including La Poste 00048 (ordinary Luhn) and 00051 (the sourced alternate-control
 case). Exact government business-search URLs, legal categories, source update
 contexts and retrieval time in UTC are retained. The INSEE avis service independently
 confirmed both La Poste records; arithmetic is not an issuance lookup.
 
 Attribution: INSEE Sirene data through API Recherche Entreprises / Annuaire des
-Entreprises, observed9November2026. Only identifier/name/category/date facts are
+Entreprises, observed 9 November 2026. Only identifier/name/category/date facts are
 selected; no officer, address, sole-trader, activity or status fields are retained.
 Minimal factual selection does not relicense source publications or bulk registers.
 `python3 tests/Reality/builders/fr_sirene.py --check` reproduces both corpora from
@@ -243,14 +243,14 @@ record those open risks. Existing corpus values and source observations are inta
 `in-gstin-issued.json` contains one minimal historical institutional witness:
 IIT Delhi's `07AAATI0393L1ZI`, printed on its own published
 [government registration certificate](https://ird.iitd.ac.in/static/media/GST-Registration-Certificate.8f25c17611ef7a33848b.pdf).
-Page1 names Government of India and Government of Delhi, Form GST REG-06 and
-the institutional legal name, with issue date21July2017. The institution's
+Page 1 names Government of India and Government of Delhi, Form GST REG-06 and
+the institutional legal name, with issue date 21 July 2017. The institution's
 [vendor-registration information](https://ird.iitd.ac.in/static/media/Information%20for%20Vendor%20Registration.ca7680401aac31d44cd3.pdf)
 independently repeats that code and establishes its statutory institutional
 context. This is historical issuance evidence, not a current status observation.
 
 Rebuild with `TMPDIR=<managed-data-temp> python3 tests/IN/Gstin/build-issued.py
---fetch --self-test --out=<new-corpus-path>`. The builder reads only page1 of each
+--fetch --self-test --out=<new-corpus-path>`. The builder reads only page 1 of each
 fixed official PDF and discriminates six actual altered-input controls. It never
 queries a register, submits an identifier or reads personal records. Retained
 facts are the institutional identifier, printed date and source identity/digests;

@@ -71,10 +71,10 @@ checks complete populations and a physical checksum fault before clean agreement
 ```
 
 The witness's arithmetic-correct zero body is a documented domain difference;
-the native positive boundary follows ISO. Python-stdnum2.2 has no ISWC module.
+the native positive boundary follows ISO. Python-stdnum 2.2 has no ISWC module.
 No independent ancestry between the technical author and oracle is asserted.
 
 The current usage webpage's illustrative `T-345246800-1` disagrees with weighted
-arithmetic: prefix-inclusive sum147 requires control3. Its hyphen-only component
+arithmetic: prefix-inclusive sum 147 requires control 3. Its hyphen-only component
 shape is qualified; its control is not ratified. `T3452468003` is an independent
 construction, never a claim that a corrected illustrative code was allocated.

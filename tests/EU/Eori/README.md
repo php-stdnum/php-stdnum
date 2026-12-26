@@ -4,11 +4,11 @@
 (EC Polish/Czech TIR examples HMRC's GB example and Finnish Customs' hyphenated FI example) from five explicitly
 constructed structural examples. The XI example follows HMRC's prefix rule;
 it is not labelled an independently published XI specimen. Romanian foreign/TIR
-examples follow Article12 of the2023 technical norms; no validity of an embedded
+examples follow Article 12 of the 2023 technical norms; no validity of an embedded
 CNP, CUI, foreign identifier or TIR authorization is asserted.
 
-`build-expectations.py` builds8,942 envelope/prefix/width rows and2,009 independent
-mulberry32 seed outputs, using twelve decimal draws for ordinary GB/XI bodies. EU rows cover every ASCII graphic at widths1,15,16; UK rows separately reject nondigits.
+`build-expectations.py` builds 8,942 envelope/prefix/width rows and 2,009 independent
+mulberry32 seed outputs, using twelve decimal draws for ordinary GB/XI bodies. EU rows cover every ASCII graphic at widths 1,15,16; UK rows separately reject nondigits.
 It imports no package implementation. Generation targets the sourced twelve-digit
 subset; the validator's conservative extended numeric envelope is separate.
 `verify-independent.mjs` reads the fixtures with an independent `Math.imul` and

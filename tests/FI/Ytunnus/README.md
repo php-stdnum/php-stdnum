@@ -7,14 +7,14 @@ The PHP reference uses repeated doubling and the final complete-code equation.
 
 `native.generated.json` has 19 body/remainder cases: every residue 0..10,
 single-position weight probes, significant zeros and both endpoints. The 195-row
-Oracle corpus includes all ten candidate controls and the PRH1234567-1 specimen.
-YTJ's1234567-8 is a format illustration and fails the published control equation;
+Oracle corpus includes all ten candidate controls and the PRH 1234567-1 specimen.
+YTJ's 1234567-8 is a format illustration and fails the published control equation;
 it is a recorded negative, not a licence to bypass the checksum.
 
 `faker.generated.json` has 134 independently computed seed expectations:
-0..127, signed/uint32 boundaries and both PHP64-bit extremes. The public Faker
+0..127, signed/uint32 boundaries and both PHP 64-bit extremes. The public Faker
 contract uses two local draws: prefix 0..999999 padded to 6, then selection from the
-ordered usable final-body0..9 candidates. The seed 42 expectation is 60110340.
+ordered usable final-body 0..9 candidates. The seed 42 expectation is 60110340.
 Tests also check control construction independently of parser acceptance,
 normalised seeds, global MT effects, null seeds and ignored hostile clocks.
 

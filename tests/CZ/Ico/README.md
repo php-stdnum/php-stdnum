@@ -8,9 +8,9 @@ including deliberately nonconforming controls. No synthetic historical example
 is claimed to have been assigned.
 
 `build-expectations.py` imports no PHP implementation or comparison oracle.
-It independently enumerates controls through modular congruences, covers all11
-remainders and every body position, and computes38 bounded seeded outputs using
-unsigned32-bit arithmetic. The runtime `TestVectors::hasControl` uses a separate
+It independently enumerates controls through modular congruences, covers all 11
+remainders and every body position, and computes 38 bounded seeded outputs using
+unsigned 32-bit arithmetic. The runtime `TestVectors::hasControl` uses a separate
 full-code equation. A Faker returning a parser-accepted shape with the wrong
 ordinary control still fails these tests.
 
@@ -24,7 +24,7 @@ One minimal historical institutional fact is replayed through the existing
 Reality harness in `tests/Reality/corpora/cz-ico-issued.json`. Reproduce a fresh
 observation with `python3 tests/CZ/Ico/build-issued.py --out FRESH_CORPUS`
 (or pass `--pdf` for an already obtained official publication). It never queries
-an identifier. The worked47117061 stays an illustration, not an issued claim.
+an identifier. The worked 47117061 stays an illustration, not an issued claim.
 
 Run `python3 tests/CZ/Ico/verify-faults.py --out DISPOSABLE_DIRECTORY --php PHP`
 for ten focused source controls. It copies mutable sources, verifies their
