@@ -243,6 +243,7 @@ Eleven national digits cover legal entities, legacy personal codes and modern ra
 - Legal-entity check: the weighted sum of all eleven digits with weights 9,1,4,8,3,10,2,5,7,6, 1 must be 3 mod 11, else InvalidChecksum (`lv-vat-legalentity-checksum`). **Corroborated**.
 - New personal code: a first digit 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone without further checks. **Sourced**.
 - In the dated personal branch positions 1–6 must form a real date (DDMMYY), else `InvalidComponent`. The year is `1800 + 100 × digit 7 + YY`. Century digits 0–2 are supported for the old personal code. The VAT parser also extrapolates digits 3–9, an [unsourced extension](../../PROVENANCE.md#lv-vat-century-extrapolation).
+- Other reasons for the same digits: the [personal code](#lv-personas-kods-provenance) reports an impossible date as `InvalidDate` and a century digit above 2 as `InvalidComponent`. Here the date is `InvalidComponent`. Digits 3–9 put a birth in the future, which is `InvalidDate`. **No separate grade**.
 - future birth date policy: an old-personal-code birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
 - Old personal code, check digit: position 11 = (1 + sum of d_i*w_i over the first ten digits, w = 10,5,8,4,2,1,6,3,7,9) mod 11 mod 10, else InvalidChecksum (`lv-personaskods-legacy-checkdigit`). **Corroborated**.
 
