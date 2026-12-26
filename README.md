@@ -208,7 +208,9 @@ if ($reason !== null) {
 
 In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
 
-English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remain unchanged through v0.5.1. We welcome community review of the other 74 locales. Their original 50 messages were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
+English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1. Thai (`th`) and Uzbek (`uz`) are also marked as reviewed for v0.5.1, following [feedback from a native Thai speaker](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and a [native review of the Uzbek catalogue](https://github.com/php-stdnum/php-stdnum/pull/28). The resulting corrections came after v0.5.1.
+
+We welcome community review of the other 72 locales. Outside English and Romanian, the original 50 messages were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 
 <a id="framework-integrations"></a>
 
@@ -228,6 +230,15 @@ Tests use authoritative specifications and published examples where available. F
 A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client sends an eligible VAT number to the European Commission to check whether it is registered for cross-border transactions within the EU. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
+
+## Community contributions
+
+Thank you to everyone who improves php-stdnum through code, documentation, identifier research and translations.
+
+- [@johnprox](https://github.com/johnprox) reviewed all 52 Uzbek messages and refined 19 of them in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+- [@ffe111](https://github.com/ffe111) suggested more natural Thai wording in the [translation review](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
+
+[GitHub contributors](https://github.com/php-stdnum/php-stdnum/graphs/contributors) · [Review a translation](https://github.com/php-stdnum/php-stdnum/issues/16) · [Contribution guide](https://github.com/php-stdnum/php-stdnum/blob/main/CONTRIBUTING.md)
 
 ## Documentation and project policies
 

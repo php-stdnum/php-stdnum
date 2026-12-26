@@ -4,6 +4,11 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Changed
+
+- Thai messages use more familiar words for identifiers and check characters, the usual verb for filling in a form and a clearer configuration error. Thanks to native speaker [@ffe111](https://github.com/ffe111) for the [suggestions](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
+- Uzbek messages use standard technical terms, describe the sex and age indicated by a CNP more naturally and state more clearly when an identifier gives too little information. Thanks to native speaker [@johnprox](https://github.com/johnprox) for reviewing all 52 messages in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+
 ## [0.5.1] - 2026-12-23
 
 ### Changed
