@@ -242,7 +242,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return new self($country.Iso7064Mod97_10::checkDigits($national.$country).$businessCode.$national);
     }
 
-    /** EPC262-08 §8.1.2. The alternative PSP-assigned form has no enterprise number. */
+    /**
+     * EPC262-08 §8.1.2. The alternative PSP-assigned form has no enterprise number.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromBelgianEnterpriseNumber(#[\SensitiveParameter] BelgianVat $number, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('BE', $number->compact(), $businessCode);
@@ -255,7 +259,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? BelgianVat::tryParse($this->nationalIdentifier()) : null;
     }
 
-    /** EPC262-08 §8.1.3. Supply the eleven-digit OIB and use ZZZ for the issued spelling. */
+    /**
+     * EPC262-08 §8.1.3. Supply the eleven-digit OIB and use ZZZ for the issued spelling.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromCroatianOib(#[\SensitiveParameter] CroatianVat $oib, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('HR', $oib->compact(), $businessCode);
@@ -267,7 +275,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'HR' ? CroatianVat::tryParse($this->nationalIdentifier()) : null;
     }
 
-    /** EPC262-08 §8.1.5. The inner country identifies the issuer of the registry or personal code. */
+    /**
+     * EPC262-08 §8.1.5. The inner country identifies the issuer of the registry or personal code.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromEstonianRegistryCode(#[\SensitiveParameter] Registrikood $code, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('EE', 'EE000'.$code->compact(), $businessCode);
@@ -282,7 +294,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? Registrikood::tryParse(substr($national, 5)) : null;
     }
 
-    /** Use the Estonian personal code in full after the inner EE issuer. */
+    /**
+     * Use the Estonian personal code in full after the inner EE issuer.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromEstonianPersonalCode(#[\SensitiveParameter] Isikukood $code, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('EE', 'EE'.$code->compact(), $businessCode);
@@ -297,7 +313,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? Isikukood::tryParse(substr($national, 2), $now) : null;
     }
 
-    /** The Finnish CI omits the Business ID hyphen. */
+    /**
+     * The Finnish CI omits the Business ID hyphen.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromFinnishBusinessId(#[\SensitiveParameter] Ytunnus $businessId, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('FI', $businessId->compact(), $businessCode);
@@ -311,7 +331,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'FI' && ctype_digit($national) ? Ytunnus::tryParse($national) : null;
     }
 
-    /** Use the full sixteen-character personal fiscal code without padding. */
+    /**
+     * Use the full sixteen-character personal fiscal code without padding.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromItalianCodiceFiscale(#[\SensitiveParameter] CodiceFiscale $code, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('IT', $code->compact(), $businessCode);
@@ -323,7 +347,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'IT' ? CodiceFiscale::tryParse($this->nationalIdentifier(), $now) : null;
     }
 
-    /** EPC262-08 §8.1.11. The inverse would also admit temporary fiscal codes. */
+    /**
+     * EPC262-08 §8.1.11. The inverse would also admit temporary fiscal codes.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromItalianPartitaIva(#[\SensitiveParameter] PartitaIva $vat, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('IT', '00000'.$vat->compact(), $businessCode);
@@ -344,7 +372,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? Bic::tryParse(substr($national, 5)) : null;
     }
 
-    /** Only Latvia's Enterprise Register series qualify for EPC262-08 §8.1.12. */
+    /**
+     * Only Latvia's Enterprise Register series qualify for EPC262-08 §8.1.12.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromLatvianEnterpriseNumber(#[\SensitiveParameter] LatvianVat $number, #[\SensitiveParameter] string $businessCode): ?self
     {
         $national = $number->compact();
@@ -361,7 +393,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? LatvianVat::tryParse($national) : null;
     }
 
-    /** EPC262-08 §8.1.15 lists four identity card suffixes for the CI. */
+    /**
+     * EPC262-08 §8.1.15 lists four identity card suffixes for the CI.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromMalteseIdentityCard(#[\SensitiveParameter] IdentityCard $card, #[\SensitiveParameter] string $businessCode): ?self
     {
         return str_contains('MGLH', $card->compact()[-1]) ? self::compose('MT', '00'.$card->compact(), $businessCode) : null;
@@ -376,7 +412,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? IdentityCard::tryParse(substr($national, 2)) : null;
     }
 
-    /** EPC262-08 §8.1.17. DummyKvK also fills all twelve positions, so no inverse. */
+    /**
+     * EPC262-08 §8.1.17. DummyKvK also fills all twelve positions, so no inverse.
+     *
+     * @throws InvalidArgumentException for a malformed PSP code or business code.
+     */
     public static function fromDutchKvk(
         #[\SensitiveParameter] Kvk $kvk,
         #[\SensitiveParameter] string $pspCode,
@@ -389,7 +429,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return self::compose('NL', $kvk->compact().$pspCode, $businessCode);
     }
 
-    /** Retain the SM prefix and pad the COE on the left with nine zeros. */
+    /**
+     * Retain the SM prefix and pad the COE on the left with nine zeros.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromSanMarinoCoe(#[\SensitiveParameter] Coe $coe, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('SM', '000000000'.$coe->compact(), $businessCode);
@@ -404,7 +448,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? Coe::tryParse(substr($national, 9)) : null;
     }
 
-    /** EPC262-08 §8.1.21. Use the eight-digit tax number and ZZZ for the issued spelling. */
+    /**
+     * EPC262-08 §8.1.21. Use the eight-digit tax number and ZZZ for the issued spelling.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromSlovenianTaxNumber(#[\SensitiveParameter] SlovenianVat $number, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('SI', $number->compact(), $businessCode);
@@ -416,7 +464,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'SI' ? SlovenianVat::tryParse($this->nationalIdentifier()) : null;
     }
 
-    /** Place the complete nine-character fiscal code, including its control, in the national field. */
+    /**
+     * Place the complete nine-character fiscal code, including its control, in the national field.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromSpanishNif(#[\SensitiveParameter] SpanishVat $nif, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('ES', $nif->compact(), $businessCode);
@@ -428,7 +480,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'ES' ? SpanishVat::tryParse($this->nationalIdentifier()) : null;
     }
 
-    /** EPC262-08 §8.2.1. Use ZZZ for issuance. Return null unless the EIK has nine digits (type 1). */
+    /**
+     * EPC262-08 §8.2.1. Use ZZZ for issuance. Return null unless the EIK has nine digits (type 1).
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromBulgarianEik(#[\SensitiveParameter] BulgarianVat $eik, #[\SensitiveParameter] string $businessCode): ?self
     {
         $national = $eik->compact();
@@ -445,7 +501,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
             ? BulgarianVat::tryParse(substr($national, 1)) : null;
     }
 
-    /** The caller must establish that the Danish number is a CVR. */
+    /**
+     * The caller must establish that the Danish number is a CVR.
+     *
+     * @throws InvalidArgumentException for a malformed PSP registration or business code.
+     */
     public static function fromDanishCvr(
         #[\SensitiveParameter] DanishVat $cvr,
         #[\SensitiveParameter] string $pspRegistration,
@@ -464,7 +524,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'DK' ? DanishVat::tryParse(substr($this->nationalIdentifier(), 4)) : null;
     }
 
-    /** EPC262-08 §8.2.4. The alternative E series carries another identifier. */
+    /**
+     * EPC262-08 §8.2.4. The alternative E series carries another identifier.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromHungarianTaxNumber(#[\SensitiveParameter] HungarianVat $number, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('HU', 'A'.$number->compact(), $businessCode);
@@ -491,7 +555,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'NO' ? Organisasjonsnummer::tryParse($this->nationalIdentifier()) : null;
     }
 
-    /** EPC262-08 §8.2.8. Resident NIP and ZZZ for issuance. NIW prevents a unique inverse. */
+    /**
+     * EPC262-08 §8.2.8. Resident NIP and ZZZ for issuance. NIW prevents a unique inverse.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromPolishNip(#[\SensitiveParameter] PolishVat $nip, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('PL', $nip->compact(), $businessCode);
@@ -523,7 +591,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'RO' && ctype_digit($national) ? RomanianVat::tryParse($national) : null;
     }
 
-    /** Use the ten-digit organisation number without a hyphen or a century prefix. */
+    /**
+     * Use the ten-digit organisation number without a hyphen or a century prefix.
+     *
+     * @throws InvalidArgumentException for a malformed business code.
+     */
     public static function fromSwedishOrganisationNumber(#[\SensitiveParameter] Orgnr $number, #[\SensitiveParameter] string $businessCode): self
     {
         return self::compose('SE', $number->compact(), $businessCode);
@@ -535,7 +607,11 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $this->countryCode() === 'SE' ? Orgnr::tryParse($this->nationalIdentifier()) : null;
     }
 
-    /** EPC262-08 §8.2.12. Only the issuing PSP's first four BIC characters survive. */
+    /**
+     * EPC262-08 §8.2.12. Only the issuing PSP's first four BIC characters survive.
+     *
+     * @throws InvalidArgumentException for a malformed service user number, extension or business code.
+     */
     public static function fromUkBic(
         #[\SensitiveParameter] Bic $bic,
         #[\SensitiveParameter] string $serviceUserNumber,

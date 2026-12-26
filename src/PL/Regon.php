@@ -150,7 +150,11 @@ final readonly class Regon implements Detectable, Fakeable, SemanticExtractor, F
         return new self($this->getParentRegon());
     }
 
-    /** Replace the four-digit ordinal and compute the local unit control from the parent. */
+    /**
+     * Replace the four-digit ordinal and compute the local unit control from the parent.
+     *
+     * @throws InvalidArgumentException unless the ordinal is four ASCII digits.
+     */
     public function withLocalUnit(#[\SensitiveParameter] string $ordinal): self
     {
         if (preg_match('/\A[0-9]{4}\z/', $ordinal) !== 1) {

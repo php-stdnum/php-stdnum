@@ -189,7 +189,11 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
         return Orgnr::tryParse(substr($this->value, 0, 10));
     }
 
-    /** Only for a known sole trader. Supply the two leading year digits independently. */
+    /**
+     * Only for a known sole trader. Supply the two leading year digits independently.
+     *
+     * @throws InvalidArgumentException unless the century is two ASCII digits.
+     */
     public function toPersonnummer(#[\SensitiveParameter] string $century, #[\SensitiveParameter] DateTimeImmutable $now): ?Personnummer
     {
         if (strlen($century) !== 2 || ! ctype_digit($century)) {

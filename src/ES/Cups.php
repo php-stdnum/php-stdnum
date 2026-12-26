@@ -135,7 +135,11 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
         return new self(substr($this->value(), 0, 20));
     }
 
-    /** Replace the two-character suffix. Return null if the requested profile rejects it. */
+    /**
+     * Replace the two-character suffix. Return null if the requested profile rejects it.
+     *
+     * @throws InvalidArgumentException unless the extension is two ASCII digits or uppercase letters.
+     */
     public function withExtension(#[\SensitiveParameter] string $extension, #[\SensitiveParameter] CupsProfile $profile): ?self
     {
         if (preg_match('/\A[A-Z0-9]{2}\z/', $extension) !== 1) {

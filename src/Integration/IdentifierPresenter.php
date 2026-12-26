@@ -30,6 +30,11 @@ use UnitEnum;
  */
 final class IdentifierPresenter
 {
+    /**
+     * @throws InvalidArgumentException for a representation that the type does not support.
+     * @throws PresentationException for an object that is not a registered identifier or cannot be formatted.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function present(
         #[\SensitiveParameter] mixed $identifier,
         #[\SensitiveParameter] string|UnitEnum $representation = 'canonical',
@@ -79,7 +84,13 @@ final class IdentifierPresenter
         return $formatted;
     }
 
-    /** Explicit null-aware field boundary; ordinary present() never guesses a type. */
+    /**
+     * Explicit null-aware field boundary; ordinary present() never guesses a type.
+     *
+     * @throws InvalidArgumentException for a representation that the type does not support.
+     * @throws PresentationException for an object that is not a registered identifier or cannot be formatted.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function nullable(
         #[\SensitiveParameter] mixed $identifier,
         #[\SensitiveParameter] string|UnitEnum $representation = 'canonical',
@@ -91,6 +102,9 @@ final class IdentifierPresenter
      * An explicit selector is mandatory when parsing text. Objects belong to present().
      *
      * @param array<array-key, mixed> $options Native parser options, validated by the codec.
+     * @throws InvalidArgumentException for an unknown selector, a wrong parser option or an unsupported representation.
+     * @throws PresentationException for a value that is not text, that the type refuses or that cannot be formatted.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public function fromString(
         #[\SensitiveParameter] string $type,
@@ -126,6 +140,9 @@ final class IdentifierPresenter
      *
      * @param array<array-key, mixed> $fields
      * @return array<string, string|list<string>|null>
+     * @throws InvalidArgumentException when the selection contains an unsupported field.
+     * @throws PresentationException for an object that is not a registered identifier.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public function metadata(#[\SensitiveParameter] mixed $identifier, #[\SensitiveParameter] array $fields = []): array
     {

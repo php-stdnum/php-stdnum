@@ -141,7 +141,11 @@ final readonly class Imei implements Detectable, Fakeable, SemanticExtractor, Fo
         return $this->value[14];
     }
 
-    /** Caller-supplied SVN, including reserved 99; no software or assignment lookup. */
+    /**
+     * Caller-supplied SVN, including reserved 99; no software or assignment lookup.
+     *
+     * @throws InvalidArgumentException unless the software version is two ASCII digits.
+     */
     public function toImeisv(#[\SensitiveParameter] string $softwareVersionNumber): Imeisv
     {
         if (preg_match('/\A[0-9]{2}\z/D', $softwareVersionNumber) !== 1) {

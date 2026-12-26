@@ -400,7 +400,12 @@ final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, Te
         return ['value' => $this->value, 'reference' => $this->reference];
     }
 
-    /** @param array<array-key, mixed> $data */
+    /**
+     * @param array<array-key, mixed> $data
+     * @throws InvalidArgumentException when the payload lacks its value or reference.
+     * @throws InvalidCodiceFiscaleException when the stored value does not pass validation.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function __unserialize(#[\SensitiveParameter] array $data): void
     {
         // Earlier payloads held every property, the private reference among them.

@@ -146,7 +146,11 @@ final readonly class Eori implements SemanticExtractor, Detectable, Fakeable, Fo
         return [];
     }
 
-    /** Ordinary GB/XI 12-digit lexical subset only; no assignment or VAT claim. */
+    /**
+     * Ordinary GB/XI 12-digit lexical subset only; no assignment or VAT claim.
+     *
+     * @throws InvalidArgumentException when the prefix is not null, GB or XI in any letter case.
+     */
     public static function fake(
         #[\SensitiveParameter] ?string $prefix = null,
         #[\SensitiveParameter] ?int $seed = null,

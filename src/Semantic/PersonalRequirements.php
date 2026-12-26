@@ -18,6 +18,7 @@ use Stdnum\Contract\Validator;
 /** Optional comparisons on decoded fields. A known mismatch takes precedence over missing data. */
 final readonly class PersonalRequirements
 {
+    /** @throws InvalidArgumentException without any requirement, or for negative or inverted age bounds. */
     public function __construct(
         private DateTimeImmutable $at,
         private ?int $minAge = null,

@@ -73,7 +73,11 @@ final readonly class Postcode implements Detectable, Fakeable, Formattable, Json
         return new self(substr($this->value, 0, 4));
     }
 
-    /** Supply or replace the four-digit suffix without inferring an assignment. */
+    /**
+     * Supply or replace the four-digit suffix without inferring an assignment.
+     *
+     * @throws InvalidArgumentException unless the delivery point is four ASCII digits.
+     */
     public function withDeliveryPoint(#[\SensitiveParameter] string $deliveryPoint): self
     {
         if (preg_match('/\A[0-9]{4}\z/D', $deliveryPoint) !== 1) {

@@ -133,7 +133,11 @@ final readonly class Isbn13 implements Detectable, Fakeable, Formattable, JsonSe
         return new Gtin13($this->value);
     }
 
-    /** Construct ISBN-A syntax with an externally established publisher boundary. */
+    /**
+     * Construct ISBN-A syntax with an externally established publisher boundary.
+     *
+     * @throws InvalidArgumentException unless the argument repeats the 3 to 8 digits after 978 or 979.
+     */
     public function toIsbnA(#[\SensitiveParameter] string $groupAndPublisher): Doi
     {
         $length = strlen($groupAndPublisher);

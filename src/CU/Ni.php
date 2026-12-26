@@ -93,7 +93,11 @@ final readonly class Ni implements Detectable, Fakeable, SensitiveIdentifier, Fo
         return [];
     }
 
-    /** February 2004 birth with century marker 6 and an opaque final digit. */
+    /**
+     * February 2004 birth with century marker 6 and an opaque final digit.
+     *
+     * @throws InvalidArgumentException unless the reference day is between 2004-02-01 and 9999-12-31.
+     */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         $today = Fake::today($now);

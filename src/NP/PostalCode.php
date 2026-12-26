@@ -77,7 +77,11 @@ final readonly class PostalCode implements Detectable, Fakeable, Formattable, Js
         return new self(substr($this->value, 0, 5));
     }
 
-    /** Supply or replace the ward only for a known federal local-level prefix. */
+    /**
+     * Supply or replace the ward only for a known federal local-level prefix.
+     *
+     * @throws InvalidArgumentException unless the ward is between 01 and 99.
+     */
     public function withFederalWard(#[\SensitiveParameter] string $wardCode): self
     {
         if (preg_match('/\A[0-9]{2}\z/D', $wardCode) !== 1 || $wardCode === '00') {

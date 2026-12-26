@@ -101,7 +101,11 @@ final readonly class Jmbg implements EncodesSex, Detectable, Fakeable, Sensitive
         return [Corroboration::EmbeddedDate];
     }
 
-    /** February 2016 births in domestic region 11, lower sequence and opaque control. */
+    /**
+     * February 2016 births in domestic region 11, lower sequence and opaque control.
+     *
+     * @throws InvalidArgumentException unless the reference day is between 2016-02-01 and 9999-12-31.
+     */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         $today = Fake::today($now);

@@ -127,7 +127,11 @@ final readonly class BusinessNumber implements Detectable, Fakeable, Formattable
         return new static(sprintf('%09d', Fake::rng($seed)->nextInt(1, 999_999_999)));
     }
 
-    /** Construct the full RT account spelling without inferring registration. */
+    /**
+     * Construct the full RT account spelling without inferring registration.
+     *
+     * @throws InvalidArgumentException unless the reference is four ASCII digits.
+     */
     public function toGstHst(#[\SensitiveParameter] string $referenceNumber): GstHst
     {
         if (preg_match('/\A[0-9]{4}\z/D', $referenceNumber) !== 1) {

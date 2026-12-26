@@ -146,7 +146,11 @@ final readonly class Nid implements Detectable, Fakeable, SemanticExtractor, Sen
         return $value;
     }
 
-    /** Defence Finance input for a thirteen-digit NID, with the supplied four year digits. */
+    /**
+     * Defence Finance input for a thirteen-digit NID, with the supplied four year digits.
+     *
+     * @throws InvalidArgumentException unless the birth year is four ASCII digits.
+     */
     public function toNid17(#[\SensitiveParameter] string $birthYear): ?self
     {
         if (preg_match('/\A[0-9]{4}\z/', $birthYear) !== 1) {

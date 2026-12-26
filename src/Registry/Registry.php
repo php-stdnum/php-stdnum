@@ -67,6 +67,8 @@ final class Registry
      * Membership is checked without invoking an autoloader.
      *
      * @return ManifestEntry
+     * @throws InvalidArgumentException for an unknown or malformed selector.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public static function resolve(string $selector): array
     {
@@ -82,7 +84,12 @@ final class Registry
             ?? throw new InvalidArgumentException('Unknown or malformed registered identifier selector.');
     }
 
-    /** The stable external ID of an exact registered FQCN. */
+    /**
+     * The stable external ID of an exact registered FQCN.
+     *
+     * @throws InvalidArgumentException when the class is not registered.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public static function idFor(string $registeredClass): string
     {
         $entry = strlen($registeredClass) <= 256 ? self::find('class', $registeredClass) : null;

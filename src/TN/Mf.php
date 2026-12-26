@@ -145,7 +145,11 @@ final readonly class Mf implements Detectable, Fakeable, SemanticExtractor, Sens
         return $this->vatCode() === null ? $this : new self($this->registrationNumber().$this->fiscalKey());
     }
 
-    /** Complete a short reporting core using all three supplier fields. */
+    /**
+     * Complete a short reporting core using all three supplier fields.
+     *
+     * @throws InvalidArgumentException unless each code is one ASCII letter and the establishment is three ASCII digits.
+     */
     public function toSupplier(
         #[\SensitiveParameter] string $vatCode,
         #[\SensitiveParameter] string $categoryCode,

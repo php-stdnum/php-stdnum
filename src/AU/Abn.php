@@ -136,6 +136,9 @@ final readonly class Abn implements Detectable, Formattable, Fakeable, JsonSeria
     /**
      * Construct the matching-suffix form under Corporations Act ss 153 and 601DE.
      * Two control pairs may pass. In that case the caller must supply the pair.
+     *
+     * @throws InvalidArgumentException unless the control pair is null or two ASCII digits.
+     * @throws InvalidAbnException when the control pair does not match the registration number.
      */
     public static function fromRegistrationNumber(
         #[\SensitiveParameter] Acn|Arbn $registrationNumber,

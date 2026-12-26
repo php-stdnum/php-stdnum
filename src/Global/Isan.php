@@ -104,7 +104,11 @@ final readonly class Isan implements Detectable, Fakeable, SemanticExtractor, Fo
         return new static(IsanFaker::build(Fake::rng($seed)));
     }
 
-    /** Retain the work check in text, excluding it from the version check calculation. */
+    /**
+     * Retain the work check in text, excluding it from the version check calculation.
+     *
+     * @throws InvalidArgumentException unless the version is eight hexadecimal digits.
+     */
     public function toVisan(#[\SensitiveParameter] string $version): Visan
     {
         if (strlen($version) !== 8 || ! ctype_xdigit($version)) {

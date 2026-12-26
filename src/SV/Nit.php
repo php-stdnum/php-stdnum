@@ -92,7 +92,11 @@ final readonly class Nit implements SemanticExtractor, Detectable, Fakeable, Sen
         return [];
     }
 
-    /** Legal-person NIT, locality 0614 and a February 2004 formation date. */
+    /**
+     * Legal-person NIT, locality 0614 and a February 2004 formation date.
+     *
+     * @throws InvalidArgumentException unless the reference day is between 2004-02-01 and 9999-12-31.
+     */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         $today = Fake::today($now);

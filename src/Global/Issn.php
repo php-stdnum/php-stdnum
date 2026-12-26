@@ -118,7 +118,11 @@ final readonly class Issn implements Detectable, Fakeable, Formattable, JsonSeri
         return new static(IssnFaker::build(Fake::rng($seed)));
     }
 
-    /** Arithmetic 977 representation only; the variant remains in the returned GTIN. */
+    /**
+     * Arithmetic 977 representation only; the variant remains in the returned GTIN.
+     *
+     * @throws InvalidArgumentException unless the variant is two ASCII digits.
+     */
     public function toGtin13(#[\SensitiveParameter] string $variant = '00'): Gtin13
     {
         if (preg_match('/\A[0-9]{2}\z/D', $variant) !== 1) {

@@ -22,6 +22,7 @@ final class IdentifierProvider
      * a coercive caller, so a string type declaration would convert objects.
      *
      * @throws InvalidArgumentException for invalid selectors or native generation refusals
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public function stdnumIdentifier(#[\SensitiveParameter] mixed $selector, ?int $seed = null, ?DateTimeImmutable $now = null): Fakeable
     {

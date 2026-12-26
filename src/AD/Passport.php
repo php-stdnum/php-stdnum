@@ -129,7 +129,11 @@ final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeab
         return $this->value();
     }
 
-    /** Reconstruct the March 2016 renewal or duplicate layout from a padded initial number. */
+    /**
+     * Reconstruct the March 2016 renewal or duplicate layout from a padded initial number.
+     *
+     * @throws InvalidArgumentException unless the suffix is two ASCII digits.
+     */
     public function to2016RenewalCandidate(#[\SensitiveParameter] string $suffix): ?self
     {
         if (preg_match('/\A[0-9]{2}\z/D', $suffix) !== 1) {

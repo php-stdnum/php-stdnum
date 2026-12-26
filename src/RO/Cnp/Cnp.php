@@ -641,7 +641,11 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
         return ['value' => $this->value, 'reference' => $this->reference];
     }
 
-    /** @param array<array-key, mixed> $data */
+    /**
+     * @param array<array-key, mixed> $data
+     * @throws InvalidArgumentException when the payload lacks its value or reference.
+     * @throws InvalidCnpException when the stored value does not pass validation.
+     */
     public function __unserialize(#[\SensitiveParameter] array $data): void
     {
         // Earlier payloads held every property, the private reference among them.

@@ -173,7 +173,11 @@ final readonly class Vat implements SemanticExtractor, Detectable, BranchCorrobo
         return $core === null ? null : new self('GB'.$core);
     }
 
-    /** Supply 001 to 999 to replace the branch. Non-numeric registrations return null. */
+    /**
+     * Supply 001 to 999 to replace the branch. Non-numeric registrations return null.
+     *
+     * @throws InvalidArgumentException unless the suffix is between 001 and 999.
+     */
     public function withBranchSuffix(#[\SensitiveParameter] string $suffix): ?self
     {
         if (preg_match('/\A(?!000)[0-9]{3}\z/', $suffix) !== 1) {

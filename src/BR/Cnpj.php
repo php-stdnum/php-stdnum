@@ -147,7 +147,11 @@ final readonly class Cnpj implements Detectable, Fakeable, SemanticExtractor, Fo
         return substr($this->value, 12);
     }
 
-    /** Keep the eight-position root and recompute both controls for the supplied order. */
+    /**
+     * Keep the eight-position root and recompute both controls for the supplied order.
+     *
+     * @throws InvalidArgumentException unless the order is four ASCII digits or uppercase letters.
+     */
     public function withEstablishmentOrder(#[\SensitiveParameter] string $order): self
     {
         if (preg_match('/\A[0-9A-Z]{4}\z/D', $order) !== 1) {

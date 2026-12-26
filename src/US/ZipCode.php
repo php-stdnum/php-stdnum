@@ -53,7 +53,11 @@ final readonly class ZipCode implements Detectable, Fakeable, Formattable, JsonS
         return new self(substr($this->value, 0, 5));
     }
 
-    /** Supply or replace both sector and segment without inferring delivery. */
+    /**
+     * Supply or replace both sector and segment without inferring delivery.
+     *
+     * @throws InvalidArgumentException unless the extension is four ASCII digits.
+     */
     public function withPlusFour(#[\SensitiveParameter] string $extension): self
     {
         if (preg_match('/\A[0-9]{4}\z/D', $extension) !== 1) {

@@ -146,7 +146,11 @@ final readonly class Maticna implements Detectable, Fakeable, SemanticExtractor,
         return new self($this->getEntityNumber().'000');
     }
 
-    /** Replace the PRS suffix using three digits or one uppercase letter and two digits. */
+    /**
+     * Replace the PRS suffix using three digits or one uppercase letter and two digits.
+     *
+     * @throws InvalidArgumentException for a reference in any other form.
+     */
     public function withUnitReference(#[\SensitiveParameter] string $reference): self
     {
         if (preg_match('/\A[A-Z0-9][0-9]{2}\z/', $reference) !== 1) {

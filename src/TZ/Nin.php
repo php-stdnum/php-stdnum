@@ -89,7 +89,11 @@ final readonly class Nin implements Detectable, Fakeable, SensitiveIdentifier, F
         return [];
     }
 
-    /** BRELA names a birth date and postcode. The postcode position and tail are library choices. */
+    /**
+     * BRELA names a birth date and postcode. The postcode position and tail are library choices.
+     *
+     * @throws InvalidArgumentException unless the reference day is between 1984-02-01 and 9999-12-31.
+     */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         $today = Fake::today($now);

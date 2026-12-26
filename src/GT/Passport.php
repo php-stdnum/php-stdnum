@@ -100,7 +100,11 @@ final readonly class Passport implements Detectable, Fakeable, SensitiveIdentifi
         return new static(substr(Cui::fake(seed: $seed, now: $now)->compact(), 0, 9));
     }
 
-    /** Only for the IGM 4-2024 profile. Supply both CUI codes independently of the six book positions. */
+    /**
+     * Only for the IGM 4-2024 profile. Supply both CUI codes independently of the six book positions.
+     *
+     * @throws InvalidArgumentException unless each code is two ASCII digits.
+     */
     public function toCui(
         #[\SensitiveParameter] string $departmentCode,
         #[\SensitiveParameter] string $municipalityCode,

@@ -116,7 +116,11 @@ final readonly class Cuit implements Detectable, Fakeable, SemanticExtractor, Se
         return $this->value()[10];
     }
 
-    /** The modern eight-digit DNI profile requires a supplied type and verifier. */
+    /**
+     * The modern eight-digit DNI profile requires a supplied type and verifier.
+     *
+     * @throws InvalidArgumentException unless the type is 20, 23, 24 or 27 and the verifier is one ASCII digit.
+     */
     public static function fromDni(
         #[\SensitiveParameter] Dni $dni,
         #[\SensitiveParameter] string $typeCode,

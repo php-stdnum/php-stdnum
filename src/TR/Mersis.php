@@ -113,7 +113,11 @@ final readonly class Mersis implements Detectable, Fakeable, SensitiveIdentifier
         return $value[0] === '0' ? Vkn::tryParse(substr($value, 1, 10)) : null;
     }
 
-    /** Build the corporate profile with all five register-supplied digits. */
+    /**
+     * Build the corporate profile with all five register-supplied digits.
+     *
+     * @throws InvalidArgumentException unless the suffix is five ASCII digits.
+     */
     public static function fromVkn(#[\SensitiveParameter] Vkn $vkn, #[\SensitiveParameter] string $suffix): self
     {
         if (preg_match('/\A[0-9]{5}\z/D', $suffix) !== 1) {
@@ -131,7 +135,11 @@ final readonly class Mersis implements Detectable, Fakeable, SensitiveIdentifier
         return substr($value, 11, 3) === '000' ? TcKimlik::tryParse(substr($value, 0, 11)) : null;
     }
 
-    /** Supply all five positions of the sole-proprietor suffix, including the three zeros. */
+    /**
+     * Supply all five positions of the sole-proprietor suffix, including the three zeros.
+     *
+     * @throws InvalidArgumentException unless the suffix is 000 followed by two ASCII digits.
+     */
     public static function fromTcKimlik(#[\SensitiveParameter] TcKimlik $number, #[\SensitiveParameter] string $suffix): self
     {
         if (preg_match('/\A000[0-9]{2}\z/D', $suffix) !== 1) {

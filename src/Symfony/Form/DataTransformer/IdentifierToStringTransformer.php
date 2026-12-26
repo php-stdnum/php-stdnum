@@ -35,7 +35,11 @@ final readonly class IdentifierToStringTransformer implements DataTransformerInt
     /** @var (Closure(Validator): string)|null */
     private ?Closure $formatter;
 
-    /** @param array<string, mixed> $options Native named parser options. */
+    /**
+     * @param array<string, mixed> $options Native named parser options.
+     * @throws InvalidArgumentException for an unknown type, a wrong parser option or a format that cannot be edited.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function __construct(
         string $type,
         #[\SensitiveParameter] array $options = [],

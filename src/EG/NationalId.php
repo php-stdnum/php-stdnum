@@ -92,7 +92,11 @@ final readonly class NationalId implements SemanticExtractor, Detectable, Fakeab
         return [];
     }
 
-    /** Cairo birth-registration components for February 2004 with an opaque terminal digit. */
+    /**
+     * Cairo birth-registration components for February 2004 with an opaque terminal digit.
+     *
+     * @throws InvalidArgumentException unless the reference day is between 2004-02-01 and 9999-12-31.
+     */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         $today = Fake::today($now);

@@ -122,7 +122,11 @@ final readonly class Hkid implements Detectable, Fakeable, SemanticExtractor, Se
         return new self($this->civilNumber());
     }
 
-    /** Supply or replace the processing character for the complete reporting layout. */
+    /**
+     * Supply or replace the processing character for the complete reporting layout.
+     *
+     * @throws InvalidArgumentException unless the character is one ASCII digit or A.
+     */
     public function withCheckCharacter(#[\SensitiveParameter] string $character): self
     {
         if (preg_match('/\A[0-9A]\z/D', $character) !== 1) {

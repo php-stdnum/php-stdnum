@@ -101,7 +101,12 @@ final readonly class SortCode implements Detectable, Fakeable, Formattable, Json
         return new static(sprintf('%06d', Fake::rng($seed)->nextInt(0, 999_999)));
     }
 
-    /** The UK BBAN also needs the four-letter bank code and eight account digits. */
+    /**
+     * The UK BBAN also needs the four-letter bank code and eight account digits.
+     *
+     * @throws InvalidArgumentException unless the bank code is four uppercase letters and the account number eight digits.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function toIban(#[\SensitiveParameter] string $bankCode, #[\SensitiveParameter] string $accountNumber): Iban
     {
         if (strlen($bankCode) !== 4 || strlen($accountNumber) !== 8) {
