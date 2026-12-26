@@ -477,11 +477,13 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
         return $diff->invert === 0 && $diff->y < 18;
     }
 
+    /** Compares only the age with 14 years, so it cannot show that an identity card was issued. */
     public function hasIdentityCard(?DateTimeImmutable $at = null): bool
     {
         return $this->isAdult(14, $at);
     }
 
+    /** Compares only the age with 18 years, so it cannot show citizenship or the right to vote. */
     public function canVote(?DateTimeImmutable $at = null): bool
     {
         return $this->isAdult(18, $at);
