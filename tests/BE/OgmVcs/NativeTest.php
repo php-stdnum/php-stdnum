@@ -102,7 +102,8 @@ it('does not mistake the Febelfin web layout illustration for a valid OGM contro
     $row = ogmNativeFixture()['layout_only_illustration'];
     expect($row['value'])->toBe('123123412345')->and($row['correct_control'])->not->toBe('45')
         ->and(OgmVcs::check($row['value']))->toBe(GenericInvalidReason::InvalidChecksum)
-        ->and(OgmVcs::check($row['separated']))->toBe(GenericInvalidReason::InvalidChecksum);
+        ->and(OgmVcs::check($row['separated']))->toBe(GenericInvalidReason::InvalidChecksum)
+        ->and(static fn () => OgmVcs::parse($row['value']))->toThrow(InvalidOgmVcsException::class, 'OGM/VCS has an invalid modulo 97 control pair.');
 });
 
 it('rejects malformed OGM syntax characters widths and controls with safe typed reasons', function (): void {

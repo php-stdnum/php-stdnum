@@ -26,7 +26,7 @@ final class VnrFaker
         if ($birthDate !== null) {
             $birthDate = Fake::explicitBirthDate($birthDate, $now, 'Versicherungsnummer');
             if ($birthDate < $first || $birthDate > $last) {
-                throw new InvalidArgumentException('Versicherungsnummer Faker takes ordinary dates from1800-01-01 to2099-12-31.');
+                throw new InvalidArgumentException('Versicherungsnummer Faker takes ordinary dates from 1800-01-01 to 2099-12-31.');
             }
         } elseif ($now < $first) {
             throw new InvalidArgumentException('Versicherungsnummer Faker has no supported birth date at this reference day.');

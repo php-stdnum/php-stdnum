@@ -18,6 +18,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Fixed
 
 - `IDENTIFIERS.md` now links to the published API guide. The Composer package does not contain the file it pointed to.
+- Four error messages and three explanations in `IDENTIFIERS.md` no longer join words and numbers. The messages belong to the Austrian, Lithuanian and Slovenian generators and to the Belgian OGM/VCS check.
 
 ### Upgrade notes
 

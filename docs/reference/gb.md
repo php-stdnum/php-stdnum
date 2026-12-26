@@ -368,7 +368,7 @@ Changing the prefix to XI with `withUkPrefix()` cannot establish eligibility.
 | GD000–499, HA500–999 and nonzero numeric core | Same exact GB table; current VATREG12450 names GD/HA identity | SOURCED supported historical forms; completeness/current range continuity remains limited. |
 | Accept either congruence without historical allocation exclusions | Structural parsing policy. | UNSOURCED broader applicability/acceptance residual, not an issuance rule. |
 | Retain suffix 000 | BMF format 2 requires a positive branch suffix. | UNSOURCED as a VAT allocation. Preserving a supplied 000 can admit an unassigned suffix. |
-| GB versus XI contextual boundary | HMRC VAT Notice 725 paragraphs 16.15/16.18 | SOURCED distinct context; future explicit XI integration remains unimplemented. |
+| GB versus XI contextual boundary | HMRC VAT Notice 725 paragraphs 16.15 and 16.18 | SOURCED distinct context; future explicit XI integration remains unimplemented. |
 | Kind::Vat only | HMRC VAT registration and special manual-record context | SOURCED VAT purpose; no Person/Company classification. |
 | ASCII grammar, canonical GB, reason order, masking and separated presentation | Explicit library interface choices | Library policy, not administrative allocation or universal invoice syntax. |
 | Faker 2000000–8999999 and MOD97 complement | BMF equation/domain plus bounded library selection and Deterministic generation and time | SOURCED arithmetic/domain avoidance; generation promises structure only. |

@@ -35,7 +35,7 @@ final class AsmensKodasFaker
         if ($birthDate !== null) {
             $birthDate = Fake::explicitBirthDate($birthDate, $now, 'asmens kodas');
             if ($birthDate < $first || $birthDate > $last) {
-                throw new InvalidArgumentException('Asmens kodas Faker carries ordinary births from1800-01-01 to2099-12-31.');
+                throw new InvalidArgumentException('Asmens kodas Faker carries ordinary births from 1800-01-01 to 2099-12-31.');
             }
         } elseif ($now < $first) {
             throw new InvalidArgumentException('Asmens kodas Faker has no supported birth date at this reference day.');

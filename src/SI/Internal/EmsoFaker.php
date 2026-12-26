@@ -35,7 +35,7 @@ final class EmsoFaker
         if ($birthDate !== null) {
             $birthDate = Fake::explicitBirthDate($birthDate, $now, 'EMŠO');
             if ($birthDate < $from || $birthDate > $until) {
-                throw new InvalidArgumentException('EMŠO Faker birthDate must be in1900-2099 and not after now.');
+                throw new InvalidArgumentException('EMŠO Faker birthDate must be in 1900-2099 and not after now.');
             }
         }
 
