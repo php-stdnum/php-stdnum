@@ -97,7 +97,15 @@ Choose from `type`, `iso`, `scheme`, `name`, `localName`, `abbreviation` and `ki
 
 Parsing and native generation return the same value-object type with the same representations. Generated values can coincide with issued identifiers. Treat serialized objects, JSON, detection results containing parsed objects, editable form data and database values as full data. Deserialize PHP objects only from a trusted source.
 
-Since v0.5.0, `print_r()` and `var_dump()` omit the digits of an IMEI object, including one obtained from a MEID. The `value` property, `value()`, string conversion, JSON, native serialization and `var_export()` still expose the digits. Keep these representations out of logs.
+What a debug dump shows depends on the type:
+
+| Type | `print_r()` and `var_dump()` | `var_export()` and the Symfony or Laravel `dump()` |
+| --- | --- | --- |
+| Implements `Stdnum\Contract\SensitiveIdentifier` | Hide the number | Hide the number |
+| `Stdnum\Global\Imei`, since v0.5.0, including an object obtained from a MEID | Hide the number | Show the number |
+| Every other type | Show the number | Show the number |
+
+The last group includes national personal numbers such as `RO\Cnp\Cnp`, and also `EU\Eori` and `EU\Vat`, which can contain one. Its types and IMEI have a public `value` property. For every type, `value()`, string conversion, JSON and native serialization return the full number. Keep these representations out of logs.
 
 Library-owned diagnostics use protected parameters, value-independent messages and safe framework errors. `SensitiveIdentifier` identifies types whose package exceptions also redact the input property. Existing public exception properties for other types can retain bounded input. Frameworks may retain the submitted value in request objects, form views, violation roots and profiler data. PHP can print named-argument labels in traces, so use fixed argument names and avoid unpacking request keys into them.
 
