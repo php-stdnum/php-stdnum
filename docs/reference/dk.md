@@ -42,7 +42,7 @@ network/existence capability.
    and perforated through the booklet, rather than a CPR or MRZ control.
    The public document API was actually read using the site's own POST read
    request `/api/document/eli/retsinfo/1997/21001` with `isRawHtml:true`:
-   document 86097, accession C19972100123, responsible ministryUdenrigsministeriet.
+   document 86097, accession C19972100123, responsible ministry Udenrigsministeriet.
    The current catalogue marks it historical. Its machine metadata contains a
    dummy 1900 historical date; that is not interpreted as a repeal date or used
    to manufacture a legal period. Historical status does not invalidate its
@@ -139,7 +139,7 @@ Native `fake()` also accepts [optional age bounds](../guide/generation.md#option
 
 Structural checks use the documented CPR rules and exceptions. No personal-register check establishes coverage across all issued CPR numbers.
 
-10 digits,official seventh-digit/YY century interpretation,real nonfuture date, nonzero serial; no modulo 11 requirement.
+10 digits, official seventh-digit/YY century interpretation, real nonfuture date, nonzero serial; no modulo 11 requirement.
 
 **Generation.** Complete dates 1858..2057, official century-table seventh digit, positive serial, sex parity.
 

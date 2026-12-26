@@ -15,7 +15,7 @@
 
 Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
 
-10 digits,initial 8,5-digit elapsed day count, 3 serial digits,weighted modulo 11 control and current future-date policy.
+10 digits, initial 8, 5-digit elapsed day count, 3 serial digits, weighted modulo 11 control and current future-date policy.
 
 **Generation.** Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control.
 
@@ -238,7 +238,7 @@ class, checksum, birth-date, expiry, nationality or issuing-office getters.
    six/seven decimal body lengths and decimal body positions are CORROBORATED
    by the named publications. Uppercase `A`–`Z` printed input is CORROBORATED
    lexical scope, not an issuer-published exhaustive allocation alphabet.
-   The broad ASCII guard,128 byte bound and diagnostic precedence are library
+   The broad ASCII guard, 128 byte bound and diagnostic precedence are library
    policies: TooLarge first; empty/non-ASCII-alphanumeric text InvalidFormat;
    nonempty ASCII-alphanumeric text outside total widths 8/9 InvalidLength;
    remaining wrong positional shapes InvalidFormat. Canonicalization is identity.

@@ -173,7 +173,7 @@ The legacy checksum and the modern-only generator retain their existing scope.
 
 The sources describe the historical and current formats. No personal-register check establishes that every issued personal code passes the rejecting rules.
 
-11 digits:legacy date/century/control form or modern 3[2-9] plus 9 digits with no date/control.
+11 digits: legacy date/century/control form or modern 3[2-9] plus 9 digits with no date/control.
 
 **Generation.** Modern post-2017 form 3[2-9] plus nine random digits.
 
@@ -249,9 +249,9 @@ Eleven national digits cover legal entities, legacy personal codes and modern ra
 
 **Rule sources**
 
-- [VID, Reģistrācija PVN maksātāju reģistrā2025.gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) directly supplies LV plus registration number or personal code. «Kāds ir PVN numurs» — «Reģistrācijas numurs vai personas kods ar prefiksu LV»
+- [VID, Reģistrācija PVN maksātāju reģistrā 2025. gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) directly supplies LV plus registration number or personal code. «Kāds ir PVN numurs» — «Reģistrācijas numurs vai personas kods ar prefiksu LV»
 - EU-Commission and OECD TIN country sheets, VID and MK noteikumi Nr. 98 (2009; repealed 01.06.2017), as cited in lv.vat; in force: Fizisko personu reģistra likums, Art. 6(2) (new personal code) and transitional provision 4 (old personal code). The eleven digits following `LV` can represent a legal entity, a new personal code beginning with 32 through 39, or an old personal code with a birth date and century digit.
-- [VID, Reģistrācija PVN maksātāju reģistrā2025.gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) attaches the personal code; current Natural Persons Register Act 6(2) supplies its eleven-digit domain. The broader legal/legacy rules retain their separately recorded sources. «Reģistrācijas numurs vai personas kods ar prefiksu LV»
+- [VID, Reģistrācija PVN maksātāju reģistrā 2025. gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) attaches the personal code; current Natural Persons Register Act 6(2) supplies its eleven-digit domain. The broader legal/legacy rules retain their separately recorded sources. «Reģistrācijas numurs vai personas kods ar prefiksu LV»
 - no VID or Enterprise Register publication; python-stdnum and vat-validator agree and the anchor 52000000000 computes to 3.
 - Fizisko personu reģistra likums, Art. 6(2).
 - EU-Commission and OECD TIN country sheets, VID and MK noteikumi Nr. 98 (2009; repealed 01.06.2017), as cited in lv.vat; in force: Fizisko personu reģistra likums, transitional provision 4.

@@ -66,7 +66,7 @@ is exhausted. This method does not simulate exhaustion or generate that series.
 
 The option is the constitution year, or the corresponding foreign-entity
 public-administration/social-security roster year described by Art 1(2)(a);
-it is never a birth year. Explicit integers 0000..9999 are supported,0000
+it is never a birth year. Explicit integers 0000..9999 are supported, 0000
 meaning unknown. Without it, the default is the normalized reference civil
 year in 0001..9999. A default clock outside that range or an explicit year
 outside 0000..9999 throws `InvalidArgumentException` before RNG creation.
@@ -269,7 +269,7 @@ every generated value.
 
 `lu.vat` · `Stdnum\LU\Vat`
 
-8 national digits:6-digit body and literal 2-digit modulo 89 control including 00.
+8 national digits: 6-digit body and literal 2-digit modulo 89 control including 00.
 
 **Generation.** Six decimal body digits + zero-padded body modulo 89, including 00.
 

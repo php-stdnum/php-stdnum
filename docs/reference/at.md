@@ -242,7 +242,7 @@ are bounded representations, not class or generation inference. String conversio
    builder independently freezes 32 seed anchors without importing the PHP code.
 
 8. **Independent verification and sensitive contracts.** The preimplementation
-   fixture has 529 cases:309 positive/220 negative, including the issuer's
+   fixture has 529 cases: 309 positive/220 negative, including the issuer's
    `AP1234567` specimen, synthetic boundaries across all three families, significant
    zeros, all prefix letters/suffix digits, case, Unicode, delimiters, widths and
    input bounds. Its 10 committed tests first produced 10 assertion failures and

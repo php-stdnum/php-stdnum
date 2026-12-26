@@ -76,7 +76,7 @@ establish geographical origin or the issuing period.
 Primary formation sources were freshly retrieved and read, including their
 current status and amendments:
 
-- **[Uredba OIŠ, arts 2–4](https://pisrs.si/pregledPredpisa?id=URED342), Vlada RS / Ministry of the Interior, PISRS NPB1 effective 2024-05-27; [1999 gazette][source-1].** “Osebna identifikacijska številka v Republiki Sloveniji je trinajstmestna enotna matična številka občana”. Thirteen digits; DDMMYYY; register 50; sex/serial 000..499 male,500..999 female; exact weights 7..2 repeated, remainder 0 gives 0 and remainder 1 skips the serial. SOURCED.
+- **[Uredba OIŠ, arts 2–4](https://pisrs.si/pregledPredpisa?id=URED342), Vlada RS / Ministry of the Interior, PISRS NPB1 effective 2024-05-27; [1999 gazette][source-1].** “Osebna identifikacijska številka v Republiki Sloveniji je trinajstmestna enotna matična številka občana”. Thirteen digits; DDMMYYY; register 50; sex/serial 000..499 male, 500..999 female; exact weights 7..2 repeated, remainder 0 gives 0 and remainder 1 skips the serial. SOURCED.
 
 - **[ZCRP art 8](https://pisrs.si/pregledPredpisa?id=ZAKO1708), current PISRS NPB4; [ZCRP-B2024](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2024-01-0916).** “EMŠO sestavlja trinajst številk”. Current field layout and sex bands; register range 50..59, preserving the ordinary 50 subset. SOURCED.
 
@@ -260,7 +260,7 @@ that an identifier is absent from the register.
   includes business entities and their subsidiaries/divisions. The Company
   facet describes this broad entity-register purpose, not incorporation.
 - **Seven-digit shorthand — SOURCED.** AJPES,
-  [Excel reporting instructions for associations,2024 edition](https://www.ajpes.si/Doc/LP/Program/LP-Navodilo_za_EXCEL_preglednico_DR_2024_1_0.pdf),
+  [Excel reporting instructions for associations, 2024 edition](https://www.ajpes.si/Doc/LP/Program/LP-Navodilo_za_EXCEL_preglednico_DR_2024_1_0.pdf),
   dated 2025-01-24, p6, calls for seven-digit matična input and automatic addition
   of three zeros. The older
   [2002 register methodology, art 9](https://pisrs.si/pregledPredpisa?id=DRUG1579&tab=analiticni)

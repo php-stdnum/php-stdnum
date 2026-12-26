@@ -146,7 +146,7 @@ The national form has two to ten digits, starts with a nonzero digit and uses th
 
 - [Legea nr. 227/2015 privind Codul fiscal, art. 318 alin. (1), ANAF consolidated text; ro.vat cites EU/TAXUD and ONRC for the prefix][source-3] — Agenția Națională de Administrare Fiscală (ANAF), consolidated text, retrieved 2026-07-23 (status: current). «Codul de înregistrare în scopuri de TVA, atribuit conform art. 316 și 317, are prefixul RO, conform Standardului internațional ISO 3166 - alpha 2.»
 - [ANAF D300 v12.0.2, 12 February 2026][source-4], cif field calls valid.isCUI; its isNumeric function accepts decimal digits only.
-- [ANAF D300 v12.0.2][source-4] widget maxChars 10 and XML typeN(10). For a single-digit input the empty body gives control 0, while a leading 0 is forbidden: no one-digit value can pass. This is a derivation, not a separately quoted minimum-width sentence.
+- [ANAF D300 v12.0.2][source-4] widget maxChars 10 and XML type N(10). For a single-digit input the empty body gives control 0, while a leading 0 is forbidden: no one-digit value can pass. This is a derivation, not a separately quoted minimum-width sentence.
 - [ANAF D300 v12.0.2, 12 February 2026][source-4], valid.isCUI explicitly rejects a leading 0.
 - [ANAF D300 v12.0.2, named XFA script `valid.isCUI` attached to field `cif`][source-4], 12 February 2026.
 - [Legea nr. 227/2015 privind Codul fiscal, art. 316-318][source-3] — Agenția Națională de Administrare Fiscală (ANAF), consolidated text, retrieved 2026-07-23 (status: current). «Codul de înregistrare în scopuri de TVA, atribuit conform art. 316 și 317, are prefixul RO … Organele fiscale competente vor înregistra în scopuri de TVA, conform prezentului articol, orice persoană care solicită înregistrarea»

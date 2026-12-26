@@ -643,7 +643,7 @@ final class OracleDivergence
                 'direction' => 'we-reject',
                 'ourReason' => 'invalid_format',
                 'basis' => 'POLICY',
-                'citation' => 'Project canonical-input policy: exactly nine ASCII decimal digits, without Unicode normalization. python-stdnum2.2 normalizes the fullwidth zero in this measured input. us.rtn documents this representation choice; no issuer-wide normalization prohibition is claimed.',
+                'citation' => 'Project canonical-input policy: exactly nine ASCII decimal digits, without Unicode normalization. python-stdnum 2.2 normalizes the fullwidth zero in this measured input. us.rtn documents this representation choice; no issuer-wide normalization prohibition is claimed.',
                 'source_reference' => 'docs/reference/us.md#us-rtn-provenance',
                 'commit' => null,
                 'witnesses' => [
@@ -659,7 +659,7 @@ final class OracleDivergence
                 'direction' => 'we-reject',
                 'ourReason' => 'invalid_format',
                 'basis' => 'POLICY',
-                'citation' => 'Project canonical-input policy: exactly nine bare digits, without trimming outer whitespace. python-stdnum2.2 strips the measured spaces/newline. us.rtn distinguishes this representation policy from arithmetic validity.',
+                'citation' => 'Project canonical-input policy: exactly nine bare digits, without trimming outer whitespace. python-stdnum 2.2 strips the measured spaces/newline. us.rtn distinguishes this representation policy from arithmetic validity.',
                 'source_reference' => 'docs/reference/us.md#us-rtn-provenance',
                 'commit' => null,
                 'witnesses' => [
@@ -675,7 +675,7 @@ final class OracleDivergence
                 'direction' => 'we-reject',
                 'ourReason' => 'invalid_component',
                 'basis' => 'AUTHORITY',
-                'citation' => 'ABA Routing Number Policy and Procedures, Revised09/25,IV explicitly defines the nine-digit Routing Number; us.rtn retains its identifying sentence. Its prefix classifications allow00–12,21–32,61–72,80; other current series are reserved for future use or internal process control. Obsolete90–91 non-par use is outside this declared scope. https://risk.lexisnexis.com/-/media/files/financial%20services/articles/routing%20number%20policy_2026.pdf. python-stdnum2.2 accepts these reserved-prefix checksum-valid strings.',
+                'citation' => 'ABA Routing Number Policy and Procedures, Revised 09/25, IV explicitly defines the nine-digit Routing Number; us.rtn retains its identifying sentence. Its prefix classifications allow 00–12, 21–32, 61–72, 80; other current series are reserved for future use or internal process control. Obsolete 90–91 non-par use is outside this declared scope. https://risk.lexisnexis.com/-/media/files/financial%20services/articles/routing%20number%20policy_2026.pdf. python-stdnum 2.2 accepts these reserved-prefix checksum-valid strings.',
                 'source_reference' => 'docs/reference/us.md#us-rtn-provenance',
                 'commit' => null,
                 'witnesses' => [

@@ -309,7 +309,7 @@ files last changed at `b7b58d5dfd5b1f46a787d339c76e888808b3c8ec`,
 types; these files are wrappers, not an independent checksum specification or
 allocation oracle. Their Apache-2.0 code is not reused.
 
-The [python-stdnum2.2 UTR documentation](https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.gb.utr)
+The [python-stdnum 2.2 UTR documentation](https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.gb.utr)
 corroborates the ten-digit identifier and first-control position. It is a secondary
 witness, never the formation authority. Its LGPL implementation is not read into,
 transcribed, linked or vendored with this package. New Oracle fixtures are
@@ -535,7 +535,7 @@ DfE requires a blind pupil number with limited educational disclosure and contro
 
 **Encoded fields.** `prefix(): string`, `serialNumber(): string` and `suffix(): string` return the two letters, six digits including leading zeros and final A–D in canonical case. [HMRC NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110) describes the suffix’s historical use for contribution cards. It does not establish contribution status. Prefixes such as PY and PZ alone cannot establish the reference’s administrative origin.
 
-2 permitted prefix letters, 6 digits,and A..D suffix; current prohibited pairs/letters; no checksum.
+2 permitted prefix letters, 6 digits, and A..D suffix; current prohibited pairs/letters; no checksum.
 
 **Generation.** Fixed `AB` prefix, inclusive 000000..999999, suffix A/B/C/D.
 

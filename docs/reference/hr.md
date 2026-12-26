@@ -110,9 +110,9 @@ The Croatian *osobni identifikacijski broj* (OIB) is used for identification of 
 
 `hr.vat` · `Stdnum\HR\Vat`
 
-11 OIB digits with ISO7064 MOD11,10; no holder/date/leading-digit restriction.
+11 OIB digits with ISO 7064 MOD11,10; no holder/date/leading-digit restriction.
 
-**Generation.** Ten decimal body digits plus OIB ISO7064 MOD11,10 control.
+**Generation.** Ten decimal body digits plus OIB ISO 7064 MOD11,10 control.
 
 ### Validation rules
 

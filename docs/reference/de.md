@@ -48,7 +48,7 @@ If callers must supply a court independently, a structured alternative would car
 
 `de.id_nr` · `Stdnum\DE\IdNr`
 
-11 digits, nonzero leading, one repeated digit twice/three times with existing adjacency rule,and MOD11,10 control.
+11 digits, nonzero leading, one repeated digit twice/three times with existing adjacency rule, and MOD11,10 control.
 
 **Generation.** Nonzero-leading ten-digit body with one doubled digit and one omitted digit; ISO control.
 

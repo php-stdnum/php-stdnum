@@ -246,7 +246,7 @@ Primary sources reviewed on 12 November 2026:
   from broad library regexes would exceed this source. General CUSIP-alphanumeric
   wording alone would fail to preserve the qualified private-placement branch.
 - **SOURCED history; bounded formation policy.** The [public ANSI 2014 preview](https://webstore.ansi.org/preview-pages/ASCX9/preview_ANSI%2BX9.6-2014.pdf),
-  approved 23 December 2014, p1§3.1 describes alphanumeric issuer 6/issue 2 and numeric
+  approved 23 December 2014, p1 §3.1 describes alphanumeric issuer 6/issue 2 and numeric
   control. Its foreword records introduction in 1967, adoption in 1968 and expansion
   of issuer positions 2–5 from 1992. This historical source is used for historical
   formation, not as the unreviewed 2026 normative text. Current CGS's brief issuer
@@ -342,7 +342,7 @@ Primary material reviewed on 12 November 2026:
   complete IBM arithmetic. The [allocation rules](https://www.openfigi.com/about/allocation-rules)
   publish `KKG000000M81`, `BBG006FCL7J4` and `KKG000006F26` as crypto examples.
   [OpenFIGI overview](https://www.openfigi.com/about/overview) separately names
-  each field and describes metadata outside the identifier. OMG§2.2 allows
+  each field and describes metadata outside the identifier. OMG §2.2 allows
   multiple certified providers: current provider membership is not a rejection
   rule. Passing an arbitrary permitted prefix asserts neither certification nor
   registration. These public specimens supply bounded issued-example evidence; exhaustive
@@ -526,11 +526,11 @@ including the compatibility pairs `00`, `01` and `99`.
 
 - **Global identifier, entity eligibility and Company purpose facet.** [ISO catalogue](https://www.iso.org/standard/78829.html),2020 edition 1/current confirmation 2026; title “Legal entity identifier (LEI)”; public scope covers financial-transaction legal entities and eligible business individuals. SOURCED purpose; never holder classification.
 
-- **Twenty uppercase ASCII characters, first 18 alphanumeric/final 2 decimal, no separators.** [ISO 2020 public preview](https://cdn.standards.iteh.ai/samples/78829/91dbf00ce17b4b4293a06e5e1312c6a8/ISO-17442-1-2020.pdf),§4, actual ISO17442-1:2020(E), first edition 2020-08; representation `18!c2!n`. SOURCED; lowercase/outer whitespace tolerance is library input policy.
+- **Twenty uppercase ASCII characters, first 18 alphanumeric/final 2 decimal, no separators.** [ISO 2020 public preview](https://cdn.standards.iteh.ai/samples/78829/91dbf00ce17b4b4293a06e5e1312c6a8/ISO-17442-1-2020.pdf), §4, actual ISO 17442-1:2020(E), first edition 2020-08; representation `18!c2!n`. SOURCED; lowercase/outer whitespace tolerance is library input policy.
 
-- **Complete original-order expansion remainder 1; modern 02..98 construction domain.** Same 2020 preview,§5.1, explicitly names LEI and ISO/IEC7064 MOD97-10. SOURCED; does not expose§5.2's conversion table.
+- **Complete original-order expansion remainder 1; modern 02..98 construction domain.** Same 2020 preview, §5.1, explicitly names LEI and ISO/IEC 7064 MOD97-10. SOURCED; does not expose §5.2's conversion table.
 
-- **A10..Z35, append 00,98−remainder, append control.** [ISO 2019 public preview](https://cdn.standards.iteh.ai/samples/75998/2b77042cb3a346fda3b26dfd6bfd42ca/ISO-17442-2019.pdf), ISO17442:2019(E), second edition 2019-04,§5.2. SOURCED for its period; CORROBORATED current continuity, `global-lei-mod97-current-continuity`; primary current full procedure remains unread.
+- **A10..Z35, append 00, 98−remainder, append control.** [ISO 2019 public preview](https://cdn.standards.iteh.ai/samples/75998/2b77042cb3a346fda3b26dfd6bfd42ca/ISO-17442-2019.pdf), ISO 17442:2019(E), second edition 2019-04, §5.2. SOURCED for its period; CORROBORATED current continuity, `global-lei-mod97-current-continuity`; primary current full procedure remains unread.
 
 - **Modern 4+2+12+2 fields; original issuing versus managing LOU; pre-2012 prefix limit.** [ROC Global LEI System](https://www.leiroc.org/lei.htm), undated live page observed 2026-11-09; “The LEI Code is structured as follows” SOURCED modern fields/history; does not authorize universal contemporary allocation checks.
 
@@ -540,7 +540,7 @@ including the compatibility pairs `00`, `01` and `99`.
 
 - **Fixed 5067 Faker prefix and positive published anchor.** [GLEIF LEI identity](https://www.gleif.org/en/organizational-identity/lei-vlei/the-legal-entity-identifier-lei), observed 2026-11-09: “GLEIF's Legal Entity Identifier (LEI): 506700GE1G29325QX363” SOURCED literal prefix/example; no reservation or allocation promise.
 
-- **Minimal public reference-data reuse.** [GLEIF data terms](https://www.gleif.org/en/meta/lei-data-terms-of-use), observed 2026-11-09,§II.1–II.3; LEI/data access under CC0; [Golden Copy](https://www.gleif.org/en/lei-data/gleif-golden-copy) and [supporting documents](https://www.gleif.org/en/lei-data/access-and-use-lei-data/supporting-documents) identify current reference-data formats. SOURCED data reuse, subject to service terms; no relicensing of ISO or unrelated documentation.
+- **Minimal public reference-data reuse.** [GLEIF data terms](https://www.gleif.org/en/meta/lei-data-terms-of-use), observed 2026-11-09, §II.1–II.3; LEI/data access under CC0; [Golden Copy](https://www.gleif.org/en/lei-data/gleif-golden-copy) and [supporting documents](https://www.gleif.org/en/lei-data/access-and-use-lei-data/supporting-documents) identify current reference-data formats. SOURCED data reuse, subject to service terms; no relicensing of ISO or unrelated documentation.
 
 The bounded corpus retains three public legal organisations only: GLEIF,
 JPMorgan Chase & Co., and JPMorgan Chase Bank, National Association. Exact LEI,
@@ -550,7 +550,7 @@ were ACTIVE entities and ISSUED registrations at observation; those are distinct
 dated facts. Passing checksum certifies neither. API responses were reduced to
 these facts; no addresses, officers, ownership graph or personal records are kept.
 
-Independent fixtures freeze 42 constructed bodies,97 residues, 3 historical
+Independent fixtures freeze 42 constructed bodies, 97 residues, 3 historical
 residue-equivalent controls and 2,008 seeded predictions. Only the separately
 attributed GLEIF publication is a published unit anchor. No generated number is
 sent for lookup. Three corporate positives do not prove absence of false
@@ -561,7 +561,7 @@ The narrow search read the linked catalogue/previews, ROC, GLEIF identity/API/
 Golden Copy/terms/supporting documents, the 2017 DQ change and the current GLEIF
 DQ v3.5 download. No claim of exhaustive source absence is made. No oracle library
 implementation, LGPL code, full ISO document or source archive is copied into Git.
-PNI, ISO17442-2 certificates, ISO17442-3/vLEI credentials, issuance, registration,
+PNI, ISO 17442-2 certificates, ISO 17442-3/vLEI credentials, issuance, registration,
 parent graphs, BIC/ISIN mapping and live validation services remain out of scope.
 
 <a id="global-sedol-provenance"></a>
@@ -812,9 +812,9 @@ Two ASCII assignment-prefix letters, nine alphanumeric NSIN characters, one deci
 
 - **Identifier, international security purpose.** SOURCED. ISO 2021 catalogue; ANNA identifiers names “International Securities Identification Number”; covers financial and referential instruments. Security is purpose, not an inferred instrument class.
 
-- **Prefix 2, NSIN 9 alphanumeric, decimal control, uppercase ASCII.** SOURCED. ANNA identifiers; v26§7p23; [Deutsche Börse listing guide](https://cashmarket.deutsche-boerse.com/cash-de/Get-Listed/List-Products/Aktien/regulierter-market/prime-standard/Listingprozess-Regulierter-Markt-Prime-Standard-4345296?frag=4345154), Aufbau der ISIN: “Die ISIN ist eine internationale Wertpapier-Identifikationsnummer”.
+- **Prefix 2, NSIN 9 alphanumeric, decimal control, uppercase ASCII.** SOURCED. ANNA identifiers; v26 §7 p23; [Deutsche Börse listing guide](https://cashmarket.deutsche-boerse.com/cash-de/Get-Listed/List-Products/Aktien/regulierter-market/prime-standard/Listingprozess-Regulierter-Markt-Prime-Standard-4345296?frag=4345154), Aufbau der ISIN: “Die ISIN ist eine internationale Wertpapier-Identifikationsnummer”.
 
-- **A10..Z35, digit order, body doubling from right and modulo 10 complement.** SOURCED. Same Deutsche Börse guide, Berechnung der ISIN-Prüfziffer; explicitly attached to ISO6166:2021. Published DE000BAY001 has expanded sum 33/control 7; DE000ENAG99 sum 51/control 9. The algorithm name alone is not the evidence.
+- **A10..Z35, digit order, body doubling from right and modulo 10 complement.** SOURCED. Same Deutsche Börse guide, Berechnung der ISIN-Prüfziffer; explicitly attached to ISO 6166:2021. Published DE000BAY001 has expanded sum 33/control 7; DE000ENAG99 sum 51/control 9. The algorithm name alone is not the evidence.
 
 - **Prefix identities and special allocation contexts.** SOURCED within their periods/contexts. The prefix list below gives the sources and clauses.
 
@@ -831,7 +831,7 @@ before native code. The parser is only an additional closure check.
 No third-party implementation was copied, translated, linked or vendored.
 
 Four minimal attributed observations retain ISIN, instrument name/type,
-source URL/version and retrievalUTC only. Source publications retain copyright;
+source URL/version and retrieval UTC only. Source publications retain copyright;
 minimal factual observations do not relicense their text or databases. There is
 no bulk ANNA harvest, customer/ownership data or public-person identifier corpus.
 
@@ -843,12 +843,12 @@ extraction cannot confirm that the security received that number.
 
 UPI and CFI have their own types, `global.upi` and `global.cfi`. FISN, bare
 NSINs and internal XF security references fall outside the ISIN parser. [OeNB AWBET guidance](https://wiki.oenb.at/auwi/current/publication/awbet-report-cross-border-investors-and-affiliates)
-distinguishes nonunique XF references from ISO6166 ISINs; they are not declared
+distinguishes nonunique XF references from ISO 6166 ISINs; they are not declared
 meaningless merely because this parser refuses them. No ISIN-to-LEI/BIC/ticker
 mapping, issuer identity, existence, listing/trading, active issuance, ownership,
 financial eligibility, settlement/depository reachability or live checker is added.
 
-[ISO6166:2021](https://www.iso.org/standard/78502.html), edition 8, February 2021,
+[ISO 6166:2021](https://www.iso.org/standard/78502.html), edition 8, February 2021,
 remains **Published**. Its catalogue records stage 90.92, to be revised,
 2026-10-15. [ISO/AWI6166 edition 9](https://www.iso.org/standard/95494.html) is an
 approved project from that date, under development; it has not replaced 2021.
@@ -865,19 +865,19 @@ bypass were used. The clause claims below come from the readable document.
 
 - **AN, CS, NQ, YU, ZR.** The dated 2024 table retains transitional/former codes. Undated parsing retains all five; no present assignment rights or complete issued coverage is inferred.
 
-- **EU.** v26§2.2.9pp8–9: specified European financial/referential and ESM/EIB contexts; exceptionally reserved prefix, independent of `Iso::EU`.
+- **EU.** v26 §2.2.9 pp8–9: specified European financial/referential and ESM/EIB contexts; exceptionally reserved prefix, independent of `Iso::EU`.
 
-- **XS.** v26§§2.2.9,2.2.11,2.2.14,2.2.17: specified ICSD/debt and other allocation contexts. It establishes no actual settlement reachability.
+- **XS.** v26 §§2.2.9, 2.2.11, 2.2.14, 2.2.17: specified ICSD/debt and other allocation contexts. It establishes no actual settlement reachability.
 
-- **XA, XB, XC, XD.** v26§5p23: substitute-agency contexts. The original 2024 PDF lists them; the currently linked `ISIN-prefixes_0124-1.pdf` omits them. Current§5 resolves this discrepancy.
+- **XA, XB, XC, XD.** v26 §5 p23: substitute-agency contexts. The original 2024 PDF lists them; the currently linked `ISIN-prefixes_0124-1.pdf` omits them. Current §5 resolves this discrepancy.
 
 - **EZ.** ANNA [identifiers](https://anna-web.org/identifiers/) and member DSB row: OTC derivatives.
 
-- **XT.** v26§3.10p17 and§2.2.21p12: referential cryptoassets and synthetic tokenized equity. It is not a prefix for every tokenized instrument; fungible digital twins may retain an existing ISIN.
+- **XT.** v26 §3.10 p17 and §2.2.21 p12: referential cryptoassets and synthetic tokenized equity. It is not a prefix for every tokenized instrument; fungible digital twins may retain an existing ISIN.
 
 - **XK.** Current ANNA member table's explicit ISIN Prefix field for Kosovo; not added to the `Iso` enum.
 
-- **Other letter pairs.** Unqualified by this bounded policy. No arbitrary X-prefix wildcard. The table's QZ names UPI under ISO4914, a different identifier; it supplies no ISIN authorization.
+- **Other letter pairs.** Unqualified by this bounded policy. No arbitrary X-prefix wildcard. The table's QZ names UPI under ISO 4914, a different identifier; it supplies no ISIN authorization.
 
 `fake(country: 'DE', seed: null, now: null)` supports only the exact country code `DE`, its
 default. WM's current [NNA WKN/ISIN FAQ](https://www.wmdatenservice.com/de/wkn-isin/)
@@ -1063,7 +1063,7 @@ registration or meaning.
 
 Registration Procedures §5 describes public, free online access to MIC records.
 The [website terms](https://www.iso20022.org/terms-use) describe use/reproduction
-under the ISO20022 IPR policy and warn that replicas can become stale. This is
+under the ISO 20022 IPR policy and warn that replicas can become stale. This is
 not treated as a blanket MIT licence for every standard document or dataset.
 ISO's publication copyright remains separate. The package redistributes neither
 the paid standard nor a complete registry, only independently implemented

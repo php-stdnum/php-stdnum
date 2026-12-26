@@ -553,7 +553,7 @@ For a nonempty compact value entirely within the field alphabet, wrong width yie
 | Leading 9 context does not encode actual expiry or present authorization | Service Canada SIN page and CRA payroll guidance | SOURCED administrative context; no status API or clock-dependent validation. |
 | 3-3-3 hyphen and space presentation | CRA T1287 identification guidance and educational SIN payroll example | SOURCED presentation examples only, not checksum-positive or issued specimens. |
 | Person and Tax purpose facets | Service Canada SIN identity and Code of Practice tax-filing purpose | SOURCED purpose, not identity/citizenship/holder classification. |
-| Outer ASCII whitespace,128-byte bound, exact grouping, reason order and shared mask | Explicit library policy; InputBound/Mask and Privacy and disclosure | Library normalization/privacy policy, not allocation restrictions. |
+| Outer ASCII whitespace, 128-byte bound, exact grouping, reason order and shared mask | Explicit library policy; InputBound/Mask and Privacy and disclosure | Library normalization/privacy policy, not allocation restrictions. |
 | Prefix 1–7/two-draw structural Faker subset | Explicit bounded generator policy plus corroborated forward equation | No issuance, reservation, uniqueness, fictional-holder or eligibility guarantee. |
 
 There is no public personal existence oracle used by this project. The missing

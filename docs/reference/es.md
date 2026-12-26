@@ -445,7 +445,7 @@ the particular rule and document family, rather than to the whole country.
 
 2. **June 2009 ordinary electronic shape — SOURCED within that generation.**
    The Council of the EU's [PRADO ESP-AO-04001](https://www.consilium.europa.eu/prado/en/ESP-AO-04001/index.html)
-   names **PASAPORTE**, categoryA, ordinary document, first issued 14 August 2006.
+   names **PASAPORTE**, category A, ordinary document, first issued 14 August 2006.
    Its identity statement “Ordinary electronic passport (e-passport)” accompanies
    the express “new composition of the serial number: AAANNNNNN.” The change
    dates to 29 June 2009, phased in from 9 June 2009. The record was generated 1 July 2021.

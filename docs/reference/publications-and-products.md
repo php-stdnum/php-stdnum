@@ -33,14 +33,14 @@
 
 | Rule or decision | Citation and exact scope | Grade |
 | --- | --- | --- |
-| Graphic sequence, first solidus, unlimited standard length, opacity | ISO26324:2025 §4.1.1, public sample numbered p4; Handbook pp37–38/body 4.3.1 | SOURCED |
+| Graphic sequence, first solidus, unlimited standard length, opacity | ISO 26324:2025 §4.1.1, public sample numbered p4; Handbook pp37–38/body 4.3.1 | SOURCED |
 | Numeric directory; optional multi-component registrant; exactly 10 requires registrant | Handbook p38/body 4.3.2; protected ISO prefix clause unread | SOURCED to Foundation |
 | Nonempty suffix interpretation | Prefix/suffix component structure; no independently verified numerical minimum in available source | CORROBORATED; open rejection risk |
 | ASCII-only equivalence; no normalization | ISO public §4.1.1; Handbook pp38–39/body 4.3.4 | SOURCED |
 | No mandatory generic checksum | Handbook p39/body 4.3.5 | SOURCED |
 | UTF-8, separate component encoding and one decode | Handbook p41/body 4.6–4.7; p41 hash illustration | SOURCED |
 | Exact HTTPS input subset, unsupported other representations, lowercase canonical text, full mask and 128-byte bound | Explicit library policies, not universal source requirements | Library policy |
-| Graphic classification 17.0 | Unicode 17 §2.4.1/table 2-3 and pinned UCD; undated ISO10646 normative reference not fully acquired | SOURCED data; future-version limit |
+| Graphic classification 17.0 | Unicode 17 §2.4.1/table 2-3 and pinned UCD; undated ISO 10646 normative reference not fully acquired | SOURCED data; future-version limit |
 | Object facet, no object/holder inference | ISO scope/§4.1.1; Handbook p11 opacity and p37 assignment principles | SOURCED |
 | Fixed-prefix/suffix local 16-draw Faker | Library lexical policy; `10.1000` occurs only as illustrative context | LEXICAL_ONLY; no allocation grade |
 | Acceptance of unallocated prefixes/directories/suffixes without existence check | Deliberate syntax-only boundary; no exhaustive allocation source used | UNSOURCED acceptance residual |
@@ -488,11 +488,11 @@ protected standard or third-party data.
 
 Citation of record: GS1 AISBL,
 [General Specifications 26.0.0][source-1],
-release 26.0, Ratified January 2026;579 pages/12,175,796 bytes, SHA256
+release 26.0, Ratified January 2026; 579 pages/12,175,796 bytes, SHA256
 `d32eae37039bdce4931714d6eae73fd682d060c692edecc23620233b0733efe6`.
 The [archive][source-2] confirms publication.
 
-- **SSCC identity,18 decimal positions, extension/prefix/serial/control.** SOURCED. §1.3.5/table 1-13, p55; §1.3.5.1, p56 explicitly names Serial Shipping Container Code (SSCC). §3.3.1, p208 names SSCC in AI00's data field.
+- **SSCC identity, 18 decimal positions, extension/prefix/serial/control.** SOURCED. §1.3.5/table 1-13, p55; §1.3.5.1, p56 explicitly names Serial Shipping Container Code (SSCC). §3.3.1, p208 names SSCC in AI00's data field.
 
 - **Extension 0–9 and variable prefix/serial partition.** SOURCED. §3.3.1, p208 states the extension range and the prefix owner's discretion over serial content; table 1-13/p55 and the AI00 diagram preserve all 18 digits. No narrower extension domain or fixed partition is imported from GTIN.
 
@@ -502,7 +502,7 @@ The [archive][source-2] confirms publication.
 
 - **Logistic-unit purpose, not origin, ownership or contents.** SOURCED purpose; library facet policy. §1.3.5.1, p56 and §3.3.1, p208; Object is a library facet. SSCC does not establish the unit's origin.
 
-- **AI00 and Digital Link/EPC representations.** SOURCED. §3.3.1, p208 and §1.3.5.1, p56 list element-string00, Digital Link `/00/` and EPC encodings. Those wrappers are not native identifiers here.
+- **AI00 and Digital Link/EPC representations.** SOURCED. §3.3.1, p208 and §1.3.5.1, p56 list element string 00, Digital Link `/00/` and EPC encodings. Those wrappers are not native identifiers here.
 
 [GS1 Denmark's SSCC guidance](https://www.gs1.dk/en/gs1-standarder/sscc)
 provides separately named structural illustrations and competent supporting
@@ -691,15 +691,15 @@ The twelve ASCII characters comprise two letters and three alphanumeric characte
 
 **Generation.** Fixed USAAA prefix, fixed reference-year 20 and one inclusive 0..99999 designation draw padded to five digits. AAA and 20 are sampling policy, not verified allocation or an assignment date.
 
-- **Identifier and current standard.** SOURCED. [ISO3901:2019 catalogue](https://www.iso.org/standard/64817.html), edition 3, published 12 February 2019, confirmed 4 June 2024. Public catalogue only; full restricted ISO text not acquired.
+- **Identifier and current standard.** SOURCED. [ISO 3901:2019 catalogue](https://www.iso.org/standard/64817.html), edition 3, published 12 February 2019, confirmed 4 June 2024. Public catalogue only; full restricted ISO text not acquired.
 
 - **Recording purpose, unified prefix, exact fields, leading zeros and printed form.** SOURCED. [IFPI Handbook](https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf), fourth edition 2021, §§3.1/3.3/5. Identity: “ISRC is a standard identifying code that can be used to identify sound recordings and music video recordings”.
 
-- **ASCII grammar, case folding, agency membership and two excluded illustrative prefixes.** SOURCED. [IFPI Bulletin 2015/01](https://isrc.ifpi.org/images/downloads/Bulletin_2015-01_-_Validating_ISRC_Codes.pdf), *Validating an International Standard Recording Code*, cover 3 March 2015/revision 3, footers 5 December 2019; pp1–4 and AnnexA. Replaces earlier bulletins while retaining their allocations.
+- **ASCII grammar, case folding, agency membership and two excluded illustrative prefixes.** SOURCED. [IFPI Bulletin 2015/01](https://isrc.ifpi.org/images/downloads/Bulletin_2015-01_-_Validating_ISRC_Codes.pdf), *Validating an International Standard Recording Code*, cover 3 March 2015/revision 3, footers 5 December 2019; pp1–4 and Annex A. Replaces earlier bulletins while retaining their allocations.
 
 - **Current/historical agency set and TC26+.** SOURCED. [IFPI Agency Code Allocations](https://isrc.ifpi.org/images/downloads/Valid-Characters-in-the-ISRC-Prefix.pdf), internally October 2026, six pages, especially p5. No wider TC ban or guessed QX restriction.
 
-- **QT, QN and automated VV.** SOURCED. [Bulletins index](https://isrc.ifpi.org/isrc-standard/isrc-bulletins):2024/01 dated 16 February 2024;2024/02 dated 7 June 2024;2025/01 dated 4 September 2025. The 2021 handbook predates authorized automated assignment.
+- **QT, QN and automated VV.** SOURCED. [Bulletins index](https://isrc.ifpi.org/isrc-standard/isrc-bulletins): 2024/01 dated 16 February 2024; 2024/02 dated 7 June 2024; 2025/01 dated 4 September 2025. The 2021 handbook predates authorized automated assignment.
 
 - **No checksum or year/ownership inference.** SOURCED. Handbook's complete 12-character construction, §§3.3.1–3.3.4/4.5/4.6; [US agency guidance](https://usisrc.org/guidance-support/), reference year and ownership warnings.
 
@@ -721,7 +721,7 @@ shows **AA6QZ2000047**. Both are syntax illustrations, not issued positives;
 AA is absent from the current agency set. No allocated-prefix claim follows.
 Official illustrations and independently constructed vectors remain distinct from
 one exact label-printed code, NOMPP0206001, in the [2L8/Flukt booklet](https://www.2l.no/e-book/2L008.pdf)
-(Lindberg Lyd AS,2002,p2). This is a public printed-code observation, without an
+(Lindberg Lyd AS, 2002, p2). This is a public printed-code observation, without an
 individual-track mapping, registry confirmation or verified current rights.
 Neither proves exhaustive
 current/historical coverage: especially QX and historical/special codes retain
@@ -758,7 +758,7 @@ VIES route, existence capability or recording-registration API.
 
 - **ISSN-L/H require record relationships/designation.** SOURCED. Current Manual §§3.6/7.1/7.2 and May 2025 §§2.6/7.1/7.2; numeric prefix is not a relationship oracle.
 
-- **First 0..8/seven-draw Faker domain.** Library policy; no issuer allocation claim. Local finite sampling policy, informed by current Manual§7.1; controls alone qualify CONTROL_CONSTRAINED.
+- **First 0..8/seven-draw Faker domain.** Library policy; no issuer allocation claim. Local finite sampling policy, informed by current Manual §7.1; controls alone qualify CONTROL_CONSTRAINED.
 
 - **Allocation, existence and historical completeness.** Structural scope; open issued-example limitation. Sources establish format, not a complete issued-number census. Accepting every arithmetic body (10^7 strings) deliberately leaves allocation unverified; current ISSN-H allocation is not imported as a universal historical prohibition.
 
@@ -980,11 +980,11 @@ There is no universal historical issued-number census or no-false-negative claim
 
 `global.ismn` · `Stdnum\Global\Ismn`
 
-Current 9790 + eight ASCII decimal body digits + GS1 MOD10; historicalM + the same body/control normalizes to current 13.
+Current 9790 + eight ASCII decimal body digits + GS1 MOD10; historical M + the same body/control normalizes to current 13.
 
 **Generation.** 97903 + seven decimal draws + GS1 MOD10 control; four-digit registrant-shaped/four-digit item-shaped body only. Fixed 3 is library policy, not publisher allocation.
 
-- **Identifier and current standard.** SOURCED. [ISO10957:2021 catalogue](https://www.iso.org/standard/83122.html), edition 3, December 2021, Published; public catalogue only. No complete protected ISO text acquired. The catalogue title names “International standard music number (ISMN)”; its abstract still refers to 2009.
+- **Identifier and current standard.** SOURCED. [ISO 10957:2021 catalogue](https://www.iso.org/standard/83122.html), edition 3, December 2021, Published; public catalogue only. No complete protected ISO text acquired. The catalogue title names “International standard music number (ISMN)”; its abstract still refers to 2009.
 
 - **Current 9790, eight-digit registrant/item body and decimal control.** SOURCED. [International ISMN Agency, The ISMN](https://ismn-international.org/ismn/the-ismn/) and [Users’ Manual](https://ismn-international.org/web_ismn_users_manual_2016/), fifth revised edition 2016, §§2.1/2.1.4. The latter names “An International Standard Music Number (ISMN)”.
 

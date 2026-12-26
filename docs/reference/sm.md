@@ -47,7 +47,7 @@ construction described below; it establishes no assignment or rollover policy.
    page and perforated through the booklet. It is neither a PRADO model code
    nor the following ICAO MRZ check digit.
 
-The actual parliament PDF was acquired:62,684 bytes,
+The actual parliament PDF was acquired: 62,684 bytes,
    SHA256 `129497f2fb4d9ead09b7fbb9b3ab5fad8b098f942b94095c6795aafcc7afe7d5`.
    Its page 3 was extracted and visually inspected. The leading glyph is
    capital **O**. The [AGID official copy](https://www.agid.gov.it/sites/default/files/repository_files/allegato-avviso_39-leggesmpassaporto.pdf)

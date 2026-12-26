@@ -34,8 +34,8 @@ To accept only the historical control digits, pass the [checksum option](#no-fod
 | New assignments from 2032 regardless of birth year, gender/century limits | Same issuer specification explicitly covering both identifiers | SOURCED; no assignment-date inference or wall-clock switch. |
 | Numeric calendar projection, YY00 leap and refusal of rollover | Exact issuer JavaScript source 39725c5/published 851f883 | SOURCED structural convention; not an inferred birth century. |
 | +80 synthetic months require explicit test context | 2021 issuer examples, test documentation and issuer source synthetic flag | SOURCED distinction; these ordinary native types refuse test-only months. |
-| Person and Tax purposes | Issuer D-number guidance, law§2-2 and tax-card guidance | SOURCED purposes; no per-value eligibility or tax-status determination. |
-| Inactivation is external administrative status | Skatteetaten D-number page and handbook regulation§2-2-2 | SOURCED separation; no clock-based structural expiration. |
+| Person and Tax purposes | Issuer D-number guidance, law §2-2 and tax-card guidance | SOURCED purposes; no per-value eligibility or tax-status determination. |
+| Inactivation is external administrative status | Skatteetaten D-number page and handbook regulation §2-2-2 | SOURCED separation; no clock-based structural expiration. |
 | Strict ASCII, reason order, bounded exceptions and mask | Explicit library interface/privacy policy, InputBound/Mask and Privacy and disclosure | Library policy; no hidden normalization or unmasked diagnostic expansion. |
 | Bounded ordinary-month structural Faker | Sourced components/control equations plus the native generation scope | SOURCED formation; allocation, reservation, uniqueness and non-assignment unqualified. |
 
