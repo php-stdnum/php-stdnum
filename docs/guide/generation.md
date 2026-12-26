@@ -87,7 +87,20 @@ For Czech VAT, personnummer and samordningsnummer the optional sex draw precedes
 ### Optional age bounds
 
 `be.bis`, `be.rrn`, `bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `hu.adoazonosito`, `lt.asmens_kodas` and `sk.rc` append nullable integer `minAge` and `maxAge` to their native signatures.
-Omit both to keep the original sampling range and draw order. Supplying either activates an inclusive completed-year window with a missing lower bound of 0 or upper bound of 100.
+
+Without them, `fake()` draws a birth date between the first day below and the reference day. Many of these people would be over 100 years old. Set `minAge` and `maxAge`, for example 18 and 90, when a test shows or calculates an age.
+
+| First birth date by default | Selectors |
+| --- | --- |
+| 1 January 1800 | `bg.egn`, `cn.ric`, `ee.isikukood`, `fi.hetu`, `lt.asmens_kodas` |
+| 1 January 1854 | `cz.rc`, `sk.rc` |
+| 1 January 1858 | `dk.cpr` |
+| 1 January 1867 | `hu.adoazonosito` |
+| 1 January 1900 | `be.bis`, `be.rrn` |
+
+The types that accept only `birthDate` also start with their first supported date. For `lu.matricule` this is the year 1, so pass a `birthDate`.
+
+Omit both options to keep the original draw order. Supplying either activates an inclusive completed-year window with a missing lower bound of 0 or upper bound of 100.
 The window intersects each scheme's supported dates. The BIS and RRN age draws require the unambiguous 2000–2099 branch. The EGN age draw excludes years before 1900 because that band leaves the century uncertain.
 An explicit date takes precedence after validation of the bounds, even if its age falls outside them. Use a separate comparison when you must enforce both. A 29 February anniversary falls on 1 March in a common year.
 
