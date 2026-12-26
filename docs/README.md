@@ -19,7 +19,7 @@ New to this vocabulary? Start with [API concepts](reference/api.md#concepts) for
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [VAT and VIES migration](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) offline and [move VIES checks](guide/online-verification.md#check-a-registration) to php-stdnum/online |
 | [php-stdnum/online](https://github.com/php-stdnum/online) | Look up records in public services such as ANAF, Companies House, Crossref and ROR with a separate package |
-| [Installation and compatibility](guide/compatibility.md) | Check PHP and framework requirements or upgrade from [v0.5.1](guide/compatibility.md#upgrading-from-v051) or earlier versions |
+| [Installation and compatibility](guide/compatibility.md) | Check PHP and framework requirements, see [what can change between releases](guide/compatibility.md#what-can-change-between-releases) or upgrade from [v0.5.1](guide/compatibility.md#upgrading-from-v051) or earlier versions |
 | [Performance and memory](guide/performance.md) | Check the v0.5.1 footprint and compare historical timing measurements |
 
 ### Conversion guides by subject

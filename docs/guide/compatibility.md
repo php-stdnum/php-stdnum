@@ -16,6 +16,22 @@ composer require "php-stdnum/php-stdnum:^0.6"
 
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
 
+## What can change between releases
+
+The [API guide](../reference/api.md) lists what the compatibility promise covers. During 0.x, the version number tells you what to expect:
+
+| Release | What it can contain |
+| --- | --- |
+| Patch, such as 0.6.1 | Compatible fixes. A fix can restore a documented rule, so a number that an earlier version judged wrongly can get a different result. |
+| Minor, such as 0.7.0 | New types, methods and options. A minor release can also change or remove a selector, a named argument, a representation, a failure reason or another documented contract. This page then gives the upgrade steps. |
+
+Composer keeps `^0.6` below 0.7.0, so you decide when to move to the next minor version. Read the [changelog](../../CHANGELOG.md) first and commit the updated `composer.lock` in your application.
+
+- **Seeds** reproduce a value within one package version. A later version can generate a different value. [Reproduce a fixture](generation.md#reproduce-a-failed-fixture)
+- **Security fixes** go to the latest release only. [Security policy](../../SECURITY.md)
+
+Contributors apply the [version and compatibility policy](../development/releasing.md#version-and-compatibility-policy).
+
 ## Upgrading from v0.5.1
 
 Composer keeps `^0.5` below 0.6.0. Version 0.6 removes the VIES client and the associated contracts in `Stdnum\Vies` and `Stdnum\Verification`.
@@ -75,7 +91,7 @@ Install the framework components your application uses. The table records the co
 
 The [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy) lists PHP 8.2–8.5 for Laravel 12 and PHP 8.3–8.6 for Laravel 13 (checked December 23, 2026). The [local application matrix](../development/testing.md#local-application-matrix) covers all seven pairs within the library's PHP range. Its extra PHP 8.4 profile checks Laravel 13 with FakerPHP 1.24.1. The [library test jobs](../development/testing.md#ordinary-checks) select individual Illuminate components for development. The core requires no framework.
 
- Laravel 11 retains legacy code compatibility outside the supported matrix. The Composer conflict floor admits Laravel 10, which has no qualified release profile.
+Laravel 11 retains legacy code compatibility outside the supported matrix. The Composer conflict floor admits Laravel 10, which has no qualified release profile.
 
 The supported Symfony component families are 6.4, 7 and 8. Symfony 8 requires PHP 8.4 or newer. Choose matching component versions for the application. Forms, Serializer and Doctrine each have their own activation settings.
 
