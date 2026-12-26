@@ -36,6 +36,7 @@ Composer keeps `^0.6` below 0.7.0, so you decide when to move to the next minor 
 - **Add a `default` arm to a `match` on an enum.** A minor release can add a case, such as a new failure reason or format.
 - **Decide on `$reason` or the violation code, not on the message.** The wording of exception messages and translations can change. Message keys are part of the promise, including the English phrases that serve as keys in [Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides).
 - **Catch exceptions, do not create them.** Their constructors and factory methods serve the library. `Stdnum\RO\Cnp\Exception\InvalidCnpException` is the only concrete one that you can extend.
+- **Replace deprecated names.** A deprecated name still works. Its PHPDoc carries `@deprecated` with the replacement, and the [changelog](../../CHANGELOG.md) lists it under Deprecated. A later minor release can remove it.
 
 Contributors apply the [version and compatibility policy](../development/releasing.md#version-and-compatibility-policy).
 
