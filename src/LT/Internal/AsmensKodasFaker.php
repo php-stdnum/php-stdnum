@@ -15,7 +15,7 @@ use Stdnum\Algorithm\Weighted;
 use Stdnum\LT\AsmensKodas;
 use Stdnum\Support\Fake;
 
-/** @internal Ordinary1..6 personal codes; no7/8 extrapolation or ILTU generation. */
+/** @internal Ordinary 1..6 personal codes; no 7/8 extrapolation or ILTU generation. */
 final class AsmensKodasFaker
 {
     public static function build(

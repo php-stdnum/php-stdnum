@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use InvalidArgumentException;
 
-/** @internal Historical ISBN-10 MOD11, National Library of Canada ISBN Users Manual1984, pages7–8. */
+/** @internal Historical ISBN-10 MOD11, National Library of Canada ISBN Users Manual 1984, pages 7–8. */
 final class Isbn10Checksum
 {
     public static function checkDigit(#[\SensitiveParameter] string $body): string

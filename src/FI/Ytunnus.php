@@ -33,9 +33,9 @@ use Stringable;
  * Sources, rules and limitations: docs/reference/fi.md#fi-ytunnus-provenance.
  * [UNSOURCED:fi-ytunnus-allocation-unchecked] Allocation is not checked.
  *
- * @link https://www.finlex.fi/fi/lainsaadanto/2001/288 Section3, Business ID control
+ * @link https://www.finlex.fi/fi/lainsaadanto/2001/288 Section 3, Business ID control
  * @link https://www.prh.fi/en/companiesandorganisations/yhdistysrekisteri/business_id.html PRH format and illustration
- * @link https://www.vero.fi/globalassets/tietoa-verohallinnosta/ohjelmistokehittajille/finnish-tax-administration_the-control-character-for-verifying-the-authenticity-of-finnish-business-ids-and-personal-identity-codes.pdf Vero v2.0, 1January2023, section1.1
+ * @link https://www.vero.fi/globalassets/tietoa-verohallinnosta/ohjelmistokehittajille/finnish-tax-administration_the-control-character-for-verifying-the-authenticity-of-finnish-business-ids-and-personal-identity-codes.pdf Vero v2.0, 1 January 2023, section 1.1
  */
 #[NumberType(iso: Iso::FI, kind: Kind::Company, name: 'Finnish Business ID', localName: 'Y-tunnus', abbreviation: 'Y-tunnus', id: 'fi.ytunnus')]
 final readonly class Ytunnus implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable

@@ -36,7 +36,7 @@ use Stringable;
  *
  * @link https://www.bcra.gob.ar/clave-bancaria-uniforme-cbu/ CBU identity and width
  * @link https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-spd.pdf CBU blocks and distinct CVU marker
- * @link https://www.bcra.gob.ar/archivos/Pdfs/Medios_pago/SNP3016.pdf CIMPRA016 section4 control procedure
+ * @link https://www.bcra.gob.ar/archivos/Pdfs/Medios_pago/SNP3016.pdf CIMPRA016 section 4 control procedure
  */
 #[NumberType(iso: Iso::AR, kind: Kind::Bank, name: 'Argentine CBU', localName: 'Clave Bancaria Uniforme', abbreviation: 'CBU', id: 'ar.cbu')]
 final readonly class Cbu implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable

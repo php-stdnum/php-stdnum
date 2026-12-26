@@ -29,15 +29,15 @@ use Stdnum\US\Internal\TaxNumberFields;
 use Stringable;
 
 /**
- * IRS Individual Taxpayer Identification Number: nine digits beginning with9.
+ * IRS Individual Taxpayer Identification Number: nine digits beginning with 9.
  *
- * Groups are 50–65, 70–88, 90–92 and 94–99; Pub4164's named ITIN table permits
- * serial0000 structurally. Expiry, eligibility and assignment are external facts.
- * ATIN group93 belongs to the sibling Atin. No date or sex is inferred.
+ * Groups are 50–65, 70–88, 90–92 and 94–99; Publication 4164's named ITIN table permits
+ * serial 0000 structurally. Expiry, eligibility and assignment are external facts.
+ * ATIN group 93 belongs to the sibling Atin. No date or sex is inferred.
  * Personal formation has no public existence oracle; see the provenance risk.
  *
- * @link https://www.irs.gov/irm/part21/irm_21-002-004r IRS — IRM21.2.4.3.30(3), ITIN identity and groups
- * @link https://www.irs.gov/pub/irs-pdf/p4164.pdf IRS — Pub4164Rev12-2025, Table13-16, printed p.253
+ * @link https://www.irs.gov/irm/part21/irm_21-002-004r IRS — IRM 21.2.4.3.30(3), ITIN identity and groups
+ * @link https://www.irs.gov/pub/irs-pdf/p4164.pdf IRS — Publication 4164, Rev 12-2025, Table 13-16, printed p. 253
  *
  * {@see Ptin} validates the paid preparer’s own identifier. IRSN internal
  * processing references remain outside this type’s scope.
@@ -121,7 +121,7 @@ final readonly class Itin implements SemanticExtractor, Detectable, Formattable,
     }
 
     /**
-     * Generate the named ITIN ranges with positive serial0001–9999 only.
+     * Generate the named ITIN ranges with positive serial 0001–9999 only.
      *
      * The output can coincide with an issued identifier. It proves no allocation,
      * identity, registration, eligibility or uniqueness. now is accepted for the

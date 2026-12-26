@@ -38,10 +38,10 @@ use Stringable;
  * structural controls do not establish issuance, including zero bodies/ordinals.
  * Rules, sources and limitations: docs/reference/pl.md#pl-regon-provenance.
  *
- * @link https://eli.gov.pl/api/acts/DU/2015/2009/text.html Regulation of30November2015, section12(3),(8), entity/local-unit formation
+ * @link https://eli.gov.pl/api/acts/DU/2015/2009/text.html Regulation of 30 November 2015, section 12(3),(8), entity/local-unit formation
  * @link https://stat.gov.pl/en/metainformation/glossary/terms-used-in-official-statistics/2963,term.html GUS — REGON identity and components
  * @link https://bip.stat.gov.pl/en/regon/subjects-and-data-included-in-the-register/ GUS — register scope
- * @link https://wyszukiwarkaregon.stat.gov.pl/appBIR/scripts/appBir251114o2.js GUS BIR isRegonValid — both weight vectors, remainder10to0 and parent check
+ * @link https://wyszukiwarkaregon.stat.gov.pl/appBIR/scripts/appBir251114o2.js GUS BIR isRegonValid — both weight vectors, remainder 10 to 0 and parent check
  */
 #[NumberType(
     iso: Iso::PL,

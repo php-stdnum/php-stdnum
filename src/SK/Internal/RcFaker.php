@@ -30,7 +30,7 @@ final class RcFaker
         }
         $now = Fake::today($now);
         // Width and YY distinguish exactly these two adjacent hundred-year bands:
-        // nine digits1854..1953, ten digits1954..2053.
+        // nine digits 1854..1953, ten digits 1954..2053.
         $from = new DateTimeImmutable('1854-01-01', new DateTimeZone('UTC'));
         $until = new DateTimeImmutable('2053-12-31', new DateTimeZone('UTC'));
         if ($now < $from) {
@@ -59,7 +59,7 @@ final class RcFaker
         }
 
         // Select directly from all four-digit suffixes making the whole number
-        // divisible by11. Every date has909 or910 choices; no remainder10 fallback.
+        // divisible by 11. Every date has 909 or 910 choices; no remainder-10 fallback.
         $base = (int) $prefix * 10000;
         $first = (11 - $base % 11) % 11;
         $suffix = $first + 11 * $rng->nextInt(0, intdiv(9999 - $first, 11));

@@ -61,7 +61,7 @@ use Stringable;
  *
  * Rules, sources and grades: docs/reference/lv.md#lv-personas-kods-provenance
  *
- * @link https://likumi.lv/ta/id/296185-fizisko-personu-registra-likums Saeima — current art6(2), modern random-form formation
+ * @link https://likumi.lv/ta/id/296185-fizisko-personu-registra-likums Saeima — current Art. 6(2), modern random-form formation
  * @link https://www.pmlp.gov.lv/en/change-personal-identity-number Pilsonības un migrācijas lietu pārvalde (PMLP), Latvia — Personas koda maiņa / Change of personal identity number
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf OECD (jurisdiction-supplied by Latvia) — Latvia — Information on Tax Identification Numbers
  */
@@ -195,7 +195,7 @@ final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborate
     }
 
     /**
-     * Generate only the modern post2017 random form:3[2-9] and nine more digits.
+     * Generate only the modern post-2017 random form: 3[2-9] and nine more digits.
      *
      * No birth date, sex or checksum is encoded. now is accepted and ignored; it
      * does not select an allocation era. No uniqueness, reservation, non-allocation

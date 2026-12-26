@@ -130,7 +130,7 @@ final readonly class Emso implements EncodesSex, TemporalDetectable, Formattable
     }
 
     /**
-     * Complete dates1900..2099 with ordinary register50 and exact sex bands.
+     * Complete dates 1900..2099 with ordinary register 50 and exact sex bands.
      * Structural generation only; no issuance, allocation or reservation claim.
      */
     public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static

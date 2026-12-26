@@ -28,15 +28,15 @@ use Stdnum\US\Internal\TaxNumberFields;
 use Stringable;
 
 /**
- * IRS Adoption Taxpayer Identification Number: nine digits, leading9, group93.
+ * IRS Adoption Taxpayer Identification Number: nine digits, leading 9, group 93.
  *
- * Pub4164's named ATIN table permits serial0000 structurally. Pending-adoption
+ * Publication 4164's named ATIN table permits serial 0000 structurally. Pending-adoption
  * eligibility, assignment, replacement and expiry are external facts; the string
  * encodes no birth date or sex. ITIN is the separate sibling Itin.
  * Personal formation has no public existence oracle; see the provenance risk.
  *
- * @link https://www.irs.gov/irm/part3/irm_03-013-005 IRS — IRM3.13.5.24, ATIN formation, section dated2022-01-01
- * @link https://www.irs.gov/pub/irs-pdf/p4164.pdf IRS — Pub4164Rev12-2025, Table13-16, printed p.253
+ * @link https://www.irs.gov/irm/part3/irm_03-013-005 IRS — IRM 3.13.5.24, ATIN formation, section dated 2022-01-01
+ * @link https://www.irs.gov/pub/irs-pdf/p4164.pdf IRS — Publication 4164, Rev 12-2025, Table 13-16, printed p. 253
  *
  * {@see Ptin} validates the paid preparer’s own identifier. IRSN internal
  * processing references remain outside this type’s scope.
@@ -120,7 +120,7 @@ final readonly class Atin implements SemanticExtractor, Detectable, Formattable,
     }
 
     /**
-     * Generate the ATIN9xx/93 form with positive serial0001–9999 only.
+     * Generate the ATIN 9xx/93 form with positive serial 0001–9999 only.
      *
      * The output can coincide with an issued identifier. It proves no allocation,
      * identity, registration, eligibility or uniqueness. now is accepted for the

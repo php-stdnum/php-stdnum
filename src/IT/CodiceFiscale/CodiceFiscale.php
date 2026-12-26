@@ -62,8 +62,8 @@ use Stringable;
  * Pass `now` to override the temporal reference for the century resolution and
  * the future-date check (default: current UTC time).
  *
- * @link https://def.finanze.it/DocTribFrontend/getAttoNormativoDetail.do?ACTION=getArticolo&id={8D93A450-E5FE-47FC-A6F0-F938769051BF}&codiceOrdinamento=200000300000000&articolo=Articolo%203 MEF D.M.23December1976, arts2–7
- * @link https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/VisualizzaTabella.php?ArcName=00T4 Agenzia delle Entrate T4: H501Roma
+ * @link https://def.finanze.it/DocTribFrontend/getAttoNormativoDetail.do?ACTION=getArticolo&id={8D93A450-E5FE-47FC-A6F0-F938769051BF}&codiceOrdinamento=200000300000000&articolo=Articolo%203 MEF D.M. 23 December 1976, arts. 2–7
+ * @link https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/VisualizzaTabella.php?ArcName=00T4 Agenzia delle Entrate T4: H501 Roma
  *
  * Rules, sources and grades: docs/reference/it.md#it-codice-fiscale-provenance
  *

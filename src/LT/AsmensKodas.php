@@ -61,7 +61,7 @@ use Stringable;
  *
  * Rules, sources and grades: docs/reference/lt.md#lt-asmens-kodas-provenance
  *
- * @link https://www.registrucentras.lt/bylos/dokumentai/literatura/01%20Gyventoj%C5%B3%20registro%20raida%20Norkevi%C4%8Dien%C4%97%20Marija%20.pdf Registru centras — reproduced RST1185-91 first page, p10
+ * @link https://www.registrucentras.lt/bylos/dokumentai/literatura/01%20Gyventoj%C5%B3%20registro%20raida%20Norkevi%C4%8Dien%C4%97%20Marija%20.pdf Registru centras — reproduced RST 1185-91 first page, p. 10
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/lithuania-tin.pdf OECD (jurisdiction-supplied by Lithuania) — Lithuania — Information on Tax Identification Numbers
  * @link https://www.e-tar.lt/portal/lt/legalAct/TAR.109154457D67/xoqdkEZIru Valstybinė mokesčių inspekcija prie LR finansų ministerijos… — Mokesčių mokėtojo identifikacinio kodo suteikimo ir naudojimo taisyklės, patvirtintos VMI…
  * @link https://www.e-tar.lt/portal/lt/legalAct/TAR.93B038827038/iqRzbVAbDG VMI (Lithuania) — order No. 178 as in force from 2026-04-01 (registration as a VAT payer), point 23
@@ -178,7 +178,7 @@ final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, Tempor
     }
 
     /**
-     * Generate an ordinary1..6 complete-date personal code (1800..2099).
+     * Generate an ordinary 1..6 complete-date personal code (1800..2099).
      *
      * Defaults draw a date across that whole domain, clipped at now. An explicit
      * birthDate keeps its civil date; sex is exactly male or female, or randomly

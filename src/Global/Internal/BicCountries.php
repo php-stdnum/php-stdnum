@@ -14,7 +14,7 @@ use Stdnum\Iso;
 final class BicCountries
 {
     /**
-     * Former ISO code identities: DNB's DIN ISO 3166-3 table, 2020-01-28, p8.
+     * Former ISO code identities: DNB's DIN ISO 3166-3 table, 2020-01-28, p. 8.
      * Retaining this whole finite set for BIC syntax is deliberate broad policy:
      * SWIFT's 2026 registration procedures require consultation on country changes,
      * without publishing a complete retained-code inventory. No status is inferred.

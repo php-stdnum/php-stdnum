@@ -15,7 +15,7 @@ use Stdnum\Algorithm\Weighted;
 use Stdnum\SI\Emso;
 use Stdnum\Support\Fake;
 
-/** @internal Complete dates1900..2099, ordinary register50; Uredba OIŠ arts3-4. */
+/** @internal Complete dates 1900..2099, ordinary register 50; Uredba OIŠ arts. 3-4. */
 final class EmsoFaker
 {
     public static function build(?DateTimeImmutable $birthDate, ?string $sex, ?int $seed, ?DateTimeImmutable $now): Emso
@@ -46,8 +46,8 @@ final class EmsoFaker
         $serialPrefix = $rng->nextInt(0, 49) + ($sex === 'female' ? 50 : 0);
         $prefix .= sprintf('%02d', $serialPrefix);
 
-        // The last serial digit has weight2, invertible mod11; at most one of
-        // these ten endings has the unavailable remainder1, so at least9 remain.
+        // The last serial digit has weight 2, invertible mod 11; at most one of
+        // these ten endings has the unavailable remainder 1, so at least 9 remain.
         $candidates = [];
         for ($last = 0; $last <= 9; $last++) {
             $body = $prefix.$last;

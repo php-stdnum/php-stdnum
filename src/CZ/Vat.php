@@ -220,7 +220,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
     }
 
     /**
-     * Personal RČ-based DIČ only, complete dates1900..2053; no IČO or VČP.
+     * Personal RČ-based DIČ only, complete dates 1900..2053; no IČO or VČP.
      * Returns the national digits, without CZ. No registration is implied.
      */
     public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static

@@ -30,7 +30,7 @@ use Stringable;
  * No assignment, instrument identity/status or licensing authorization follows.
  * Sources, rules and limitations: docs/reference/banking-and-securities.md#global-figi-provenance.
  *
- * @link https://www.omg.org/spec/FIGI/1.3/PDF OMG FIGI 1.3, sections6.1.2 and8.2.4
+ * @link https://www.omg.org/spec/FIGI/1.3/PDF OMG FIGI 1.3, sections 6.1.2 and 8.2.4
  * @link https://www.openfigi.com/about/allocation-rules OpenFIGI allocation illustrations
  */
 #[GlobalNumberType(kind: Kind::Security, name: 'Financial Instrument Global Identifier', abbreviation: 'FIGI', id: 'global.figi')]

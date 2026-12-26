@@ -33,7 +33,7 @@ use Stringable;
  * ICAO MRZ controls are separate from the national number.
  * Sources, rules and limitations: docs/reference/hr.md#hr-passport-provenance.
  *
- * @link https://www.consilium.europa.eu/prado/en/HRV-AO-03001/index.html Ordinary2015 document-number composition
+ * @link https://www.consilium.europa.eu/prado/en/HRV-AO-03001/index.html Ordinary 2015 document-number composition
  */
 #[NumberType(iso: Iso::HR, kind: Kind::Document, name: 'Croatian passport number (qualified representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'hr.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

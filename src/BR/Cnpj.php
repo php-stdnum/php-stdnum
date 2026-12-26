@@ -30,16 +30,16 @@ use Stringable;
 
 /**
  * Brazilian CNPJ: numeric legacy and uppercase alphanumeric forms in one type.
- * Root8 and establishment order4 precede two decimal MOD11 controls. ASCII-48
+ * Eight root and four establishment characters precede two decimal MOD11 controls. ASCII-48
  * preserves the numeric algorithm. Accepts bare or XX.XXX.XXX/XXXX-NN text.
  * Getters expose encoded text, never assignment, company existence, status or
  * branch authorization. No registration queries are performed.
  * Sources, rules and limitations: docs/reference/br.md#br-cnpj-provenance.
  *
- * @link https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=127567 Consolidated IN2119
- * @link https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=141102 IN2229 and rectified AnnexXV
+ * @link https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=127567 Consolidated IN 2119
+ * @link https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=141102 IN 2229 and rectified Annex XV
  * @link https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/documentos-tecnicos/cnpj RFB/SERPRO technical manual and reference code
- * @link https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/cnpj/tabelas-utilizadas-pelo-programa-cnpj/anexo_viii_in_rfb_20119_2022.pdf CNPJ rural natural-person enrolment, item1.1.61
+ * @link https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/cnpj/tabelas-utilizadas-pelo-programa-cnpj/anexo_viii_in_rfb_20119_2022.pdf CNPJ rural natural-person enrolment, item 1.1.61
  */
 #[NumberType(iso: Iso::BR, kind: Kind::Company, name: 'Brazilian legal entity register number', localName: 'Cadastro Nacional da Pessoa Jurídica', abbreviation: 'CNPJ', additionalKinds: [Kind::Tax, Kind::Person], id: 'br.cnpj')]
 final readonly class Cnpj implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable

@@ -43,7 +43,7 @@ final class CprFaker
         }
 
         // Fixed, bounded work: draw an omitted sex/date, a permitted century digit,
-        // and a three-digit tail of the requested parity. No mod11 retry/filter.
+        // and a three-digit tail of the requested parity. No mod 11 retry/filter.
         if ($minAge !== null || $maxAge !== null) {
             [$first, $last] = Fake::constrainDates($first, $last, $now, $birthDate, $minAge, $maxAge);
         }

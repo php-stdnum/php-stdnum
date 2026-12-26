@@ -34,8 +34,8 @@ use Stringable;
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/am.md#am-passport-provenance.
  *
- * @link https://www.arlis.am/hy/acts/181289 Government821/1998 historical passport description
- * @link https://www.arlis.am/hy/acts/76234 Government636-N/2012 biometric passport description
+ * @link https://www.arlis.am/hy/acts/181289 Government 821/1998 historical passport description
+ * @link https://www.arlis.am/hy/acts/76234 Government 636-N/2012 biometric passport description
  */
 #[NumberType(iso: Iso::AM, kind: Kind::Document, name: 'Armenian passport number (qualified historical A/B ordinary families)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'am.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

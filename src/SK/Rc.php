@@ -184,7 +184,7 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
 
     /**
      * Generate exact dates in 1854-01-01..2053-12-31, clipped at now. Births
-     * through 1953 use nine digits; later births use ten and strict mod11.
+     * through 1953 use nine digits; later births use ten and strict mod 11.
      * sex is exactly male or female; null draws either. An explicit birthDate
      * keeps its civil day. No Czech overflow or exceptional check-digit mode.
      *

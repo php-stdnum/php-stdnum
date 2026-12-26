@@ -36,7 +36,7 @@ use Stringable;
  * [UNSOURCED:si-maticna-unit-allocation-unchecked] Arithmetic and unit-reference shape
  * do not establish allocation. Sources/rules: docs/reference/si.md#si-maticna-provenance.
  *
- * @link https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2019-01-1425 Articles10/11
+ * @link https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2019-01-1425 Articles 10/11
  * @link https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3031 ZPRS-2 transitional application
  * @link https://www.ajpes.si/Registers/Slovenian_Business_Register AJPES PRS
  */

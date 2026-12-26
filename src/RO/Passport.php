@@ -36,7 +36,7 @@ use Stringable;
  * The ICAO document-number control is separate, never appended or stripped.
  * Sources, rules and limitations: docs/reference/ro.md#ro-passport-qualification.
  *
- * @link https://pasapoarte.mai.gov.ro/wp-content/uploads/2022/04/Manual_PersonalizareDocumenteCalatorie_Extras.pdf DGP2019, printed17: number050000028 and separate MRZ control9
+ * @link https://pasapoarte.mai.gov.ro/wp-content/uploads/2022/04/Manual_PersonalizareDocumenteCalatorie_Extras.pdf DGP 2019, printed page 17: number 050000028 and separate MRZ control 9
  * @link https://learn.microsoft.com/en-us/purview/sit-defn-romania-passport-number Independent DLP representation, not issuer allocation
  */
 #[NumberType(iso: Iso::RO, kind: Kind::Document, name: 'Romanian passport number (qualified numeric representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'ro.passport')]

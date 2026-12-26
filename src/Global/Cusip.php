@@ -27,7 +27,7 @@ use Stringable;
 
 /**
  * CUSIP local structure and CGS character-based Double-Add-Double control.
- * Includes the documented private-placement-compatible symbol positions6-8.
+ * Includes the documented private-placement-compatible symbol positions 6-8.
  * No issuer, CINS/PPN identity, allocation or licensing authorization is inferred.
  * Sources, rules and limitations: docs/reference/banking-and-securities.md#global-cusip-provenance.
  *

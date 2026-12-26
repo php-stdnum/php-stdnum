@@ -202,7 +202,7 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
      * Pass an explicit civil birthDate and/or sex (exactly male or female).
      * Defaults draw a date across the supported interval and a sex. Impossible
      * requests throw InvalidArgumentException before any draw. No allocation,
-     * reservation or identity is promised. No mod11 requirement or allocation-era simulation is applied.
+     * reservation or identity is promised. No mod 11 requirement or allocation-era simulation is applied.
      */
     public static function fake(
         ?DateTimeImmutable $birthDate = null,

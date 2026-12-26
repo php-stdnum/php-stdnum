@@ -29,12 +29,12 @@ use Stringable;
 
 /**
  * Liechtenstein passport numbers in the qualified historical receiving representation only.
- * [CORROBORATED:li-passport-historical-receiving-envelope] Historical ESMA receiving representation; February2026 numbering remains unqualified.
+ * [CORROBORATED:li-passport-historical-receiving-envelope] Historical ESMA receiving representation; February 2026 numbering remains unqualified.
  * [UNSOURCED:li-passport-current-allocation-history] Complete allocation, history and exceptional classes remain unqualified.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/li.md#li-passport-provenance.
  *
- * @link https://www.esma.europa.eu/sites/default/files/library/esma70-1861941480-56_qas_mifir_data_reporting.pdf ESMA31March2023 historical National Passport Number definition
+ * @link https://www.esma.europa.eu/sites/default/files/library/esma70-1861941480-56_qas_mifir_data_reporting.pdf ESMA 31 March 2023 historical National Passport Number definition
  */
 #[NumberType(iso: Iso::LI, kind: Kind::Document, name: 'Liechtenstein passport number (qualified historical receiving representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'li.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

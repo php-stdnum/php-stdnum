@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use Stdnum\Global\InvalidIsmnException;
 
-/** @internal ISMN Users' Manual2016, sections2.1/2.2; grouping never proves allocation. */
+/** @internal ISMN Users' Manual 2016, sections 2.1/2.2; grouping never proves allocation. */
 final class IsmnStructure
 {
     /** Called only after the original input bound; preserves every significant zero. */

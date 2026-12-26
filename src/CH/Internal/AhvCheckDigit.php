@@ -10,7 +10,7 @@ namespace Stdnum\CH\Internal;
 
 use Stdnum\Algorithm\Weighted;
 
-/** @internal BSV WL VA/IK Annex7 EAN-13 check over twelve digits. */
+/** @internal BSV WL VA/IK Annex 7 EAN-13 check over twelve digits. */
 final class AhvCheckDigit
 {
     private const array WEIGHTS = [1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3];

@@ -33,7 +33,7 @@ use Stringable;
  * National GB VAT structure: nine digits, a nine-digit core plus three suffix
  * digits, or the supported historical GD000–499 / HA500–999 series.
  * Canonical GB is a library choice; all zeros and suffix identity are preserved.
- * Numeric controls follow the official November2020 MOD97/MOD9755 equations.
+ * Numeric controls follow the official November 2020 MOD97/MOD9755 equations.
  * Historical algorithm allocation exclusions are deliberately not global bans.
  * [UNSOURCED:gb-vat-historical-domains] Broader structural acceptance.
  *
@@ -45,7 +45,7 @@ use Stringable;
  *
  * Rules, source periods and limitations: docs/reference/gb.md#gb-vat-provenance
  *
- * @link https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf Official historical GB VAT construction, printed8–9
+ * @link https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf Official historical GB VAT construction, printed pages 8–9
  * @link https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg03700 Current nine-digit VAT identity
  * @link https://www.gov.uk/hmrc-internal-manuals/enquiry-manual/em3058 Structure versus registration and holder identity
  * @link https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450 GD/HA manual record identity
@@ -153,7 +153,7 @@ final readonly class Vat implements SemanticExtractor, Detectable, BranchCorrobo
     }
 
     /**
-     * One bounded MOD97 body draw, outside the November2020 exclusions.
+     * One bounded MOD97 body draw, outside the November 2020 exclusions.
      * now is ignored. Values may be issued; no registration, non-issuance,
      * reservation, uniqueness or fictionality guarantee is made.
      */

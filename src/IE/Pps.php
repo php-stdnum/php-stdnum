@@ -74,7 +74,7 @@ use Stringable;
  * The position-9 values are [SOURCED] (docs/reference/ie.md#ie-pps-provenance): the archived DSP
  * range-extension page assigns *"A" = 1, "B" = 2, C = 3, etc.* with weight 9 to *"an
  * additional alphabetic character, other than "W""*. The seven body weights
- * `[8,7,6,5,4,3,2]` are SOURCED to DG TAXUD FS-TIN v7.00 Table21, attached to
+ * `[8,7,6,5,4,3,2]` are SOURCED to DG TAXUD FS-TIN v7.00 Table 21, attached to
  * the personal PPS/TIN by the jurisdiction sheet. Two examples alone would not
  * have established them; the complete published equation now does. The legacy
  * `T`/`X`/`Z` ignored reading remains [CORROBORATED:ie-pps-checkletter-weights]
@@ -90,12 +90,12 @@ use Stringable;
  *
  * The Faker generates the ordinary eight-character PPS subset. Its formation
  * source chain separately attaches Ireland's personal TIN to the DSP-issued PPS,
- * then applies DG TAXUD FS-TIN Table21 to that identifier (docs/reference/ie.md#ie-pps-provenance).
+ * then applies DG TAXUD FS-TIN Table 21 to that identifier (docs/reference/ie.md#ie-pps-provenance).
  *
  * Rules, sources and grades: docs/reference/ie.md#ie-pps-provenance
  *
- * @link https://taxation-customs.ec.europa.eu/document/download/d416448b-e055-472d-b0e0-4ffc07a7a407_en DG TAXUD FS-TIN v7.00 Table21 — Irish personal TIN arithmetic
- * @link https://www.revenue.ie/en/property/documents/lpt/lpt-3rd-party-payment-providers.pdf Revenue January2013 LPT specification p.4 — old and new PPS modulus23
+ * @link https://taxation-customs.ec.europa.eu/document/download/d416448b-e055-472d-b0e0-4ffc07a7a407_en DG TAXUD FS-TIN v7.00 Table 21 — Irish personal TIN arithmetic
+ * @link https://www.revenue.ie/en/property/documents/lpt/lpt-3rd-party-payment-providers.pdf Revenue January 2013 LPT specification p. 4 — old and new PPS modulus 23
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ireland-tin.pdf OECD (jurisdiction-supplied by Ireland) — Ireland - Information on Tax Identification Numbers
  * @link https://web.archive.org/web/20130127014503/http://www.revenue.ie/en/practitioner/ebrief/2013/no-032013.html Revenue Commissioners (Ireland) — eBrief No. 03/13, Extension of the PPSN and Tax Registration Number range with effect from 1 January 2013 (archived)
  * @link https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-37/37-00-07b.pdf Revenue Commissioners (Ireland) — Tax and Duty Manual Part 37-00-07b — Personal Public Service Number – PPSN

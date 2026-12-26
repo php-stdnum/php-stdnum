@@ -29,12 +29,12 @@ use Stringable;
 
 /**
  * Turkish passport numbers in the qualified historical 2010 ordinary lexical envelope only.
- * [CORROBORATED:tr-passport-historical-lexical-envelope] PRADO2010 ordinary ANNNNNNNN and glossary; exact uppercase ASCII representation.
+ * [CORROBORATED:tr-passport-historical-lexical-envelope] PRADO 2010 ordinary ANNNNNNNN and glossary; exact uppercase ASCII representation.
  * [UNSOURCED:tr-passport-current-allocation-history] Complete 2018/2022 numbering, allocation, history and exceptional classes remain unqualified.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/tr.md#tr-passport-provenance.
  *
- * @link https://www.consilium.europa.eu/prado/en/TUR-AO-02001/index.html Ordinary2010 numbering composition; A means any letter
+ * @link https://www.consilium.europa.eu/prado/en/TUR-AO-02001/index.html Ordinary 2010 numbering composition; A means any letter
  */
 #[NumberType(iso: Iso::TR, kind: Kind::Document, name: 'Turkish passport number (qualified historical 2010 ordinary lexical envelope)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'tr.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

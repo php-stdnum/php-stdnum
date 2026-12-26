@@ -28,14 +28,14 @@ use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
 /**
- * ISBN-13 structure,978/979 book prefixes and GS1 MOD10;9790 belongs to ISMN.
+ * ISBN-13 structure, 978/979 book prefixes and GS1 MOD10; 9790 belongs to ISMN.
  * [UNSOURCED:global-isbn13-allocation-unchecked] accepts arithmetic bodies
  * without group/publisher allocation, title identity or book existence checks.
  * Rules, sources and limits: docs/reference/publications-and-products.md#global-isbn13-provenance.
  *
- * @link https://www.isbn-international.org/content/isbn-users-manual/29?lang=en Users Manual7, section5 and AppendixA1.1
- * @link https://ismn-international.org/ismn/the-ismn/ Separate9790 ISMN identity
- * @link https://www.isbn-international.org/index.php/content/changes-united-states-isbn-prefixes No979-to-10 counterpart
+ * @link https://www.isbn-international.org/content/isbn-users-manual/29?lang=en Users Manual 7, section 5 and Appendix A1.1
+ * @link https://ismn-international.org/ismn/the-ismn/ Separate 9790 ISMN identity
+ * @link https://www.isbn-international.org/index.php/content/changes-united-states-isbn-prefixes No 979-to-10 counterpart
  * @link https://www.isbn-international.org/range_file_generation Restricted range-data republication
  */
 #[GlobalNumberType(kind: Kind::Product, name: 'International Standard Book Number (ISBN-13)', abbreviation: 'ISBN-13', id: 'global.isbn13')]
@@ -116,7 +116,7 @@ final readonly class Isbn13 implements Detectable, Fakeable, Formattable, JsonSe
         return new static(IsbnFaker::build13(Fake::rng($seed)));
     }
 
-    /** Arithmetic counterpart only for978;979 has no ISBN-10 counterpart. */
+    /** Arithmetic counterpart only for 978; 979 has no ISBN-10 counterpart. */
     public function toIsbn10(): ?Isbn10
     {
         if (! str_starts_with($this->value, '978')) {

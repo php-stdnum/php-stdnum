@@ -33,7 +33,7 @@ use Stringable;
  * ICAO MRZ controls and the JMBG are separate from the national passport number.
  * Sources, rules and limitations: docs/reference/rs.md#rs-passport-provenance.
  *
- * @link https://reg.pravno-informacioni-sistem.rs/api/viewdoc?doctype=reg&regactid=440064&uuid=f8371e42-8c58-4486-bb26-56fff363967d Passport-model regulation, Article8
+ * @link https://reg.pravno-informacioni-sistem.rs/api/viewdoc?doctype=reg&regactid=440064&uuid=f8371e42-8c58-4486-bb26-56fff363967d Passport-model regulation, Article 8
  */
 #[NumberType(iso: Iso::RS, kind: Kind::Document, name: 'Serbian passport number (qualified ordinary representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'rs.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

@@ -29,12 +29,12 @@ use Stringable;
 
 /**
  * Belarusian passport numbers in the qualified biometric and historical lexical envelope only.
- * [CORROBORATED:by-passport-lexical-envelope] Council297 Annex4 and historical official description; exact uppercase ASCII is a bounded representation.
+ * [CORROBORATED:by-passport-lexical-envelope] Council 297 Annex 4 and historical official description; exact uppercase ASCII is a bounded representation.
  * [UNSOURCED:by-passport-allocation-history] Complete allocation, class and archival coverage remain unqualified.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/by.md#by-passport-provenance.
  *
- * @link https://etalonline.by/document/?regnum=c22100297 Council297 of31May2021, Annex4 ordinary biometric passport
+ * @link https://etalonline.by/document/?regnum=c22100297 Council 297 of 31 May 2021, Annex 4 ordinary biometric passport
  */
 #[NumberType(iso: Iso::BY, kind: Kind::Document, name: 'Belarusian passport number (qualified biometric and historical lexical envelope)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'by.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

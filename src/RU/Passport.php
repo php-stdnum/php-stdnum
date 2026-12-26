@@ -35,8 +35,8 @@ use Stringable;
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/ru.md#ru-passport-provenance.
  *
- * @link https://mfc-dubna.ru/wp-content/uploads/2021/11/prikaz-mvd-rossii-ot-31-dekabrya-2019-g-n-996-ob-utverzhdenii-administrativnogo-regl.rtf MVD996 electronic international passport, Annex9 section16.1.2
- * @link https://mfc-dubna.ru/wp-content/uploads/2021/11/prikaz-mvd-rossii-ot-31-marta-2021-g-n-186-ob-utverzhdenii-administrativnogo-regl.rtf MVD186 non-electronic international passport, Annex12 section2
+ * @link https://mfc-dubna.ru/wp-content/uploads/2021/11/prikaz-mvd-rossii-ot-31-dekabrya-2019-g-n-996-ob-utverzhdenii-administrativnogo-regl.rtf MVD996 electronic international passport, Annex 9 section 16.1.2
+ * @link https://mfc-dubna.ru/wp-content/uploads/2021/11/prikaz-mvd-rossii-ot-31-marta-2021-g-n-186-ob-utverzhdenii-administrativnogo-regl.rtf MVD186 non-electronic international passport, Annex 12 section 2
  */
 #[NumberType(iso: Iso::RU, kind: Kind::Document, name: 'Russian international passport number (qualified international numeric representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'ru.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

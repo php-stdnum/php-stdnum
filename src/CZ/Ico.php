@@ -36,7 +36,7 @@ use Stringable;
  * checksum failure cannot distinguish a typo from an old issued identity.
  * Sources, rules and limitations: docs/reference/cz.md#cz-ico-provenance.
  *
- * @link https://www.szrcr.cz/images/dokumenty/ROS/Pr%CC%8Cipojeni%CC%81_Ais_editoru%CC%8A_ROS_k_syste%CC%81mu_za%CC%81kladni%CC%81ch_registru%CC%8A.pdf ROS sections2.1.1 and2.1.5
+ * @link https://www.szrcr.cz/images/dokumenty/ROS/Pr%CC%8Cipojeni%CC%81_Ais_editoru%CC%8A_ROS_k_syste%CC%81mu_za%CC%81kladni%CC%81ch_registru%CC%8A.pdf ROS sections 2.1.1 and 2.1.5
  * @link https://web.archive.org/web/20261004201334id_/https://mf.gov.cz/assets/attachments/2026-06-12_Katalog-datovych-prvku-1pol-2026.pdf#page=7 MF AA0017, IČO (June 2026, archived)
  */
 #[NumberType(iso: Iso::CZ, kind: Kind::Company, name: 'Czech identification number', localName: 'identifikační číslo osoby', abbreviation: 'IČO', id: 'cz.ico')]

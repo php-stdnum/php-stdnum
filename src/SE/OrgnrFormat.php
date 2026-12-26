@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\SE;
 
-/** Canonical ten digits, complete redaction, six-four print, or16-prefixed text. */
+/** Canonical ten digits, complete redaction, six-four print, or 16-prefixed text. */
 enum OrgnrFormat
 {
     case Raw;

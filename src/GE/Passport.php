@@ -29,13 +29,13 @@ use Stringable;
 
 /**
  * Georgian passport numbers in the qualified historical and current lexical envelope only.
- * [CORROBORATED:ge-passport-lexical-envelope] SDA1068 and PRADO2005 separately describe NNAANNNNN; exact uppercase ASCII representation.
+ * [CORROBORATED:ge-passport-lexical-envelope] SDA 1068 and PRADO 2005 separately describe NNAANNNNN; exact uppercase ASCII representation.
  * [UNSOURCED:ge-passport-allocation-history] Current allocation restrictions are not globally applied to indistinguishable historical shapes; the final 666 exclusion is ambiguous.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/ge.md#ge-passport-provenance.
  *
- * @link https://sda.gov.ge/wp-content/uploads/2024/11/1068.pdf SDA Order1068 Annex1 Article8, amended ordinary effect6October2025
- * @link https://www.consilium.europa.eu/prado/en/GEO-AO-02001/index.html Historical2005 ordinary numbering composition
+ * @link https://sda.gov.ge/wp-content/uploads/2024/11/1068.pdf SDA Order 1068 Annex 1 Article 8, amended ordinary effect 6 October 2025
+ * @link https://www.consilium.europa.eu/prado/en/GEO-AO-02001/index.html Historical 2005 ordinary numbering composition
  */
 #[NumberType(iso: Iso::GE, kind: Kind::Document, name: 'Georgian passport number (qualified historical and current lexical envelope)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'ge.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

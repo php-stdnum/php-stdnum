@@ -166,7 +166,7 @@ final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, For
     }
 
     /**
-     * Generate ordinary birth-date-shaped fields for complete dates1800..2099.
+     * Generate ordinary birth-date-shaped fields for complete dates 1800..2099.
      *
      * The field carries DDMMYY only, with no recoverable century or sex. The
      * supplied date is projected unchanged; artificial administrative dates are

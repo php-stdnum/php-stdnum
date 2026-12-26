@@ -33,7 +33,7 @@ use Stringable;
  * Sources, rules and limitations: docs/reference/ar.md#ar-cvu-provenance.
  *
  * @link https://www.bcra.gob.ar/clave-virtual-uniforme-cvu/ CVU identity and width
- * @link https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-spd.pdf Section2.3 formation and CBU controls
+ * @link https://www.bcra.gob.ar/archivos/Pdfs/Texord/t-snp-spd.pdf Section 2.3 formation and CBU controls
  * @link https://www.bcra.gob.ar/archivos/Pdfs/comytexord/a7533.pdf Consolidated CVU rules
  */
 #[NumberType(iso: Iso::AR, kind: Kind::Bank, name: 'Argentine CVU', localName: 'Clave Virtual Uniforme', abbreviation: 'CVU', id: 'ar.cvu')]

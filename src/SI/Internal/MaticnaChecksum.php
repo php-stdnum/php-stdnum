@@ -10,7 +10,7 @@ namespace Stdnum\SI\Internal;
 
 use Stdnum\Algorithm\Weighted;
 
-/** @internal Articles10/11: a six-digit ASCII body; remainder0 is not allocatable. */
+/** @internal Articles 10/11: a six-digit ASCII body; remainder 0 is not allocatable. */
 final class MaticnaChecksum
 {
     public static function digit(#[\SensitiveParameter] string $body): ?string

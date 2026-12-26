@@ -37,7 +37,7 @@ use Stringable;
  *
  * @link https://www.portaljuridicandorra.ad/R20160309B Historical ordinary seven/eight digit numbering
  * @link https://www.portaljuridicandorra.ad/R20170111A Ordinary uppercase O plus seven digits
- * @link https://bopadocuments.blob.core.windows.net/bopa-documents/035010/pdf/GR20230119_12_07_20.pdf Decree28/2023 Article5(8) ordinary PP plus seven digits
+ * @link https://bopadocuments.blob.core.windows.net/bopa-documents/035010/pdf/GR20230119_12_07_20.pdf Decree 28/2023 Article 5(8) ordinary PP plus seven digits
  */
 #[NumberType(iso: Iso::AD, kind: Kind::Document, name: 'Andorran passport number (qualified historical and current ordinary lexical representations)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'ad.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use Stdnum\Global\InvalidIswcException;
 
-/** @internal ISO15707:2022 section4.1; ISWC Agency identity and usage pages. */
+/** @internal ISO 15707:2022 section 4.1; ISWC Agency identity and usage pages. */
 final class IswcStructure
 {
     /** Called after the original input bound; exact grouping never discards work digits. */

@@ -22,7 +22,7 @@ final class NifFaker
         for ($i = 0; $i < 8; $i++) {
             $body .= $rng->nextInt(0, 9);
         }
-        // The D112 field explicitly names CNP / NIF and includes leading9.
+        // The D112 field explicitly names CNP / NIF and includes leading 9.
         // It invokes this equation for the NIF itself; no date is decoded.
         $remainder = Weighted::sum($body, [2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9]) % 11;
 

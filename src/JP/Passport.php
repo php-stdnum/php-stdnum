@@ -34,7 +34,7 @@ use Stringable;
  * ICAO MRZ controls are separate from the national number.
  * Sources, rules and limitations: docs/reference/jp.md#jp-passport-provenance.
  *
- * @link https://www.pref.kanagawa.jp/docs/h6d/passport/aboutpass.html Prefectural guidance before and after24March2025
+ * @link https://www.pref.kanagawa.jp/docs/h6d/passport/aboutpass.html Prefectural guidance before and after 24 March 2025
  * @link https://www.pref.saitama.lg.jp/passport/juryo/mikata.html Passport No. field
  */
 #[NumberType(iso: Iso::JP, kind: Kind::Document, name: 'Japanese passport number (qualified representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'jp.passport')]

@@ -14,10 +14,10 @@ use Stdnum\Algorithm\Weighted;
 use Stdnum\LU\LegalMatricule;
 use Stdnum\Support\Fake;
 
-/** @internal Ordinary SARL formation from RGD21.12.1987 Art1(2), lu.legal_matricule. */
+/** @internal Ordinary SARL formation from RGD 21.12.1987 Art. 1(2), lu.legal_matricule. */
 final class LegalMatriculeFaker
 {
-    /** RGD21.12.1987 Art1(2), as replaced16.03.1994. */
+    /** RGD 21.12.1987 Art. 1(2), as replaced 16.03.1994. */
     private const WEIGHTS = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
 
     public static function build(?int $year, ?int $seed, ?DateTimeImmutable $now): LegalMatricule
@@ -46,8 +46,8 @@ final class LegalMatriculeFaker
             }
         }
 
-        // The final body's weight2 is invertible mod11: at most one decimal
-        // candidate is unavailable. After excluding0000 at least eight remain.
+        // The final body's weight 2 is invertible mod 11: at most one decimal
+        // candidate is unavailable. After excluding 0000 at least eight remain.
         return new LegalMatricule($candidates[$rng->nextInt(0, count($candidates) - 1)]);
     }
 }

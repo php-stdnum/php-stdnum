@@ -231,8 +231,8 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
     }
 
     /**
-     * Ordinary complete dates1854..2053, female month+50; no overflow, EČP or
-     * exceptional remainder10 branch. Does not establish actual allocation.
+     * Ordinary complete dates 1854..2053, female month+50; no overflow, EČP or
+     * exceptional remainder-10 branch. Does not establish actual allocation.
      */
     public static function fake(
         ?DateTimeImmutable $birthDate = null,

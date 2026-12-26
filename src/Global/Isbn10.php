@@ -32,7 +32,7 @@ use Stringable;
  * without group/publisher allocation, title identity or book existence checks.
  * Rules, sources and limits: docs/reference/publications-and-products.md#global-isbn10-provenance.
  *
- * @link https://publications.gc.ca/collections/collection_2024/bac-lac/SN3-207-1984-eng.pdf National Library of Canada ISBN Users Manual1984, pages7–8
+ * @link https://publications.gc.ca/collections/collection_2024/bac-lac/SN3-207-1984-eng.pdf National Library of Canada ISBN Users Manual 1984, pages 7–8
  * @link https://www.isbn.org/faqs_general_questions Historical ISBN terminal X and MOD11
  * @link https://www.loc.gov/marc/bibliographic/bd020.html MARC21 ISBN-10 identity
  * @link https://www.isbn-international.org/range_file_generation Restricted range-data republication

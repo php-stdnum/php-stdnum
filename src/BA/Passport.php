@@ -29,12 +29,12 @@ use Stringable;
 
 /**
  * Bosnia and Herzegovina passport numbers in the qualified historical W representation only.
- * [CORROBORATED:ba-passport-w-subset] PRADO2014 ordinary W-series and ANNNNNNN numbering.
+ * [CORROBORATED:ba-passport-w-subset] PRADO 2014 ordinary W-series and ANNNNNNN numbering.
  * [UNSOURCED:ba-passport-allocation-history] Complete allocation, other series and history remain unqualified.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/ba.md#ba-passport-provenance.
  *
- * @link https://www.consilium.europa.eu/prado/en/BIH-AO-03001/index.html Ordinary2014 W series, numbering ANNNNNNN
+ * @link https://www.consilium.europa.eu/prado/en/BIH-AO-03001/index.html Ordinary 2014 W series, numbering ANNNNNNN
  */
 #[NumberType(iso: Iso::BA, kind: Kind::Document, name: 'Bosnia and Herzegovina passport number (qualified historical W representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'ba.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

@@ -86,7 +86,7 @@ use Stringable;
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/luxembourg-tin.pdf OECD (jurisdiction-supplied by Luxembourg) — Luxembourg — Information on Tax Identification Numbers
  * @link https://impotsdirects.public.lu/fr/az/n/num__ro_dossier.html Administration des contributions directes (ACD), Luxembourg — Numéro de dossier - Matricule - NIF ou TIN
  * @link https://ccss.public.lu/dam-assets/seculine/ccss-structure-numero-identite-FR.pdf Centre commun de la sécurité sociale (CCSS), Luxembourg — Structure du numéro d'identité (« matricule »), 'Personnes morales - structure 1'
- * @link https://data.legilux.public.lu/eli/etat/leg/rgd/1987/12/21/n1/consolide/20131207/fr/html RGD 21 December 1987, Art1(2), as replaced16 March1994 — ordinary legal-person formation
+ * @link https://data.legilux.public.lu/eli/etat/leg/rgd/1987/12/21/n1/consolide/20131207/fr/html RGD 21 December 1987, Art. 1(2), as replaced 16 March 1994 — ordinary legal-person formation
  * @link https://data.public.lu/fr/datasets/codes-des-formes-juridiques-tels-quutilises-dans-les-matricules-de-personnes-morales/ CTIE — legal-form codes used in legal-person matricules
  * @link https://guichet.public.lu/fr/entreprises/creation-developpement/obligations-fiscales-sociales/impots/inscription-tva.html Guichet.lu (Luxembourg government portal), on behalf of the… — Inscription à la TVA
  */
@@ -283,8 +283,8 @@ final readonly class LegalMatricule implements SemanticExtractor, BranchCorrobor
     }
 
     /**
-     * Ordinary-series SARL (legal form24) only. Year is the constitution year,
-     * defaulting to the reference civil year; explicit0000 means unknown.
+     * Ordinary-series SARL (legal form 24) only. Year is the constitution year,
+     * defaulting to the reference civil year; explicit 0000 means unknown.
      */
     public static function fake(?int $year = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
     {

@@ -39,7 +39,7 @@ final class VnrFaker
         $start = (string) $rng->nextInt(10, 99);
         $candidates = [];
         // A fixed two-digit prefix always has at least nine usable serials:
-        // varying the third digit with weight9 gives ten different residues mod11.
+        // varying the third digit with weight 9 gives ten different residues mod 11.
         for ($lastDigit = 0; $lastDigit <= 9; $lastDigit++) {
             $serial = $start.$lastDigit;
             $check = Weighted::sum($serial.$date, [3, 7, 9, 5, 8, 4, 2, 1, 6]) % 11;

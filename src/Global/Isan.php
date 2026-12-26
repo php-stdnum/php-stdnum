@@ -33,9 +33,9 @@ use Stringable;
  * [UNSOURCED:global-isan-allocation-unchecked] arithmetic accepts unknown allocations.
  * Sources, rules and limitations: docs/reference/publications-and-products.md#global-isan-provenance.
  *
- * @link https://www.iso.org/standard/83123.html Current ISO2023 identity and structure
- * @link https://isan.org/docs/isan_check_digit_calculation_v2.0.pdf Agency v2.0,23February2007,pp4–7:MOD37,36
- * @link https://www.isan.org/docs/isan_user_guide.pdf User Guide v2.4,5September2016,sections2.1–2.2
+ * @link https://www.iso.org/standard/83123.html Current ISO 2023 identity and structure
+ * @link https://isan.org/docs/isan_check_digit_calculation_v2.0.pdf Agency v2.0, 23 February 2007, pp. 4–7: MOD 37,36
+ * @link https://www.isan.org/docs/isan_user_guide.pdf User Guide v2.4, 5 September 2016, sections 2.1–2.2
  */
 #[GlobalNumberType(kind: Kind::AudiovisualWork, name: 'International Standard Audiovisual Number', abbreviation: 'ISAN', id: 'global.isan')]
 final readonly class Isan implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable

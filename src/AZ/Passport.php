@@ -33,8 +33,8 @@ use Stringable;
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/az.md#az-passport-provenance.
  *
- * @link https://frameworks.e-qanun.az/24/c_f_24012.html Decree687/2012 AnnexI ordinary type and numbering
- * @link https://president.az/az/articles/view/60201 Decree2178/2023 revised model without changing numbering clauses
+ * @link https://frameworks.e-qanun.az/24/c_f_24012.html Decree 687/2012 Annex I ordinary type and numbering
+ * @link https://president.az/az/articles/view/60201 Decree 2178/2023 revised model without changing numbering clauses
  */
 #[NumberType(iso: Iso::AZ, kind: Kind::Document, name: 'Azerbaijani passport number (qualified biometric ordinary representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'az.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

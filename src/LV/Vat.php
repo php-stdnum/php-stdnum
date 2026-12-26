@@ -93,8 +93,8 @@ use Stringable;
  *
  * Rules, sources and grades: docs/reference/lv.md#lv-vat-provenance
  *
- * @link https://www.vid.gov.lv/lv/media/31106/download VID — Reģistrācija PVN maksātāju reģistrā2025.gadā,31July2025 p24, personal-code attachment
- * @link https://likumi.lv/ta/id/296185-fizisko-personu-registra-likums Saeima — Fizisko personu reģistra likums, Art6(2), modern personal-code generation
+ * @link https://www.vid.gov.lv/lv/media/31106/download VID — Reģistrācija PVN maksātāju reģistrā2025.gadā, 31 July 2025 p. 24, personal-code attachment
+ * @link https://likumi.lv/ta/id/296185-fizisko-personu-registra-likums Saeima — Fizisko personu reģistra likums, Art. 6(2), modern personal-code generation
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/latvia-tin.pdf OECD (jurisdiction-supplied by Latvia) — Latvia — Information on Tax Identification Numbers
  * @link https://likumi.lv/ta/id/253451-pievienotas-vertibas-nodokla-likums Saeima (Latvia) — likumi.lv official consolidation — Pievienotās vērtības nodokļa likums
  * @link https://likumi.lv/ta/id/277257-noteikumi-par-nodoklu-maksataju-un-nodoklu-maksataju-strukturvienibu-registraciju-valsts-ienemumu-dienesta Ministru kabinets — MK noteikumi Nr. 537 (22.09.2015), p. 21

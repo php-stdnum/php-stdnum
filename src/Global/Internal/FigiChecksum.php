@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use InvalidArgumentException;
 
-/** @internal OMG FIGI 1.3 section6.1.2: double character values before summing decimal digits. */
+/** @internal OMG FIGI 1.3 section 6.1.2: double character values before summing decimal digits. */
 final class FigiChecksum
 {
     public static function checkDigit(#[\SensitiveParameter] string $body): int

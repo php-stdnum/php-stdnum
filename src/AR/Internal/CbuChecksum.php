@@ -21,7 +21,7 @@ final class CbuChecksum
         }
 
         // BCRA's repeating 9713 is aligned from the right: the rightmost
-        // body digit always has weight3, then1,7,9 moving left.
+        // body digit always has weight 3, then 1, 7, 9 moving left.
         $weights = strlen($body) === 7
             ? [7, 1, 3, 9, 7, 1, 3]
             : [3, 9, 7, 1, 3, 9, 7, 1, 3, 9, 7, 1, 3];

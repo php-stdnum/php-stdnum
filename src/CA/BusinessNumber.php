@@ -44,7 +44,7 @@ use Stringable;
  * Rules, sources and limitations: docs/reference/ca.md#ca-business-number-provenance
  *
  * @link https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/enabling-interoperability/gc-enterprise-data-reference-standards/data-reference-standard-business-number.html Government BN identity, CRA issuer and nine-digit representation
- * @link https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html CRA separates BN9 from program2/reference4
+ * @link https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html CRA separates BN9 from the program identifier and reference
  */
 #[NumberType(
     iso: Iso::CA,
