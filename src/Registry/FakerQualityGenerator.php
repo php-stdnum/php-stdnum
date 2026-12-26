@@ -43,8 +43,19 @@ final class FakerQualityGenerator
     {
         $policies = $this->policies();
         $entries = Registry::all();
-        if (array_column($policies, 'id') !== array_column($entries, 'id')) {
-            throw new RuntimeException('Faker quality policies must cover every actual registry ID exactly once in registry order.');
+        $found = array_column($policies, 'id');
+        $expected = array_column($entries, 'id');
+        if ($found !== $expected) {
+            $row = 0;
+            while (($found[$row] ?? null) === ($expected[$row] ?? null)) {
+                $row++;
+            }
+            throw new RuntimeException(sprintf(
+                'Faker quality policies must cover every actual registry ID exactly once in registry order. Row %d should be %s, found %s.',
+                $row + 1,
+                $expected[$row] ?? 'absent',
+                $found[$row] ?? 'nothing',
+            ));
         }
 
         $rows = [];
