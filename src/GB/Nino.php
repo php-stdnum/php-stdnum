@@ -174,4 +174,10 @@ final readonly class Nino implements Detectable, Fakeable, Formattable, Semantic
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

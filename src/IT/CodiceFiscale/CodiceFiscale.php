@@ -390,6 +390,12 @@ final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, Te
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     /**
      * Restores the value by validating it again against the same temporal reference.
      *

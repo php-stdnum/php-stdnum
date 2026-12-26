@@ -293,4 +293,10 @@ final readonly class Personnummer implements EncodesSex, TemporalDetectable, For
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

@@ -217,6 +217,12 @@ final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Fo
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     /**
      * The `DDMMYY` prefix is a real calendar date in the 1900s or the 2000s. The
      * two-digit year has no century marker, so — like the oracle — the 1900s are

@@ -171,4 +171,10 @@ final readonly class Pan implements Detectable, Fakeable, SemanticExtractor, For
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

@@ -233,4 +233,10 @@ final readonly class IdNr implements Detectable, Formattable, Fakeable, JsonSeri
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

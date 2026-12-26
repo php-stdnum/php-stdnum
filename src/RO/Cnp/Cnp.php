@@ -575,6 +575,12 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     public function jsonSerialize(): string
     {
         return $this->value;

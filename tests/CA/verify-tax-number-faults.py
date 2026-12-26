@@ -139,8 +139,8 @@ def main():
             (number + '-unsafe-fixed-message', exception,
              b"'CRA " + number.upper().encode() + b" has an invalid format: use ASCII digits without internal separators.'",
              b"'CRA " + number.upper().encode() + b" has an invalid format: use ASCII digits without internal separators.'.$value", privacy),
-            (number + '-invented-checksum-corroboration', native, b'        return [];',
-             b'        return [Corroboration::Checksum];', capability),
+            (number + '-invented-checksum-corroboration', native, b'corroboration(): array\n    {\n        return [];',
+             b'corroboration(): array\n    {\n        return [Corroboration::Checksum];', capability),
         ])
     originals = {p: (tree / p).read_bytes() for p in paths}
     control, all_names = run('control')

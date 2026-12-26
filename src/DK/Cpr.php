@@ -261,4 +261,10 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

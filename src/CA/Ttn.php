@@ -159,4 +159,10 @@ final readonly class Ttn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

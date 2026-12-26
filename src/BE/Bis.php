@@ -439,6 +439,12 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     /**
      * Re-insert the register's own `xxxxxx xxx.xx` dot into an already-masked
      * value. Kept separate from the masking so {@see Mask::window()} can keep its

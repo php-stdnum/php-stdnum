@@ -276,6 +276,12 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     /**
      * An artificial number exists only where it was explicitly allowed, so a
      * restored value is validated with artificial numbers allowed.

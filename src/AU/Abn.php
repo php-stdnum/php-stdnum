@@ -200,4 +200,10 @@ final readonly class Abn implements Detectable, Formattable, Fakeable, JsonSeria
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

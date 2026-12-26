@@ -74,13 +74,14 @@ final class SemanticIncrement
     }
 
     /** Permit explicit typed operations while preserving each captured interface list and method signature. */
-    public static function methodsOnly(array $before, array $interfaces, ?array $after, ?array $newInterfaces, ?string $class = null): bool
+    public static function methodsOnly(array $before, array $interfaces, ?array $after, ?array $newInterfaces): bool
     {
         if ($after === null || $interfaces !== $newInterfaces || $before !== array_intersect_key($after, $before)) {
             return false;
         }
         foreach (array_diff_key($after, $before) as $name => [$modifiers, $returnType, $byReference, $parameters]) {
-            if ($class === \Stdnum\Global\Imei::class && $name === '__debugInfo'
+            // A type may start to hide its value from print_r() and var_dump().
+            if ($name === '__debugInfo'
                 && [$modifiers, $returnType, $byReference, $parameters] === [ReflectionMethod::IS_PUBLIC, 'array', false, []]) {
                 continue;
             }

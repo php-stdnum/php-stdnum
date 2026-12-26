@@ -98,6 +98,8 @@ python3 tests/Integration/symfony/run.py --generate-fixture
 php -r 'require "vendor/autoload.php"; require "tests/Integration/doctrine/EntityFixtureGenerator.php"; echo Stdnum\Tests\Integration\DoctrineApplication\EntityFixtureGenerator::generate();' > tests/Integration/doctrine/entities/IdentifierRecord.generated.php
 ```
 
+A type that lists `Kind::Person` and not `Kind::Vat` returns an empty array from `__debugInfo()`, so `print_r()` and `var_dump()` do not show the number. The [debug output contract](../../tests/Contract/DebugOutputTest.php) finds these types in the registry.
+
 For native generation, maintain the [independent Faker roster and its reference dates](../../tests/Contract/FakeableContractTest.php) and the [reviewed domains](../../resources/registry/faker-quality.json). Record why a validator-only type lacks a generator. Run the identifier-specific fixture builders in check mode after changing their inputs. The CI configuration lists exact checks for data-backed schemes such as GS1 and DOI. [CI commands](../../.github/workflows/ci.yml)
 
 ### Changing an existing type or an adapter

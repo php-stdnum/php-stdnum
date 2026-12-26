@@ -216,6 +216,12 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     /**
      * For a known pre-2020 sole trader.
      *

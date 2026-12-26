@@ -162,4 +162,10 @@ final readonly class Cpf implements SemanticExtractor, Detectable, Fakeable, For
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

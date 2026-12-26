@@ -249,6 +249,12 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     /** For the personal registration route replaced in 2024. */
     public function toHistoricalVat(#[\SensitiveParameter] DateTimeImmutable $asOf): ?Vat
     {

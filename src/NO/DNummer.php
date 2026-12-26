@@ -188,4 +188,10 @@ final readonly class DNummer implements SemanticExtractor, Detectable, Fakeable,
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

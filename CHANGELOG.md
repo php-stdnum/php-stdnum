@@ -14,6 +14,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - Accepting a UK VAT number, a UTR, a Czech birth number, a Lithuanian personal code or an Indian GSTIN no longer loads the catalogue of unsupported identifiers. Results are unchanged.
 - Framework adapters, EU VAT validation and detection in one country no longer search the whole registry for every value. Results are unchanged.
 - Seven classes behind the framework adapters and the method `Registry::flush()` now carry `@internal`. No guide documents them. Static analysis can report code that uses them. The compatibility promise is unchanged.
+- `print_r()` and `var_dump()` now hide the number of every type that lists `Kind::Person` and not `Kind::Vat`. This adds 44 types, such as `RO\Cnp\Cnp` and `US\Ssn`. The British UTR is hidden too, because it can belong to a person. Value access, string conversion, JSON, native serialization, `var_export()` and `dump()` still show it. `EU\Eori` and most VAT types still show their number in `print_r()` and `var_dump()` too, and it can be personal. [Guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#protect-diagnostics-and-application-data)
 
 ### Fixed
 
@@ -26,6 +27,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - **Remove every condition on the retired names.** `instanceof ExistenceVerifiable`, `method_exists()`, `class_exists()` and registry filters that refer to them become false without an error. The application then skips the VIES check and nothing reports it. [Find these conditions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#eligible-vat-types)
 - **Convert stored verification results while v0.5.1 is installed.** Without the old classes, `unserialize()` can return `false` for a whole payload and `session_start()` can discard the session. Check queues, sessions and your own storage. Restart workers after the update.
 - **Keep a way back.** Commit the application with its `composer.json` and `composer.lock` at each step. To roll back, restore all three, run `composer install` and restart workers.
+- **Review code that uses the output of `print_r()` or `var_dump()`, such as a test or a cache key.** It no longer contains the number of the 45 types under **Changed**, so `print_r()` gives the same text for two different numbers of one type.
 
 ## [0.5.1] - 2026-12-23
 

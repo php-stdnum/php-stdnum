@@ -385,4 +385,10 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

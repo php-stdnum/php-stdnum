@@ -209,6 +209,12 @@ final readonly class Emso implements EncodesSex, TemporalDetectable, Formattable
         return $this->value;
     }
 
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
+
     /**
      * The weighted mod-11 check digit over the first twelve digits, per ZPIZ
      * *Modul 11* (Priloga 6): `K = 11 − (Σ wᵢ·dᵢ mod 11)`, with two seams —

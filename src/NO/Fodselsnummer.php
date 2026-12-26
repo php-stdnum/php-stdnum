@@ -187,4 +187,10 @@ final readonly class Fodselsnummer implements SemanticExtractor, Detectable, Fak
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

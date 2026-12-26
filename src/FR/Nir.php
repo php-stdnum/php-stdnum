@@ -254,4 +254,10 @@ final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattabl
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

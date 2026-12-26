@@ -102,10 +102,15 @@ What a debug dump shows depends on the type:
 | Type | `print_r()` and `var_dump()` | `var_export()` and the Symfony or Laravel `dump()` |
 | --- | --- | --- |
 | Implements `Stdnum\Contract\SensitiveIdentifier` | Hide the number | Hide the number |
+| Any other type that lists `Kind::Person` and not `Kind::Vat`, such as `RO\Cnp\Cnp` and `US\Ssn`, and `GB\Utr`, since v0.6.0 | Hide the number | Show the number |
 | `Stdnum\Global\Imei`, since v0.5.0, including an object obtained from a MEID | Hide the number | Show the number |
 | Every other type | Show the number | Show the number |
 
-The last group includes national personal numbers such as `RO\Cnp\Cnp`, and also `EU\Eori` and `EU\Vat`, which can contain one. Its types and IMEI have a public `value` property. For every type, `value()`, string conversion, JSON and native serialization return the full number. Keep these representations out of logs.
+The second row leaves out VAT types because businesses print their numbers on invoices.
+
+**A number in the last row can still be personal.** `EU\Eori` and most VAT types belong there. The VAT number of a Swedish sole trader contains the personnummer. A Latvian VAT number can contain the personal code, and a Bulgarian one from before 2024 the ЕГН. [VAT numbers built from personal fields](european-business.md#personal-and-organisation-tax-fields)
+
+Outside the first row, every type has a public `value` property. An array cast and `dd()` therefore show the number too, and so can a failed PHPUnit assertion. For every type, `value()`, string conversion, JSON and native serialization return it in full. Keep these representations out of logs.
 
 Library-owned diagnostics use protected parameters, value-independent messages and safe framework errors. `SensitiveIdentifier` identifies types whose package exceptions also redact the input property. Existing public exception properties for other types can retain bounded input. Frameworks may retain the submitted value in request objects, form views, violation roots and profiler data. PHP can print named-argument labels in traces, so use fixed argument names and avoid unpacking request keys into them.
 

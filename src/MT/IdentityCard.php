@@ -237,4 +237,10 @@ final readonly class IdentityCard implements BranchFaceted, Detectable, Formatta
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

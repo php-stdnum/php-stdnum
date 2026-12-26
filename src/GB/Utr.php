@@ -168,4 +168,10 @@ final readonly class Utr implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

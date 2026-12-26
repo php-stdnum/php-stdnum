@@ -174,4 +174,10 @@ final readonly class Sin implements SemanticExtractor, Detectable, Fakeable, For
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

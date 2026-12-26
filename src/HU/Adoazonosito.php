@@ -242,4 +242,10 @@ final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fa
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

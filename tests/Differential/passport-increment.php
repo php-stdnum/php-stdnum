@@ -206,7 +206,7 @@ foreach ($old as $class) {
         $after['interfaces'][$class] ?? null,
     ];
     $preserved = match (true) {
-        $methodsOnly => SemanticIncrement::methodsOnly(...$contracts, class: $class),
+        $methodsOnly => SemanticIncrement::methodsOnly(...$contracts),
         $semantic => SemanticIncrement::preserved(...$contracts),
         default => IncrementFakers::contractsMatch(...$contracts, added: in_array($oldRows[$class]['id'], $newFakerIds, true)),
     };

@@ -164,4 +164,10 @@ final readonly class Itin implements SemanticExtractor, Detectable, Formattable,
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

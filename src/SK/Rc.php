@@ -241,4 +241,10 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

@@ -300,4 +300,10 @@ final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBi
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

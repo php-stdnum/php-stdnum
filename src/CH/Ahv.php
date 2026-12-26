@@ -145,4 +145,10 @@ final readonly class Ahv implements Detectable, Formattable, JsonSerializable, S
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

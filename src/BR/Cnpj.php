@@ -191,4 +191,10 @@ final readonly class Cnpj implements Detectable, Fakeable, SemanticExtractor, Fo
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

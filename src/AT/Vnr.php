@@ -224,4 +224,10 @@ final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, For
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }

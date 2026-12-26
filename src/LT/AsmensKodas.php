@@ -238,4 +238,10 @@ final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, Tempor
     {
         return $this->value;
     }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
+    }
 }
