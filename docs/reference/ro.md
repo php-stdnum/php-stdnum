@@ -80,6 +80,8 @@ The Ministry of Internal Affairs assigns a *cod numeric personal* (CNP) to peopl
 
 For S=7/8 the parser first tries 20YY and then 19YY, using a real, nonfuture date. The interpretation is **UNSOURCED** as an issuance rule. `centuryIsInferred` marks it and `getBirthDateCandidates()` exposes alternatives. Rejecting a future date is library policy (`ro-cnp-future-date`). The 2016 TIN sheet allowed S=9, while the 2025 edition gives “In the range 1...8” for the CNP. Use the separate [ANAF NIF](#ro-nif-and-district-codes) for the tax-administration identifier.
 
+**Evidence limit.** Passing every check shows a well-formed number. It does not show that the CNP was issued or who holds it.
+
 **Generation.** All eight named arguments to `Cnp::fake()` default to `null`.
 
 | Argument | Type when supplied | Effect |

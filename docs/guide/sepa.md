@@ -3,9 +3,9 @@
 Use `Stdnum\Global\SepaCreditorIdentifier` to build a SEPA Direct Debit
 creditor identifier (CI) when you know the national scheme and the
 additional fields. You can also extract a typed national number from
-a qualifying CI. Both operations are local. Neither establishes that
-a payment service provider (PSP) has issued the CI or that a creditor
-has a mandate to collect funds.
+a qualifying CI or compare two CIs. Every operation is local. None
+establishes that a payment service provider (PSP) has issued the CI or
+that a creditor has a mandate to collect funds.
 
 ## Compare identifiers on import
 
