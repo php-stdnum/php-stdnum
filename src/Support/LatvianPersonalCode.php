@@ -35,7 +35,7 @@ use Stdnum\Algorithm\Weighted;
  * the check-digit validity and the birth-date result **separately**, letting each
  * caller apply its own reason mapping and policy; the birth date is **null** for
  * the date-less new form. Callers **must not enforce `checkDigitValid` on the new
- * form** ({@see isDateless}) — its eleventh digit is random, so enforcing a
+ * form** ({@see isDateless()}) — its eleventh digit is random, so enforcing a
  * checksum would reject ~90% of legally-issued codes (a false-negative that
  * python-stdnum and others carry; lv.vat). The calendar + future-date check test is
  * delegated to {@see BirthDate}.

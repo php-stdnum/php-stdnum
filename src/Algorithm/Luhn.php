@@ -56,7 +56,7 @@ final class Luhn
     /**
      * The raw Luhn residue of $digits: the checksum sum taken mod 10.
      *
-     * Zero exactly when $digits is Luhn-valid — the basis of {@see isValid}.
+     * Zero exactly when $digits is Luhn-valid — the basis of {@see isValid()}.
      * Exposed because some national schemes derive their own check digit from
      * this residue rather than completing it to a multiple of ten: the Austrian
      * UID, for instance, takes `(6 - checksum(payload)) mod 10`. This is the

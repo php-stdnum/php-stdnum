@@ -49,7 +49,7 @@ use Stdnum\Support\Redact;
 abstract class InvalidNumberException extends DomainException
 {
     /**
-     * The input label, bounded by {@see Redact::label} or redacted by the type.
+     * The input label, bounded by {@see Redact::label()} or redacted by the type.
      */
     public readonly string $value;
 
