@@ -37,6 +37,10 @@ final class IdentifierValidator extends ConstraintValidator
 
     private readonly IdentifierCodecFactory $codecs;
 
+    /**
+     * @param IdentifierCodecFactory|null $codecs     Internal. Leave it null.
+     * @param TranslatorInterface|null    $translator Resolves the named message keys of the `validators` domain.
+     */
     public function __construct(?IdentifierCodecFactory $codecs = null, private readonly ?TranslatorInterface $translator = null)
     {
         $this->codecs = $codecs ?? new IdentifierCodecFactory();

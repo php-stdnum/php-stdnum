@@ -12,7 +12,7 @@ The shared scalar guard checks 128 bytes before normalization. Exceeding it retu
 
 A validator can report `UnsupportedIdentifierClass` when it recognises a different identifier. A declared gap without a reliable matcher still goes through ordinary validation. For example, the [Swedish personnummer validator](../reference/se.md#se-personnummer-provenance) cannot reliably distinguish a GD-nummer from other registrations.
 
-Use `SemanticExtractor` for explicitly requested, type-specific fields. Prefer a method such as `serialNumber()` to a new getter that an object normalizer could discover automatically. Implement [shared personal capabilities](../reference/api.md#comparing-personal-fields) only for supported interpretations. Missing information must remain distinguishable from a failed comparison. Keep native validation and the civil age reference independent.
+Use `SemanticExtractor` for explicitly requested, type-specific fields. Prefer a method such as `serialNumber()` to a new getter that an object normalizer could discover automatically. Implement [shared personal capabilities](../reference/api.md#comparing-personal-fields) only for supported interpretations. Missing information must remain distinguishable from a failed comparison. Add a new capability as a new interface. A new method on an existing interface breaks every class outside this package that implements it. Keep native validation and the civil age reference independent.
 
 ## Portability and shared primitives
 

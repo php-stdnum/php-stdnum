@@ -36,7 +36,8 @@ interface BranchFaceted
 {
     /**
      * The kind facets **this** value serves — a subset of the type's declared
-     * `#[NumberType]` kinds.
+     * `#[NumberType]` kinds. {@see \Stdnum\EU\Vat} is the exception. It declares only
+     * `vat` and returns the kinds of the national number.
      *
      * Must never be empty: a value that validated serves at least the purpose its
      * type exists for.

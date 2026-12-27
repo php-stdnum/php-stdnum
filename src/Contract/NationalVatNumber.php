@@ -16,6 +16,9 @@ namespace Stdnum\Contract;
  *
  * The public constructor keeps stripping a leading prefix for standalone use
  * (`DE\Vat::parse('DE135792460')`); only the dispatcher path is prefix-free.
+ *
+ * {@see \Stdnum\EU\Vat::fromNational()} accepts only registered national types. It
+ * throws an `InvalidArgumentException` for any other implementation.
  */
 interface NationalVatNumber extends Detectable
 {

@@ -12,7 +12,10 @@ use Attribute;
 use Stdnum\Kind;
 use Stdnum\Scheme;
 
-/** Build-time metadata for an international scheme; never a country (docs/development/architecture.md#registry-and-detection). */
+/**
+ * Build-time metadata for an international scheme; never a country (docs/development/architecture.md#registry-and-detection).
+ * Like {@see NumberType}, it does not register a class of your own.
+ */
 #[Attribute(Attribute::TARGET_CLASS)]
 final readonly class GlobalNumberType
 {

@@ -9,7 +9,9 @@ declare(strict_types=1);
 namespace Stdnum\Contract;
 
 /**
- * Tier-1 capability: a number type that participates in `detect()`.
+ * Tier-1 capability: a registered number type that `detect()` can try.
+ * The detector takes its classes from the registry. Implementing this interface
+ * does not add a class to it.
  *
  * A `Detectable` is a {@see Validator} that additionally (a) declares its
  * corroboration surface — what structure it actually validates — so the detector

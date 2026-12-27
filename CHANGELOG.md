@@ -18,6 +18,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - `PersonalRequirements` has the option `allowInferredBirthDate`. A CNP that starts with 7 or 8 does not state the century of birth. With the option, an age limit uses the most recent possible date, as the removed CNP rules did. [Example](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/personal-requirements.md#romanian-cnp-without-a-stated-century)
 - `PersonalRequirements` works without a reference day. It then compares with the current day of each check, also in a worker that runs for weeks.
 - `RO\Cnp\Cnp` lists its possible birth dates through `Contract\EncodesBirthDateCandidates`. The new interface `Contract\InfersBirthDate` adds the date that a type prefers. Only `RO\Cnp\Cnp` implements it.
+- A guide shows [which interfaces you can implement](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#implement-an-interface-in-your-application) in your application and which methods accept your class.
 
 ### Changed
 
@@ -27,7 +28,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - `PersonalRequirements` now compares an age limit or an exact birth date with every possible birth date of a CNP that starts with 7 or 8. If all of them meet the requirement, the check succeeds. If none does, it reports `requirement_mismatch`. Before, it always reported `requirement_unavailable`. Belgian numbers already worked this way. No other type changes.
 - Accepting a UK VAT number, a UTR, a Czech birth number, a Lithuanian personal code or an Indian GSTIN no longer loads the catalogue of unsupported identifiers. Results are unchanged.
 - Framework adapters, EU VAT validation and detection in one country no longer search the whole registry for every value. Results are unchanged.
-- Seven classes behind the framework adapters and the method `Registry::flush()` now carry `@internal`. No guide documents them. Static analysis can report code that uses them. The compatibility promise is unchanged.
+- Seven classes behind the framework adapters and the method `Registry::flush()` now carry `@internal`. Static analysis can now flag calls to them. Review direct uses before upgrading.
 - `print_r()` and `var_dump()` now hide the number of every type that lists `Kind::Person` and not `Kind::Vat`. This adds 44 types, such as `RO\Cnp\Cnp` and `US\Ssn`. The British UTR is hidden too, because it can belong to a person. Value access, string conversion, JSON, native serialization, `var_export()` and `dump()` still show it. `EU\Eori` and most VAT types still show their number in `print_r()` and `var_dump()` too, and it can be personal. [Guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#protect-diagnostics-and-application-data)
 
 ### Fixed

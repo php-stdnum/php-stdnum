@@ -9,15 +9,16 @@ declare(strict_types=1);
 namespace Stdnum\Contract;
 
 /**
- * Core (Tier-0) capability of a validated standardized-number value object.
+ * A validated identifier and its text.
  *
- * Implementations are `final readonly` value objects whose mere existence
- * guarantees validity: the constructor validates end-to-end and throws
- * {@see \Stdnum\InvalidNumberException} (carrying a typed {@see InvalidReason})
- * on any failure. The static entry points `parse()`, `tryParse()`, `isValid()`
- * and check() follow docs/development/testing.md#generated-files-and-fixtures.
- * They are defined on each concrete type because
- * their option lists vary per number type.
+ * Every registered type is a `final readonly` value object. Its constructor checks
+ * the whole number and throws {@see \Stdnum\InvalidNumberException} with a typed
+ * {@see InvalidReason}. The concrete class defines `parse()`, `tryParse()`,
+ * `isValid()` and `check()`, because their options differ between types. See
+ * docs/reference/api.md#validation.
+ *
+ * {@see \Stdnum\Semantic\PersonalRequirements} also accepts a class of your own.
+ * The registry, detection and the framework adapters accept only registered types.
  */
 interface Validator
 {
