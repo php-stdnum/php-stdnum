@@ -90,6 +90,38 @@ it('discovers its only provider and registers no rule name beyond stdnum', funct
         ->and([array_keys($validator->extensions), array_keys($validator->replacers)])->toBe([['stdnum'], ['stdnum']]);
 });
 
+it('waits for the validator and registers its rule on every new instance', function (): void {
+    $container = new Container();
+    // Casts and resources need no validator, so an application can omit Laravel's provider.
+    (new StdnumServiceProvider($container))->boot();
+    $container->singleton('validator', static fn (): Factory => new Factory(new Translator(new FileLoader(new Filesystem(), __DIR__), 'en')));
+    $errors = static fn (): array => $container->make('validator')->make(['id' => '?'], ['id' => 'stdnum:ro.cnp'])->errors()->all();
+
+    expect($errors())->toBe(['The id has an invalid format.']);
+    $container->forgetInstance('validator');
+    expect($errors())->toBe(['The id has an invalid format.']);
+});
+
+it('leaves the rule name cnp to the application, whichever provider boots first', function (bool $packageFirst): void {
+    $container = new Container();
+    $package = static fn () => (new StdnumServiceProvider($container))->boot();
+    $aged = static fn (string $years): IdentifierRule => IdentifierRule::for('ro.cnp', requirements: new PersonalRequirements(minAge: (int) $years, allowInferredBirthDate: true));
+    $application = static fn () => $container->afterResolving('validator', static function (Factory $factory) use ($aged): void {
+        $factory->extend('cnp', static fn (string $attribute, mixed $value, array $parameters): bool => $aged($parameters[0])->failureCode($value) === null, 'The :attribute must belong to a person aged :years or over.');
+        $factory->replacer('cnp', static fn (string $message, string $attribute, string $rule, array $parameters): string => str_replace(':years', $parameters[0], $message));
+    });
+    foreach ($packageFirst ? [$package, $application] : [$application, $package] as $boot) {
+        $boot();
+    }
+    $container->singleton('validator', static fn (): Factory => new Factory(new Translator(new FileLoader(new Filesystem(), __DIR__), 'en')));
+    $errors = static fn (string $value, array $messages = []): array => $container->make('validator')
+        ->make(['id' => $value], ['id' => ['stdnum:ro.cnp', 'cnp:18']], $messages)->errors()->all();
+
+    expect($errors('1850314011238'))->toBe([])
+        ->and($errors(Cnp::fake(minAge: 5, maxAge: 5, seed: 3)->value))->toBe(['The id must belong to a person aged 18 or over.'])
+        ->and($errors('?', ['id.cnp' => 'Ask for :years in :attribute.']))->toBe(['The id has an invalid format.', 'Ask for 18 in id.']);
+})->with(['package first' => true, 'application first' => false]);
+
 it('describes a failure the package callback did not produce', function (): void {
     $factory = genericLaravel();
     $factory->extend('stdnum', static fn (): bool => false);

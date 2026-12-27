@@ -14,6 +14,7 @@ use Illuminate\Foundation\Bootstrap\RegisterProviders;
 use Illuminate\Foundation\PackageManifest;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Validation\Factory;
+use Illuminate\Validation\ValidationServiceProvider;
 use PHPUnit\Framework\TestCase;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
@@ -117,6 +118,18 @@ final class DiscoverySuite extends TestCase
             self::assertSame([], self::ruleNames($app));
             self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => [IdentifierRule::for('ro.cnp')]])->passes());
             self::assertSame('data', JsonResource::$wrap);
+        } finally {
+            removeIdentifierTestApp($app, $this);
+        }
+    }
+
+    public function testAnApplicationWithoutTheValidationProviderBoots(): void
+    {
+        $app = identifierTestApp(omit: [ValidationServiceProvider::class]);
+        try {
+            self::assertFalse($app->bound('validator'));
+            self::assertCount(1, $app->getProviders(StdnumServiceProvider::class));
+            self::assertSame('identifier', $app['translator']->get('stdnum::validation.resource_label'));
         } finally {
             removeIdentifierTestApp($app, $this);
         }

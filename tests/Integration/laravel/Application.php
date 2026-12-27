@@ -53,7 +53,7 @@ final class ApplicationCnpProvider extends ServiceProvider
     }
 }
 
-function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative', string $presence = 'required', bool $optOut = false, bool $manual = false, ?array $providers = null, ?string $languageRoot = null): Application
+function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative', string $presence = 'required', bool $optOut = false, bool $manual = false, ?array $providers = null, ?string $languageRoot = null, array $omit = []): Application
 {
     Facade::clearResolvedInstances();
     \Illuminate\Foundation\Bootstrap\RegisterProviders::flushState();
@@ -62,7 +62,8 @@ function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative'
         mkdir($base.'/'.$path, 0o700, true);
     }
     file_put_contents($base.'/composer.json', json_encode(['extra' => ['laravel' => ['dont-discover' => $optOut ? ['php-stdnum/php-stdnum'] : []]]], JSON_THROW_ON_ERROR));
-    file_put_contents($base.'/config/app.php', "<?php return ['env'=>'testing','debug'=>false,'key'=>'stdnum-integration-test-key-00000','cipher'=>'AES-256-CBC','locale'=>'en','fallback_locale'=>'en'];");
+    file_put_contents($base.'/config/app.php', "<?php return ['env'=>'testing','debug'=>false,'key'=>'stdnum-integration-test-key-00000','cipher'=>'AES-256-CBC','locale'=>'en','fallback_locale'=>'en'"
+        .($omit === [] ? '' : ",'providers'=>".var_export(ServiceProvider::defaultProviders()->except($omit)->toArray(), true)).'];');
     if ($manual) {
         $providers ??= [\Stdnum\Laravel\StdnumServiceProvider::class];
         file_put_contents($base.'/bootstrap/providers.php', '<?php return '.var_export($providers, true).';');
