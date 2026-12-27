@@ -249,6 +249,16 @@ it('uses the mapped column length when generating a string declaration', functio
         ->and($type->getSQLDeclaration(['length' => 24], $platform))->toBe('VARCHAR(24)');
 });
 
+it('refuses the blanks that a database adds to a wider CHAR column', function (): void {
+    $type = new \Stdnum\Doctrine\Types\Generated\FrPassportType();
+    $platform = new \Doctrine\DBAL\Platforms\PostgreSQLPlatform();
+    $stored = IdentifierSamples::all()[$type::IDENTIFIER_CLASS]['canonical'];
+
+    expect($type->convertToPHPValue($stored, $platform)?->compact())->toBe($stored)
+        ->and(fn () => $type->convertToPHPValue($stored.'   ', $platform))
+        ->toThrow(IdentifierConversionException::class);
+});
+
 it('converts every registered identifier with one stateless generated Doctrine type', function (string $class, array $sample): void {
     $registry = new TypeRegistry();
     IdentifierTypeRegistry::registerAll($registry);
