@@ -82,7 +82,7 @@ def main():
          'testInstalledSerializerDoesNotActivatePackageNormalizerByItself', 1),
         ('missing-serializer-silently-skipped', 'minimal', extension,
          "throw new LogicException('Install symfony/serializer before enabling stdnum.serializer.enabled.');", 'return;',
-         'testSerializerEnablesIndependentlyAndCoversAll56Classes', 1),
+         'testSerializerEnablesIndependentlyAndCoversEveryRegisteredClass', 1),
         ('wrong-normalizer-priority', 'full', extension,
          "->addTag('serializer.normalizer', ['priority' => 1000])", "->addTag('serializer.normalizer', ['priority' => -2000])",
          'testSerializerPriorityHonoursSelectedMaskBeforeCoreJson', 1),

@@ -136,7 +136,7 @@ final class InstallationSuite extends TestCase
         }
     }
 
-    public function testSerializerEnablesIndependentlyAndCoversAll56Classes(): void
+    public function testSerializerEnablesIndependentlyAndCoversEveryRegisteredClass(): void
     {
         $installed = interface_exists(\Symfony\Component\Serializer\Normalizer\NormalizerInterface::class);
         $kernel = new InstallationKernel(['validation' => false, 'forms' => false, 'serializer' => ['enabled' => true]], ['serializer' => ['enabled' => $installed]]);
