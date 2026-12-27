@@ -29,6 +29,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - Four error messages and three explanations in `IDENTIFIERS.md` no longer join words and numbers. The messages belong to the Austrian, Lithuanian and Slovenian generators and to the Belgian OGM/VCS check.
 - Registry explanations, the [generation catalogue](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/faker-quality.md) and the reference pages gained many missing spaces between words and numbers.
 - Symfony applications can enable `stdnum.doctrine.enabled` and also decorate `doctrine.dbal.connection_factory`. Before, the container failed to compile.
+- The FakerPHP provider names a registered type that has no generator. Before, the message was the same as for an unknown selector.
 
 ### Upgrade notes
 
