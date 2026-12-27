@@ -865,4 +865,18 @@ final class EloquentSuite extends TestCase
         $this->expectException(InvalidArgumentException::class);
         new IdentifierCast('unregistered.identifier');
     }
+
+    public function testAnArgumentAfterTheSelectorIsRefused(): void
+    {
+        $record = new class () extends Model {
+            protected function casts(): array
+            {
+                return ['identifier' => IdentifierCast::class.':ro.cnp,masked'];
+            }
+        };
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('IdentifierCast accepts only a registered identifier selector.');
+        $record->identifier = IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid'];
+    }
 }
