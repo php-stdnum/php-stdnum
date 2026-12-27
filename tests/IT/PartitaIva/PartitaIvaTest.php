@@ -72,7 +72,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($iva->format())->toBe('70000000011')
         ->and($iva->format(PartitaIvaFormat::Raw))->toBe('70000000011')
-        ->and($iva->format(PartitaIvaFormat::Masked))->toBe('*******0011')
+        ->and($iva->format(PartitaIvaFormat::Masked))->toBe('**********1')
         ->and($iva->format(PartitaIvaFormat::Separated))->toBe('7000000 001 1');
 });
 

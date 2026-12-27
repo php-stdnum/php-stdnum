@@ -36,7 +36,8 @@ function visibleInMasks(): array
         // Bank accounts and cards.
         'global.iban' => [0, -1],
         'global.payment_card_pan' => [-4, -3, -2, -1],
-        // Business and VAT numbers.
+        // Business and VAT numbers. The visible characters state no sex, birth date or region of a
+        // person. The suffix of a Dutch VAT number can suggest a sole trader.
         'at.vat' => [0, -2, -1],
         'au.acn' => [0, -1],
         'au.arbn' => [0, -1],
@@ -60,7 +61,7 @@ function visibleInMasks(): array
         'global.gln' => [0, -1],
         'global.lei' => [0, -1],
         'hu.vat' => [-1],
-        'it.partita_iva' => [-4, -3, -2, -1],
+        'it.partita_iva' => [-1],
         'lt.vat' => [-1],
         'lu.legal_matricule' => [0, 1, 2, 3, 4, 5, -1],
         'lu.vat' => [-2, -1],

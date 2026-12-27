@@ -230,7 +230,7 @@ final readonly class PartitaIva implements Detectable, NationalVatNumber, Format
     {
         return match ($format) {
             PartitaIvaFormat::Raw => $this->value,
-            PartitaIvaFormat::Masked => Mask::window($this->value, 0, 7),
+            PartitaIvaFormat::Masked => Mask::revealTrailing($this->value, 1),
             PartitaIvaFormat::Separated => sprintf(
                 '%s %s %s',
                 substr($this->value, 0, 7),

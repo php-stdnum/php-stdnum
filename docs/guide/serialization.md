@@ -51,7 +51,7 @@ A mask is for a screen, a receipt or a support message. It hides characters in o
 | Every type with the `person` kind in the registry, such as a CNP, a PESEL, a US social security number or a Spanish VAT number | Nothing |
 | IBAN | The first and the last character |
 | Payment card number | The last four digits |
-| Some other business and VAT numbers, such as a German VAT number or a French SIREN | A few characters, for example the last two. |
+| Some other business and VAT numbers, such as a German VAT number or a French SIREN | A few characters, for example the last two. They say nothing about a person, with one exception. The last two digits of a Dutch VAT number can suggest a sole trader. |
 | Some public codes, such as an ISBN, an ISIN or an ORCID iD | The first and the last character |
 | Every other type | Nothing |
 
