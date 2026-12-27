@@ -59,7 +59,7 @@ The actual 256-page PDF was acquired, page 161 rendered and visually read.
    presentation; this API's exact compact representation omits it. The manual
    is a state receiving/electoral publication, not the passport issuing body's
    complete production specification. Its width/position evidence and specimen
-   therefore grade **CORROBORATED** under Authority and scope.
+   therefore grade **CORROBORATED** under [Authority and scope](../development/architecture.md#authority-and-scope).
 
 2. **Historical international use — SOURCED context, independent identity
    bridge.** Uzbekistan's [fifth report to the UN Human Rights Committee,

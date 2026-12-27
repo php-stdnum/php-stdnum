@@ -220,7 +220,7 @@ p. 4, identifies the number as «DK – Dänische UID» and «VAT format» with 
 digits. The introduction says the respective Member States approved publication
 under bilateral agreements; it does not identify a Danish technical original.
 This is an official cross-country formation publication, **CORROBORATED** rather
-than a new Danish issuer citation under Authority and scope. The national VAT identity is
+than a new Danish issuer citation under [Authority and scope](../development/architecture.md#authority-and-scope). The national VAT identity is
 separately established by momsbekendtgørelsen § 102: DK plus the CVR or SE number
 (the [official PDF](https://www.retsinformation.dk/eli/lta/2023/1435/pdf) was re-read,
 p. 19). BMF's table supplies the full weights `2,7,6,5,4,3,2,1`, divisibility by

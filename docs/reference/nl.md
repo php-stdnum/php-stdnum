@@ -272,7 +272,7 @@ The national value has nine digits, the letter `B` and two more digits. The pars
 
 ### Limits of the evidence
 
-- **CORROBORATED.** btw-id checks (elfproef and ISO 7064 MOD 97,10 over "NL"+number) (`nl-vat-checks`). BMF November 2020 pp. 14–17 explicitly defines both computations, modern parallel populations, NL prefix participation and final pair 02–98. The Belastingdienst format page read 2026-11-05 gives no arithmetic. BMF is an independent official cross-country witness; the business.gov.nl specimen is another witness, and python-stdnum with its derivatives one implementation lineage. **Open question.** A Dutch issuing-authority publication of the btw-id checksums; BMF does not meet Authority and scope's issuing-body definition.
+- **CORROBORATED.** btw-id checks (elfproef and ISO 7064 MOD 97,10 over "NL"+number) (`nl-vat-checks`). BMF November 2020 pp. 14–17 explicitly defines both computations, modern parallel populations, NL prefix participation and final pair 02–98. The Belastingdienst format page read 2026-11-05 gives no arithmetic. BMF is an independent official cross-country witness; the business.gov.nl specimen is another witness, and python-stdnum with its derivatives one implementation lineage. **Open question.** A Dutch issuing-authority publication of the btw-id checksums; BMF does not meet [Authority and scope](../development/architecture.md#authority-and-scope)'s issuing-body definition.
 
 ### Issuance and scope
 

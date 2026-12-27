@@ -180,11 +180,11 @@ The UPU names the five-digit **Postcode** and says “The Vatican uses the same 
 
 ## Postal routing in the registry
 
-Postal routing is a public purpose under the authority-purpose model in Registry and detection. The UPU describes a postcode as a component used in sorting and routing mail. A country profile records which operator, field and period its rules cover. [UPU Addressing Solutions](https://www.upu.int/en/postal-solutions/programmes-services/addressing-solutions)
+Postal routing is a public purpose under the authority-purpose model in [Registry and detection](../development/architecture.md#registry-and-detection). The UPU describes a postcode as a component used in sorting and routing mail. A country profile records which operator, field and period its rules cover. [UPU Addressing Solutions](https://www.upu.int/en/postal-solutions/programmes-services/addressing-solutions)
 
 Each supported system has a country class with the primary kind `Kind::PostalRouting` (`postal_routing`). Use `Registry::byKind(Kind::PostalRouting)` to list them. You can resolve a type by its exact selector or fully qualified class name. Detection requires an explicit scope and ranks candidates by the checks they pass. Local terms may identify the same field in upstream libraries. The country reference records its canonical ID. An overlapping grammar, a routing dependency or a territorial spelling does not create another selector.
 
-The parser validates the documented structural domain offline. It preserves every significant digit and letter in canonical text. The national profile defines which presentations can be parsed and which spacing, case or punctuation is normalized. String conversion and JSON return canonical text. Select the masked format for display. Country/facet filtering and ambiguous short numeric matches follow Registry and detection. A format match alone supplies zero corroboration.
+The parser validates the documented structural domain offline. It preserves every significant digit and letter in canonical text. The national profile defines which presentations can be parsed and which spacing, case or punctuation is normalized. String conversion and JSON return canonical text. Select the masked format for display. Country/facet filtering and ambiguous short numeric matches follow [Registry and detection](../development/architecture.md#registry-and-detection). A format match alone supplies zero corroboration.
 
 Qualify each native Faker independently. A synthetic structurally valid result can coincide with an assigned code. Postal assignment, deliverability, locality and address matching require other evidence. Runtime package data excludes national and worldwide address directories and validation requires no network access.
 

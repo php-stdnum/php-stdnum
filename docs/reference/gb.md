@@ -175,7 +175,7 @@ British passport category.
 | Accept all two-letter/six-alphanumeric tuples, numeric zeros and R/seven-digit tuples | Library acceptance policy; HMRC COM40011 consumer description and bounded issuer observations support the shapes | UNSOURCED acceptance beyond actually witnessed formation; one explicit provenance residual. |
 | ASCII folding, six-byte outer whitespace, exact reason order and mask | Bounded library interface and presentation policies | Library policy, without an issuance claim. |
 | No checksum or existence/status test | Chosen structural contract; none is supplied by the inspected formation descriptions | No invented arithmetic; no capability or status implication. |
-| Faker leading-zero numeric subset, one RNG draw and ignored clock | Numeric representation above plus existing Fakeable/RNG convention, Deterministic generation and time | Bounded library generation policy; not a registrar allocation distribution. |
+| Faker leading-zero numeric subset, one RNG draw and ignored clock | Numeric representation above plus existing Fakeable/RNG convention, [Deterministic generation and time](../development/architecture.md#deterministic-generation-and-time) | Bounded library generation policy; not a registrar allocation distribution. |
 
 GB NINO, VAT and UTR identify different registers. The Companies House number parser covers the forms described above. Short historical prefixes and other register references require separate evidence.
 
@@ -267,7 +267,7 @@ The UTR has ten digits, starting with the HMRC check digit. The parser normalize
 | Visual spaces | HMRC UTR design pattern, retrieved 2026-11-08 | SOURCED supported input tolerance; exact ASCII boundary policy is library-defined. |
 | Thirteen-digit input exists but conversion remains unqualified | Same UTR design pattern names ten/thirteen digits; retrieved checker uses ten | SOURCED longer input context; exact components not established by these retrieved sources, so declared unsupported with no truncation. |
 | Kind::Tax without Person/Company | HMRC Self Assessment/COTAX identity and individual/organisation guidance; separate domainSaUtr/CtUtr types | SOURCED tax purpose across administrative contexts; digits do not classify holder. |
-| 128-byte bound, ASCII grammar detail, reason order, mask and 5+5 editable format | Explicit library interface policy, InputBound/Mask and Deterministic generation and time / Privacy and disclosure / Validation and typed failures | Library policy rather than allocation rule; canonical zeros and optional display mask retained. |
+| 128-byte bound, ASCII grammar detail, reason order, mask and 5+5 editable format | Explicit library interface policy, InputBound/Mask and [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) / [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) | Library policy rather than allocation rule; canonical zeros and optional display mask retained. |
 | Structural generation over nine-digit bodies | Exact HMRC equation plus bounded library draw policy | SOURCED arithmetic; no allocation, non-issuance, reservation or uniqueness guarantee. |
 
 The issuer documents the ten-digit checksum. Longer presentations, personal registration status and future allocations remain unverified.
@@ -371,7 +371,7 @@ Changing the prefix to XI with `withUkPrefix()` cannot establish eligibility.
 | GB versus XI contextual boundary | HMRC VAT Notice 725 paragraphs 16.15 and 16.18 | SOURCED distinct context; future explicit XI integration remains unimplemented. |
 | Kind::Vat only | HMRC VAT registration and special manual-record context | SOURCED VAT purpose; no Person/Company classification. |
 | ASCII grammar, canonical GB, reason order, masking and separated presentation | Explicit library interface choices | Library policy, not administrative allocation or universal invoice syntax. |
-| Faker 2000000–8999999 and MOD97 complement | BMF equation/domain plus bounded library selection and Deterministic generation and time | SOURCED arithmetic/domain avoidance; generation promises structure only. |
+| Faker 2000000–8999999 and MOD97 complement | BMF equation/domain plus bounded library selection and [Deterministic generation and time](../development/architecture.md#deterministic-generation-and-time) | SOURCED arithmetic/domain avoidance; generation promises structure only. |
 
 Remaining limitations include complete pre-2020 formation, future/current issuance
 exceptions, special-series reality coverage, broader historical allocation,
@@ -549,8 +549,8 @@ choices are identified separately and have no authority grade.
 | Final suffix A–D | SOURCED | NIM39110, identity and suffix sections |
 | Accept other ordinary prefixes, including PY/PZ, without an allocation whitelist | SOURCED | NIM39110, prefix section; administrative history is not a further ordinary-prefix ban |
 | No extra numeric serial, checksum, date or demographic rejection | SOURCED | Complete NIM39110 structure; adding those fields would invent a rule |
-| Whitespace tolerance and ASCII uppercasing; Raw/Masked/Separated formats | Library decision | The compact/format contract, Privacy and disclosure and this reference; separated output is `AB 12 34 56 A`, masked output hides every character |
-| Resource refusal, reason precedence and safe exception handling | Library decision | Validation and typed failures / Privacy and disclosure |
+| Whitespace tolerance and ASCII uppercasing; Raw/Masked/Separated formats | Library decision | The compact/format contract, [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) and this reference; separated output is `AB 12 34 56 A`, masked output hides every character |
+| Resource refusal, reason precedence and safe exception handling | Library decision | [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) / [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) |
 | AB-only structural generation | Library decision | Sourced HMRC domain, restricted as described above |
 
 **Facets.** `Person` and `Tax` are SOURCED to [GOV.UK's explanation of the National

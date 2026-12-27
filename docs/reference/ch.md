@@ -119,8 +119,8 @@ var_dump(Ahv::check('756.1234.5678.98') === GenericInvalidReason::InvalidChecksu
 | All nine random-field digits may vary, including all-zero/all-nine fields | SOURCED | ZAS specifies the complete 0–999999999 random-field range |
 | Alternating left-to-right1/3 body weights and decimal complement, zero→zero | SOURCED | BSV Rz1202 and Annex 7, printed 94 |
 | No demographic inference or allocation/status rejection | SOURCED | ZAS, composition and status sections; structure does not determine registration status |
-| Dot/whitespace normalization, canonical scalar, native Masked and Separated | Library decision | Published BSV grouping; the compact/format contract and Privacy and disclosure govern tolerance/masking |
-| Input bound, reason order and marked safe exception paths | Library decision | Validation and typed failures / Privacy and disclosure |
+| Dot/whitespace normalization, canonical scalar, native Masked and Separated | Library decision | Published BSV grouping; the compact/format contract and [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) govern tolerance/masking |
+| Input bound, reason order and marked safe exception paths | Library decision | [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) / [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) |
 | No native generator until issuer test-generation guidance qualifies it | Library decision | BSV Rz 1203 and the unresolved reuse conditions below |
 
 **Facets.** `Person` is SOURCED by the ZAS identity quotation above. AHV is an

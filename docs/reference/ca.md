@@ -71,7 +71,7 @@ The LEXICAL_ONLY Faker samples the reinstated scheme's PST prefix and eight zero
 | Primary Tax purpose only, without holder/status inference | Library decision | Deliberately conservative type scope; the source describes multiple business legal forms and the digits do not classify a holder |
 | ASCII grammar, six outer trim bytes and exact reason precedence | Library decision | Library input contract; not a claim that CRA uses these presentation policies universally |
 | Canonical text and explicit Raw/Masked presentations | Library decision | Shared presentation contract |
-| Original 128-byte bound, bounded retention and sensitive trace parameters | Library decision | Validation and typed failures / Privacy and disclosure resource and privacy contract |
+| Original 128-byte bound, bounded retention and sensitive trace parameters | Library decision | [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) / [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) resource and privacy contract |
 | Acceptance without checksum, serial or allocation restriction | UNSOURCED acceptance residual | `ca-bn-formation` in `Registry\Provenance`; complete applicable BN formation was not obtained in the recorded bounded source acquisition |
 
 **False positives and detection ambiguity.** Ten possibilities at each of nine
@@ -122,7 +122,7 @@ specimen or proof that CRA assigned those digits.
 | Primary Person, additional Tax facets | SOURCED | CRA Starting to work: individual tax number, CRA application, income-tax-return purpose; facets describe purpose, not verified identity |
 | ASCII lexical grammar, outer six-byte trim and reason precedence | Library decision | Limited input contract; no broader issuer formatting claim |
 | Canonical text, string and JSON with Raw/Masked presentations | Library decision | No native grouped format is qualified |
-| Original 128-byte refusal, bounded original-input retention and sensitive traces | Library decision | Validation and typed failures / Privacy and disclosure, resource/privacy policy rather than CRA formation |
+| Original 128-byte refusal, bounded original-input retention and sensitive traces | Library decision | [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) / [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure), resource/privacy policy rather than CRA formation |
 | Acceptance without extra suffix/control/allocation restrictions | UNSOURCED acceptance residual | `ca-itn-formation` in `Registry\Provenance`; applicable complete formation was not obtained in the directly inspected source set |
 
 **Broad acceptance and false positives.** The grammar contains exactly
@@ -182,7 +182,7 @@ number.
 | Primary Person and additional Tax facets | SOURCED | CRA Starting to work/NETFILE identify individuals and personal income-tax use; purpose facets do not establish verified identity |
 | ASCII characters, outer six-byte trim and exact reason precedence | Library decision | Library input contract; no universal issuer presentation claim |
 | Canonical text with Raw/Masked presentations | Library decision | No sourced internal grouping |
-| Original 128-byte refusal, bounded retention and sensitive trace parameters | Library decision | Validation and typed failures / Privacy and disclosure, resource/privacy policy rather than CRA allocation |
+| Original 128-byte refusal, bounded retention and sensitive trace parameters | Library decision | [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) / [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure), resource/privacy policy rather than CRA allocation |
 | Broad acceptance without invented suffix, control or administrative restrictions | UNSOURCED acceptance residual | `ca-ttn-formation` in `Registry\Provenance`; no complete applicable formation/status rule was obtained from the directly inspected source set |
 
 **Broad acceptance and false-positive consequences.** Two prefixes times ten to
@@ -255,8 +255,8 @@ T[0-9]{8}; current T##-####-## presentation/case normalization; T00000000 accept
 | Tax classification only | SOURCED | Enhanced reporting FAQ §1.4 table 1 explicitly identifies TN within tax identification numbers; no Person/Company inference |
 | Administrative zero placeholder is format-positive | SOURCED | T4013 Chapter 4, recipient identification and boxes 12/14; no issuance claim |
 | ASCII raw/grouped grammar, lowercase/outer trim tolerance, format-before-length precedence | Library decision | Exact representations above; no claim of universal issuer submission grammar |
-| Raw canonical text, Masked and Separated output | Library decision | Tier-0 contract and Privacy and disclosure masking; printed layout independently sourced to T3APP |
-| 128-byte original-input refusal and safe exception handling | Library decision | Validation and typed failures / Privacy and disclosure; these are resource/privacy policy, not CRA formation rules |
+| Raw canonical text, Masked and Separated output | Library decision | Tier-0 contract and [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) masking; printed layout independently sourced to T3APP |
+| 128-byte original-input refusal and safe exception handling | Library decision | [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) / [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure); these are resource/privacy policy, not CRA formation rules |
 | No extra checksum, serial, leading-zero, allocation or existence restriction | UNSOURCED acceptance residual | `ca-trust-account-number-formation` in `Registry\Provenance`; no applicable complete formation rule was obtained in the inspected source set |
 
 **Acceptance exposure.** The grammar accepts **100,000,000 canonical strings**.
@@ -553,7 +553,7 @@ For a nonempty compact value entirely within the field alphabet, wrong width yie
 | Leading 9 context does not encode actual expiry or present authorization | Service Canada SIN page and CRA payroll guidance | SOURCED administrative context; no status API or clock-dependent validation. |
 | 3-3-3 hyphen and space presentation | CRA T1287 identification guidance and educational SIN payroll example | SOURCED presentation examples only, not checksum-positive or issued specimens. |
 | Person and Tax purpose facets | Service Canada SIN identity and Code of Practice tax-filing purpose | SOURCED purpose, not identity/citizenship/holder classification. |
-| Outer ASCII whitespace, 128-byte bound, exact grouping, reason order and shared mask | Explicit library policy; InputBound/Mask and Privacy and disclosure | Library normalization/privacy policy, not allocation restrictions. |
+| Outer ASCII whitespace, 128-byte bound, exact grouping, reason order and shared mask | Explicit library policy; InputBound/Mask and [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) | Library normalization/privacy policy, not allocation restrictions. |
 | Prefix 1–7/two-draw structural Faker subset | Explicit bounded generator policy plus corroborated forward equation | No issuance, reservation, uniqueness, fictional-holder or eligibility guarantee. |
 
 There is no public personal existence oracle used by this project. The missing

@@ -36,7 +36,7 @@ To accept only the historical control digits, pass the [checksum option](#no-fod
 | +80 synthetic months require explicit test context | 2021 issuer examples, test documentation and issuer source synthetic flag | SOURCED distinction; these ordinary native types refuse test-only months. |
 | Person and Tax purposes | Issuer D-number guidance, law §2-2 and tax-card guidance | SOURCED purposes; no per-value eligibility or tax-status determination. |
 | Inactivation is external administrative status | Skatteetaten D-number page and handbook regulation §2-2-2 | SOURCED separation; no clock-based structural expiration. |
-| Strict ASCII, reason order, bounded exceptions and mask | Explicit library interface/privacy policy, InputBound/Mask and Privacy and disclosure | Library policy; no hidden normalization or unmasked diagnostic expansion. |
+| Strict ASCII, reason order, bounded exceptions and mask | Explicit library interface/privacy policy, InputBound/Mask and [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) | Library policy; no hidden normalization or unmasked diagnostic expansion. |
 | Bounded ordinary-month structural Faker | Sourced components/control equations plus the native generation scope | SOURCED formation; allocation, reservation, uniqueness and non-assignment unqualified. |
 
 No source gap is filled by guessed weights, range tables, demographic inference
@@ -166,7 +166,7 @@ Apply the option at each call that needs it. The object does not store the choic
 | Gregorian numeric components, year projection and YY00 leap handling | Issuer JavaScript `erDatoGyldig`/`erSkuddaar`, source 39725c5, published 851f883 | SOURCED structural projection, not recovered birth century; SMART Java caveat retained. |
 | Person and Tax purpose facets | Skatteetaten identity guidance, law §2-2 and official work/tax-card guidance | SOURCED purposes; no per-value identity, eligibility, residence or fiscal-status certification. |
 | Synthetic +80 test months are distinct | Issuer test documentation, 2021 D-series examples and explicit synthetic flag in issuer source | SOURCED distinction; ordinary native types refuse test-only months. |
-| ASCII identity, native reasons, 128-byte bound and optional masked output | Explicit library API/privacy policy, existing InputBound/Mask and Privacy and disclosure | Library policy; no unsourced allocation restriction. |
+| ASCII identity, native reasons, 128-byte bound and optional masked output | Explicit library API/privacy policy, existing InputBound/Mask and [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) | Library policy; no unsourced allocation restriction. |
 | Structural generation domain and finite search | Sourced equations/calendar projection plus the structural generation policy | SOURCED formation; issuance, non-issuance, reservation and uniqueness remain unqualified. |
 
 The source notes below identify the evidence for the arithmetic and field positions. No
@@ -253,7 +253,7 @@ Library policies are separate from evidence grades:
 | Policy | Rationale / contract |
 | --- | --- |
 | Mandatory input marker, twelve-character canonical, normalization and native formats | Explicit contextual API domain; not an allocation law |
-| Input bound, reasons, masking and exception retention | Shared core contracts, Privacy and disclosure / Validation and typed failures |
+| Input bound, reasons, masking and exception retention | Shared core contracts, [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) / [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) |
 | Structural Faker forwarding and no registration guarantee | Brreg identity and sourced forward equation; existing generation convention |
 
 **Facet.** Vat only: a contextual document spelling, with checksum corroboration
@@ -451,8 +451,8 @@ dataset or passport/status query.
 | First-position weights 3,2,7,6,5,4,3,2 | SOURCED | Original worked-table image and first-position clause; directional discrepancy below |
 | Mod11 complement; residue 0→0 and residue 1 unusable | SOURCED | Brreg modulus 11 section and worked example |
 | No leading 8/9 ban or incorporation/status inference | SOURCED | Complete formation definition and worked example; allocation is not formation |
-| Whitespace normalization, Raw/Masked/Separated | Library decision | The compact/format contract, Privacy and disclosure and this reference |
-| Resource refusal, reason precedence and safe exceptions | Library decision | Validation and typed failures / Privacy and disclosure |
+| Whitespace normalization, Raw/Masked/Separated | Library decision | The compact/format contract, [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) and this reference |
+| Resource refusal, reason precedence and safe exceptions | Library decision | [Validation and typed failures](../development/architecture.md#validation-and-typed-failures) / [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) |
 | Finite seeded construction described above | Library decision | Brreg's sourced forward-control equation |
 
 **Facets.** `Company` is the existing broad company/legal-entity register facet,

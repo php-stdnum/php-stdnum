@@ -31,7 +31,7 @@ The parser checks eleven digits. It accepts a `DDMMYY` date that is possible in 
 **Rule sources**
 
 - Council of State judgment ΣτΕ 518/2018 §8 (structure, attributed to the GSSA official site); Law 3655/2008 art. 153 (per gr.amka; as replaced by Law 4826/2021 art. 74 and amended by Law 5216/2025 art. 56, it establishes the ΑΜΚΑ but states no structure, which rests on ΣτΕ 518/2018) — Council of State (ΣτΕ).
-- Validation and typed failures; shape per Π.Δ. 40/2025 art. 2(2)-(3) and the pa.gov.gr FAQ. «Ο Π.Α. αποτελείται από δώδεκα (12) αλφαριθμητικά στοιχεία, εκ ων οποίων τουλάχιστον τα εννέα (9) είναι αριθμητικά.»
+- [Validation and typed failures](../development/architecture.md#validation-and-typed-failures); shape per Π.Δ. 40/2025 art. 2(2)-(3) and the pa.gov.gr FAQ. «Ο Π.Α. αποτελείται από δώδεκα (12) αλφαριθμητικά στοιχεία, εκ ων οποίων τουλάχιστον τα εννέα (9) είναι αριθμητικά.»
 - [Region of Attica operational manual, 13 June 2024 pp11–12](https://www.socialattica.gr/sites/default/files/field/file/apps/paradoteo_iii_egheiridio_hrisis_-stelehi_domon_1.pdf); a public authority operational specification, not a newly retrieved IDIKA formation manual. «Ελέγχει τα ΑΜΚΑ με βάση τον αλγόριθμο Luhn.»
 - Council of State judgment ΣτΕ 518/2018 §8 (DDMMYY prefix, per gr.amka); century ambiguity: structural exhaustion plus cross-implementation divergence — Council of State (ΣτΕ). «AMKA joins the small set of **ambiguous-century** numbers where the date is validated for calendar-validity but not future-checked — the honest treatment when the century is unrecoverable.»
 

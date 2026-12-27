@@ -180,7 +180,7 @@ date or age follows from this number alone. [Article 1(d)–(f)](https://data.le
 **Rule sources**
 
 - [CCSS, Structure du numéro d'identité (« matricule »)][source-2] — Centre commun de la sécurité sociale (CCSS), Luxembourg, retrieved 2026-07-23 (status: current). «Le numéro d'identification des personnes physiques est sur 13 positions et se compose de 11 numériques identifiants et de 2 numériques de contrôle: AAAAMMJJXXXC1C2»
-- Validation and typed failures; shape per RGD 16 mars 1994, Art. 1er 1), the text that applied to natural persons until 2013-12-06 (RGD 28 novembre 2013, Art. 8). «Le numéro d'identité est représenté par un nombre à 11 chiffres qui comprend dans l'ordre les composantes suivantes:»
+- [Validation and typed failures](../development/architecture.md#validation-and-typed-failures); shape per RGD 16 mars 1994, Art. 1er 1), the text that applied to natural persons until 2013-12-06 (RGD 28 novembre 2013, Art. 8). «Le numéro d'identité est représenté par un nombre à 11 chiffres qui comprend dans l'ordre les composantes suivantes:»
 - [CCSS, Structure du numéro d'identité (« matricule »); OECD Luxembourg TIN sheet][source-2] — Centre commun de la sécurité sociale (CCSS), Luxembourg, retrieved 2026-07-23 (status: current).
 - [Règlement grand-ducal du 28 novembre 2013, Art. 1er](https://legilux.public.lu/eli/etat/leg/rgd/2013/11/28/n1/jo) — Grand-Duché de Luxembourg, Legilux, retrieved 2026-11-03 (status: in force; Journal officiel text, never amended). «lorsque l'année de naissance est inconnue, la composante a) indique l'année de saisie, lorsque le mois de naissance est inconnu, la composante b) indique deux zéros et lorsque le jour de naissance est inconnu, la composante c) indique deux zéros.»
 - [Règlement grand-ducal du 28 novembre 2013, Art. 1er](https://legilux.public.lu/eli/etat/leg/rgd/2013/11/28/n1/jo) — Grand-Duché de Luxembourg, Legilux, retrieved 2026-11-03 (status: in force). «Pour l'attribution du numéro d'identification et lorsque l'année de naissance est inconnue, la composante a) indique l'année de saisie»
@@ -230,7 +230,7 @@ and zone. With no explicit date, one bounded draw selects a day in
 base. No partial-date, historical eleven-digit, year-of-entry or legal-person
 mode is offered. A date outside that domain, a future birth date or a reference
 day before year 0001 is refused with `InvalidArgumentException` before the PRNG
-is created. The common PHP date-range restriction in Deterministic generation and time also applies.
+is created. The generator limits the birth year to 0001–9999.
 
 Formation evidence was retrieved again on 2026-11-06: [RGD 28 November 2013,
 Art. 1/3](https://data.legilux.public.lu/eli/etat/leg/rgd/2013/11/28/n1/jo/fr/xml)
@@ -280,7 +280,7 @@ every generated value.
 - Alphabet: after normalisation the value must be non-empty and all digits, else InvalidFormat. **Sourced**.
 - Length: exactly 8 digits, else InvalidLength. **Sourced**.
 - NOT enforced: no leading-digit rule -- any first digit is accepted. **Sourced**.
-- Checksum: first six digits as a decimal integer modulo 89 equals the last two zero-padded digits. **Corroborated (Authority and scope: official cross-country publication, no AED algorithm text obtained)**.
+- Checksum: first six digits as a decimal integer modulo 89 equals the last two zero-padded digits. **Corroborated ([Authority and scope](../development/architecture.md#authority-and-scope): official cross-country publication, no AED algorithm text obtained)**.
 
 **Rule sources**
 
@@ -292,7 +292,7 @@ every generated value.
 
 ### Limits of the evidence
 
-- **CORROBORATED.** mod-89 checksum (`lu-vat-checksum`). eCDF, LOI TVA, the VAT-attribution regulation and AED matricule FAQ did not supply the arithmetic. BMF November 2020 p. 13 does explicitly publish the VAT rule: an official cross-country source, not the issuing body's text under Authority and scope. This is unrelated to either matricule's checksum. **Open question.** An AED publication of the VAT checksum.
+- **CORROBORATED.** mod-89 checksum (`lu-vat-checksum`). eCDF, LOI TVA, the VAT-attribution regulation and AED matricule FAQ did not supply the arithmetic. BMF November 2020 p. 13 does explicitly publish the VAT rule: an official cross-country source, not the issuing body's text under [Authority and scope](../development/architecture.md#authority-and-scope). This is unrelated to either matricule's checksum. **Open question.** An AED publication of the VAT checksum.
 
 ### Issuance and scope
 

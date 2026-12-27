@@ -228,7 +228,7 @@ class, checksum, birth-date, expiry, nationality or issuing-office getters.
    [Microsoft Purview, Hungary passport number](https://learn.microsoft.com/hu-hu/purview/sit-defn-hungary-passport-number)
    explicitly describes two letters followed by six or seven digits without
    spaces/delimiters. Microsoft owns a DLP detector, not Hungarian numbering.
-   WITNESSES (Authority and scope — agreement, not independence): the EC 2014 analysis,
+   WITNESSES ([Authority and scope](../development/architecture.md#authority-and-scope) — agreement, not independence): the EC 2014 analysis,
    the separately published Hungarian government 2023 technical document and
    Microsoft's detector are distinct publications with unestablished common
    ancestry; no three-independent-lineage claim is made. No stdnum-js/python

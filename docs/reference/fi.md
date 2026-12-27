@@ -51,10 +51,8 @@ uses the strict default.
 
 **Rule sources**
 
-- DVV / Väestörekisterikeskus; InvalidLength reason per Validation and typed failures — DVV / Väestörekisterikeskus. «**The `FI\Hetu` gap** is closed by adding the missing explicit length guard between its (new) alphabet check and its structural date regex, so a wrong-length HETU now reports `InvalidLength`.»
-- DVV / Väestörekisterikeskus — DVV / Väestörekisterikeskus. «Unlike the CPR or personnummer, the HETU carries an **explicit century marker**, so the birth date resolves directly.»
-- future birth date policy (Deterministic generation and time; Privacy and disclosure §4). «The century being explicit, the birth date resolves, so a date after `now` is `InvalidDate`. **python-stdnum does not future-check at all**, so it accepts future HETUs; we reject them.»
-- DVV — DVV.
+- Finnish personal identity codes contain a date of birth, an individual number and a check character. The separator identifies the century. [Decree 690/2022, section 2](https://www.finlex.fi/api/media/statute/17253/mainPdf/main.pdf?timestamp=2022-07-08T00%3A00%3A00.000Z#page=1)
+- The library checks the alphabet before reporting `InvalidLength` for a width other than 11. It reports `InvalidDate` for a birth date after the reference day. These are library decisions. [Validation and typed failures](../development/architecture.md#validation-and-typed-failures)
 - DVV; HE 132/2022 (per National civil number rules §5) — DVV. «Keinotunnuksiksi tai keinohenkilötunnuksiksi kutsutaan yleensä muodoltaan henkilötunnusta vastaavia tunnuksia, joiden loppuosa alkaa 9:llä.»
 - DVV checksum specification — DVV.
 

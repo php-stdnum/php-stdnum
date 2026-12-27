@@ -132,7 +132,7 @@ reference civil day. It encodes the requested date exactly, adds 60 to its day,
 and chooses an odd male or even female serial. Only exact `male`/`female` is
 accepted; omission draws either. Impossible dates or selectors fail with
 `InvalidArgumentException` before RNG creation. Date and reference-clock
-normalization follow Deterministic generation and time; no age or allocation-era selector is offered.
+normalization follow [Deterministic generation and time](../development/architecture.md#deterministic-generation-and-time); no age or allocation-era selector is offered.
 
 Freshly retrieved formation evidence:
 
