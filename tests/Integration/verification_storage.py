@@ -367,17 +367,16 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
     error_bytes = bytearray()
     failure = None
     process = None
-    with download_cache_lock(command, environment), logfile.open('wb') as output:
+    with download_cache_lock(command, environment), logfile.open('wb') as output, selectors.DefaultSelector() as selector:
         check_budget(environment)
         error_output = Path(stderr_log).open('wb') if stderr_log is not None else None
         process = subprocess.Popen(command, cwd=cwd, env=environment, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE if error_output else subprocess.STDOUT, start_new_session=True)
-        selector = selectors.DefaultSelector()
-        selector.register(process.stdout, selectors.EVENT_READ, 'stdout')
-        if error_output:
-            selector.register(process.stderr, selectors.EVENT_READ, 'stderr')
-        last_size = time.monotonic()
         try:
+            selector.register(process.stdout, selectors.EVENT_READ, 'stdout')
+            if error_output:
+                selector.register(process.stderr, selectors.EVENT_READ, 'stderr')
+            last_size = time.monotonic()
             # A supervised command can close its pipes before exiting.
             while selector.get_map() or (supervise and not _exited(process.pid)):
                 if supervise:
@@ -416,7 +415,6 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
         finally:
             if (supervise or failure is not None) and process.returncode is None:
                 _cancel_session(process, grace)
-            selector.close()
             process.stdout.close()
             if process.stderr:
                 process.stderr.close()

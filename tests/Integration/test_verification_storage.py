@@ -139,6 +139,30 @@ storage.run_command_line(main)
             time.sleep(.02)
         self.assertEqual([], [pid for pid in pids if running(pid)])
 
+    def test_interrupting_pipe_registration_stops_the_new_session(self):
+        work, env = self.environment()
+        log = work / 'starting.log'
+        children = []
+        start = subprocess.Popen
+
+        def launch(*args, **kwargs):
+            children.append(start(*args, **kwargs))
+            return children[-1]
+
+        try:
+            with patch.object(subprocess, 'Popen', launch), patch.object(storage.selectors.DefaultSelector, 'register',
+                    side_effect=storage.Interrupted(signal.SIGTERM)), self.assertRaises(storage.Interrupted):
+                storage.checked_run([sys.executable, '-c', 'import time; time.sleep(20)'], work, env, log)
+            self.assertEqual(len(children), 1)
+            self.assertIsNotNone(children[0].returncode)
+            self.assertFalse(json.loads(log.with_suffix('.log.status.json').read_text())['passed'])
+        finally:
+            for child in children:
+                if child.poll() is None:
+                    child.kill()
+                child.wait(timeout=5)
+                child.stdout.close()
+
     def test_a_signal_stops_the_children_before_the_command_line(self):
         for number in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
             with self.subTest(signal=number.name):
