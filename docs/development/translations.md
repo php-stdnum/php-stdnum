@@ -21,7 +21,13 @@ Each locale has one editable `translations/<locale>.json` with 52 canonical slot
 
 English and Romanian are the reference languages. The project maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1. The review included `requirement_mismatch` and `requirement_unavailable`, the two messages added for personal requirements in v0.4.0.
 
-The maintainer also marked Thai and Uzbek as reviewed for v0.5.1. [@ffe111](https://github.com/ffe111), a native Thai speaker, [suggested wording changes](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) that now apply across the catalogue. [@johnprox](https://github.com/johnprox), a native Uzbek speaker, reviewed all 52 messages and refined 19 of them in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28). The resulting corrections came after v0.5.1. The [review tracker](https://github.com/php-stdnum/php-stdnum/issues/16) lists the current status and evidence for every locale. The other 72 remain open.
+The maintainer also marked Arabic, Thai and Uzbek as reviewed for v0.5.1. We merged the corrections after that release.
+
+- [@mahmoodmohamad](https://github.com/mahmoodmohamad) reviewed the Arabic catalogue and improved 13 messages in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
+- [@ffe111](https://github.com/ffe111), a native Thai speaker, [suggested wording changes](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) that we applied to 22 messages in [PR #29](https://github.com/php-stdnum/php-stdnum/pull/29).
+- [@johnprox](https://github.com/johnprox), a native Uzbek speaker, reviewed all 52 messages and refined 19 of them in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+
+The [review tracker](https://github.com/php-stdnum/php-stdnum/issues/16) lists the current status and evidence for every locale. The other 71 locales are open for review.
 
 **Fluent in a supported language?** [Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to find your locale, check its review status and comment on a single message or the whole catalogue. If everything reads well, tell us which version you checked. No PHP experience is needed.
 
