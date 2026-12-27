@@ -13,6 +13,7 @@ use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\StringType;
 use Doctrine\DBAL\Types\Type;
+use Stdnum\Doctrine\Types\Generated\RoCnpType;
 use Stdnum\Symfony\StdnumBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -27,7 +28,7 @@ final class Kernel extends BaseKernel
 {
     private readonly string $cache;
 
-    public function __construct(private readonly bool $lateTypeConfig = false, private readonly bool $deferConnections = false, private readonly bool $multipleContexts = false, private readonly bool $conflictingTag = false, private readonly bool $lateTypeProvider = false, private readonly bool $decoratedFactory = false)
+    public function __construct(private readonly bool $lateTypeConfig = false, private readonly bool $deferConnections = false, private readonly bool $multipleContexts = false, private readonly bool $conflictingTag = false, private readonly bool $lateTypeProvider = false, private readonly bool $decoratedFactory = false, private readonly bool $singleType = false)
     {
         parent::__construct('test', true);
         $this->cache = (getenv('STDNUM_DOCTRINE_ENV') ?: sys_get_temp_dir()).'/var/kernel-'.bin2hex(random_bytes(8));
@@ -86,7 +87,8 @@ final class Kernel extends BaseKernel
         $multipleContexts = $this->multipleContexts;
         $conflictingTag = $this->conflictingTag;
         $decoratedFactory = $this->decoratedFactory;
-        $loader->load(static function (ContainerBuilder $container) use ($multipleContexts, $conflictingTag, $decoratedFactory): void {
+        $singleType = $this->singleType;
+        $loader->load(static function (ContainerBuilder $container) use ($multipleContexts, $conflictingTag, $decoratedFactory, $singleType): void {
             if ($decoratedFactory) {
                 $container->register('stdnum.test.decorated_factory', DecoratedConnectionFactory::class)
                     ->setDecoratedService('doctrine.dbal.connection_factory')
@@ -98,8 +100,11 @@ final class Kernel extends BaseKernel
                     ->addTag('doctrine.dbal.type', ['type_name' => $conflictingTag ? 'stdnum_ro_cnp' : 'application.tagged_type']);
             }
             $container->loadFromExtension('framework', ['secret' => 'stdnum-doctrine-application-test', 'test' => true]);
-            $container->loadFromExtension('stdnum', ['validation' => false, 'forms' => false, 'doctrine' => ['enabled' => true]]);
+            $container->loadFromExtension('stdnum', ['validation' => false, 'forms' => false, 'doctrine' => ['enabled' => ! $singleType]]);
             $connection = ['driver' => 'pdo_sqlite', 'memory' => true];
+            if ($singleType) {
+                $connection['types'] = [RoCnpType::TYPE_NAME => RoCnpType::class];
+            }
             $mapping = ['mappings' => ['stdnum_fixture' => ['type' => 'attribute', 'dir' => __DIR__.'/entities', 'prefix' => __NAMESPACE__, 'is_bundle' => false]]];
             $configuration = ['dbal' => $connection, 'orm' => $mapping];
             if ($multipleContexts) {

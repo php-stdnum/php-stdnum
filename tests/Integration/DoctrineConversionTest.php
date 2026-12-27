@@ -137,6 +137,39 @@ it('uses the default DBAL provider without deprecated external registry calls', 
     expect($observed)->toBe([0, (int) method_exists(\Doctrine\DBAL\Configuration::class, 'getTypeProvider'), true]);
 });
 
+it('stores and reads a column when the application registers only the generated type it maps', function (): void {
+    // A fresh process, because other tests register every type in the shared registry.
+    $source = <<<'PHP'
+        require (getenv('STDNUM_DOCTRINE_ENV') ?: getcwd()).'/vendor/autoload.php';
+        use Doctrine\DBAL\Configuration;
+        use Doctrine\DBAL\DriverManager;
+        use Doctrine\DBAL\Types\Type;
+        use Doctrine\DBAL\Types\TypeRegistry;
+        use Stdnum\Doctrine\Types\Generated\RoCnpType;
+        $configurations = [];
+        if (method_exists(Configuration::class, 'setTypeProvider')) {
+            $configurations['own provider'] = (new Configuration())->setTypeProvider(new TypeRegistry([RoCnpType::TYPE_NAME => RoCnpType::class]));
+        }
+        $configurations['shared registry'] = new Configuration();
+        $observed = [];
+        foreach ($configurations as $label => $configuration) {
+            if ($label === 'shared registry') {
+                Type::addType(RoCnpType::TYPE_NAME, RoCnpType::class);
+            }
+            $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true], $configuration);
+            $connection->executeStatement('CREATE TABLE customers (identifier VARCHAR(128))');
+            $connection->insert('customers', ['identifier' => '2700925426704'], ['identifier' => RoCnpType::TYPE_NAME]);
+            $identifier = $connection->convertToPHPValue($connection->fetchOne('SELECT identifier FROM customers'), RoCnpType::TYPE_NAME);
+            $observed[$label] = [$identifier::class, $identifier->value()];
+        }
+        echo json_encode([$observed, Type::hasType('stdnum_eu_vat')]);
+        PHP;
+    $observed = json_decode(\Stdnum\Tests\Differential\Arm::runPhp($source), true, flags: JSON_THROW_ON_ERROR);
+    $read = [\Stdnum\RO\Cnp\Cnp::class, '2700925426704'];
+    $providers = method_exists(\Doctrine\DBAL\Configuration::class, 'setTypeProvider') ? ['own provider' => $read] : [];
+    expect($observed)->toBe([[...$providers, 'shared registry' => $read], false]);
+});
+
 it('redacts lazy registry materialization failures without retaining native exceptions or foreign state', function (): void {
     $capability = new TypeRegistry();
     if (! is_iterable($capability)) {

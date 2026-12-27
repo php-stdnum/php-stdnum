@@ -81,6 +81,27 @@ it('preserves unprocessed DoctrineBundle configuration fragments when prepending
     ]);
 });
 
+it('reads a column when DoctrineBundle lists only the generated type the application maps', function (): void {
+    // A fresh process, because other tests register every type in the shared registry.
+    $source = 'require '.var_export(__DIR__.'/bootstrap.php', true).'; require '.var_export(__DIR__.'/Kernel.php', true).';'.<<<'PHP'
+        $kernel = new Stdnum\Tests\Integration\DoctrineApplication\Kernel(singleType: true);
+        $kernel->boot();
+        $connection = $kernel->getContainer()->get('stdnum.test.connection');
+        $connection->executeStatement('CREATE TABLE customers (identifier VARCHAR(128))');
+        $connection->insert('customers', ['identifier' => '2700925426704'], ['identifier' => 'stdnum_ro_cnp']);
+        $identifier = $connection->convertToPHPValue($connection->fetchOne('SELECT identifier FROM customers'), 'stdnum_ro_cnp');
+        try {
+            $connection->convertToPHPValue(null, 'stdnum_eu_vat');
+            $other = 'registered';
+        } catch (Doctrine\DBAL\Exception) {
+            $other = 'unknown';
+        }
+        echo json_encode([$identifier::class, $identifier->value(), $other]);
+        PHP;
+    expect(json_decode(\Stdnum\Tests\Differential\Arm::runPhp($source), true, flags: JSON_THROW_ON_ERROR))
+        ->toBe([\Stdnum\RO\Cnp\Cnp::class, '2700925426704', 'unknown']);
+});
+
 it('refuses a foreign global type before Bundle compilation without overriding the instance', function (): void {
     IdentifierTypeRegistry::registerAll();
     $original = Type::getType('stdnum_ro_cnp');
