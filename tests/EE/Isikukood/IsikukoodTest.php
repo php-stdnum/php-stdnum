@@ -73,7 +73,7 @@ it('formats raw / masked', function () use ($now): void {
 
     expect($ik->format())->toBe('36805287350')
         ->and($ik->format(IsikukoodFormat::Raw))->toBe('36805287350')
-        ->and($ik->format(IsikukoodFormat::Masked))->toBe('3******7350');
+        ->and($ik->format(IsikukoodFormat::Masked))->toBe('***********');
 });
 
 it('rejects a leading 7 or 8 as InvalidComponent, at any reference instant', function (string $code) use ($now): void {

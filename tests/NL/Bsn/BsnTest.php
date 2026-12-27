@@ -63,7 +63,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($bsn->format())->toBe('111222333')
         ->and($bsn->format(BsnFormat::Raw))->toBe('111222333')
-        ->and($bsn->format(BsnFormat::Masked))->toBe('1*******3')
+        ->and($bsn->format(BsnFormat::Masked))->toBe('*********')
         ->and($bsn->format(BsnFormat::Separated))->toBe('1112.22.333');
 });
 

@@ -1,6 +1,6 @@
 # Presentation and serialization
 
-Registered identifiers provide canonical text for string conversion, JSON and the framework-neutral presenter. Select the scheme’s mask before displaying a value to an audience that should see only part of it.
+Registered identifiers provide canonical text for string conversion, JSON and the framework-neutral presenter. Select the scheme’s mask before you show a value to someone who may not see all of it.
 
 General-purpose getter discovery can expose derived information, including birth dates. A scalar JSON contract only governs encoders that honor it. For Symfony DTOs, [select the identifier normalizer ahead of object traversal](../integrations/symfony.md#serializer). In custom resources, return only the fields your application intends to disclose.
 
@@ -17,7 +17,7 @@ $presenter = new IdentifierPresenter();
 $vat = Vat::parse('11111110');
 
 echo $presenter->present($vat), PHP_EOL; // 11111110
-echo $presenter->present($vat, 'masked'), PHP_EOL; // ******10
+echo $presenter->present($vat, 'masked'), PHP_EOL; // ********
 // RO 11111110
 echo $presenter->present($vat, VatFormat::Separated), PHP_EOL;
 // 11111110
@@ -30,7 +30,7 @@ var_dump($presenter->nullable(null)); // NULL
 | Surface | Output |
 | --- | --- |
 | Native `value()`, `compact()`, raw format, string and JSON | Full identifier text under the selected scheme’s normalization rules |
-| Native `format(TypeFormat::…)` | Selected native presentation, including masks and scheme-specific grouping where supplied |
+| Native `format(TypeFormat::…)` | Selected native presentation, including [masks](#what-a-mask-shows) and scheme-specific grouping where supplied |
 | Presenter, Laravel HTTP Resource and opt-in Symfony normalizer | Canonical by default. Select `masked` or an available native format. Laravel Resources also include the selector. |
 | Symfony Forms | Canonical text by default, with an editable native format where supported |
 | Eloquent and Doctrine | Typed nonnull reads and canonical text writes. Null passes through. |
@@ -40,7 +40,29 @@ The presenter accepts the exact native enum or its lowercase case name, such as 
 
 Each type defines its own `separated` form. For national VAT numbers this can be `SK1122334455`, `RO 11111110` or `135 792 460` without the country. When a list must look uniform, pass each national object to `Stdnum\EU\Vat::fromNational()`, or parse the text with its country prefix. The separated form of the result is always the prefix, a space and the number, for example `DE 135792460`.
 
-Selecting `masked` uses the type’s native mask. A type without a mask, such as EU VAT, gets one asterisk per canonical byte. A failing native mask raises an error. Masks can retain distinguishing information. For example, the PAN mask reveals up to the last four digits. Keep masked output out of storage and editing paths that need the original value.
+Selecting `masked` uses the type’s native mask. A type without a mask, such as EU VAT, gets one asterisk per canonical byte. A failing native mask raises an error. Keep masked output out of storage and editing paths that need the original value.
+
+### What a mask shows
+
+A mask is for a screen, a receipt or a support message. It hides characters in one text. The object, its canonical text and every stored copy still hold the full number.
+
+| Identifier | What stays visible |
+| --- | --- |
+| Every type with the `person` kind in the registry, such as a CNP, a PESEL, a US social security number or a Spanish VAT number | Nothing |
+| IBAN | The first and the last character |
+| Payment card number | The last four digits |
+| Some other business and VAT numbers, such as a German VAT number or a French SIREN | A few characters, for example the last two. |
+| Some public codes, such as an ISBN, an ISIN or an ORCID iD | The first and the last character |
+| Every other type | Nothing |
+
+**Why a personal number is hidden completely.** Its digits have a meaning. A first digit can state a sex and a century, and a serial can state a sex or a region. A few visible digits can also be enough to rebuild the rest. With the sex, the birth date and the county, the last three digits of a CNP leave only a few possible numbers. The Swedish VAT number of a sole trader contains the personal number, and a British UTR belongs to a person or a company. Both are hidden too, although the registry lists them under other kinds.
+
+**When people must recognise their own number.** Show the last four digits of a card. For a personal number, ask for another fact, such as the date on which it was added. If your application needs a few digits, choose them in your own code and check what they say about the person.
+
+- **The length stays the same.** It can state something too. A Czech birth number with nine digits was issued to someone born before 1954.
+- **Two numbers can have the same mask.** Do not compare, deduplicate or cache by masked text, and do not use it as a key. Review snapshots after an update of the package, because a mask can hide more.
+- **Official short forms belong to one document.** Some authorities print a part of a number in a certain letter or publication. The library does not copy these forms. [PCI DSS](https://www.pcisecuritystandards.org/faqs/1492/) limits what a card display may show. The limit is a maximum, not a duty to show digits.
+- **A mask is not anonymous data.** It gives no access control and no protection for stored values. The rules that apply to your application still apply.
 
 `fromString($type, $value, representation: 'canonical', options: [], now: null)` uses the selected type’s parser. Invalid input raises `PresentationException` with a safe reason and, when available, the type. This includes the scalar input bound, reported as `input_too_large`. Invalid selectors or parser configuration raise `InvalidArgumentException`. Use `nullable()` to preserve null.
 

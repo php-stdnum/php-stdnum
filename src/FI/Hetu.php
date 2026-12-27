@@ -262,7 +262,7 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
     {
         return match ($format) {
             HetuFormat::Raw => $this->value,
-            HetuFormat::Masked => Mask::window($this->value, 0, 6),
+            HetuFormat::Masked => Mask::window($this->value),
         };
     }
 

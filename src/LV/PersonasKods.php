@@ -245,7 +245,7 @@ final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborate
         return match ($format) {
             PersonasKodsFormat::Raw => $this->value,
             PersonasKodsFormat::Separated => substr($this->value, 0, 6).'-'.substr($this->value, 6),
-            PersonasKodsFormat::Masked => Mask::window($this->value, 0, 6),
+            PersonasKodsFormat::Masked => Mask::window($this->value),
         };
     }
 

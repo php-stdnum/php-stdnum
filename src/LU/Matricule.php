@@ -299,7 +299,7 @@ final readonly class Matricule implements SemanticExtractor, BranchCorroborated,
     {
         return match ($format) {
             MatriculeFormat::Raw => $this->value,
-            MatriculeFormat::Masked => Mask::window($this->value, 0, 8),
+            MatriculeFormat::Masked => Mask::window($this->value),
         };
     }
 

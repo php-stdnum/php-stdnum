@@ -52,7 +52,7 @@ it('constructs synthetic CPF controls independently across two thousand determin
             ->and(count(array_unique(str_split($value))))->toBeGreaterThan(1)
             ->and(Cpf::parse($value)->value())->toBe($value)->and(Cpf::check($value))->toBeNull()
             ->and(generatedCpf(['seed' => $seed, 'now' => $now])->value())->toBe($value)
-            ->and($number->format(CpfFormat::Masked))->toBe($value[0].'*********'.$value[10]);
+            ->and($number->format(CpfFormat::Masked))->toBe('***********');
         // Independent generation policy check, with the already qualified PRNG.
         $rng = new Random($seed);
         $prefix = sprintf('%08d', $rng->nextInt(0, 99_999_999));

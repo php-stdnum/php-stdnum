@@ -229,7 +229,7 @@ final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fa
     {
         return match ($format) {
             AdoazonositoFormat::Raw => $this->value,
-            AdoazonositoFormat::Masked => Mask::window($this->value, 1, 5),
+            AdoazonositoFormat::Masked => Mask::window($this->value),
         };
     }
 

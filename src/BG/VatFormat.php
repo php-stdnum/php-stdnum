@@ -11,9 +11,9 @@ namespace Stdnum\BG;
 /**
  * Presentation formats for {@see Vat::format()}.
  *
- * `Raw` is the canonical 9- or 10-digit string; `Masked` hides all but the
- * trailing check digit; `Separated` prepends the `BG` country code
- * (`BG700000007`), the standard intra-EU presentation.
+ * `Raw` is the canonical 9- or 10-digit string; `Masked` hides every digit;
+ * `Separated` prepends the `BG` country code (`BG700000007`), the standard
+ * intra-EU presentation.
  */
 enum VatFormat
 {

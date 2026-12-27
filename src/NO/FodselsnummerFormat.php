@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\NO;
 
-/** Canonical eleven digits, or first/last-character masking. */
+/** Canonical eleven digits, or one asterisk per digit. */
 enum FodselsnummerFormat
 {
     case Raw;

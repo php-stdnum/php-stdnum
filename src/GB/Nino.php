@@ -160,7 +160,7 @@ final readonly class Nino implements Detectable, Fakeable, Formattable, Semantic
     {
         return match ($format) {
             NinoFormat::Raw => $this->value,
-            NinoFormat::Masked => Mask::window($this->value, 1, 7),
+            NinoFormat::Masked => Mask::window($this->value),
             NinoFormat::Separated => substr($this->value, 0, 2).' '.substr($this->value, 2, 2).' '.substr($this->value, 4, 2).' '.substr($this->value, 6, 2).' '.$this->value[8],
         };
     }

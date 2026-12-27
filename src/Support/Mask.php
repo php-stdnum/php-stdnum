@@ -55,10 +55,9 @@ final class Mask
     /**
      * Reveal the last `$trailing` characters and mask everything before them.
      *
-     * The length-relative form, for a type whose canonical value varies in width
-     * ({@see \Stdnum\RO\Vat} is 2–10 digits, {@see \Stdnum\SK\Vat} 8–10). A fixed
-     * mask width cannot express "always show the last two" across those, and a
-     * hand-rolled `max(0, strlen - 2)` is exactly what returned `19` unchanged.
+     * For a type whose canonical value varies in width, such as {@see \Stdnum\LT\Vat}
+     * or a payment card number. A value that is not longer than `$trailing` is masked
+     * entirely.
      */
     public static function revealTrailing(#[\SensitiveParameter] string $value, int $trailing): string
     {

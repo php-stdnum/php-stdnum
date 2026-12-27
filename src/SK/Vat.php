@@ -258,11 +258,7 @@ final readonly class Vat implements Detectable, NationalVatNumber, Fakeable, For
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            // Mask every digit but the last. The old literal `9` assumed a
-            // fixed ten-digit value; at eight or nine digits it emitted MORE
-            // asterisks than the number has characters and revealed nothing —
-            // derive the width from the value instead.
-            VatFormat::Masked => Mask::revealTrailing($this->value, 1),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => 'SK'.$this->value,
         };
     }

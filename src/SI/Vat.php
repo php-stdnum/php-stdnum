@@ -222,7 +222,7 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::window($this->value, 0, 7),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => 'SI'.$this->value,
         };
     }

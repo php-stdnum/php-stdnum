@@ -78,7 +78,7 @@ def main():
         ('exceptional-remainder-one', 'src/BR/Internal/CpfChecksum.php', "$remainder < 2 ? '0'", "$remainder < 1 ? '0'", 'checks both independently calculated CPF controls', 14),
         ('exceptional-remainder-zero', 'src/BR/Internal/CpfChecksum.php', "$remainder < 2 ? '0'", "$remainder === 1 ? '0'", 'checks both independently calculated CPF controls', 14),
         ('repeated-placeholders', 'src/BR/Cpf.php', '$normalized === str_repeat($normalized[0], 11)', 'false', 'rejects repeated CPF placeholders', 1),
-        ('raw-mask', 'src/BR/Cpf.php', 'CpfFormat::Masked => Mask::window($this->value, 1, 9)', 'CpfFormat::Masked => $this->value', 'preserves all CPF zeros and textual components', 4),
+        ('raw-mask', 'src/BR/Cpf.php', 'CpfFormat::Masked => Mask::window($this->value)', 'CpfFormat::Masked => $this->value', 'preserves all CPF zeros and textual components', 4),
         ('faker-repeated-domain', 'src/BR/Internal/CpfFaker.php', "str_replace($prefix[0], '', $candidates)", '$candidates', 'matches independent Python CPF anchors', 1),
     ]
     rows = []

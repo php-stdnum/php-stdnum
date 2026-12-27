@@ -11,9 +11,9 @@ namespace Stdnum\SI;
 /**
  * Presentation formats for {@see Vat::format()}.
  *
- * `Raw` is the canonical eight digits; `Masked` hides all but the trailing check
- * digit; `Separated` prepends the `SI` country code (`SI30000009`), the standard
- * intra-EU presentation.
+ * `Raw` is the canonical eight digits; `Masked` hides every digit; `Separated`
+ * prepends the `SI` country code (`SI30000009`), the standard intra-EU
+ * presentation.
  */
 enum VatFormat
 {

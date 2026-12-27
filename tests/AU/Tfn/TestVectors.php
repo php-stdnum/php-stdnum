@@ -41,19 +41,19 @@ final class TestVectors
         'direct-eight-zero-control' => ['10002000', 11],
     ];
 
-    /** Input, exact canonical width, first/last-only mask, native grouping. */
+    /** Input, exact canonical width, complete mask, native grouping. */
     public const PRESENTATION = [
-        'nine-compact' => ['123456782', '123456782', '1*******2', '123 456 782'],
-        'nine-three-three-three' => ['123 456 782', '123456782', '1*******2', '123 456 782'],
-        'nine-outer-six-ASCII' => [" \t\n\r\v\f123 456 782\f\v\r\n\t ", '123456782', '1*******2', '123 456 782'],
-        'nine-leading-zero-compact' => ['000000019', '000000019', '0*******9', '000 000 019'],
-        'nine-leading-zero-grouped' => ['000 000 019', '000000019', '0*******9', '000 000 019'],
-        'eight-compact' => ['12345679', '12345679', '1******9', '123 456 79'],
-        'eight-three-three-two-policy' => ['123 456 79', '12345679', '1******9', '123 456 79'],
-        'eight-outer-six-ASCII' => [" \t\n\r\v\f123 456 79\f\v\r\n\t ", '12345679', '1******9', '123 456 79'],
-        'eight-leading-zero-compact' => ['00000013', '00000013', '0******3', '000 000 13'],
-        'eight-leading-zero-grouped' => ['000 000 13', '00000013', '0******3', '000 000 13'],
-        'eight-zero-control' => ['10002000', '10002000', '1******0', '100 020 00'],
+        'nine-compact' => ['123456782', '123456782', '*********', '123 456 782'],
+        'nine-three-three-three' => ['123 456 782', '123456782', '*********', '123 456 782'],
+        'nine-outer-six-ASCII' => [" \t\n\r\v\f123 456 782\f\v\r\n\t ", '123456782', '*********', '123 456 782'],
+        'nine-leading-zero-compact' => ['000000019', '000000019', '*********', '000 000 019'],
+        'nine-leading-zero-grouped' => ['000 000 019', '000000019', '*********', '000 000 019'],
+        'eight-compact' => ['12345679', '12345679', '********', '123 456 79'],
+        'eight-three-three-two-policy' => ['123 456 79', '12345679', '********', '123 456 79'],
+        'eight-outer-six-ASCII' => [" \t\n\r\v\f123 456 79\f\v\r\n\t ", '12345679', '********', '123 456 79'],
+        'eight-leading-zero-compact' => ['00000013', '00000013', '********', '000 000 13'],
+        'eight-leading-zero-grouped' => ['000 000 13', '00000013', '********', '000 000 13'],
+        'eight-zero-control' => ['10002000', '10002000', '********', '100 020 00'],
     ];
 
     /** Actual administrative substitutes, not issued-TFN assertions. */

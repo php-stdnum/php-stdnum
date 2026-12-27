@@ -278,7 +278,7 @@ final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBi
     {
         return match ($format) {
             PeselFormat::Raw => $this->value,
-            PeselFormat::Masked => Mask::window($this->value, 2, 7),
+            PeselFormat::Masked => Mask::window($this->value),
             PeselFormat::Separated => sprintf(
                 '%s %s %s %s %s %s',
                 substr($this->value, 0, 2),

@@ -11,9 +11,8 @@ namespace Stdnum\NL;
 /**
  * Presentation formats for {@see Bsn::format()}.
  *
- * `Raw` is the canonical 9-digit string; `Masked` keeps the first and last digit,
- * hiding the middle seven; `Separated` groups the digits as `NNNN.NN.NNN`, the
- * common Dutch presentation.
+ * `Raw` is the canonical 9-digit string; `Masked` hides every digit; `Separated`
+ * groups the digits as `NNNN.NN.NNN`, the common Dutch presentation.
  */
 enum BsnFormat
 {

@@ -213,7 +213,7 @@ final readonly class IdNr implements Detectable, Formattable, Fakeable, JsonSeri
     {
         return match ($format) {
             IdNrFormat::Raw => $this->value,
-            IdNrFormat::Masked => Mask::window($this->value, 0, 9),
+            IdNrFormat::Masked => Mask::window($this->value),
             IdNrFormat::Separated => sprintf(
                 '%s %s %s %s',
                 substr($this->value, 0, 2),

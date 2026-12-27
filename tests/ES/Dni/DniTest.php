@@ -64,7 +64,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($dni->format())->toBe('12345678Z')
         ->and($dni->format(DniFormat::Raw))->toBe('12345678Z')
-        ->and($dni->format(DniFormat::Masked))->toBe('1*******Z')
+        ->and($dni->format(DniFormat::Masked))->toBe('*********')
         ->and($dni->format(DniFormat::Separated))->toBe('12345678-Z');
 });
 

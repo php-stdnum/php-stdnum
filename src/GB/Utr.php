@@ -154,7 +154,7 @@ final readonly class Utr implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             UtrFormat::Raw => $this->value,
-            UtrFormat::Masked => Mask::window($this->value, 1, 8),
+            UtrFormat::Masked => Mask::window($this->value),
             UtrFormat::Separated => substr($this->value, 0, 5).' '.substr($this->value, 5),
         };
     }

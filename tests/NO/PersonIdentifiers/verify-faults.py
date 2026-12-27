@@ -96,7 +96,7 @@ def main():
         ('D-canonicalized-to-ordinary-day', dnr, b'$this->value = $value;', b"$this->value = sprintf('%02d', (int) substr($value, 0, 2) - 40).substr($value, 2);", canonical),
         ('wrong-checksum-reason', fnr, b'throw InvalidFodselsnummerException::invalidChecksum($value);', b'throw InvalidFodselsnummerException::invalidComponent($value);', boundary),
         ('original-bound-bypassed', fnr, b'if (InputBound::exceeds($value))', b'if (false && InputBound::exceeds($value))', boundary),
-        ('native-mask-raw-leak', fnr, b'Mask::window($this->value, 1, 9)', b'$this->value', canonical),
+        ('native-mask-raw-leak', fnr, b'Mask::window($this->value)', b'$this->value', canonical),
         ('Faker-seed-altered', fnr, b'Fake::rng($seed)', b'Fake::rng($seed === null ? null : ($seed ^ 1))', 'constructs two thousand deterministic source-qualified'),
         ('Faker-extra-global-RNG-draw', fnr, b'return new static(PersonalNumberFaker::build', b'mt_rand();\n        return new static(PersonalNumberFaker::build', 'preserves exact global RNG effects'),
         ('Faker-clock-inspected', fnr, b'return new static(PersonalNumberFaker::build', b'$now?->format("Y");\n        return new static(PersonalNumberFaker::build', 'ignores all supplied clocks'),

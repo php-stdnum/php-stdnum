@@ -87,7 +87,7 @@ faults = [
     ('width-reason-precedence', source, b'throw InvalidUtrException::invalidLength($normalized);', b'throw InvalidUtrException::invalidChecksum($normalized);', negative, 1),
     ('original-bound-bypassed', source, b'if (InputBound::exceeds($value))', b'if (false && InputBound::exceeds($value))', 'refuses an oversized original UTR', 1),
     ('original-input-not-retained', source, b'throw $exception->forInput($value);', b'throw $exception;', negative, 1),
-    ('native-mask-raw-leak', source, b'Mask::window($this->value, 1, 8)', b'$this->value', positive, 1),
+    ('native-mask-raw-leak', source, b'Mask::window($this->value)', b'$this->value', positive, 1),
     ('core-JSON-masked', source, b'public function jsonSerialize(): string\n    {\n        return $this->value;', b'public function jsonSerialize(): string\n    {\n        return $this->format(UtrFormat::Masked);', positive, 1),
     ('Faker-seed-altered', source, b'Fake::rng($seed)', b'Fake::rng($seed === null ? null : ($seed ^ 1))', faker, 1),
     ('Faker-RNG-extra-draw', source, b'$rng = Fake::rng($seed);', b'mt_rand();\n        $rng = Fake::rng($seed);', 'preserves global RNG for seeded UTR calls', 1),

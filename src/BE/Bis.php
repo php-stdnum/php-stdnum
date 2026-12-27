@@ -417,7 +417,7 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
     {
         return match ($format) {
             BisFormat::Raw => $this->value,
-            BisFormat::Masked => self::dotted(Mask::window($this->value, 0, 6)),
+            BisFormat::Masked => Mask::window($this->value),
             BisFormat::Separated => sprintf(
                 '%s.%s.%s-%s.%s',
                 substr($this->value, 0, 2),
@@ -444,15 +444,4 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
     {
         return [];
     }
-
-    /**
-     * Re-insert the register's own `xxxxxx xxx.xx` dot into an already-masked
-     * value. Kept separate from the masking so {@see Mask::window()} can keep its
-     * same-length guarantee — the separator is presentation, applied after.
-     */
-    private static function dotted(#[\SensitiveParameter] string $masked): string
-    {
-        return substr($masked, 0, 9).'.'.substr($masked, 9, 2);
-    }
-
 }

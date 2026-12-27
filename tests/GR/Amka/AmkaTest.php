@@ -68,7 +68,7 @@ it('formats raw / masked', function (): void {
 
     expect($id->format())->toBe('01013021512')
         ->and($id->format(AmkaFormat::Raw))->toBe('01013021512')
-        ->and($id->format(AmkaFormat::Masked))->toBe('******21512');
+        ->and($id->format(AmkaFormat::Masked))->toBe('***********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function (): void {

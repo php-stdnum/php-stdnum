@@ -22,7 +22,6 @@ use Stdnum\GenericInvalidReason;
 use Stdnum\InputRejection;
 use Stdnum\Iso;
 use Stdnum\Kind;
-use Stdnum\Support\Mask;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\BR\Cpf\TestVectors;
 
@@ -73,7 +72,7 @@ it('preserves all CPF zeros and textual components through compact printed JSON 
             ->and(json_encode($number, JSON_THROW_ON_ERROR))->toBe('"'.$canonical.'"')
             ->and($number->getBody())->toBe(substr($canonical, 0, 9))->and($number->getCheckDigits())->toBe(substr($canonical, 9))
             ->and($number->format())->toBe($canonical)->and($number->format(CpfFormat::Raw))->toBe($canonical)
-            ->and($number->format(CpfFormat::Masked))->toBe($masked)->and($masked)->toBe(Mask::window($canonical, 1, 9))
+            ->and($number->format(CpfFormat::Masked))->toBe($masked)->and($masked)->toBe('***********')
             ->and($number->format(CpfFormat::Separated))->toBe($separated)->and(Cpf::check($separated))->toBeNull()
             ->and(Cpf::parse($separated)->value())->toBe($canonical)
             ->and(Cpf::check($masked))->toBe(GenericInvalidReason::InvalidFormat);

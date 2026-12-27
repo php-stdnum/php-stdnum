@@ -298,7 +298,7 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::window($this->value, 1, 7),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => substr($this->value, 0, 8).'-'.substr($this->value, 8),
         };
     }

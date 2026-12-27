@@ -30,7 +30,7 @@ it('checks every presentation canonical and negative checksum literal independen
         expect(str_replace(' ', '', trim($input, " \t\n\r\v\f")))->toBe($canonical)
             ->and(TestVectors::fullSum($canonical) % 11)->toBe(0)
             ->and(str_replace(' ', '', $separated))->toBe($canonical)
-            ->and($mask)->toBe($canonical[0].str_repeat('*', strlen($canonical) - 2).substr($canonical, -1));
+            ->and($mask)->toBe(str_repeat('*', strlen($canonical)));
     }
     foreach (TestVectors::INVALID_CHECKSUM as $input) {
         expect(TestVectors::fullSum(str_replace(' ', '', $input)) % 11)->not->toBe(0);

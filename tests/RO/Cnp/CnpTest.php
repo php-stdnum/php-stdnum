@@ -244,9 +244,9 @@ it('formats raw, masked and separated', function (): void {
     $now = new DateTimeImmutable(TestVectors::NOW_REFERENCE_ISO, new DateTimeZone('UTC'));
     $cnp = Cnp::parse('1850314011238', now: $now);
     expect($cnp->format(CnpFormat::Raw))->toBe('1850314011238');
-    expect($cnp->format(CnpFormat::Masked))->toBe('1*********238');
+    expect($cnp->format(CnpFormat::Masked))->toBe('*************');
     expect($cnp->format(CnpFormat::Separated))->toBe('1 85 03 14 01 123 8');
-    expect($cnp->mask())->toBe('1*********238');
+    expect($cnp->mask())->toBe('*************');
 });
 
 it('strips whitespace so a CNP re-ingests its own format(Separated) output', function (): void {

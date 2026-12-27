@@ -28,7 +28,7 @@ it('preserves each direct-weight TFN width and leading zeros through codec and p
     // Direct products: 6*1+9*3=33 at width8; 9*1+10*9=99 at width9.
     $codec = new IdentifierCodec('au.tfn');
     $presenter = new IdentifierPresenter();
-    foreach ([['00000013', '000 000 13', '0******3'], ['000000019', '000 000 019', '0*******9']] as [$raw, $separated, $masked]) {
+    foreach ([['00000013', '000 000 13', '********'], ['000000019', '000 000 019', '*********']] as [$raw, $separated, $masked]) {
         $object = $codec->parse(" \t".$separated."\r\n");
         expect($object)->toBeInstanceOf(Tfn::class)
             ->and($object->compact())->toBe($raw)

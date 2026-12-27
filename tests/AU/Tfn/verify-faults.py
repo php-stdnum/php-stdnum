@@ -120,7 +120,7 @@ def main():
          b'throw InvalidTfnException::invalidComponent($normalized);', grammar),
         ('original-input-bound-bypassed', native, b'if (InputBound::exceeds($value))',
          b'if (false && InputBound::exceeds($value))', 'refuses original input above128 bytes'),
-        ('native-mask-raw-leak', native, b'Mask::window($this->value, 1, strlen($this->value) - 2)',
+        ('native-mask-raw-leak', native, b'Mask::window($this->value)',
          b'$this->value', presentation),
         ('modified-deterministic-seed', native, b'Fake::rng($seed)',
          b'Fake::rng($seed === null ? null : ($seed ^ 1))', faker_seeds),

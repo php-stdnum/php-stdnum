@@ -131,7 +131,7 @@ final readonly class Ahv implements Detectable, Formattable, JsonSerializable, S
     {
         return match ($format) {
             AhvFormat::Raw => $this->value,
-            AhvFormat::Masked => Mask::window($this->value, 1, 11),
+            AhvFormat::Masked => Mask::window($this->value),
             AhvFormat::Separated => substr($this->value, 0, 3).'.'.substr($this->value, 3, 4).'.'.substr($this->value, 7, 4).'.'.substr($this->value, 11, 2),
         };
     }

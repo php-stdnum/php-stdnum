@@ -88,7 +88,7 @@ it('formats raw / masked / separated', function () use ($now): void {
 
     expect($rc->format())->toBe('7103194175')
         ->and($rc->format(RcFormat::Raw))->toBe('7103194175')
-        ->and($rc->format(RcFormat::Masked))->toBe('******4175')
+        ->and($rc->format(RcFormat::Masked))->toBe('**********')
         ->and($rc->format(RcFormat::Separated))->toBe('710319/4175');
 });
 

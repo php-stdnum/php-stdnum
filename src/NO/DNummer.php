@@ -175,7 +175,7 @@ final readonly class DNummer implements SemanticExtractor, Detectable, Fakeable,
     {
         return match ($format) {
             DNummerFormat::Raw => $this->value,
-            DNummerFormat::Masked => Mask::window($this->value, 1, 9),
+            DNummerFormat::Masked => Mask::window($this->value),
         };
     }
 

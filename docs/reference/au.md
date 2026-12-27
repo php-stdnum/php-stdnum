@@ -46,7 +46,7 @@ Parsing requires all eleven ASCII digits and checks the ABR equation. [`Abn::fro
 
 - **Leading pairs 00–09.** **UNSOURCED** as an allocation rule. The ABR verifier directs users to “Subtract 1 from the first (left-most) digit”. For a zero, the library counts the resulting −1 in the weighted sum. This accepts potentially unassigned pairs. For example, synthetic ACN `000000019` satisfies the equation with both `00` and `89`. [`Abn::fromRegistrationNumber()`](../guide/americas-and-australia.md#australian-company-and-registered-body-numbers) therefore requires the supplied pair to return a value for that body. Discarding `00` would silently select `89` without allocation evidence.
 
-- **Strip ASCII whitespace; native `2 3 3 3` grouping; Masked retains only the first and final characters.** Project policy. Presentation tolerance consistent with ABR's spaced example; the grouping is presentation, not issuance evidence. Labels, prefixes, hyphens and other punctuation are not stripped.
+- **Strip ASCII whitespace; native `2 3 3 3` grouping; Masked hides every digit.** Project policy. An ABN can belong to a sole trader. Presentation tolerance consistent with ABR's spaced example; the grouping is presentation, not issuance evidence. Labels, prefixes, hyphens and other punctuation are not stripped.
 
 - **Format precedes width, which precedes checksum; over-128-byte input is refused first.** Project policy. Tier-0 reason order; Validation and typed failures's shared `InputBound` refusal, not a national invalidity claim. Exceptions preserve the caller's input through `forInput`; Privacy and disclosure applies.
 

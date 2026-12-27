@@ -220,7 +220,7 @@ final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, For
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::window($this->value, 0, 6),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => sprintf(
                 '%s %s %s',
                 substr($this->value, 0, 3),

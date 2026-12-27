@@ -145,7 +145,7 @@ final readonly class Itn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             ItnFormat::Raw => $this->value,
-            ItnFormat::Masked => Mask::window($this->value, 1, 7),
+            ItnFormat::Masked => Mask::window($this->value),
         };
     }
 

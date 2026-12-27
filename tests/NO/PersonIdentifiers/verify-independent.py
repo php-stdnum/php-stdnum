@@ -84,7 +84,7 @@ def main():
             check(value == positional == clock == omitted, 'seed arguments/ignored clocks ' + str(seed))
             check(len(value) == 11 and value.isascii() and value.isdigit(), 'eleven ASCII digits')
             check(reason is None and legacy_reason is None and canonical == raw == value, 'legacy/default canonical closure')
-            check(masked == value[0] + '*' * 9 + value[-1], 'native mask')
+            check(masked == '*' * 11, 'native mask')
             check(after == before, 'seeded exact global RNG state')
             check((weighted(value[:9], W1) + int(value[9])) % 11 == 0, 'independent first control')
             check((weighted(value[:10], W2) + int(value[10])) % 11 == 0, 'independent definite second control')

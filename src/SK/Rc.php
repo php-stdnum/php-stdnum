@@ -227,7 +227,7 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
     {
         return match ($format) {
             RcFormat::Raw => $this->value,
-            RcFormat::Masked => Mask::window($this->value, 0, 6),
+            RcFormat::Masked => Mask::window($this->value),
             RcFormat::Separated => substr($this->value, 0, 6).'/'.substr($this->value, 6),
         };
     }

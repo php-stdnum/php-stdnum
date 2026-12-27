@@ -64,7 +64,7 @@ it('formats raw / masked', function (): void {
 
     expect($id->format())->toBe('1234567M')
         ->and($id->format(IdentityCardFormat::Raw))->toBe('1234567M')
-        ->and($id->format(IdentityCardFormat::Masked))->toBe('*******M');
+        ->and($id->format(IdentityCardFormat::Masked))->toBe('********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function (): void {

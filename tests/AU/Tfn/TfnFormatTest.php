@@ -23,7 +23,7 @@ it('preserves all eight- or nine-digit presentation bytes with complete sensitiv
             ->and(json_encode($number, JSON_THROW_ON_ERROR))->toBe('"'.$canonical.'"')
             ->and($number->format())->toBe($canonical)->and($number->format(TfnFormat::Raw))->toBe($canonical)
             ->and($number->format(TfnFormat::Masked))->toBe($masked)->and(strlen($masked))->toBe(strlen($canonical))
-            ->and($masked)->toBe($canonical[0].str_repeat('*', strlen($canonical) - 2).substr($canonical, -1))
+            ->and($masked)->toBe(str_repeat('*', strlen($canonical)))
             ->and($number->format(TfnFormat::Separated))->toBe($separated)->and(Tfn::parse($separated)->value())->toBe($canonical)
             ->and(Tfn::check($masked))->toBe(GenericInvalidReason::InvalidFormat);
     }

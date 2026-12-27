@@ -44,9 +44,9 @@ it('preserves the ten digit UTR core with explicit masks and canonical output', 
     $presenter = new IdentifierPresenter();
     foreach ([
         // HMRC's illustrative example, not an issued personal record.
-        ['2234567890', '2********0', '22345 67890'],
+        ['2234567890', '**********', '22345 67890'],
         // Synthetic all-zero body: sum zero, leading control two.
-        ['2000000000', '2********0', '20000 00000'],
+        ['2000000000', '**********', '20000 00000'],
     ] as [$canonical, $masked, $separated]) {
         $object = $codec->parse('k'.$separated);
         expect($object::class)->toBe(Utr::class)->and($object->compact())->toBe($canonical)

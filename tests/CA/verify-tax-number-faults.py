@@ -125,7 +125,7 @@ def main():
             (number + '-punctuation-normalized', native,
              b'$normalized = trim($value, " \\t\\n\\r\\v\\f");',
              b'$normalized = str_replace([\'-\', \'.\'], \'\', trim($value, " \\t\\n\\r\\v\\f"));', grammar),
-            (number + '-native-mask-raw-leak', native, b'Mask::window($this->value, 1, 7)',
+            (number + '-native-mask-raw-leak', native, b'Mask::window($this->value)',
              b'$this->value', presentation),
             (number + '-unsafe-native-parse-trace', native,
              br'public static function parse(#[\SensitiveParameter] string $value)',

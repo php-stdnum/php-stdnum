@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\US;
 
-/** Native presentation of {@see Ein}; Masked reveals only the two endpoints. */
+/** Native presentation of {@see Ein}; Masked hides every digit. */
 enum EinFormat
 {
     case Raw;

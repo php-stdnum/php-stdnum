@@ -11,9 +11,7 @@ namespace Stdnum\HU;
 /**
  * Presentation formats for {@see Adoazonosito::format()}.
  *
- * `Raw` is the canonical 10-digit string; `Masked` keeps the leading `8` marker
- * and the trailing serial + check digit while hiding the five date-encoding
- * digits as `8*****SSSC`.
+ * `Raw` is the canonical 10-digit string; `Masked` hides every digit.
  */
 enum AdoazonositoFormat
 {

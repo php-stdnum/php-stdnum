@@ -85,7 +85,7 @@ it('keeps the two native markers separate and retains exact eleven-digit canonic
             ->and($number->compact())->toBe($value)->and((string) $number)->toBe($value)
             ->and($number->jsonSerialize())->toBe($value)->and(json_encode($number, JSON_THROW_ON_ERROR))->toBe('"'.$value.'"')
             ->and($number->format())->toBe($value)->and($number->format($format::Raw))->toBe($value)
-            ->and($number->format($format::Masked))->toBe($value[0].'*********'.$value[10]);
+            ->and($number->format($format::Masked))->toBe('***********');
     }
     expect($class::check($wrong))->toBe(GenericInvalidReason::InvalidComponent);
     try {

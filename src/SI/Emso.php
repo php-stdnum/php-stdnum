@@ -195,7 +195,7 @@ final readonly class Emso implements EncodesSex, TemporalDetectable, Formattable
     {
         return match ($format) {
             EmsoFormat::Raw => $this->value,
-            EmsoFormat::Masked => Mask::window($this->value, 0, 7),
+            EmsoFormat::Masked => Mask::window($this->value),
         };
     }
 

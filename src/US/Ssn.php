@@ -151,7 +151,7 @@ final readonly class Ssn implements SemanticExtractor, Detectable, Formattable, 
     {
         return match ($format) {
             SsnFormat::Raw => $this->value,
-            SsnFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            SsnFormat::Masked => Mask::window($this->value),
             SsnFormat::Separated => substr($this->value, 0, 3).'-'.substr($this->value, 3, 2).'-'.substr($this->value, 5),
         };
     }

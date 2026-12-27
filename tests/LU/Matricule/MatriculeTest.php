@@ -167,7 +167,7 @@ it('formats raw / masked', function () use ($now): void {
 
     expect($id->format())->toBe('1893120105732')
         ->and($id->format(MatriculeFormat::Raw))->toBe('1893120105732')
-        ->and($id->format(MatriculeFormat::Masked))->toBe('********05732');
+        ->and($id->format(MatriculeFormat::Masked))->toBe('*************');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function () use ($now): void {

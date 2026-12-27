@@ -11,9 +11,9 @@ namespace Stdnum\DE;
 /**
  * Presentation formats for {@see IdNr::format()}.
  *
- * `Raw` is the canonical 11-digit string; `Masked` hides all but the trailing
- * check digit; `Separated` groups the number as `XX XXX XXX XXX`, the standard
- * BZSt presentation.
+ * `Raw` is the canonical 11-digit string; `Masked` hides every digit;
+ * `Separated` groups the number as `XX XXX XXX XXX`, the standard BZSt
+ * presentation.
  */
 enum IdNrFormat
 {

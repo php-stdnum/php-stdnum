@@ -231,7 +231,7 @@ final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattabl
     {
         return match ($format) {
             NirFormat::Raw => $this->value,
-            NirFormat::Masked => Mask::window($this->value, 1, 12),
+            NirFormat::Masked => Mask::window($this->value),
             NirFormat::Separated => sprintf(
                 '%s %s %s %s %s %s %s',
                 substr($this->value, 0, 1),

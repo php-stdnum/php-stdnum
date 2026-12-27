@@ -224,7 +224,7 @@ final readonly class IdentityCard implements BranchFaceted, Detectable, Formatta
     {
         return match ($format) {
             IdentityCardFormat::Raw => $this->value,
-            IdentityCardFormat::Masked => Mask::window($this->value, 0, 7),
+            IdentityCardFormat::Masked => Mask::window($this->value),
         };
     }
 

@@ -55,7 +55,7 @@ if ($account !== null) {
 var_dump(Iban::tryParse('RO83 PLWR 6I9M VH8V QB7I OL0G')); // NULL
 ```
 
-Use the native format enum for one type. The shared `IdentifierPresenter` accepts `'masked'` across types, while `Cnp::mask()` below is specific to the Romanian CNP. Encoding `$loaded` directly as JSON would disclose the full canonical value. Native PHP serialization also retains the identifier and revalidates it on restoration. Only deserialize trusted data. For sensitive fields, review how much the scheme's mask reveals before displaying it. [Presentation and serialization](serialization.md) · [Bulk CSV import with SQLite](usage.md#import-identifiers-from-a-csv)
+Use the native format enum for one type. The shared `IdentifierPresenter` accepts `'masked'` for every type. Encoding `$loaded` directly as JSON would disclose the full canonical value. Native PHP serialization also retains the identifier and revalidates it on restoration. Only deserialize trusted data. [What a mask shows](serialization.md#what-a-mask-shows) · [Bulk CSV import with SQLite](usage.md#import-identifiers-from-a-csv)
 
 ## Check a Romanian CNP
 
@@ -72,7 +72,7 @@ use Stdnum\RO\Cnp\Enum\InvalidCnpReason;
 
 $now = new \DateTimeImmutable('2026-03-01 Europe/Bucharest');
 $code = Cnp::tryParse('2700611426707', now: $now);
-echo $code?->mask(), PHP_EOL; // 2*********707
+echo $code?->mask(), PHP_EOL; // *************
 if ($code !== null) {
     echo $code->encodedBirthDate()?->format('Y-m-d'), PHP_EOL; // 1970-06-11
     echo CivilAge::years($code, $now), PHP_EOL; // 55
@@ -82,7 +82,7 @@ $reason = Cnp::check('2700611426708', now: $now);
 var_dump($reason === InvalidCnpReason::InvalidChecksum); // bool(true)
 ```
 
-An accepted CNP can still have an uncertain century. Use [the shared comparison API](personal-requirements.md) if you need a definitive birth date or an age threshold. See [CNP county codes, date inference and historical limits](../reference/ro.md#ro-cnp-provenance).
+The mask of a personal number hides every digit. An accepted CNP can still have an uncertain century. Use [the shared comparison API](personal-requirements.md) if you need a definitive birth date or an age threshold. See [CNP county codes, date inference and historical limits](../reference/ro.md#ro-cnp-provenance).
 
 ## Display a validation error in French
 

@@ -161,7 +161,7 @@ final readonly class Tfn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             TfnFormat::Raw => $this->value,
-            TfnFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            TfnFormat::Masked => Mask::window($this->value),
             TfnFormat::Separated => substr($this->value, 0, 3).' '.substr($this->value, 3, 3).' '.substr($this->value, 6),
         };
     }

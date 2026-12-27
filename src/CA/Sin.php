@@ -160,7 +160,7 @@ final readonly class Sin implements SemanticExtractor, Detectable, Fakeable, For
     {
         return match ($format) {
             SinFormat::Raw => $this->value,
-            SinFormat::Masked => Mask::window($this->value, 1, 7),
+            SinFormat::Masked => Mask::window($this->value),
             SinFormat::Separated => substr($this->value, 0, 3).'-'.substr($this->value, 3, 3).'-'.substr($this->value, 6, 3),
         };
     }

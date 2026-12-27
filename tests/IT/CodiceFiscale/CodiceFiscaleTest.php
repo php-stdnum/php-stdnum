@@ -99,7 +99,7 @@ it('formats raw, masked and separated', function (): void {
     $cf = new CodiceFiscale('XQZKWY91D08F205J', cfNow());
     expect($cf->format())->toBe('XQZKWY91D08F205J')
         ->and($cf->format(CodiceFiscaleFormat::Raw))->toBe('XQZKWY91D08F205J')
-        ->and($cf->format(CodiceFiscaleFormat::Masked))->toBe('******91D08F205J')
+        ->and($cf->format(CodiceFiscaleFormat::Masked))->toBe('****************')
         ->and($cf->format(CodiceFiscaleFormat::Separated))->toBe('XQZ KWY 91 D 08 F205 J');
 });
 

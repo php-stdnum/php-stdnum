@@ -26,7 +26,7 @@ def lane(version):
   assert value,label
  check(len(data['rows'])==2007,'complete seed population')
  for seed,value,pos,clock,omitted,reason,canonical,separated,masked,after,before in data['rows']:
-  check(value==expected(seed),'independent mulberry32/checksum '+str(seed));check(value==pos==clock==omitted,'seed/argument/clock '+str(seed));check(len(value)==10 and value.isascii()and value.isdigit(),'canonical digits');check(reason is None and canonical==value,'parse closure');check(separated==value[:5]+' '+value[5:],'native separated');check(masked==value[0]+'*'*8+value[-1],'native mask');check(after==before,'seeded exact global RNG state');check(int(value[0])==lookup[sum(int(d)*w for d,w in zip(value[1:],weights))%11],'independent weighted sum')
+  check(value==expected(seed),'independent mulberry32/checksum '+str(seed));check(value==pos==clock==omitted,'seed/argument/clock '+str(seed));check(len(value)==10 and value.isascii()and value.isdigit(),'canonical digits');check(reason is None and canonical==value,'parse closure');check(separated==value[:5]+' '+value[5:],'native separated');check(masked=='*'*10,'native mask');check(after==before,'seeded exact global RNG state');check(int(value[0])==lookup[sum(int(d)*w for d,w in zip(value[1:],weights))%11],'independent weighted sum')
  seed,value,after,before=data['unseeded'];check(value==expected(seed),'unseeded exactly shared seed draw');check(after==before,'unseeded exact postdraw RNG')
  for original,canonical,reason in data['grammar']:
   check(reason is None and canonical==original.strip(' \t\r\n\v\f').replace(' ','').replace('K','').replace('k',''),'bounded known grammar')

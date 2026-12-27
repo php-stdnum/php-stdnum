@@ -16,7 +16,7 @@ import re
 import subprocess
 
 MASK = (1 << 32) - 1
-FROZEN = 'bff95f34039233811b9ad713f25fb6a90ccf6c3639c7898534a71ede8d88ea3c'
+FROZEN = '7ebf11ff91c6fe64c99f9b6f7dd0ee05b37c124846811077f606c75d8619d03d'
 VERSIONS = ['8.3', '8.4', '8.5']
 SEEDS = [*range(2000), -(1 << 63), -(1 << 32), -42, -1, 1 << 31, (1 << 32) - 1, 1 << 32, (1 << 63) - 1]
 
@@ -91,7 +91,7 @@ def main():
             check(full_sum(value) % 11 == 0, 'independent full-number MOD11 congruence')
             check(row['positional'] == row['normalized'] == row['other_clock'] == row['omitted_clock'] == value, 'seed argument and ignored-clock contracts')
             check(row['canonical'] == row['raw'] == value and row['reason'] is None, 'canonical parse closure')
-            check(row['masked'] == value[0] + '*' * 7 + value[-1], 'seven-middle-digit native mask')
+            check(row['masked'] == '*' * 9, 'complete native mask')
             check(row['separated'] == ' '.join((value[:3], value[3:6], value[6:])), 'exact 3-3-3 native presentation')
             check(row['before_rng'] == row['after_rng'], 'exact seeded global RNG state')
         row = data['unseeded']
@@ -109,7 +109,7 @@ def main():
         for label, row in all_vectors.items():
             value = row['input']
             check(row['reason'] is None and row['canonical'] == value, 'frozen positive observation ' + label)
-            check(row['masked'] == value[0] + '*' * (len(value) - 2) + value[-1], 'frozen complete mask ' + label)
+            check(row['masked'] == '*' * len(value), 'frozen complete mask ' + label)
             check(row['separated'] == ' '.join((value[:3], value[3:6], value[6:])), 'frozen separation ' + label)
         check(len(data['mutations']) == 1269, 'complete all-position digit mutation population')
         check(len({(r[0], r[1], r[2]) for r in data['mutations']}) == 1269, 'unique mutation keys')

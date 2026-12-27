@@ -371,7 +371,7 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
     {
         return match ($format) {
             SamordningsnummerFormat::Raw => $this->value,
-            SamordningsnummerFormat::Masked => Mask::window($this->value, 0, 8),
+            SamordningsnummerFormat::Masked => Mask::window($this->value),
             SamordningsnummerFormat::Separated => substr($this->value, 0, 8).'-'.substr($this->value, 8),
         };
     }

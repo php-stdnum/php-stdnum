@@ -195,7 +195,7 @@ final readonly class Nif implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             NifFormat::Raw => $this->value,
-            NifFormat::Masked => Mask::window($this->value, 4, 9),
+            NifFormat::Masked => Mask::window($this->value),
             NifFormat::Separated => sprintf(
                 '%s %s %s',
                 substr($this->value, 0, 1),

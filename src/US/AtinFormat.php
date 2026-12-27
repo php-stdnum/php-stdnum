@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\US;
 
-/** Native presentation of {@see Atin}; Masked reveals only the two endpoints. */
+/** Native presentation of {@see Atin}; Masked hides every digit. */
 enum AtinFormat
 {
     case Raw;

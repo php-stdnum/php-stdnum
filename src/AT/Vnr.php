@@ -211,7 +211,7 @@ final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, For
     {
         return match ($format) {
             VnrFormat::Raw => $this->value,
-            VnrFormat::Masked => Mask::window($this->value, 4, 6),
+            VnrFormat::Masked => Mask::window($this->value),
         };
     }
 

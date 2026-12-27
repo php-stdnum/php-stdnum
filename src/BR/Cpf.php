@@ -148,7 +148,7 @@ final readonly class Cpf implements SemanticExtractor, Detectable, Fakeable, For
     {
         return match ($format) {
             CpfFormat::Raw => $this->value,
-            CpfFormat::Masked => Mask::window($this->value, 1, 9),
+            CpfFormat::Masked => Mask::window($this->value),
             CpfFormat::Separated => substr($this->value, 0, 3).'.'.substr($this->value, 3, 3).'.'.substr($this->value, 6, 3).'-'.$this->getCheckDigits(),
         };
     }

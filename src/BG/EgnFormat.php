@@ -11,9 +11,9 @@ namespace Stdnum\BG;
 /**
  * Presentation formats for {@see Egn::format()}.
  *
- * `Raw` is the canonical 10-digit string; `Masked` hides the birth-date digits,
- * keeping the serial + check digit as `******SSSC`; `Separated` groups the
- * number as `YYMMDD-SSSC`, the common Bulgarian presentation.
+ * `Raw` is the canonical 10-digit string; `Masked` hides every digit;
+ * `Separated` groups the number as `YYMMDD-SSSC`, the common Bulgarian
+ * presentation.
  */
 enum EgnFormat
 {

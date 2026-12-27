@@ -147,7 +147,7 @@ final readonly class Atin implements SemanticExtractor, Detectable, Formattable,
     {
         return match ($format) {
             AtinFormat::Raw => $this->value,
-            AtinFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            AtinFormat::Masked => Mask::window($this->value),
             AtinFormat::Separated => substr($this->value, 0, 3).'-'.substr($this->value, 3, 2).'-'.substr($this->value, 5),
         };
     }

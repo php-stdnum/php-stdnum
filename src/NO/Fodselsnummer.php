@@ -174,7 +174,7 @@ final readonly class Fodselsnummer implements SemanticExtractor, Detectable, Fak
     {
         return match ($format) {
             FodselsnummerFormat::Raw => $this->value,
-            FodselsnummerFormat::Masked => Mask::window($this->value, 1, 9),
+            FodselsnummerFormat::Masked => Mask::window($this->value),
         };
     }
 

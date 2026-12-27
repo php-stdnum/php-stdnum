@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\GB;
 
-/** Raw canonical text, first/last-character masking, or AB 12 34 56 A. */
+/** Raw canonical text, one asterisk per character, or AB 12 34 56 A. */
 enum NinoFormat
 {
     case Raw;

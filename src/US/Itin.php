@@ -150,7 +150,7 @@ final readonly class Itin implements SemanticExtractor, Detectable, Formattable,
     {
         return match ($format) {
             ItinFormat::Raw => $this->value,
-            ItinFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            ItinFormat::Masked => Mask::window($this->value),
             ItinFormat::Separated => substr($this->value, 0, 3).'-'.substr($this->value, 3, 2).'-'.substr($this->value, 5),
         };
     }

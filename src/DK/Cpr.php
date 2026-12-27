@@ -247,7 +247,7 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
     {
         return match ($format) {
             CprFormat::Raw => $this->value,
-            CprFormat::Masked => Mask::window($this->value, 0, 6),
+            CprFormat::Masked => Mask::window($this->value),
             CprFormat::Separated => substr($this->value, 0, 6).'-'.substr($this->value, 6),
         };
     }

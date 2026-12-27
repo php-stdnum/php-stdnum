@@ -279,7 +279,7 @@ final readonly class Personnummer implements EncodesSex, TemporalDetectable, For
     {
         return match ($format) {
             PersonnummerFormat::Raw => $this->value,
-            PersonnummerFormat::Masked => Mask::window($this->value, 0, 8),
+            PersonnummerFormat::Masked => Mask::window($this->value),
             PersonnummerFormat::Separated => substr($this->value, 0, 8).'-'.substr($this->value, 8),
         };
     }

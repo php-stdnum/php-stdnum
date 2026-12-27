@@ -234,7 +234,7 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
     {
         return match ($format) {
             EgnFormat::Raw => $this->value,
-            EgnFormat::Masked => Mask::window($this->value, 0, 6),
+            EgnFormat::Masked => Mask::window($this->value),
             EgnFormat::Separated => substr($this->value, 0, 6).'-'.substr($this->value, 6),
         };
     }

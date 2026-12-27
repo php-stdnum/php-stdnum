@@ -201,7 +201,7 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             BsnFormat::Raw => $this->value,
-            BsnFormat::Masked => Mask::window($this->value, 1, 7),
+            BsnFormat::Masked => Mask::window($this->value),
             BsnFormat::Separated => substr($this->value, 0, 4).'.'.substr($this->value, 4, 2).'.'.substr($this->value, 6, 3),
         };
     }

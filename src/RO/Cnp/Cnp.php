@@ -546,7 +546,7 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
     {
         return match ($format) {
             CnpFormat::Raw => $this->value,
-            CnpFormat::Masked => Mask::window($this->value, 1, 9),
+            CnpFormat::Masked => Mask::window($this->value),
             CnpFormat::Separated => sprintf(
                 '%s %s %s %s %s %s %s',
                 $this->value[0],

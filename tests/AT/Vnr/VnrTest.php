@@ -74,7 +74,7 @@ it('formats raw / masked', function (): void {
 
     expect($id->format())->toBe('7241010180')
         ->and($id->format(VnrFormat::Raw))->toBe('7241010180')
-        ->and($id->format(VnrFormat::Masked))->toBe('7241******');
+        ->and($id->format(VnrFormat::Masked))->toBe('**********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function (): void {

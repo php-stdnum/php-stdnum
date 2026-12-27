@@ -203,7 +203,7 @@ final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Fo
     {
         return match ($format) {
             AmkaFormat::Raw => $this->value,
-            AmkaFormat::Masked => Mask::window($this->value, 0, 6),
+            AmkaFormat::Masked => Mask::window($this->value),
         };
     }
 

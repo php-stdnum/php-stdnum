@@ -366,7 +366,7 @@ final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, Te
     {
         return match ($format) {
             CodiceFiscaleFormat::Raw => $this->value,
-            CodiceFiscaleFormat::Masked => Mask::window($this->value, 0, 6),
+            CodiceFiscaleFormat::Masked => Mask::window($this->value),
             CodiceFiscaleFormat::Separated => sprintf(
                 '%s %s %s %s %s %s %s',
                 substr($this->value, 0, 3),   // surname

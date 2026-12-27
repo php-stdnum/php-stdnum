@@ -238,7 +238,7 @@ final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable
     {
         return match ($format) {
             IsikukoodFormat::Raw => $this->value,
-            IsikukoodFormat::Masked => Mask::window($this->value, 1, 6),
+            IsikukoodFormat::Masked => Mask::window($this->value),
         };
     }
 

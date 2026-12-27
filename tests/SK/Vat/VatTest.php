@@ -75,9 +75,9 @@ it('accepts a leading-zero body python-stdnum rejects at format (SK VAT, Slovak 
     expect(Vat::check(TestVectors::VALID_DIVERGENT_LEADING_ZERO))->toBeNull();
 });
 
-it('masks every digit but the last', function (): void {
-    expect(Vat::parse('2004567890')->format(VatFormat::Masked))->toBe('*********0')
-        ->and(Vat::parse('SK0000000000')->format(VatFormat::Masked))->toBe('*********0');
+it('masks every digit', function (): void {
+    expect(Vat::parse('2004567890')->format(VatFormat::Masked))->toBe('**********')
+        ->and(Vat::parse('SK0000000000')->format(VatFormat::Masked))->toBe('**********');
 });
 
 it('implements the core contracts and exposes value/compact', function (): void {
@@ -106,7 +106,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($vat->format())->toBe('1122334455')
         ->and($vat->format(VatFormat::Raw))->toBe('1122334455')
-        ->and($vat->format(VatFormat::Masked))->toBe('*********5')
+        ->and($vat->format(VatFormat::Masked))->toBe('**********')
         ->and($vat->format(VatFormat::Separated))->toBe('SK1122334455');
 });
 

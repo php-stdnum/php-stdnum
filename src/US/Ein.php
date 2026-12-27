@@ -160,7 +160,7 @@ final readonly class Ein implements SemanticExtractor, Detectable, Formattable, 
     {
         return match ($format) {
             EinFormat::Raw => $this->value,
-            EinFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            EinFormat::Masked => Mask::window($this->value),
             EinFormat::Separated => substr($this->value, 0, 2).'-'.substr($this->value, 2),
         };
     }

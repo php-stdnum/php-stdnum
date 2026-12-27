@@ -82,7 +82,7 @@ it('formats raw / masked / separated', function () use ($now): void {
 
     expect($cpr->format())->toBe('2110620578')
         ->and($cpr->format(CprFormat::Raw))->toBe('2110620578')
-        ->and($cpr->format(CprFormat::Masked))->toBe('******0578')
+        ->and($cpr->format(CprFormat::Masked))->toBe('**********')
         ->and($cpr->format(CprFormat::Separated))->toBe('211062-0578');
 });
 

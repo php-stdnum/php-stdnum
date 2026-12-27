@@ -146,7 +146,7 @@ final readonly class Ttn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             TtnFormat::Raw => $this->value,
-            TtnFormat::Masked => Mask::window($this->value, 1, 7),
+            TtnFormat::Masked => Mask::window($this->value),
         };
     }
 

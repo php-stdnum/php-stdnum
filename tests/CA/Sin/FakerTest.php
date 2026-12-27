@@ -41,7 +41,7 @@ it('forms a bounded two-draw structural SIN for every seed from zero through 199
             ->and(generatedSin(['seed' => $seed, 'now' => $now])->value())->toBe($value);
         $rng = new Random($seed);
         $expectedBody = (string) $rng->nextInt(1, 7).sprintf('%07d', $rng->nextInt(0, 9_999_999));
-        expect($body)->toBe($expectedBody)->and($number->format(SinFormat::Masked))->toBe($value[0].'*******'.$value[8])
+        expect($body)->toBe($expectedBody)->and($number->format(SinFormat::Masked))->toBe('*********')
             ->and($number->format(SinFormat::Separated))->toBe(substr($value, 0, 3).'-'.substr($value, 3, 3).'-'.substr($value, 6, 3));
     }
     ksort($controls);

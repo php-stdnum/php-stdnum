@@ -225,7 +225,7 @@ final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, Tempor
     {
         return match ($format) {
             AsmensKodasFormat::Raw => $this->value,
-            AsmensKodasFormat::Masked => Mask::window($this->value, 1, 6),
+            AsmensKodasFormat::Masked => Mask::window($this->value),
         };
     }
 

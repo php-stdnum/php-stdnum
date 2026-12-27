@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\CH;
 
-/** Raw canonical text, first/last-character masking, or 756.####.####.##. */
+/** Raw canonical text, one asterisk per digit, or 756.####.####.##. */
 enum AhvFormat
 {
     case Raw;

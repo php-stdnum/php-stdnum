@@ -230,7 +230,7 @@ Tests use authoritative specifications and published examples where available. F
 
 A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. For lookups in public services, install the separate [php-stdnum/online](https://github.com/php-stdnum/online) package. It has clients for VIES, ANAF, Companies House, Crossref, ROR and others. A request leaves your application only when your code calls a client. Submit only values you are authorized to share. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
-Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
+Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. The mask of a national personal number, such as a CNP, hides every character. [What a mask shows](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#what-a-mask-shows). Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
 
 ## Documentation and project policies
 

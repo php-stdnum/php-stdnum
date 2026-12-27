@@ -72,13 +72,13 @@ it('formats raw / masked / separated', function (): void {
 
     expect($vat->format())->toBe('111111110')
         ->and($vat->format(VatFormat::Raw))->toBe('111111110')
-        ->and($vat->format(VatFormat::Masked))->toBe('******110')
+        ->and($vat->format(VatFormat::Masked))->toBe('*********')
         ->and($vat->format(VatFormat::Separated))->toBe('111 111 110');
 
     // Distinct digits, so a shifted mask window or group boundary cannot pass unseen.
     $distinct = new Vat('123456789');
 
-    expect($distinct->format(VatFormat::Masked))->toBe('******789')
+    expect($distinct->format(VatFormat::Masked))->toBe('*********')
         ->and($distinct->format(VatFormat::Separated))->toBe('123 456 789');
 });
 

@@ -23,7 +23,6 @@ use Stdnum\GenericInvalidReason;
 use Stdnum\InputRejection;
 use Stdnum\Iso;
 use Stdnum\Kind;
-use Stdnum\Support\Mask;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\CA\Sin\TestVectors;
 
@@ -71,7 +70,7 @@ it('preserves every significant zero through compact and exact three-three-three
             ->and((string) $number)->toBe($canonical)->and($number->jsonSerialize())->toBe($canonical)
             ->and(json_encode($number, JSON_THROW_ON_ERROR))->toBe('"'.$canonical.'"')
             ->and($number->format())->toBe($canonical)->and($number->format(SinFormat::Raw))->toBe($canonical)
-            ->and($number->format(SinFormat::Masked))->toBe($masked)->and($masked)->toBe(Mask::window($canonical, 1, 7))
+            ->and($number->format(SinFormat::Masked))->toBe($masked)->and($masked)->toBe('*********')
             ->and($number->format(SinFormat::Separated))->toBe($separated)->and(Sin::parse($separated)->value())->toBe($canonical)
             ->and(Sin::check($masked))->not->toBeNull();
     }

@@ -11,6 +11,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ### Changed
 
+- **The mask of every type that lists `Kind::Person` now hides every character.** This changes 54 types, such as `RO\Cnp\Cnp`, `PL\Pesel\Pesel`, `US\Ssn` and `RO\Vat`. The masks of `SE\Vat` and `GB\Utr` now hide everything too. The first and last characters that stayed visible could state a sex, a century or a region. `mask()`, `format()` with a `Masked` case, the presenter, Laravel resources and the Symfony normalizer use the new masks. Canonical values, string conversion, JSON and stored values do not change. [What a mask shows](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#what-a-mask-shows)
 - Accepting a UK VAT number, a UTR, a Czech birth number, a Lithuanian personal code or an Indian GSTIN no longer loads the catalogue of unsupported identifiers. Results are unchanged.
 - Framework adapters, EU VAT validation and detection in one country no longer search the whole registry for every value. Results are unchanged.
 - Seven classes behind the framework adapters and the method `Registry::flush()` now carry `@internal`. No guide documents them. Static analysis can report code that uses them. The compatibility promise is unchanged.
@@ -26,6 +27,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 - **Remove every condition on the retired names.** `instanceof ExistenceVerifiable`, `method_exists()`, `class_exists()` and registry filters that refer to them become false without an error. The application then skips the VIES check and nothing reports it. [Find these conditions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#eligible-vat-types)
 - **Convert stored verification results while v0.5.1 is installed.** Without the old classes, `unserialize()` can return `false` for a whole payload and `session_start()` can discard the session. Check queues, sessions and your own storage. Restart workers after the update.
+- **Review code that stores, compares or tests masked text.** Different numbers of one type now have the same mask more often. A page that needs a few digits must take them from `value()`.
 - **Keep a way back.** Commit the application with its `composer.json` and `composer.lock` at each step. To roll back, restore all three, run `composer install` and restart workers.
 - **Review code that uses the output of `print_r()` or `var_dump()`, such as a test or a cache key.** It no longer contains the number of the 45 types under **Changed**, so `print_r()` gives the same text for two different numbers of one type.
 

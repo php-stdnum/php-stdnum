@@ -273,7 +273,7 @@ final readonly class Vat implements BranchFaceted, Detectable, Fakeable, Nationa
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::window($this->value, 0, 8),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => 'CY'.$this->value,
         };
     }

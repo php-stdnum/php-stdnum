@@ -260,7 +260,7 @@ final readonly class Pps implements SemanticExtractor, Detectable, Fakeable, For
     {
         return match ($format) {
             PpsFormat::Raw => $this->value,
-            PpsFormat::Masked => Mask::window($this->value, 0, 7),
+            PpsFormat::Masked => Mask::window($this->value),
         };
     }
 

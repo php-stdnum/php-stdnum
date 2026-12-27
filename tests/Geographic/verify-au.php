@@ -231,7 +231,9 @@ final class AuFormationProbeTest extends TestCase
             $this->assertSame($raw, $number->compact());
             $enum = $class.'Format';
             $this->assertSame($formatted, $number->format(constant($enum.'::Separated')));
-            $this->assertSame($raw[0].str_repeat('*', strlen($raw)-2).substr($raw, -1), $number->format(constant($enum.'::Masked')));
+            // An ABN can belong to a sole trader, so its mask shows nothing.
+            $masked = $class === Abn::class ? str_repeat('*', 11) : $raw[0].str_repeat('*', 7).$raw[8];
+            $this->assertSame($masked, $number->format(constant($enum.'::Masked')));
             $this->assertSame('"'.$raw.'"', json_encode($number));
             $this->assertSame(GenericInvalidReason::InvalidFormat, $class::check('A'.$raw));
             $this->assertSame(GenericInvalidReason::InvalidLength, $class::check(substr($raw, 0, -1)));

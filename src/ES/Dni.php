@@ -232,7 +232,7 @@ final readonly class Dni implements Detectable, Formattable, Fakeable, SemanticE
     {
         return match ($format) {
             DniFormat::Raw => $this->value,
-            DniFormat::Masked => Mask::window($this->value, 1, 7),
+            DniFormat::Masked => Mask::window($this->value),
             DniFormat::Separated => substr($this->value, 0, 8).'-'.substr($this->value, 8),
         };
     }

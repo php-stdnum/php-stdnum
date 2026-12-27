@@ -290,7 +290,7 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::revealTrailing($this->value, 1),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => 'BG'.$this->value,
         };
     }

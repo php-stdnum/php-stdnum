@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\CA;
 
-/** Canonical nine digits, seven middle digits masked, or 3-3-3 hyphens. */
+/** Canonical nine digits, one asterisk per digit, or 3-3-3 hyphens. */
 enum SinFormat
 {
     case Raw;

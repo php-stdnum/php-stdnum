@@ -186,7 +186,7 @@ final readonly class Abn implements Detectable, Formattable, Fakeable, JsonSeria
     {
         return match ($format) {
             AbnFormat::Raw => $this->value,
-            AbnFormat::Masked => Mask::window($this->value, 1, 9),
+            AbnFormat::Masked => Mask::window($this->value),
             AbnFormat::Separated => substr($this->value, 0, 2).' '.substr($this->value, 2, 3).' '.substr($this->value, 5, 3).' '.substr($this->value, 8, 3),
         };
     }
