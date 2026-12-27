@@ -35,6 +35,10 @@ it('prints exactly the section for the requested version', function (string $not
     expect(releaseNotes('1.2.0', $changelog))->toBe([0, $section."\n"])
         ->and(releaseNotes('1.2.0', str_replace("\n", "\r\n", $changelog)))->toBe([0, $section."\n"]);
 })->with([
+    'comment containing a heading' => ["- Start.\n<!--\n## [Demo]\n-->\n- End."],
+    'comment containing a duplicate' => ["<!--\n## [1.2.0] - 2027-01-01\n-->\n- End."],
+    'comment markers in code' => ["```html\n<!--\n```\n- End."],
+    'fence in a comment' => ["<!--\n```\n-->\n- End."],
     'list' => ["### Added\n\n- A new type."],
     'paragraph' => ['This release changes documentation only.'],
     'yanked' => ["### Fixed\n\n- A correction.", ' [YANKED]'],
@@ -54,6 +58,14 @@ it('refuses a section that is not ready to publish', function (string $section, 
         ->and($output)->toContain($reason)
         ->and($output)->not->toContain('- Earlier.');
 })->with([
+    'ambiguous boundary' => ["## [1.2.0] - 2028-02-29\n- A note.\n## [Demo]\n- End.", 'Unexpected section'],
+    'markup without text' => ["## [1.2.0] - 2028-02-29\n<br>\n", 'has no notes'],
+    'duplicate' => ["## [1.2.0] - 2028-02-29\n- A note.\n## [1.2.0] - 2028-02-28\n- Another note.", 'more than one section'],
+    'unclosed comment' => ["## [1.2.0] - 2028-02-29\n- A note.\n<!--", 'Unclosed'],
+    'unclosed fence' => ["## [1.2.0] - 2028-02-29\n- A note.\n```md", 'Unclosed'],
+    'only an indented heading' => ["## [1.2.0] - 2028-02-29\n  ### Added", 'has no notes'],
+    'only a list marker' => ["## [1.2.0] - 2028-02-29\n1. <!-- Empty -->", 'has no notes'],
+    'only formatting' => ["## [1.2.0] - 2028-02-29\n> ### Added\n- ** **\n---", 'has no notes'],
     'missing' => ['', 'no dated section'],
     'without a date' => ["## [1.2.0]\n\n- Note.\n", 'no dated section'],
     'another version' => ["## [1.2.0-rc.1] - 2028-02-29\n\n- Note.\n", 'no dated section'],
@@ -67,3 +79,9 @@ it('refuses a section that is not ready to publish', function (string $section, 
     'a placeholder after a note' => ["## [1.2.0] - 2028-02-29\n\n- Note.\n- **tbd**.\n", 'placeholder line'],
     'a numbered placeholder' => ["## [1.2.0] - 2028-02-29\n\n1. Note.\n2. TODO\n", 'placeholder line'],
 ]);
+
+it('never selects Unreleased as a version', function (): void {
+    [$status] = releaseNotes('Unreleased', "## [Unreleased] - 2028-02-29\n- Not published.\n");
+
+    expect($status)->toBe(1);
+});
