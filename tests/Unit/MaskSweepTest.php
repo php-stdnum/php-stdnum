@@ -227,14 +227,20 @@ function moreMaskValues(): array
     return [
         'ao.passport' => ['KG0000000'],
         'at.businessid' => ['7454m', '11705p'],
+        'bo.ci' => [str_repeat('1', 128)],
         'ca.qst' => ['NR00000000'],
+        'cr.cpj' => [str_repeat('1', 128)],
         'de.leitweg_id' => ['04-86', '040110001234-111111111111111111111111111111-69'],
         'eu.eori' => ['SEt', 'ES_nss', 'GR000000', 'PL0000000'],
         'eu.vat' => ['RO19', 'RO191', 'RO1162', 'RO17436', 'RO507500', 'RO1153509'],
+        'global.bitcoin' => ['bc1pqqqqqqqqne7r25', str_repeat('1', 21).'4oLvT2', 'mfWxJ45yp2SFn7UciZyNpvDKrzbhyfKrY8', 'bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4'],
+        'global.doi' => array_map(static fn (int $n): string => '8/'.str_repeat('Y', $n), range(1, 126)),
         'global.iccid' => ['894000000000000006', '89401111111111111113'],
         'global.isil' => ['O-1', 'OCLC-11111111111'],
         'global.sepa_creditor_identifier' => ['FR72ZZZ123456', 'NL69ZZZ123456780000', 'AD81ZZZ1111111111111111111111111111'],
-        'ro.onrc' => ['J1/1/73'],
+        'ng.rc' => [str_repeat('1', 128)],
+        'py.cedula' => [str_repeat('1', 128)],
+        'ro.onrc' => ['J1/1/73', 'F4/'.str_repeat('7', 122).'/96'],
         'tt.passport' => ['O100001'],
         'tz.passport' => ['A0000000'],
     ];
@@ -268,6 +274,11 @@ it('shows only the reviewed characters of a masked value', function (string $id)
 
 it('looks at more than one length and at every IBAN country', function (): void {
     $values = static fn (string $id): array => array_map(static fn (object $identifier): string => $identifier->value(), maskSweepValues($id, Registry::resolve($id)['class']));
+    foreach (['bo.ci', 'cr.cpj', 'ng.rc', 'py.cedula', 'ro.onrc', 'global.doi'] as $id) {
+        expect(array_map(strlen(...), $values($id)))->toContain(128);
+    }
+    expect(array_map(strlen(...), $values('global.bitcoin')))->toContain(18, 27, 34, 42);
+    expect(array_map(strlen(...), $values('de.leitweg_id')))->toContain(46);
     expect(array_unique(array_map(strlen(...), $values('lk.nic'))))->toContain(10, 12)
         ->and(array_unique(array_map(static fn (string $value): string => substr($value, 0, 2), $values('global.iban'))))->toHaveCount(89);
 });
