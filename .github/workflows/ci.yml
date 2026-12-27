@@ -176,6 +176,11 @@ jobs:
           python3 tests/Integration/test_host_source_bridge.py
           python3 tests/Integration/test_composer_mirror.py
           python3 tests/Integration/test_distribution.py
+          python3 tests/Integration/test_mutation_diagnostic.py
+          python3 tests/Integration/test_mutation_observation.py
+          python3 tests/Integration/test_mutation_occurrences.py
+          python3 tests/Integration/test_mutation_policy.py
+          python3 tests/Integration/test_mutation_schedule.py
           python3 -m unittest discover -s tests/Reality/builders
           wait "$hosts"
 
