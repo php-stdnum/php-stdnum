@@ -25,7 +25,7 @@ The first command can also find `stdnum_ro_cnp` as the [Doctrine type](../integr
 
 Laravel trims rule names. The second command covers pipe strings such as `'required| cnp:adult'`, arrays such as `['required', ' cnp :female']` and message keys such as `number.cnp`. Fields called `cnp` and the new name `ro.cnp` can stay.
 
-Check how the application builds rules from settings, variables and conditional expressions. A text search can miss these. Inspect extensions registered by your application and its dependencies. A local `cnp` rule can now handle an old form and ignore its tags. Test each form with a bad checksum and with a valid number outside its age or sex requirements.
+Check how the application builds rules and translation keys from settings, variables and conditional expressions. A text search can miss these. Inspect extensions registered by your application and its dependencies. A local `cnp` rule can now handle an old form and ignore its tags. Test each form with a bad checksum and with a valid number outside its age or sex requirements.
 
 This command finds the old codes, parameters and texts of `CnpConstraint`. Nothing reports them when the application runs. Names of your own, such as `'max_age'`, can stay.
 
@@ -136,7 +136,14 @@ The text of `requirement_mismatch` appears for every age and sex check of a CNP.
 'number.'.IdentifierRule::class => 'You must be at least 18.',
 ```
 
-This separates an invalid number from an age check. Two `IdentifierRule` objects on the same field share one inline key, so an age check and a sex check would use the same text. Use a neutral message or report the conditions separately in your application. The bundled catalogues keep the `cnp_` keys, but the shared rules do not read them.
+This separates an invalid number from an age check. Two `IdentifierRule` objects on the same field share one inline key, so an age check and a sex check would use the same text. Use a neutral message or report the conditions separately in your application.
+
+Version 0.6.0 removes 19 keys from the Laravel translation group `stdnum::validation`. Check for `cnp_string`, `cnp_invalid`, `cnp_male`, `cnp_female`, `cnp_min_age`, `cnp_max_age`, `cnp_summary` and the twelve combinations of `cnp_requirement_{any,male,female}_{none,min,max,both}`.
+
+- **Overrides.** A translation left under an old key has no effect on the shared rules. Move it to a reason key or write an inline message as shown above.
+- **Direct calls.** Laravel normally returns the key itself for `__('stdnum::validation.cnp_summary')` unless your application supplies a translation in the requested or fallback locale. Move standalone text to an application key. If you read the PHP catalogue directly, the array entry is gone too.
+
+All four dotted CNP IDs in [plain PHP](localization.md#display-a-typed-reason) remain available, including `cnp.min_age`. Symfony keeps its existing translation keys.
 
 ### Keep the short name in your application
 
@@ -281,7 +288,8 @@ An inferred date proves neither age nor identity. An exact `birthDate` always ch
 | `CnpServiceProvider` in `bootstrap/providers.php` | **No error.** Laravel skips the line. |
 | Code that looks for `Cnp` or `CnpRule::class` in `$validator->failed()` | **No error.** The names are now `Stdnum` and `IdentifierRule::class`. |
 | `CnpConstraint` in an attribute, in PHP, YAML or XML | `LogicException` when Symfony constructs it from fresh metadata |
-| A message or translation under an old key | **No error.** The default text appears. |
+| An override for the old CNP rule | **No error.** The shared rules ignore it. |
+| A [direct lookup](#move-the-messages) of a removed Laravel translation | Laravel can display the key itself. |
 | `:requirement`, `{{ reason }}` or another old parameter in your own text | **No error.** It appears in the message. |
 | Code that compares `min_age`, `max_age` or `invalid_gender_match` | **No error.** The branch never runs. |
 | `class_exists()` or `instanceof` with a removed class | **No error.** The condition is false. |

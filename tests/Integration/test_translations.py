@@ -34,6 +34,17 @@ class TranslationTests(unittest.TestCase):
             self.assertIn(error, run.stderr)
             self.assertNotIn("Traceback", run.stderr)
 
+    def test_retired_laravel_keys_cannot_return_during_regeneration(self):
+        retired = {"cnp_" + key for key in ("string", "invalid", "male", "female", "min_age", "max_age", "summary")}
+        retired.update(f"cnp_requirement_{sex}_{bounds}" for sex in ("any", "male", "female")
+                       for bounds in ("none", "min", "max", "both"))
+        data = json.loads(self.source.read_bytes())
+        self.assertTrue(retired.isdisjoint(data["messages"]))
+        data["messages"].update(dict.fromkeys(retired, "Legacy"))
+        self.source.write_text(json.dumps(data), encoding="utf-8")
+        self.assertTrue(retired.issubset(json.loads(self.source.read_bytes())["messages"]))
+        self.compile(error="unknown")
+
     def test_missing_registered_source(self):
         path = self.root / "translations/tg.json"
         path.unlink()
@@ -145,7 +156,7 @@ class TranslationTests(unittest.TestCase):
             ("identificator\"", "\u202eabc\"", "control"),
             (":attribute", ":input", "parameters"),
             (":attribute", ":attribute :attribute", "parameters"),
-            (":requirement", "", "parameters"),
+            (":attribute", ":requirement", "parameters"),
             ("{{ min_age }}", "{{ max_age }}", "parameters"),
             ("{{ max_age }}", "{{ reason }}", "parameters"),
             ('"identificator"', '"{{ value }}"', "parameters"),
@@ -169,7 +180,6 @@ class TranslationTests(unittest.TestCase):
         data["messages"].update({
             "cnp.invalid": "CNP:tä ei voitu vahvistaa.",
             "cnp.gender_mismatch": "CNP:n",
-            "cnp_invalid": ":attribute / CNP:n",
             "cnp.min_age": "CNP:n {{ min_age }}",
             "field.invalid_date": "項目:attributeが無効です。",
             "invalid_component": "بررسی نمی\u200cشود / क्\u200dष / ক্\u200cষ / رَقْم",
@@ -232,13 +242,13 @@ class TranslationTests(unittest.TestCase):
             ("cnp.invalid", "文字invalid_checksumをCNP", "unsafe"),
             ("cnp.invalid", "CNP:n %value%", "unsafe"),
             ("cnp.invalid", "Cnp:n", "preserve"),
-            ("cnp_invalid", "CNP :attribute-nak", "parameters"),
-            ("cnp_invalid", "CNP :attributenya", "parameters"),
-            ("cnp_invalid", "CNP :attribute\u034fut", "parameters"),
-            ("cnp_invalid", "CNP:n :attribute_typo", "parameters"),
-            ("cnp_invalid", "CNP:n :attr\u200dibute", "parameters"),
-            ("cnp_invalid", "CNP:n :attribute :attribute", "parameters"),
-            ("cnp_invalid", "CNP:n", "parameters"),
+            ("field.invalid_identifier", "CNP :attribute-nak", "parameters"),
+            ("field.invalid_identifier", "CNP :attributenya", "parameters"),
+            ("field.invalid_identifier", "CNP :attribute\u034fut", "parameters"),
+            ("field.invalid_identifier", "CNP:n :attribute_typo", "parameters"),
+            ("field.invalid_identifier", "CNP:n :attr\u200dibute", "parameters"),
+            ("field.invalid_identifier", "CNP:n :attribute :attribute", "parameters"),
+            ("field.invalid_identifier", "CNP:n", "parameters"),
             ("cnp.min_age", "{{ min_age }}:unknown", "parameters"),
             ("cnp.min_age", "CNP\u200d:unknown {{ min_age }}", "parameters"),
             ("cnp.min_age", "CNP:n {{min_age}}", "parameters"),
@@ -253,24 +263,16 @@ class TranslationTests(unittest.TestCase):
                 data["messages"][key] = original
 
     def test_laravel_parameter_boundaries(self):
-        # A display name, fallback label or phrase may complete an active
-        # token during a later pass of historical Laravel interpolation.
+        # A display name or fallback label may complete an active token
+        # during a later pass of historical Laravel interpolation.
         for key, bad in [
             ("field.invalid_format", "x::attribute"),
             ("field.invalid_type", "x:i:attribute"),
             ("field.invalid_length", "x:inp:attribute"),
             ("field.input_too_large", "x:INpU:attribute"),
-            ("cnp_string", "x:AttR:attribute"),
-            ("cnp_invalid", "CNP x:in\u200dpu:attribute"),
-            ("cnp_female", "CNP x:\u200c:attribute"),
-            ("cnp_summary", ":attribute:requirement"),
-            ("cnp_summary", ":requirement:attribute"),
-            ("cnp_summary", ":requirement\u200d:attribute"),
-            ("cnp_summary", ":attribute x:in:requirement"),
-            ("cnp_min_age", ":min_age:attribute"),
-            ("cnp_max_age", ":attribute x::max_age"),
-            ("cnp_requirement_any_min", "CNP x:inp:min_age"),
-            ("cnp_requirement_female_both", "CNP :max_age:min_age"),
+            ("field.invalid_identifier", "x:AttR:attribute"),
+            ("field.invalid_checksum", "CNP x:in\u200dpu:attribute"),
+            ("field.invalid_date", "CNP x:\u200c:attribute"),
         ]:
             with self.subTest(key=key, bad=bad):
                 data = json.loads((SOURCE / "translations/ro.json").read_bytes())
@@ -279,12 +281,24 @@ class TranslationTests(unittest.TestCase):
                 self.source.write_text(json.dumps(data), encoding="utf-8")
                 self.compile(error="parameter boundary")
 
+    def test_retired_placeholders_cannot_be_interpolated_into_field_messages(self):
+        original = self.source.read_bytes()
+        for bad in (":attribute:requirement", ":requirement:attribute", ":requirement\u200d:attribute",
+                    ":attribute x:in:requirement", ":min_age:attribute", ":attribute x::max_age",
+                    "CNP x:inp:min_age", "CNP :max_age:min_age"):
+            with self.subTest(bad=bad):
+                data = json.loads(original)
+                data["messages"]["field.invalid_identifier"] = bad
+                self.source.write_text(json.dumps(data), encoding="utf-8")
+                self.assertEqual(json.loads(self.source.read_bytes())["messages"]["field.invalid_identifier"], bad)
+                self.compile(error="parameters")
+
     def test_contextual_breaks_and_marks(self):
         data = json.loads(self.source.read_bytes())
         text = ("ភាសា\u200bខ្មែរ / ภาษา\u200bไทย / ພາສາ\u200bລາວ / မြန်မာ\u200bစာ / "
                 "ᠠ\u180b / 漢\U000e0100 / שָׁלוֹם / رَقْم")
         data["messages"]["invalid_date"] = text
-        data["messages"]["cnp_min_age"] = "項目:attributeの年齢は:min_age歳以上です。"
+        data["messages"]["cnp.min_age"] = "年齢は{{ min_age }}歳以上です。"
         data["messages"]["field.invalid_type"] = ":attribute'ın türü"
         self.source.write_text(json.dumps(data), encoding="utf-8")
         self.compile()

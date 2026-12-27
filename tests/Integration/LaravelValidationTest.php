@@ -246,6 +246,37 @@ it('preserves application catalogue precedence and deterministic language fallba
     expect($fallback->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'])->errors()->first('id'))->toBe('The id has an invalid checksum.');
 });
 
+it('keeps application lookups of retired CNP keys separate from validation', function (): void {
+    $factory = genericLaravel('ro_RO');
+    $translator = $factory->getTranslator();
+    $translator->setFallback('en');
+    $key = 'stdnum::validation.cnp_summary';
+    expect($translator->get($key))->toBe($key);
+
+    $translator->addLines([
+        'validation.cnp_summary' => 'Legacy summary.',
+        'validation.cnp_invalid' => 'Legacy failure.',
+        'validation.cnp_min_age' => 'Legacy age.',
+        'validation.cnp_female' => 'Legacy sex.',
+    ], 'en', 'stdnum');
+    expect($translator->get($key))->toBe('Legacy summary.');
+
+    $error = static fn (string $input, string|IdentifierRule $rule): string => $factory
+        ->make(['id' => $input], ['id' => $rule])->errors()->first('id');
+    $day = new DateTimeImmutable('2026-06-15 UTC');
+    $age = IdentifierRule::for('ro.cnp', now: $day, requirements: new PersonalRequirements(minAge: 18));
+    $sex = IdentifierRule::for('ro.cnp', now: $day, requirements: new PersonalRequirements(sex: EncodedSex::Female));
+    $mismatch = 'id — The identifier does not meet the requirement.';
+    expect($error('synthetic-canary', 'stdnum:ro.cnp'))->toBe('The id has an invalid format.')
+        ->and($error('1850314011233', $age))->toBe('The id has an invalid checksum.')
+        ->and($error('6101231155558', $age))->toBe($mismatch)
+        ->and($error('1850314011238', $sex))->toBe($mismatch);
+
+    $translator->addLines(['validation.types.ro.cnp.requirement_mismatch' => 'Review :attribute.'], 'ro_RO', 'stdnum');
+    expect($error('6101231155558', $age))->toBe('Review id.')
+        ->and($error('1850314011238', $sex))->toBe('Review id.');
+});
+
 it('preserves declarative presence behavior and custom message precedence', function (): void {
     $factory = genericLaravel();
     foreach ([[], ['id' => null], ['id' => '']] as $data) {

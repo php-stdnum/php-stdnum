@@ -275,4 +275,4 @@ After the individual fields pass validation, compare typed values in a form requ
 
 Check the [tested combinations](../guide/compatibility.md#application-profiles) when upgrading. On PHP 8.6, the [application tests](../development/testing.md#framework-hosts) exercise Laravel 13. Laravel 12 supports PHP through 8.5. Laravel 11 is outside the release test matrix. Laravel 11.0.0, 11.34.2 or 12.0.0 with Symfony Console 7.4.23 can fail during the framework's own discovery step.
 
-**Rules for one identifier.** Version 0.6.0 removed the rule `cnp`, `CnpRule` and `CnpServiceProvider`. [Move a CNP check to the shared rules](../guide/cnp-migration.md)
+**Romanian CNP.** Version 0.6.0 removed the rule `cnp`, `CnpRule`, `CnpServiceProvider` and the 19 `cnp_` translation keys. [Move CNP checks to the shared rules](../guide/cnp-migration.md) and [update direct lookups and overrides](../guide/cnp-migration.md#move-the-messages).
