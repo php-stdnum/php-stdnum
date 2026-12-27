@@ -31,6 +31,10 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - Symfony applications can enable `stdnum.doctrine.enabled` and also decorate `doctrine.dbal.connection_factory`. Before, the container failed to compile.
 - The FakerPHP provider names a registered type that has no generator. Before, the message was the same as for an unknown selector.
 
+### Documentation
+
+- `php bin/console config:dump-reference stdnum` now explains each setting of the Symfony bundle and the component it needs.
+
 ### Upgrade notes
 
 - **Remove every condition on the retired names.** `instanceof ExistenceVerifiable`, `method_exists()`, `class_exists()` and registry filters that refer to them become false without an error. The application then skips the VIES check and nothing reports it. [Find these conditions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#eligible-vat-types)

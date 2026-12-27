@@ -19,6 +19,7 @@ use Stdnum\Symfony\Form\Type\IdentifierType;
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
 use Stdnum\Symfony\Validator\IdentifierCodecFactory;
 use Stdnum\Symfony\Validator\IdentifierValidator;
+use Symfony\Component\Config\Definition\ArrayNode;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -183,4 +184,20 @@ it('auto-registers the identifier form only when the component is available', fu
         expect(fn () => $extension->load([['validation' => false, 'forms' => true]], $container))
             ->toThrow(LogicException::class, 'Install symfony/form before enabling stdnum.forms.');
     }
+})->skip(! class_exists(ContainerBuilder::class), 'Optional Symfony DI is absent.');
+
+it('describes every setting for the configuration reference', function (): void {
+    $silent = [];
+    $visit = static function (ArrayNode $node) use (&$visit, &$silent): void {
+        foreach ($node->getChildren() as $setting) {
+            if ($setting instanceof ArrayNode) {
+                $visit($setting);
+            } elseif (trim((string) $setting->getInfo()) === '') {
+                $silent[] = $setting->getPath();
+            }
+        }
+    };
+    $visit((new Configuration())->getConfigTreeBuilder()->buildTree());
+
+    expect($silent)->toBe([]);
 })->skip(! class_exists(ContainerBuilder::class), 'Optional Symfony DI is absent.');

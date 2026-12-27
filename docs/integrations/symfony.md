@@ -109,7 +109,7 @@ php bin/console cache:warmup
 | `serializer.enabled` | `false` | Registers the normalizer when explicitly enabled. Default representation is canonical. |
 | `doctrine.enabled` | `false` | Registers generated DBAL mappings through DoctrineBundle. [Doctrine setup](doctrine.md) |
 
-These features can be enabled independently. An explicitly enabled feature with a missing component fails during setup. Configure the corresponding host feature under `framework` too. The dedicated `Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle` supports CNP-specific constraints and requires Validator. It can coexist with the generic bundle.
+These features can be enabled independently. Run `php bin/console config:dump-reference stdnum` to see the same settings with their defaults. An explicitly enabled feature with a missing component fails during setup. Configure the corresponding host feature under `framework` too. The dedicated `Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle` supports CNP-specific constraints and requires Validator. It can coexist with the generic bundle.
 
 Use literal values for the package feature switches and default representation. These are resolved during container compilation. Choose different literals in environment-specific package files or Symfony’s `when@prod` configuration.
 
