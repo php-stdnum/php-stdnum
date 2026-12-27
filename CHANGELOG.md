@@ -9,6 +9,12 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - **Breaking change.** VIES verification moves to [php-stdnum/online](https://github.com/php-stdnum/online). This removes `Stdnum\Vies`, `Stdnum\Verification` and the `existenceCountryCode()` and `existenceNationalNumber()` methods on the 27 national VAT types and `Stdnum\EU\Vat`. [Migrate the client, verdicts and cache](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) on v0.5.1 before updating the core.
 - Offline validation, canonical values and the `NationalVatNumber` contract are unchanged. [Upgrade from v0.5.1](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051)
 
+### Changed
+
+- Thai messages use more familiar words for identifiers and check characters, the usual verb for filling in a form and a clearer configuration error. Thanks to native speaker [@ffe111](https://github.com/ffe111) for the [suggestions](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
+- Uzbek messages use standard technical terms, describe the sex and age indicated by a CNP more naturally and state more clearly when an identifier gives too little information. Thanks to native speaker [@johnprox](https://github.com/johnprox) for reviewing all 52 messages in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+- Arabic messages now use “in years” to avoid grammatical agreement errors with different age limits. They also clarify input length limits, PHP class terminology and CNP validity. Thanks to [@mahmoodmohamad](https://github.com/mahmoodmohamad) for reviewing the Arabic catalogue in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
+
 ### Fixed
 
 - `IDENTIFIERS.md` now links to the published API guide. The Composer package does not contain the file it pointed to.
