@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::MA, kind: Kind::Company, name: 'Moroccan common enterprise identifier', localName: 'Identifiant commun de l’entreprise', abbreviation: 'ICE', additionalKinds: [Kind::Person], id: 'ma.ice')]
 final readonly class Ice implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IceFormat::class;
 
     private SensitiveParameterValue $number;
 

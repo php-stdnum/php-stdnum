@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::AR, kind: Kind::Tax, name: 'Argentine taxpayer identification key', localName: 'Clave Única de Identificación Tributaria', abbreviation: 'CUIT', id: 'ar.cuit')]
 final readonly class Cuit implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CuitFormat::class;
 
     /** Joint Resolution 5007/2021, art. 1. This list limits conversion only. */
     private const PERSONAL_PREFIXES = ['20', '23', '24', '27'];

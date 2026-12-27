@@ -24,6 +24,7 @@ use Stdnum\SE\Internal\OrgnrFaker;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -54,7 +55,10 @@ use Stringable;
 )]
 final readonly class Orgnr implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = OrgnrFormat::class;
 
     public string $value;
 

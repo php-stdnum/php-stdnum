@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::ZA, kind: Kind::Tax, name: 'South African income tax reference number', abbreviation: 'TIN', additionalKinds: [Kind::Person, Kind::Company], id: 'za.tin')]
 final readonly class Tin implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = TinFormat::class;
 
     private SensitiveParameterValue $number;
 

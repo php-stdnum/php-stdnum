@@ -42,6 +42,40 @@ Each type defines its own `separated` form. For national VAT numbers this can be
 
 Selecting `masked` uses the type’s native mask. A type without a mask, such as EU VAT, gets one asterisk per canonical byte. A failing native mask raises an error. Keep masked output out of storage and editing paths that need the original value.
 
+### Choose visible positions
+
+Use `mask()` or `mask(null)` for the [default policy](#what-a-mask-shows). A custom pattern replaces that policy for one display. It can expose details the default hides, including parts of an embedded personal number. Review the audience and purpose before choosing visible positions. These synthetic examples illustrate the syntax.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\Global\Iban;
+use Stdnum\Global\PaymentCardPan;
+use Stdnum\Integration\IdentifierPresenter;
+use Stdnum\RO\Cnp\Cnp;
+
+$cnp = Cnp::parse('2700925426704');
+echo $cnp->mask(), PHP_EOL; // *************
+echo $cnp->mask('**********###'), PHP_EOL; // **********704
+echo $cnp->mask('***********##'), PHP_EOL; // ***********04
+
+$iban = Iban::parse('RO85 TEST 0000 0000 0000 1234');
+echo $iban->mask(), PHP_EOL; // RO******************1234
+echo $iban->mask(pattern: '##********************##'), PHP_EOL; // RO********************34
+
+$pan = PaymentCardPan::parse('0000000000000000');
+echo $pan->mask(), PHP_EOL; // ************0000
+echo (new IdentifierPresenter())->mask($pan, '**************##'), PHP_EOL; // **************00
+```
+
+Each `*` hides one position and each `#` copies one position from `compact()`. Use exactly one symbol per Unicode code point, including punctuation in the canonical value. Input separators discarded by the parser do not count. A combining mark counts separately from its base letter. For example, `8/Ă` has three positions. The pattern `***###` always needs six positions. It cannot consume a variable prefix.
+
+An empty pattern, a length mismatch, any other symbol or a result identical to the canonical text throws `InvalidArgumentException`. Hiding only literal asterisks would expose the whole value. A pattern of all asterisks hides every position.
+
+The pattern stays local to the call. It does not configure diagnostics, framework defaults, JSON, serialization or storage. Pass a pattern to `IdentifierPresenter::mask()` explicitly. The representation argument of `present()`, `nullable()` and `fromString()` still selects a named format.
+
 ### What a mask shows
 
 A mask is for a screen, a receipt or a support message. It hides characters in one text. The object, its canonical text and every stored copy still hold the full number.

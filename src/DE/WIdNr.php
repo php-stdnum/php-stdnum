@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::DE, kind: Kind::Tax, name: 'German business identification number', localName: 'Wirtschafts-Identifikationsnummer', abbreviation: 'W-IdNr.', id: 'de.w_idnr')]
 final readonly class WIdNr implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = WIdNrFormat::class;
 
     private SensitiveParameterValue $number;
 

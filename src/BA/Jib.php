@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::BA, kind: Kind::Tax, name: 'Bosnian and Herzegovinian taxpayer identification number', localName: 'Jedinstveni identifikacioni broj', abbreviation: 'JIB', additionalKinds: [Kind::Company, Kind::Person], id: 'ba.jib')]
 final readonly class Jib implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = JibFormat::class;
 
     private SensitiveParameterValue $number;
 

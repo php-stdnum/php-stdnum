@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::PK, kind: Kind::Person, name: 'Pakistani CNIC citizen number', localName: 'Computerised National Identity Card', abbreviation: 'CNIC', additionalKinds: [Kind::Tax], id: 'pk.cnic')]
 final readonly class Cnic implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CnicFormat::class;
 
     private SensitiveParameterValue $number;
 

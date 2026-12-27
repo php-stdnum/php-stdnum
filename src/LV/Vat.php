@@ -25,6 +25,7 @@ use Stdnum\Support\BirthDateViolation;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\LatvianPersonalCode;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -110,7 +111,10 @@ use Stringable;
 )]
 final readonly class Vat implements BranchCorroborated, TemporalDetectable, TemporalNationalVatNumber, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Legal-entity weights over all eleven digits; valid when `Σ mod 11 == 3` (docs/reference/lv.md#lv-vat-provenance). */
     private const LEGAL_WEIGHTS = [9, 1, 4, 8, 3, 10, 2, 5, 7, 6, 1];

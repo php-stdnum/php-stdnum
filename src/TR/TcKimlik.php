@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::TR, kind: Kind::Person, name: 'Turkish citizen identity number', localName: 'Türkiye Cumhuriyeti kimlik numarası', abbreviation: 'TCKN', additionalKinds: [Kind::Tax], id: 'tr.tckimlik')]
 final readonly class TcKimlik implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = TcKimlikFormat::class;
 
     private SensitiveParameterValue $number;
 

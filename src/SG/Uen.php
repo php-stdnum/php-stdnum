@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::SG, kind: Kind::Company, name: 'Singapore Unique Entity Number', localName: 'Unique Entity Number', abbreviation: 'UEN', additionalKinds: [Kind::Tax], id: 'sg.uen')]
 final readonly class Uen implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UenFormat::class;
 
     private SensitiveParameterValue $number;
 

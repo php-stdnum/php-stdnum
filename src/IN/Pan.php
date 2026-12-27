@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -40,7 +41,10 @@ use Stringable;
 #[NumberType(iso: Iso::IN, kind: Kind::Tax, name: 'Indian Permanent Account Number (structure only)', abbreviation: 'PAN', additionalKinds: [Kind::Person, Kind::Company], id: 'in.pan')]
 final readonly class Pan implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PanFormat::class;
 
     public string $value;
 

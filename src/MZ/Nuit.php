@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::MZ, kind: Kind::Tax, name: 'Mozambican unique tax identification number', localName: 'Número Único de Identificação Tributária', abbreviation: 'NUIT', additionalKinds: [Kind::Company, Kind::Person], id: 'mz.nuit')]
 final readonly class Nuit implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NuitFormat::class;
 
     private SensitiveParameterValue $number;
 

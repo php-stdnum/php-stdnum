@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::AO, kind: Kind::Person, name: 'Angolan citizen identity card number', localName: 'Bilhete de Identidade de Cidadão Nacional', abbreviation: 'BI', additionalKinds: [Kind::Document, Kind::Tax], id: 'ao.bi')]
 final readonly class Bi implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BiFormat::class;
 
     private SensitiveParameterValue $number;
 

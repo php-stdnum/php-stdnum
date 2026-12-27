@@ -27,6 +27,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::RO, kind: Kind::Company, name: 'Romanian trade register number', localName: 'Număr de ordine în registrul comerțului', abbreviation: 'ONRC', additionalKinds: [Kind::Person], id: 'ro.onrc')]
 final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = OnrcFormat::class;
 
     private SensitiveParameterValue $number;
 

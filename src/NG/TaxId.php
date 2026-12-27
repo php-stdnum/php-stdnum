@@ -23,6 +23,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::NG, kind: Kind::Tax, name: 'Nigerian harmonised Tax ID', abbreviation: 'Tax ID', additionalKinds: [Kind::Person, Kind::Company], id: 'ng.tax_id')]
 final readonly class TaxId implements SemanticExtractor, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = TaxIdFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::GT, kind: Kind::Person, name: 'Guatemalan unique personal identification code', localName: 'Código Único de Identificación', abbreviation: 'CUI', additionalKinds: [Kind::Tax], id: 'gt.cui')]
 final readonly class Cui implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CuiFormat::class;
 
     private SensitiveParameterValue $number;
 

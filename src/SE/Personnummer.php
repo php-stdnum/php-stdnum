@@ -26,6 +26,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\SwedishIdentityNumber;
 use Stringable;
@@ -82,7 +83,10 @@ use Stringable;
 )]
 final readonly class Personnummer implements EncodesSex, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = PersonnummerFormat::class;
 
     public string $value;
 

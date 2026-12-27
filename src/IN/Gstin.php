@@ -23,6 +23,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -46,7 +47,10 @@ use Stringable;
 #[NumberType(iso: Iso::IN, kind: Kind::Vat, name: 'Indian GST identification number (envelope only)', abbreviation: 'GSTIN', additionalKinds: [Kind::Tax, Kind::Person, Kind::Company], id: 'in.gstin')]
 final readonly class Gstin implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = GstinFormat::class;
 
     public string $value;
 

@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -39,7 +40,10 @@ use Stringable;
 #[NumberType(iso: Iso::KR, kind: Kind::Tax, name: 'Korean business registration number', localName: '사업자등록번호', abbreviation: 'BRN', additionalKinds: [Kind::Company, Kind::Person], id: 'kr.brn')]
 final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BrnFormat::class;
 
     private SensitiveParameterValue $number;
 

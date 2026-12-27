@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -35,7 +36,10 @@ use Stringable;
 #[NumberType(iso: Iso::CA, kind: Kind::Tax, name: 'British Columbia provincial sales tax registration number', abbreviation: 'PST', id: 'ca.bc_pst')]
 final readonly class BcPst implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BcPstFormat::class;
 
     private SensitiveParameterValue $number;
 

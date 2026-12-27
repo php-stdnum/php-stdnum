@@ -28,6 +28,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -35,7 +36,10 @@ use Stringable;
 #[NumberType(iso: Iso::ZA, kind: Kind::Person, name: 'South African population-register identity number', localName: 'Identity number', abbreviation: 'ID', id: 'za.idnr')]
 final readonly class Idnr implements EncodesSex, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IdnrFormat::class;
 
     private SensitiveParameterValue $number;
 

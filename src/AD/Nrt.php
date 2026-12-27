@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::AD, kind: Kind::Tax, name: 'Andorran tax register number', localName: 'Número de registre tributari', abbreviation: 'NRT', additionalKinds: [Kind::Company, Kind::Person, Kind::Vat], id: 'ad.nrt')]
 final readonly class Nrt implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NrtFormat::class;
 
     private SensitiveParameterValue $number;
 

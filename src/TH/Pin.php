@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::TH, kind: Kind::Person, name: 'Thai personal identification number', localName: 'เลขประจำตัวประชาชน', abbreviation: 'PIN', additionalKinds: [Kind::Tax], id: 'th.pin')]
 final readonly class Pin implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PinFormat::class;
 
     private SensitiveParameterValue $number;
 

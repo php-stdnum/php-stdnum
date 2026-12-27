@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -74,7 +75,10 @@ use Stringable;
 )]
 final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = AmkaFormat::class;
 
     public string $value;
 

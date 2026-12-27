@@ -26,6 +26,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::AR, kind: Kind::Person, name: 'Argentine national identity document number', localName: 'Documento Nacional de Identidad', abbreviation: 'DNI', id: 'ar.dni')]
 final readonly class Dni implements EncodesSex, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = DniFormat::class;
 
     private SensitiveParameterValue $number;
 

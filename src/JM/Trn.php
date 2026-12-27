@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::JM, kind: Kind::Tax, name: 'Jamaican taxpayer registration number', localName: 'Taxpayer Registration Number', abbreviation: 'TRN', additionalKinds: [Kind::Company, Kind::Person], id: 'jm.trn')]
 final readonly class Trn implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = TrnFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -19,6 +19,7 @@ use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -26,7 +27,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Object, name: 'CAS Registry Number', abbreviation: 'CAS RN', id: 'global.cas_rn')]
 final readonly class CasRn implements SemanticExtractor, Detectable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CasRnFormat::class;
 
     public string $value;
 

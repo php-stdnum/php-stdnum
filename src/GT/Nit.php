@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::GT, kind: Kind::Tax, name: 'Guatemalan conventional taxpayer identification number', localName: 'Número de Identificación Tributaria', abbreviation: 'NIT', additionalKinds: [Kind::Company, Kind::Person], id: 'gt.nit')]
 final readonly class Nit implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NitFormat::class;
 
     private SensitiveParameterValue $number;
 

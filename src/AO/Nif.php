@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[NumberType(iso: Iso::AO, kind: Kind::Tax, name: 'Angolan tax identification number (ten-digit registration)', localName: 'Número de Identificação Fiscal', abbreviation: 'NIF', additionalKinds: [Kind::Company, Kind::Person], id: 'ao.nif')]
 final readonly class Nif implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NifFormat::class;
 
     private SensitiveParameterValue $number;
 

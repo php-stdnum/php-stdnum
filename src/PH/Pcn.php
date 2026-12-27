@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::PH, kind: Kind::Document, name: 'PhilSys Card Number', abbreviation: 'PCN', additionalKinds: [Kind::Person], id: 'ph.pcn')]
 final readonly class Pcn implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PcnFormat::class;
 
     private SensitiveParameterValue $number;
 

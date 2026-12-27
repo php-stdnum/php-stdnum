@@ -23,6 +23,7 @@ use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -54,7 +55,10 @@ use Stringable;
 )]
 final readonly class Utr implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UtrFormat::class;
 
     public string $value;
 

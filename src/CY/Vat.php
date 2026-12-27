@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -93,7 +94,10 @@ use Stringable;
 )]
 final readonly class Vat implements BranchFaceted, Detectable, Fakeable, NationalVatNumber, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /**
      * Transform applied to each odd-position (1st/3rd/5th/7th) digit, indexed by

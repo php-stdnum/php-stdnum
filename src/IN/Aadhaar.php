@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::IN, kind: Kind::Person, name: 'Indian Aadhaar number', localName: 'Aadhaar', abbreviation: 'UID', id: 'in.aadhaar')]
 final readonly class Aadhaar implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = AadhaarFormat::class;
 
     /** UIDAI's five public test UIDs, in order: https://uidai.gov.in/en/data-and-download */
     private const TEST_UIDS = ['999941057058', '999971658847', '999933119405', '999955183433', '999990501894'];

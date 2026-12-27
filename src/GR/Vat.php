@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -88,7 +89,10 @@ use Stringable;
 )]
 final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Descending powers of two 2⁸…2¹ over the first eight digits (docs/reference/gr.md#gr-vat-provenance). */
     private const WEIGHTS = [256, 128, 64, 32, 16, 8, 4, 2];

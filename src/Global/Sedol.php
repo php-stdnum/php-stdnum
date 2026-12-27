@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Security, name: 'Stock Exchange Daily Official List number', abbreviation: 'SEDOL', id: 'global.sedol')]
 final readonly class Sedol implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = SedolFormat::class;
 
     public string $value;
 

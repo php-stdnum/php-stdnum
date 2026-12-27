@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\Mod97Complement;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
@@ -75,7 +76,10 @@ use Stringable;
 )]
 final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NirFormat::class;
 
     public string $value;
 

@@ -27,6 +27,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::IL, kind: Kind::Company, name: 'Israeli company registration number', localName: 'מספר חברה', abbreviation: 'ח״פ', additionalKinds: [Kind::Tax], id: 'il.hp')]
 final readonly class Hp implements SemanticExtractor, Detectable, Fakeable, BranchCorroborated, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = HpFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -27,6 +27,7 @@ use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -82,7 +83,10 @@ use Stringable;
 )]
 final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = AdoazonositoFormat::class;
 
     /** Check-digit weights `1…9` over the first nine digits. */
     private const WEIGHTS = [1, 2, 3, 4, 5, 6, 7, 8, 9];

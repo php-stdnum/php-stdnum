@@ -27,6 +27,7 @@ use Stdnum\Region;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::EU, kind: Kind::Tax, name: 'EU excise operator number', abbreviation: 'SEED', id: 'eu.excise')]
 final readonly class Excise implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = ExciseFormat::class;
 
     /** Excise operators in the Danish Tax Agency's EMCS test environment, in issuer order. */
     private const array TEST_OPERATORS = [

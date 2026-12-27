@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -39,7 +40,10 @@ use Stringable;
 #[NumberType(iso: Iso::CR, kind: Kind::Person, name: 'Costa Rican foreign-resident identification number', localName: 'Documento de Identidad Migratorio para Extranjeros', abbreviation: 'DIMEX', additionalKinds: [Kind::Tax], id: 'cr.dimex')]
 final readonly class Dimex implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = DimexFormat::class;
 
     private SensitiveParameterValue $number;
 

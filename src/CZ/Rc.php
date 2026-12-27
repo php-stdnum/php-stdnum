@@ -28,6 +28,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\CzechoslovakBirthNumber;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 
 use function Stdnum\Support\modDecimalString;
 
@@ -84,7 +85,10 @@ use Stringable;
 )]
 final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = RcFormat::class;
 
     public string $value;
 

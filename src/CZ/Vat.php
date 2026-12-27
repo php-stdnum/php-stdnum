@@ -26,6 +26,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -102,7 +103,10 @@ use Stringable;
 )]
 final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalDetectable, TemporalNationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Weights for the 8-digit legal-entity (IČO) check, over the first seven digits (docs/reference/cz.md#cz-vat-provenance). */
     private const LEGAL_WEIGHTS = [8, 7, 6, 5, 4, 3, 2];

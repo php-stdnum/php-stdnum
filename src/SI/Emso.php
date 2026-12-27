@@ -24,6 +24,7 @@ use Stdnum\SI\Internal\EmsoFaker;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\PersonalRegisterFields;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
@@ -78,8 +79,11 @@ use Stringable;
 )]
 final readonly class Emso implements EncodesSex, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use PersonalRegisterFields;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = EmsoFormat::class;
 
     /** Check-digit weights over the first twelve digits (7…2 twice). */
     private const WEIGHTS = [7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2];

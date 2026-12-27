@@ -23,13 +23,17 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
 #[GlobalNumberType(kind: Kind::Bank, name: 'Swift Unique End-to-end Transaction Reference', abbreviation: 'UETR', id: 'global.uetr')]
 final readonly class Uetr implements Detectable, Fakeable, Formattable, SensitiveIdentifier, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UetrFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -30,6 +30,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::MX, kind: Kind::Person, name: 'Mexican population registration code', localName: 'Clave Única de Registro de Población', abbreviation: 'CURP', id: 'mx.curp')]
 final readonly class Curp implements EncodesBirthDate, EncodesSex, TemporalDetectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = CurpFormat::class;
 
     private SensitiveParameterValue $number;
 

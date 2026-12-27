@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\US\Internal\RtnChecksum;
 use Stringable;
@@ -41,7 +42,10 @@ use Stringable;
 #[NumberType(iso: Iso::US, kind: Kind::Bank, name: 'ABA Routing Transit Number', abbreviation: 'RTN', id: 'us.rtn')]
 final readonly class Rtn implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RtnFormat::class;
 
     public string $value;
 

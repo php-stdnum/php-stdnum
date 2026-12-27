@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::DE, kind: Kind::Person, name: 'German pension insurance number', localName: 'Versicherungsnummer', abbreviation: 'SVNR', id: 'de.svnr')]
 final readonly class Svnr implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = SvnrFormat::class;
 
     /** Permanent pension series in the joint DSME specification (DSME084–085). */
     private const AREAS = [

@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\SK\Internal\VatFaker;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -129,7 +130,10 @@ use Stringable;
 )]
 final readonly class Vat implements Detectable, NationalVatNumber, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Body digits: `SK\d{10}` (Finančná správa, kv_dph_2025.xsd; Slovak VAT syntax and control scope). */
     private const DIGITS = 10;

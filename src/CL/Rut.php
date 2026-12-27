@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::CL, kind: Kind::Tax, name: 'Chilean taxpayer registration number', localName: 'Rol Único Tributario', abbreviation: 'RUT', additionalKinds: [Kind::Person, Kind::Company], id: 'cl.rut')]
 final readonly class Rut implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RutFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -26,6 +26,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BulgarianEgn;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -90,7 +91,10 @@ use Stringable;
 )]
 final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = EgnFormat::class;
 
     public string $value;
 

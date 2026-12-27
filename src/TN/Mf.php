@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::TN, kind: Kind::Tax, name: 'Tunisian fiscal registration number', localName: 'Matricule fiscal', abbreviation: 'MF', additionalKinds: [Kind::Company, Kind::Person], id: 'tn.mf')]
 final readonly class Mf implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = MfFormat::class;
 
     private SensitiveParameterValue $number;
 

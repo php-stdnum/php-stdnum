@@ -43,6 +43,7 @@ use Stdnum\SK\Ico;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -67,7 +68,10 @@ use Stringable;
 #[NumberType(iso: Iso::EU, kind: Kind::Customs, name: 'Economic Operators Registration and Identification number', abbreviation: 'EORI', id: 'eu.eori')]
 final readonly class Eori implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = EoriFormat::class;
 
     /** Domestic profiles with identical canonical customs and tax text. */
     private const array SHARED_TAX_PREFIXES = ['BE', 'DK', 'ES', 'HR', 'LU', 'LV', 'MT', 'PT', 'RO'];

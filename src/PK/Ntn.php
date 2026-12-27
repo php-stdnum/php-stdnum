@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::PK, kind: Kind::Tax, name: 'Pakistani FBR-issued national tax number', localName: 'National Tax Number', abbreviation: 'NTN', additionalKinds: [Kind::Person, Kind::Company], id: 'pk.ntn')]
 final readonly class Ntn implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NtnFormat::class;
 
     private SensitiveParameterValue $number;
 

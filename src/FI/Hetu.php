@@ -27,6 +27,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -77,7 +78,10 @@ use Stringable;
 )]
 final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = HetuFormat::class;
 
     /** The 31-character mod-31 control alphabet (0-9 then a restricted letter set). */
     private const CONTROL_CHARS = '0123456789ABCDEFHJKLMNPRSTUVWXY';

@@ -27,6 +27,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -39,7 +40,10 @@ use Stringable;
 #[NumberType(iso: Iso::CZ, kind: Kind::Bank, name: 'Czech domestic bank account number', localName: 'Číslo účtu', id: 'cz.bank_account')]
 final readonly class BankAccount implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BankAccountFormat::class;
 
     private const WEIGHTS = [6, 3, 7, 9, 10, 5, 8, 4, 2, 1];
 

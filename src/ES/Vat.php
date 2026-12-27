@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -83,7 +84,10 @@ use Stringable;
 )]
 final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** CIF organisation-type leading letters. */
     private const CIF_LETTERS = 'ABCDEFGHJNPQRSUVW';

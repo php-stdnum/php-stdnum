@@ -24,6 +24,7 @@ use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\LatvianPersonalCode;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -75,7 +76,10 @@ use Stringable;
 )]
 final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = PersonasKodsFormat::class;
 
     public string $value;
 

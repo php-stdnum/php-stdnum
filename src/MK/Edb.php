@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -35,7 +36,10 @@ use Stringable;
 #[NumberType(iso: Iso::MK, kind: Kind::Tax, name: 'North Macedonian unique tax number', localName: 'Единствен даночен број', abbreviation: 'ЕДБ', additionalKinds: [Kind::Company, Kind::Person], id: 'mk.edb')]
 final readonly class Edb implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = EdbFormat::class;
 
     private SensitiveParameterValue $number;
 

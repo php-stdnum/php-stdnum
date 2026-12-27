@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::LI, kind: Kind::Person, name: 'Liechtenstein central register identification number', localName: 'Persönliche Identifikationsnummer', abbreviation: 'PEID', additionalKinds: [Kind::Company, Kind::Tax], id: 'li.peid')]
 final readonly class Peid implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PeidFormat::class;
 
     private SensitiveParameterValue $number;
 

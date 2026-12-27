@@ -257,12 +257,16 @@ it('shows only the reviewed characters of a masked value', function (string $id)
         $texts = [$presenter->present($identifier, 'masked')];
         $format = ((new ReflectionMethod($identifier, 'format'))->getParameters()[0] ?? null)?->getType();
         $enum = $format instanceof ReflectionNamedType ? $format->getName() : '';
-        // A type without its own mask, such as EU VAT, is masked by the presenter alone.
+        // EU VAT has no native Masked case. Its default hides the entire value.
         if (defined($enum.'::Masked')) {
             $texts[] = $identifier->format(constant($enum.'::Masked'));
         }
-        if (method_exists($identifier, 'mask')) {
-            $texts[] = $identifier->mask();
+        $texts[] = $identifier->mask();
+        $texts[] = $identifier->mask(null);
+        $size = mb_strlen($identifier->compact(), 'UTF-8');
+        $hidden = str_repeat('*', $size);
+        if ($identifier->mask($hidden) !== $hidden) {
+            $problems[] = "{$id} did not hide every position";
         }
         foreach ($texts as $masked) {
             $problems[] = maskProblem($id, Registry::kindsOf($entry), $identifier->value(), $masked);

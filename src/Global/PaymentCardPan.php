@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -40,7 +41,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Bank, name: 'Payment card primary account number', abbreviation: 'PAN', id: 'global.payment_card_pan')]
 final readonly class PaymentCardPan implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PaymentCardPanFormat::class;
 
     /** Exact Visa Acceptance sandbox specimens; never expanded into an IIN range. */
     private const array SANDBOX_SPECIMENS = ['4111111111111111', '5555555555554444', '378282246310005', '6011111111111117'];

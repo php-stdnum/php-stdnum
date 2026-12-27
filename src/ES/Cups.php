@@ -27,6 +27,7 @@ use Stdnum\Support\DecimalString;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -39,7 +40,10 @@ use Stringable;
 #[NumberType(iso: Iso::ES, kind: Kind::Object, name: 'Spanish universal supply point code', localName: 'Código Universal del Punto de Suministro', abbreviation: 'CUPS', id: 'es.cups')]
 final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CupsFormat::class;
 
     private const string CONTROL_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
 

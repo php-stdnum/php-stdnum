@@ -27,6 +27,7 @@ use Stdnum\Support\EstonianLithuanianCode;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -84,7 +85,10 @@ use Stringable;
 )]
 final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable, TemporalDetectable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = IsikukoodFormat::class;
 
     public string $value;
 

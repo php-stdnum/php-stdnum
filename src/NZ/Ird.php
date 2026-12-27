@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::NZ, kind: Kind::Tax, name: 'New Zealand Inland Revenue number', abbreviation: 'IRD', additionalKinds: [Kind::Person, Kind::Company], id: 'nz.ird')]
 final readonly class Ird implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IrdFormat::class;
 
     /** Inland Revenue's four fictional developer cases in nz.ird, in table order. */
     private const array TEST_NUMBERS = ['048125360', '048125379', '048125387', '048125395'];

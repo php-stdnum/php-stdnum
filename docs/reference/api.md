@@ -112,6 +112,7 @@ The [TD3 travel document](travel-and-post.md) uses `Stdnum\TravelDocument\Td3\In
 | `value()` | Stored text for this type. Reading it can disclose a sensitive identifier. |
 | `compact()` | Canonical text. Each scheme defines which separators, prefixes, case and zeros are significant. |
 | `format()`, `format(TypeFormat::…)` | Default or explicitly selected presentation. The format enum belongs to the type. |
+| `mask(?string $pattern = null): string` | Native mask or full masking for EU VAT. A [custom pattern](../guide/serialization.md#choose-visible-positions) selects Unicode code points in `compact()`. Invalid or ineffective patterns throw `InvalidArgumentException`. |
 | String conversion and JSON | Canonical text for registered value objects. Select an explicit masked format or presentation when displaying sensitive data. |
 | Type-specific component methods | Offer documented components such as a country prefix, date field or check digit. The source record states which facts can be inferred. |
 | `fake(...)` on a `Fakeable` class | A locally valid object from that generator’s declared domain. Optional named constraints vary by type. |

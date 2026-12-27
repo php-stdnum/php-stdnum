@@ -40,6 +40,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\Clock;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stringable;
 
 /**
@@ -76,6 +77,10 @@ use Stringable;
 )]
 final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
+
+    private const MASK_FORMAT = CnpFormat::class;
+
     public string $value;
 
     public ?Gender $gender;
@@ -558,11 +563,6 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
                 $this->value[12],
             ),
         };
-    }
-
-    public function mask(): string
-    {
-        return $this->format(CnpFormat::Masked);
     }
 
     public function toString(): string

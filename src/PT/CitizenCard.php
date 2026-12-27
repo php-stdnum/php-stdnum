@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::PT, kind: Kind::Document, name: 'Portuguese Citizen Card document number', localName: 'Número de documento do Cartão de Cidadão', abbreviation: 'CC', id: 'pt.citizen_card')]
 final readonly class CitizenCard implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CitizenCardFormat::class;
 
     private SensitiveParameterValue $number;
 

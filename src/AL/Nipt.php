@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::AL, kind: Kind::Tax, name: 'Albanian registered taxpayer identification number', localName: 'Numri i identifikimit të personit të tatueshëm', abbreviation: 'NIPT', additionalKinds: [Kind::Company, Kind::Person], id: 'al.nipt')]
 final readonly class Nipt implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NiptFormat::class;
 
     private SensitiveParameterValue $number;
 

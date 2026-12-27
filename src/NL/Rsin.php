@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::NL, kind: Kind::Company, name: 'Dutch Legal Entities and Partnerships Information Number', localName: 'Rechtspersonen en Samenwerkingsverbanden Informatienummer', abbreviation: 'RSIN', id: 'nl.rsin')]
 final readonly class Rsin implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RsinFormat::class;
 
     /** RSINs of the Chamber's fictitious NV, BV and stichting owners, in test-table order. */
     private const array TEST_REGISTRATIONS = [

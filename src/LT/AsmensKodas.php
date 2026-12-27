@@ -26,6 +26,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\EstonianLithuanianCode;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -78,7 +79,10 @@ use Stringable;
 )]
 final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = AsmensKodasFormat::class;
 
     public string $value;
 

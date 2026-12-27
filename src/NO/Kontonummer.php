@@ -28,6 +28,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -40,7 +41,10 @@ use Stringable;
 #[NumberType(iso: Iso::NO, kind: Kind::Bank, name: 'Norwegian domestic bank account number', localName: 'Kontonummer', id: 'no.kontonummer')]
 final readonly class Kontonummer implements SemanticExtractor, BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = KontonummerFormat::class;
 
     private const WEIGHTS = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2, 1];
 

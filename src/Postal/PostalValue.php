@@ -11,6 +11,7 @@ namespace Stdnum\Postal;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\InvalidNumberException;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 
 /**
@@ -21,7 +22,10 @@ use Stdnum\Support\SerializesIdentifier;
  */
 trait PostalValue
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PostalFormat::class;
 
     public readonly string $value;
 

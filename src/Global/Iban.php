@@ -29,6 +29,7 @@ use Stdnum\Kind;
 use Stdnum\NO\Kontonummer;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -45,7 +46,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Bank, name: 'International Bank Account Number', abbreviation: 'IBAN', id: 'global.iban')]
 final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSerializable, SemanticExtractor, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IbanFormat::class;
 
     /**
      * The mask of these accounts keeps only the country code. Their last characters can state more than an

@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Company, name: 'Dun & Bradstreet D-U-N-S Number', abbreviation: 'D-U-N-S', id: 'global.duns')]
 final readonly class Duns implements Detectable, Fakeable, Formattable, SensitiveIdentifier, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = DunsFormat::class;
 
     private SensitiveParameterValue $number;
 

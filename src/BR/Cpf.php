@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -42,7 +43,10 @@ use Stringable;
 #[NumberType(iso: Iso::BR, kind: Kind::Person, name: 'Brazilian individual taxpayer register number', localName: 'Cadastro de Pessoas Físicas', abbreviation: 'CPF', additionalKinds: [Kind::Tax], id: 'br.cpf')]
 final readonly class Cpf implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CpfFormat::class;
 
     public string $value;
 

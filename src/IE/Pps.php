@@ -23,6 +23,7 @@ use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\IrishReferenceCheck;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -114,7 +115,10 @@ use Stringable;
 )]
 final readonly class Pps implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PpsFormat::class;
 
     /** Legacy second letters that the pre-2013 check ignores (value 0). */
     private const LEGACY_SECOND = 'TXZ';

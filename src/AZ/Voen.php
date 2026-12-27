@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::AZ, kind: Kind::Tax, name: 'Azerbaijani taxpayer identification number', localName: 'Vergi ödəyicisinin eyniləşdirmə nömrəsi', abbreviation: 'VÖEN', additionalKinds: [Kind::Company, Kind::Person], id: 'az.voen')]
 final readonly class Voen implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VoenFormat::class;
 
     private SensitiveParameterValue $number;
 

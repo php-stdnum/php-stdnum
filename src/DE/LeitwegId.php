@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::DE, kind: Kind::Object, name: 'German public-sector invoice routing identifier (version 2)', localName: 'Leitweg-ID', abbreviation: 'Leitweg-ID', id: 'de.leitweg_id')]
 final readonly class LeitwegId implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = LeitwegIdFormat::class;
 
     /** KoSIT worked example and the federal OZG-RE test receiver, respectively. */
     private const array EXAMPLES = ['04011000-1234512345-06', '99661-WEBSERVICEOZG-28'];

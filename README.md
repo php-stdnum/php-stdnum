@@ -50,7 +50,7 @@ Use the PHP class for the field you expect. The inventory pairs each class with 
 | The validated value | `Isbn10::parse($input)` | Immutable object, or an exception with a typed `$reason` |
 | A value only on success | `Isbn10::tryParse($input)` | Object or `null` |
 | The first failed check | `Isbn10::check($input)` | A typed reason, or `null` on success |
-| Canonical text or a display form | `$book->compact()`, `$book->format($format)` | String, preserving significant zeros |
+| Canonical text or a display form | `$book->compact()`, `$book->format($format)`, `$book->mask()` | String, preserving significant zeros |
 
 [Normalize and mask a value](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-a-representation) · [Import a CSV](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#import-identifiers-from-a-csv) · [Handle typed errors](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-invalid-input)
 
@@ -230,7 +230,7 @@ Tests use authoritative specifications and published examples where available. F
 
 A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. For lookups in public services, install the separate [php-stdnum/online](https://github.com/php-stdnum/online) package. It has clients for VIES, ANAF, Companies House, Crossref, ROR and others. A request leaves your application only when your code calls a client. Submit only values you are authorized to share. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
-Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. The mask of a national personal number, such as a CNP, hides every character. [What a mask shows](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#what-a-mask-shows). Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
+Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Use `$identifier->mask()` for display. An [explicit pattern](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-visible-positions) can reveal more than the default. The mask of a national personal number, such as a CNP, hides every character. [What a mask shows](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#what-a-mask-shows). Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
 
 ## Documentation and project policies
 

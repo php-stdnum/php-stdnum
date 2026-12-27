@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -44,7 +45,10 @@ use Stringable;
 #[NumberType(iso: Iso::MX, kind: Kind::Tax, name: 'Mexican taxpayer identifier (structure only)', localName: 'Registro Federal de Contribuyentes', abbreviation: 'RFC', additionalKinds: [Kind::Person, Kind::Company], id: 'mx.rfc')]
 final readonly class Rfc implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RfcFormat::class;
 
     public string $value;
 

@@ -47,6 +47,7 @@ use Stdnum\SM\Coe;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -64,7 +65,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Bank, name: 'SEPA Direct Debit Creditor Identifier', abbreviation: 'SEPA CI', id: 'global.sepa_creditor_identifier')]
 final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = SepaCreditorIdentifierFormat::class;
 
     /** EPC409-09 v8 jurisdictions including their separately coded territories. */
     private const array COUNTRIES = [

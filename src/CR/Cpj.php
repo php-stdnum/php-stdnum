@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::CR, kind: Kind::Company, name: 'Costa Rican legal-person identifier', localName: 'Cédula de Persona Jurídica', abbreviation: 'CPJ', id: 'cr.cpj')]
 final readonly class Cpj implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CpjFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::HK, kind: Kind::Company, name: 'Hong Kong business registration number or converted unique business identifier', abbreviation: 'BRN/UBI', id: 'hk.brn')]
 final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BrnFormat::class;
 
     /** IRD's illustrative taxpayer and the Companies Registry's two worked conversion examples. */
     private const array EXAMPLES = ['99999995', 'C0012345', 'F0001234'];

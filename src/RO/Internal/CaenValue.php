@@ -17,12 +17,16 @@ use Stdnum\RO\CaenFormat;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 
 /** @internal Shared operations of the two Romanian national class catalogs (docs/reference/ro.md#ro-caen-classification). */
 trait CaenValue
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CaenFormat::class;
 
     public readonly string $value;
 

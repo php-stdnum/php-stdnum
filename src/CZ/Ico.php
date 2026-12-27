@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -42,7 +43,10 @@ use Stringable;
 #[NumberType(iso: Iso::CZ, kind: Kind::Company, name: 'Czech identification number', localName: 'identifikační číslo osoby', abbreviation: 'IČO', id: 'cz.ico')]
 final readonly class Ico implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IcoFormat::class;
 
     public string $value;
 

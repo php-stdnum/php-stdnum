@@ -26,6 +26,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::KR, kind: Kind::Person, name: 'Korean resident registration number', localName: '주민등록번호', abbreviation: 'RRN', additionalKinds: [Kind::Tax], id: 'kr.rrn')]
 final readonly class Rrn implements EncodesBirthDate, EncodesSex, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = RrnFormat::class;
 
     private SensitiveParameterValue $number;
 

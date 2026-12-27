@@ -27,6 +27,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::TW, kind: Kind::Person, name: 'Taiwan UI number for foreign nationals', localName: '外來人口統一證號', abbreviation: 'UI No.', additionalKinds: [Kind::Tax], id: 'tw.ui')]
 final readonly class Ui implements EncodesSex, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UiFormat::class;
 
     private SensitiveParameterValue $number;
 

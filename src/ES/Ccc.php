@@ -27,6 +27,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -39,7 +40,10 @@ use Stringable;
 #[NumberType(iso: Iso::ES, kind: Kind::Bank, name: 'Spanish domestic bank account number', localName: 'Código Cuenta Cliente', abbreviation: 'CCC', id: 'es.ccc')]
 final readonly class Ccc implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CccFormat::class;
 
     private SensitiveParameterValue $number;
 

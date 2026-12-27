@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -41,7 +42,10 @@ use Stringable;
 #[NumberType(iso: Iso::AR, kind: Kind::Bank, name: 'Argentine CBU', localName: 'Clave Bancaria Uniforme', abbreviation: 'CBU', id: 'ar.cbu')]
 final readonly class Cbu implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CbuFormat::class;
 
     public string $value;
 

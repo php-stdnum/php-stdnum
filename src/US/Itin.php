@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\US\Internal\ItinStructure;
 use Stdnum\US\Internal\Separators;
@@ -54,8 +55,11 @@ use Stringable;
 )]
 final readonly class Itin implements SemanticExtractor, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
     use TaxNumberFields;
+
+    private const MASK_FORMAT = ItinFormat::class;
 
     public string $value;
 

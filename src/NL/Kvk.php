@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::NL, kind: Kind::Company, name: 'Dutch Business Register number', localName: 'KVK-nummer', abbreviation: 'KVK', id: 'nl.kvk')]
 final readonly class Kvk implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = KvkFormat::class;
 
     /** The Chamber's fictitious NV, BV and stichting registrations in test-table order. */
     private const array TEST_REGISTRATIONS = [

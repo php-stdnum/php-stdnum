@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -35,7 +36,10 @@ use Stringable;
 #[NumberType(iso: Iso::VE, kind: Kind::Tax, name: 'Venezuelan taxpayer registration number', localName: 'Registro Único de Información Fiscal', abbreviation: 'RIF', additionalKinds: [Kind::Company, Kind::Person], id: 've.rif')]
 final readonly class Rif implements Detectable, Fakeable, BranchFaceted, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RifFormat::class;
 
     private SensitiveParameterValue $number;
 

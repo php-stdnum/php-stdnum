@@ -21,6 +21,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -28,7 +29,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::PublicIdentity, name: 'International Standard Identifier for Libraries and Related Organizations', abbreviation: 'ISIL', id: 'global.isil')]
 final readonly class Isil implements Detectable, Fakeable, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IsilFormat::class;
 
     public string $value;
 

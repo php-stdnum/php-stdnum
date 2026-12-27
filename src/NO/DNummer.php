@@ -25,6 +25,7 @@ use Stdnum\NO\Internal\PersonalNumberFaker;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -57,7 +58,10 @@ use Stringable;
 )]
 final readonly class DNummer implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = DNummerFormat::class;
 
     public string $value;
 

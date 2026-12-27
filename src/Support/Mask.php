@@ -20,6 +20,31 @@ final class Mask
     public const MASK_CHARACTER = '*';
 
     /**
+     * Each pattern byte selects one Unicode code point in the canonical text.
+     *
+     * @throws \InvalidArgumentException for an invalid or ineffective mask.
+     */
+    public static function apply(#[\SensitiveParameter] string $value, #[\SensitiveParameter] string $pattern): string
+    {
+        $characters = preg_split('//u', $value, -1, PREG_SPLIT_NO_EMPTY);
+        if ($characters === false || count($characters) !== strlen($pattern) || strspn($pattern, '*#') !== strlen($pattern)) {
+            throw new \InvalidArgumentException('Invalid identifier mask pattern.');
+        }
+
+        $result = '';
+        foreach ($characters as $position => $character) {
+            $result .= $pattern[$position] === '#' ? $character : self::MASK_CHARACTER;
+        }
+
+        // A literal asterisk can occur in an identifier. Hiding only those positions reveals the value.
+        if ($result === $value) {
+            throw new \InvalidArgumentException('Invalid identifier mask pattern.');
+        }
+
+        return $result;
+    }
+
+    /**
      * Mask `$length` characters of `$value` starting at `$offset`, revealing the
      * rest, and return a string of the SAME LENGTH as the input.
      *

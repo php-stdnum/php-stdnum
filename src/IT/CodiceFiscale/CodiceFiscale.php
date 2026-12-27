@@ -36,6 +36,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stringable;
 
 /**
@@ -84,6 +85,10 @@ use Stringable;
 )]
 final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, TemporalDetectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
+
+    private const MASK_FORMAT = CodiceFiscaleFormat::class;
+
     private const PATTERN = '/\A[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]\z/';
 
     public string $value;

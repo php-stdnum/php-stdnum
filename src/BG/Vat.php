@@ -27,6 +27,7 @@ use Stdnum\Support\BulgarianEgn;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -99,7 +100,10 @@ use Stringable;
 )]
 final readonly class Vat implements BranchCorroborated, TemporalDetectable, TemporalNationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** First-pass weights for the 9-digit legal (ЕИК) check, over the first eight digits (docs/reference/bg.md#bg-vat-provenance). */
     private const LEGAL_WEIGHTS = [1, 2, 3, 4, 5, 6, 7, 8];

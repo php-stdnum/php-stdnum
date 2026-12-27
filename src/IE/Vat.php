@@ -25,6 +25,7 @@ use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\IrishReferenceCheck;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -142,7 +143,10 @@ use Stringable;
 )]
 final readonly class Vat implements BranchCorroborated, BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Characters accepted in second position of an old-style number. */
     private const OLD_POS2 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ+*';

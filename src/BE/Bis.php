@@ -29,6 +29,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -135,7 +136,10 @@ use Stringable;
 )]
 final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = BisFormat::class;
 
     /** Art. 5/1, the creation-date form, came into force with its publication (MB 14-07-2010). */
     private const CREATION_DATE_FORM_SINCE = '2010-07-14';

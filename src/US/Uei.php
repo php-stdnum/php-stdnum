@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::US, kind: Kind::Company, name: 'US SAM.gov Unique Entity ID', abbreviation: 'UEI', additionalKinds: [Kind::Person], id: 'us.uei')]
 final readonly class Uei implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UeiFormat::class;
 
     private const ALPHABET = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 

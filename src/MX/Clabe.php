@@ -23,6 +23,7 @@ use Stdnum\MX\Internal\ClabeChecksum;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -39,7 +40,10 @@ use Stringable;
 #[NumberType(iso: Iso::MX, kind: Kind::Bank, name: 'Mexican CLABE', localName: 'Clave Bancaria Estandarizada', abbreviation: 'CLABE', id: 'mx.clabe')]
 final readonly class Clabe implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = ClabeFormat::class;
 
     public string $value;
 
