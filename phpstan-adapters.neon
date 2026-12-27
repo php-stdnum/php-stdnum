@@ -1,11 +1,9 @@
 # Static analysis for the framework adapters (Laravel / Symfony).
 #
-# The main phpstan.neon excludes src/RO/Cnp/Laravel and src/RO/Cnp/Symfony
-# because those extend framework base classes that ship only as dev/`suggest`
-# dependencies — so the host application's analysis is authoritative there.
-# This dedicated config analyses exactly those adapters, with the framework
-# packages present (they are in require-dev: illuminate/support, symfony/*),
-# so the adapter glue is type-checked in CI instead of going unanalysed.
+# The main phpstan.neon excludes the adapters, because they extend framework
+# base classes that ship only as dev/`suggest` dependencies. This config analyses
+# exactly those adapters with the framework packages present (they are in
+# require-dev: illuminate/support, symfony/*). CI runs it.
 # Run locally with `composer stan:adapters`.
 includes:
     - phpstan-clock.neon
@@ -13,7 +11,6 @@ includes:
 parameters:
     level: max
     paths:
-        - src/RO/Cnp/Laravel
         - src/RO/Cnp/Symfony
         - src/Laravel
         - src/Symfony

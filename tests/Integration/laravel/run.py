@@ -120,7 +120,7 @@ def main():
     require_clean_report(php, work, environment)
     counts = host_test_counts(work / "junit.xml", xml)
     # Analyze against this actual framework major, without loading optional Symfony glue.
-    analysis = "parameters:\n    level: max\n    paths:\n        - vendor/php-stdnum/php-stdnum/src/Laravel\n        - vendor/php-stdnum/php-stdnum/src/RO/Cnp/Laravel\n    tmpDir: phpstan-cache\n"
+    analysis = "parameters:\n    level: max\n    paths:\n        - vendor/php-stdnum/php-stdnum/src/Laravel\n    tmpDir: phpstan-cache\n"
     (work / "phpstan.neon").write_text(analysis)
     run([php, str(work / "vendor/bin/phpstan"), "analyse", "--no-progress", "--memory-limit=1G"], work, environment, work / "phpstan.log")
     run([php, composer, "validate", "--strict"], work, environment, work / "validate.log")
@@ -137,7 +137,7 @@ def main():
     inventory = [{key: package.get(key) for key in ["name", "version", "require", "source", "dist"]} for package in packages]
     (work / "dependencies.json").write_text(json.dumps(inventory, indent=2) + "\n")
     source_identity = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode()).hexdigest()
-    result = {"php": version, "php_binary": str(Path(php).resolve()), "laravel": versions["laravel/framework"], "framework_constraint": framework_constraint, "console_constraint": args.console_version, "prefer_lowest": args.prefer_lowest, "resolution_command": resolution, "lock_sha256": hashlib.sha256((work / "composer.lock").read_bytes()).hexdigest(), "dependencies": versions, "source_sha256": source_identity, "counts": counts, "source_files": len(receipt), "production_files": production, "types": int(loaded), "sqlite": True, "source": str(installed / "src"), "phpstan": "passed", "platform": "passed", "composer_strict": "passed", "features": ["discovery", "discovery-opt-out", "manual-provider-file", "legacy-coexistence", "validation", "form-request-http", "eloquent-sqlite", "http-resource", "en-ro", "privacy-traces"]}
+    result = {"php": version, "php_binary": str(Path(php).resolve()), "laravel": versions["laravel/framework"], "framework_constraint": framework_constraint, "console_constraint": args.console_version, "prefer_lowest": args.prefer_lowest, "resolution_command": resolution, "lock_sha256": hashlib.sha256((work / "composer.lock").read_bytes()).hexdigest(), "dependencies": versions, "source_sha256": source_identity, "counts": counts, "source_files": len(receipt), "production_files": production, "types": int(loaded), "sqlite": True, "source": str(installed / "src"), "phpstan": "passed", "platform": "passed", "composer_strict": "passed", "features": ["discovery", "discovery-opt-out", "manual-provider-file", "application-rule-coexistence", "validation", "form-request-http", "eloquent-sqlite", "http-resource", "en-ro", "privacy-traces"]}
     complete_application_host(storage, result, receipt)
     storage.close()
     print(json.dumps(result))

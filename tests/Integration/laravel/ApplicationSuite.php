@@ -14,8 +14,6 @@ use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
 use Stdnum\Localization\BundledLocales;
 use Stdnum\Registry\Registry;
-use Stdnum\RO\Cnp\Laravel\CnpRule;
-use Stdnum\RO\Cnp\Laravel\CnpServiceProvider;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
 final class ApplicationSuite extends TestCase
@@ -606,7 +604,6 @@ final class ApplicationSuite extends TestCase
             $app = identifierTestApp($id, $mode);
             try {
                 self::assertNotNull($app->getProvider(StdnumServiceProvider::class));
-                self::assertNotNull($app->getProvider(CnpServiceProvider::class));
                 foreach ([$sample['valid'], $sample['normalized']] as $value) {
                     $response = submitIdentifierRequest($app, ['identifier' => $value]);
                     self::assertSame(200, $response->getStatusCode(), $response->getContent());
@@ -649,7 +646,6 @@ final class ApplicationSuite extends TestCase
             $app = identifierTestApp(optOut: true, manual: $manual);
             try {
                 self::assertSame($manual, $app->getProvider(StdnumServiceProvider::class) !== null);
-                self::assertSame($manual, $app->getProvider(CnpServiceProvider::class) !== null);
                 if ($manual) {
                     self::assertSame(200, submitIdentifierRequest($app, ['identifier' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']])->getStatusCode());
                 }
@@ -659,7 +655,7 @@ final class ApplicationSuite extends TestCase
         }
     }
 
-    public function testFormRequestPresenceTranslationsCustomMessagesAndLegacyCnp(): void
+    public function testFormRequestPresenceTranslationsAndCustomMessages(): void
     {
         foreach (['nullable' => 200, 'required' => 422, 'sometimes' => 200] as $presence => $status) {
             $app = identifierTestApp(presence: $presence);
@@ -672,7 +668,6 @@ final class ApplicationSuite extends TestCase
                 $factory = $app->make('validator');
                 self::assertSame('Suma de control pentru câmpul id este incorectă.', $factory->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'])->errors()->first('id'));
                 self::assertSame('Custom id.', $factory->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'], ['id.stdnum' => 'Custom :attribute.'])->errors()->first('id'));
-                self::assertSame('Câmpul id trebuie să conțină un CNP valid al unei persoane de sex feminin cu vârsta de cel puțin 18 ani.', $factory->make(['id' => '1850314011233'], ['id' => 'cnp:adult,female,no-nif'])->errors()->first('id'));
             } finally {
                 removeIdentifierTestApp($app, $this);
             }
@@ -690,11 +685,9 @@ final class ApplicationSuite extends TestCase
                         'types.ro.cnp.invalid_checksum' => 'Dotted :attribute',
                         'types' => ['ro' => ['cnp' => ['invalid_checksum' => 'Nested'], 'vat' => ['invalid_format' => 'Nested :attribute']]],
                         'invalid_type' => 'Grouped :attribute',
-                        'cnp_requirement_any_min' => 'App :min_age',
-                        'cnp_invalid' => 'CNP :attribute',
                     ],
                     'en' => ['types.ro.cnp.invalid_format' => 'Fallback type :attribute'],
-                    'eo' => ['invalid_checksum' => 'Local :attribute', 'cnp_summary' => ':requirement / :attribute', 'cnp_requirement_any_none' => 'Local CNP'],
+                    'eo' => ['invalid_checksum' => 'Local :attribute'],
                 ];
                 $files = [];
                 foreach ($catalogues as $locale => $catalogue) {
@@ -714,18 +707,14 @@ final class ApplicationSuite extends TestCase
                 self::assertSame('Fallback type id', $message('?', 'stdnum:ro.cnp'));
                 self::assertSame('JSON id', $message(false, 'stdnum:ro.cnp'));
                 self::assertSame('JSON identificator', (new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage());
-                self::assertSame('CNP id', $message('?', new CnpRule()));
-                self::assertSame('Câmpul id trebuie să conțină App 18.', $message('?', 'cnp:adult'));
                 self::assertSame('Câmpul id are o lungime incorectă.', $message('DE89', 'stdnum:global.iban'));
 
                 $app->setLocale('eo');
                 self::assertSame('Local id', $message('1850314011233', IdentifierRule::for('ro.cnp')));
-                self::assertSame('Local CNP / id', $message('?', 'cnp'));
                 self::assertSame('The id has an invalid length.', $message('DE89', 'stdnum:global.iban'));
                 foreach (['ro_RO', 'ro-RO', 'zz'] as $locale) {
                     $app->setLocale($locale);
                     self::assertSame('The id has an invalid checksum.', $message('1850314011233', 'stdnum:ro.cnp'));
-                    self::assertSame('The id must be a valid CNP.', $message('?', 'cnp'));
                 }
                 $app->setLocale('ro');
                 self::assertSame('Dotted id', $message('1850314011233', 'stdnum:ro.cnp'));
@@ -750,7 +739,7 @@ final class ApplicationSuite extends TestCase
                 $label = $catalogue['resource_label'];
                 $failure = $factory->make(['id' => 'synthetic-canary'], ['id' => 'stdnum:ro.cnp'])->errors()->first();
                 self::assertSame(str_replace(':attribute', 'id', $catalogue['invalid_format']), $failure);
-                foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+                foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp'] as $rule) {
                     $rules = ['rows.*' => [$rule]];
                     foreach ([':input', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i'] as $key) {
                         $data = ['rows' => [$key => 'synthetic-canary']];
@@ -764,8 +753,6 @@ final class ApplicationSuite extends TestCase
                 }
             }
             $app->setLocale('ro');
-            $data = ['rows' => [':requirement' => '?']];
-            self::assertSame('Câmpul rows.:requirement trebuie să conțină un CNP valid.', $factory->make($data, ['rows.*' => 'cnp'])->errors()->first());
             $app['translator']->addLines(['validation.invalid_type' => ':Attribute (:ATTRIBUTE)'], 'ro', 'stdnum');
             self::assertSame('Identificator (IDENTIFICATOR)', (new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage());
         } finally {

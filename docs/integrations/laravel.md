@@ -1,8 +1,8 @@
 # Laravel
 
-Install the package in a Laravel 12 or 13 application. Laravel discovers both the generic identifier service provider and the dedicated Romanian CNP provider. Component-only applications need Illuminate Validation for rules, Database for Eloquent casts and HTTP for resources. [Compatibility and tested versions](../guide/compatibility.md)
+Install the package in a Laravel 12 or 13 application. Laravel discovers the service provider, which adds the rule `stdnum` and the translated messages. Component-only applications need Illuminate Validation for rules, Database for Eloquent casts and HTTP for resources. [Compatibility and tested versions](../guide/compatibility.md)
 
-The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051).
+The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051). If your application uses the old rule `cnp`, `CnpRule` or `CnpServiceProvider`, [move it to the shared rules](../guide/cnp-migration.md).
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6"
@@ -10,7 +10,7 @@ composer require "php-stdnum/php-stdnum:^0.6"
 
 Each fragment lists the imports it needs. If you combine fragments in one file, import each class once.
 
-[Validate an IBAN](#validate-an-iban) · [Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Providers](#manual-registration-and-existing-cnp-applications) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request) · [Related fields](#compare-related-form-fields) · [Upgrade notes](#upgrade-notes)
+[Validate an IBAN](#validate-an-iban) · [Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Romanian CNP](#romanian-cnp) · [Manual registration](#manual-registration) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request) · [Related fields](#compare-related-form-fields) · [Upgrade notes](#upgrade-notes)
 
 ## Validate an IBAN
 
@@ -78,28 +78,49 @@ Laravel's `required`, `nullable` and `sometimes` rules determine presence. The p
 
 `IdentifierRule::for('ro.cnp')->failureCode($value)` yields null, the native reason token, `invalid_type` or `wrong_identifier_type`. Codes, including `input_too_large` and `unsupported_identifier_class`, are independent of locale. Package defaults omit submitted values and decoded data. Older Laravel versions can expand a wildcard key into an input placeholder over several replacement passes. When a colon-bearing field's display name contains `:input` in any case, `:ATTRIBUTE` or `:Attribute`, the package uses its translated neutral label. Other colons are allowed. Use trusted wildcard labels and keep the framework patched.
 
-Both providers load the `stdnum` namespace from the package's `resources/lang`. In a stock application, set `APP_LOCALE=ro` and `APP_FALLBACK_LOCALE=en` in `.env` for Romanian with English fallback. The environment values take precedence over the defaults in `config/app.php`. Rebuild cached configuration after changing them. For a single request, select a locale with `App::setLocale('ro')` using `Illuminate\Support\Facades\App`. Choose one of the [76 catalogue codes](../development/translations.md#bundled-locales). Laravel controls fallback. Stock lookup does not infer `ro` from `ro_RO`. Configure the fallback explicitly. The [plain PHP script and region rules](../guide/localization.md#locale-lookup-order) are separate.
+The provider loads the `stdnum` namespace from the package's `resources/lang`. In a stock application, set `APP_LOCALE=ro` and `APP_FALLBACK_LOCALE=en` in `.env` for Romanian with English fallback. The environment values take precedence over the defaults in `config/app.php`. Rebuild cached configuration after changing them. For a single request, select a locale with `App::setLocale('ro')` using `Illuminate\Support\Facades\App`. Choose one of the [76 catalogue codes](../development/translations.md#bundled-locales). Laravel controls fallback. Stock lookup does not infer `ro` from `ro_RO`. Configure the fallback explicitly. The [plain PHP script and region rules](../guide/localization.md#locale-lookup-order) are separate.
 
 For a generic rule such as `stdnum:ro.cnp`, the package asks Laravel for `stdnum::validation.types.ro.cnp.invalid_checksum`, then `stdnum::validation.invalid_checksum`, then `stdnum::validation.invalid_identifier`. Each key gets Laravel's full locale fallback before the next key is tried. A type-specific fallback can therefore win over a general reason in the current locale.
 
-There is no package tag for `vendor:publish`. Create the directories if needed. Put application overrides in `vendor/stdnum/<locale>/validation.php` under the application's language directory. For example, put this file in `lang/vendor/stdnum/ro/validation.php` to customize the generic rule and the dedicated CNP string rule separately.
+There is no package tag for `vendor:publish`. Create the directories if needed. Put application overrides in `vendor/stdnum/<locale>/validation.php` under the application's language directory. For example, put this file in `lang/vendor/stdnum/ro/validation.php` to change the text for one CNP failure and for every age or sex requirement.
 
 ```php
 <?php
 
 return [
     'types' => ['ro' => ['cnp' => ['invalid_checksum' => 'Verificați cifra de control.']]],
-    'cnp_summary' => 'Pentru :attribute este necesar :requirement.',
+    'requirement_mismatch' => 'Câmpul :attribute nu respectă condiția cerută.',
 ];
 ```
 
-With locale `ro`, the generic `stdnum:ro.cnp` rule now displays “Verificați cifra de control.” for a checksum failure. Test from a fresh process so a cached catalogue cannot hide your change.
+With locale `ro`, the rule `stdnum:ro.cnp` now displays “Verificați cifra de control.” for a checksum failure. Test from a fresh process so a cached catalogue cannot hide your change.
 
-A single flat key `'types.ro.cnp.invalid_checksum'` also works. In a nested array give `ro` and `cnp` separate keys. Override just the entries you need. Check the language of `resource_label`, the summary and the phrases together when using partial catalogues.
+A single flat key `'types.ro.cnp.invalid_checksum'` also works. In a nested array give `ro` and `cnp` separate keys. Override just the entries you need. Check the language of `resource_label` and the messages together when using partial catalogues.
 
 Laravel's inline, attribute and rule message overrides keep their usual precedence. Use the `IdentifierRule` class key for the object-rule message. Object rules and Resources use the container translator when available. String rules use the validator's translator. Each uses the same translation context for package text and the neutral label, with bundled English as a last resort. Laravel can expand application-defined `:input` placeholders and retains request data. Review custom text and logging separately. Avoid serializing validators or whole error bags. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)
 
-## Manual registration and existing CNP applications
+<a id="dedicated-cnp-messages"></a>
+
+## Romanian CNP
+
+A CNP uses the same rules as every other identifier. The type has no rule or provider of its own.
+
+| Requirement | Rule |
+| --- | --- |
+| A valid CNP | `stdnum:ro.cnp` |
+| At least 18 | `IdentifierRule::for('ro.cnp', requirements: new PersonalRequirements(minAge: 18))` |
+| At most 17 | `IdentifierRule::for('ro.cnp', requirements: new PersonalRequirements(maxAge: 17, allowInferredBirthDate: true))` |
+| A sex or an exact birth date | `PersonalRequirements` with `sex` or `birthDate` |
+
+A CNP that starts with 7 or 8 does not state the century of birth. By default, a requirement fails if its result depends on the century. The option `allowInferredBirthDate` uses the most recent possible date for the age limits. [Unknown century](../guide/personal-requirements.md#handle-an-ambiguous-century)
+
+These rules only read the number. They cannot tell whether it was issued or belongs to the person who submits it. A NIF for a person without a CNP has its own selector, `stdnum:ro.nif`.
+
+**The name `cnp` belongs to your application.** The package registers only the rule `stdnum`. `Validator::extend('cnp', …)` works in any provider and keeps its own parameters and message. [Example with the old tags](../guide/cnp-migration.md#keep-the-short-name-in-your-application)
+
+<a id="manual-registration-and-existing-cnp-applications"></a>
+
+## Manual registration
 
 To select providers yourself, disable package discovery in the application's Composer manifest.
 
@@ -107,7 +128,7 @@ To select providers yourself, disable package discovery in the application's Com
 {"extra":{"laravel":{"dont-discover":["php-stdnum/php-stdnum"]}}}
 ```
 
-This disables both Laravel service providers. The [FakerPHP provider](fakerphp.md) always requires separate registration. Keep existing entries in `bootstrap/providers.php` and add the providers your application uses. Then run `php artisan package:discover` and start a fresh process.
+The [FakerPHP provider](fakerphp.md) always requires separate registration. Keep existing entries in `bootstrap/providers.php` and add the provider. Then run `php artisan package:discover` and start a fresh process.
 
 ```php
 <?php
@@ -116,41 +137,10 @@ return [
     App\Providers\AppServiceProvider::class,
     // Keep other application providers here.
     Stdnum\Laravel\StdnumServiceProvider::class,
-    Stdnum\RO\Cnp\Laravel\CnpServiceProvider::class,
 ];
 ```
 
-The generic provider adds `stdnum:<type>` and translations. The dedicated provider supplies `CnpRule`, `cnp` and CNP-specific options `adult`, `minor`, `female` and `male`. The string rule also accepts `no-nif` and `allow-nif` for compatibility. Both have no effect. Use `stdnum:ro.cnp` for a CNP and `stdnum:ro.nif` for a Romanian tax identification number for a person without a CNP. Register either or both. Build `CnpRule::fromTags(['adult', 'female'])` in a test to detect unknown tags before handling requests. An unknown tag throws `InvalidArgumentException`.
-
-For CNP-specific age limits, gender or a reference time, use the dedicated object rule. In this application fragment, `$referenceTime` comes from your clock. Its optional constructor arguments are `minAge`, `maxAge`, `gender` (a `Stdnum\RO\Cnp\Enum\Gender` case) and `now` (a `DateTimeImmutable`).
-
-```php
-use Stdnum\RO\Cnp\Laravel\CnpRule;
-
-$rules = ['number' => ['required', new CnpRule(minAge: 21, now: $referenceTime)]];
-```
-
-### Dedicated CNP messages
-
-The object rule localizes the failed condition, using keys such as `cnp_male` and `cnp_min_age`. To replace the entire object-rule error, use a class key such as `'number.'.CnpRule::class`. The string rule uses `cnp_string` for a wrong input type and `cnp_summary` for ordinary CNP failures. Both use the generic size refusal for oversized strings.
-
-Use this fragment in a bootstrapped application. Set the locale and supply a Romanian display name so that the field label and the requirement agree with the wrapper.
-
-```php
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Validator;
-
-App::setLocale('ro');
-$errors = Validator::make(
-    ['number' => 'synthetic-canary'],
-    ['number' => 'cnp:adult'],
-    ['number.cnp' => 'Pentru :attribute este necesar :requirement.'],
-    ['number' => 'înregistrare'],
-)->errors();
-echo $errors->first('number'), PHP_EOL;
-```
-
-The output is “Pentru înregistrare este necesar un CNP valid al unei persoane cu vârsta de cel puțin 18 ani.” The replacer selects a complete phrase such as `cnp_requirement_any_min` for `adult` (at least 18) or `cnp_requirement_female_max` for `female,minor` (at most 17). Match the phrase's grammatical position when writing a custom wrapper. The package expands `:requirement` before inserting the field name in its default summary. Laravel interpolates custom messages first, including `number.cnp`, `validation.custom.number.cnp` and `validation.cnp`. The replacer then expands any remaining `:requirement` in the validator's language, even in a wrapper written in another language. Use trusted labels.
+The provider adds `stdnum:<type>` and the translations. `IdentifierRule` works without it, but its messages then stay in English.
 
 ## Eloquent identifier attributes
 
@@ -273,7 +263,7 @@ After parsing, `failureCode()` can return `requirement_mismatch` or `requirement
 Laravel follows its configured fallback locales. For example, an application requesting `ar_SA` with English fallback can display English even though the package includes `ar`. Select a bundled locale or configure the intended fallback explicitly. Check punctuation and isolate mixed-direction labels in the rendered view. Never show a submitted wildcard key as a label.
 
 Override `stdnum::validation.types.pl.pesel.requirement_mismatch` or its generic equivalent through the usual application catalogue.
-The string rule, dedicated CNP integration, Eloquent cast and resource keep their existing behavior. Request derived data explicitly on the object.
+The string rule, the Eloquent cast and the resource take no personal requirements. Request derived data explicitly on the object.
 
 ## Compare related form fields
 
@@ -283,4 +273,4 @@ After the individual fields pass validation, compare typed values in a form requ
 
 Check the [tested combinations](../guide/compatibility.md#application-profiles) when upgrading. On PHP 8.6, the [application tests](../development/testing.md#framework-hosts) exercise Laravel 13. Laravel 12 supports PHP through 8.5. Laravel 11 is outside the release test matrix. Laravel 11.0.0, 11.34.2 or 12.0.0 with Symfony Console 7.4.23 can fail during the framework's own discovery step.
 
-**Upgrading from v0.2.1.** English framework messages now describe the required sex and the age calculated from the field. The public `CnpServiceProvider::MESSAGE` remains `The :attribute must be :requirement.` for compatibility. The provider registers a private marker to recognize its own defaults. Do not copy that marker into application messages. Direct calls to `CnpRule::requirement()` retain English. `CnpRule::failureMessage()` returns null on success, legacy English templates for ordinary failures and the localized size refusal for oversized input. Use framework validation to obtain localized errors.
+**Rules for one identifier.** Version 0.6.0 removed the rule `cnp`, `CnpRule` and `CnpServiceProvider`. [Move a CNP check to the shared rules](../guide/cnp-migration.md)

@@ -847,7 +847,7 @@ it('generates the complete core manifest without loading optional integration cl
         $root = $argv[1];
         $attempts = [];
         spl_autoload_register(static function (string $class) use ($root, &$attempts): void {
-            foreach (['Illuminate\\', 'Symfony\\', 'Doctrine\\', 'Stdnum\\Laravel\\', 'Stdnum\\Symfony\\', 'Stdnum\\RO\\Cnp\\Laravel\\', 'Stdnum\\RO\\Cnp\\Symfony\\'] as $prefix) {
+            foreach (['Illuminate\\', 'Symfony\\', 'Doctrine\\', 'Stdnum\\Laravel\\', 'Stdnum\\Symfony\\', 'Stdnum\\RO\\Cnp\\Symfony\\'] as $prefix) {
                 if (str_starts_with($class, $prefix)) {
                     $attempts[] = $class;
                     throw new RuntimeException('Optional integration autoload was attempted.');

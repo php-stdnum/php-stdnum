@@ -68,6 +68,32 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
     }
 });
 
+it('keeps the CNP entries and their placeholders in every bundled catalogue', function (): void {
+    $placeholders = [
+        'cnp_string' => [':attribute'], 'cnp_invalid' => [':attribute'], 'cnp_male' => [':attribute'], 'cnp_female' => [':attribute'],
+        'cnp_min_age' => [':attribute', ':min_age'], 'cnp_max_age' => [':attribute', ':max_age'], 'cnp_summary' => [':attribute', ':requirement'],
+        'plain_cnp_invalid' => [], 'plain_cnp_gender_mismatch' => [],
+        'plain_cnp_min_age' => ['{{ min_age }}'], 'plain_cnp_max_age' => ['{{ max_age }}'],
+    ];
+    foreach (['any', 'male', 'female'] as $sex) {
+        foreach (['none' => [], 'min' => [':min_age'], 'max' => [':max_age'], 'both' => [':max_age', ':min_age']] as $bounds => $expected) {
+            $placeholders["cnp_requirement_{$sex}_$bounds"] = $expected;
+        }
+    }
+    ksort($placeholders);
+    foreach (BundledLocales::FILES as $locale => $path) {
+        $entries = array_filter(require $path, static fn (string $key): bool => str_contains($key, 'cnp_'), ARRAY_FILTER_USE_KEY);
+        ksort($entries);
+        $found = array_map(static function (string $text): array {
+            preg_match_all('/:(?:attribute|min_age|max_age|requirement)|\{\{.*?\}\}/', $text, $matches);
+            sort($matches[0]);
+
+            return $matches[0];
+        }, $entries);
+        expect($found)->toBe($placeholders, $locale);
+    }
+});
+
 it('describes a refusal without a validity verdict', function (): void {
     $load = static fn (string $locale): array => (new XliffFileLoader())
         ->load(dirname(__DIR__, 2)."/src/Symfony/translations/validators.$locale.xlf", $locale)->all('messages');

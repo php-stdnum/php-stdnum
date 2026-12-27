@@ -166,8 +166,6 @@ final class TraceSurvey
         'Stdnum\\Support\\Mask::window@2' => 'the number of characters the mask reveals',
         'Stdnum\\Support\\Mask::revealTrailing@1' => 'the number of characters the mask reveals',
         'Stdnum\\Support\\BundledData::table@0' => 'the path of the data file',
-        'Stdnum\\RO\\Cnp\\Laravel\\CnpRule::__construct@0' => 'the rule\'s configured minimum age',
-        'Stdnum\\RO\\Cnp\\Laravel\\CnpRule::__construct@1' => 'the rule\'s configured maximum age',
         'Stdnum\\RO\\Cnp\\Symfony\\CnpConstraint::__construct@0' => 'the constraint\'s configured minimum age',
         'Stdnum\\RO\\Cnp\\Symfony\\CnpConstraint::__construct@1' => 'the constraint\'s configured maximum age',
         'Stdnum\\RO\\Cnp\\Symfony\\CnpConstraintValidator::validate@1' => 'the constraint, with its configured ages',

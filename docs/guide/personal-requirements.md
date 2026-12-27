@@ -135,7 +135,7 @@ When only one date is possible, such as 11 June 1985 for `7850611121014`, an exa
 - **Other types do not change.** The Belgian numbers and the CURP give the same result with and without the option.
 - **A minimum age does not need it.** If the most recent date is old enough, every earlier date is too. Only the reason for a refusal differs.
 
-An object keeps the dates that were possible on the day it was parsed. A framework rule parses the value again for each check.
+An object keeps the dates that were possible on the day it was parsed. A framework rule parses the value again for each check. [Move from the old CNP rules](cnp-migration.md#a-cnp-that-starts-with-7-or-8)
 
 When deploying or rolling back, rebuild policies from their settings. A serialized `PersonalRequirements` from v0.6.0 can fail to load in v0.5.1 even with a fixed date and the strict default. Drain queues that contain these objects or keep them separate by version. Clear shared policy caches or use versioned keys.
 

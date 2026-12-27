@@ -15,8 +15,7 @@ use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
 
 /**
- * Symfony Validator constraint for Romanian CNPs. Parallel to the
- * Laravel adapter (`Stdnum\RO\Cnp\Laravel\CnpRule`); requires
+ * Symfony Validator constraint for Romanian CNPs. Requires
  * `symfony/validator` in the host project.
  *
  * Empty and null values are skipped — pair with `#[NotBlank]` if

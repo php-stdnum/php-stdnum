@@ -73,10 +73,10 @@ The generator requires NFC and checks the package's protected literals, paramete
 | `serializer_unavailable` | Integration setup advice. Preserve `symfony/serializer` and `stdnum.serializer.enabled`. | None |
 | `requirement_mismatch` | A known field fails an application requirement. Avoid a structural validity verdict and keep the requirement private. | None |
 | `requirement_unavailable` | The identifier gives too little information for the requested comparison. Do not imply the requirement was violated or a service is down. | None |
-| `cnp_string`, `cnp_invalid`, `cnp_male`, `cnp_female` | Laravel CNP rule. Require a string, report a malformed number or describe the configured sex requirement. State only what is required. | `:attribute` |
-| `cnp_min_age`, `cnp_max_age` | Laravel object rule. Inclusive policy thresholds on age calculated from the CNP. | `:attribute` and respectively `:min_age` or `:max_age` |
-| `cnp_summary` | Laravel string rule wrapper. Oversized values use the size refusal. | `:attribute`, `:requirement` |
-| `cnp_requirement_{any,male,female}_{none,min,max,both}` | Twelve whole noun phrases for the wrapper and custom messages. Include even the conflicting adult and minor combination. Tags set 18 and 17 respectively. | Corresponding `:min_age`, `:max_age`, both or neither |
+| `cnp_string`, `cnp_invalid`, `cnp_male`, `cnp_female` | Laravel keys of the CNP rule that v0.6.0 removed. No rule of the package reads them. They stay for applications that use them in their own messages. Require a string, report a malformed number or describe the sex requirement. State only what is required. | `:attribute` |
+| `cnp_min_age`, `cnp_max_age` | Same status. Inclusive policy thresholds on age calculated from the CNP. | `:attribute` and respectively `:min_age` or `:max_age` |
+| `cnp_summary` | Same status. A sentence around one of the phrases below. | `:attribute`, `:requirement` |
+| `cnp_requirement_{any,male,female}_{none,min,max,both}` | Same status. Twelve whole noun phrases for that sentence. | Corresponding `:min_age`, `:max_age`, both or neither |
 | `cnp.invalid`, `cnp.gender_mismatch` | Neutral CNP failure including refusal, or failure to meet the configured requirement for the sex encoded in the CNP. | None in defaults. Symfony custom translations also receive `{{ reason }}` or `{{ expected_gender }}` respectively. |
 | `cnp.min_age`, `cnp.max_age` | Inclusive policy limits for Symfony and plain PHP. Allow any integer without relying on fixed plural forms. | `{{ min_age }}` or `{{ max_age }}` respectively |
 

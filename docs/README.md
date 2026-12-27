@@ -17,6 +17,7 @@ New to this vocabulary? Start with [API concepts](reference/api.md#concepts) for
 | [Localized validation messages](guide/localization.md) | Display typed reasons, choose a [locale](development/translations.md#bundled-locales) and override application text |
 | [Native generation](guide/generation.md) | [Reproduce a fixture](guide/generation.md#reproduce-a-failed-fixture) with a seed, a reference date and type-specific options |
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
+| [Move a CNP check to the shared rules](guide/cnp-migration.md) | Replace the Laravel rule `cnp`, `CnpRule` or the old provider |
 | [VAT and VIES migration](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) offline and [move VIES checks](guide/online-verification.md#check-a-registration) to php-stdnum/online |
 | [php-stdnum/online](https://github.com/php-stdnum/online) | Look up records in public services such as ANAF, Companies House, Crossref and ROR with a separate package |
 | [Installation and compatibility](guide/compatibility.md) | Check PHP and framework requirements, see [what can change between releases](guide/compatibility.md#what-can-change-between-releases) or upgrade from [v0.5.1](guide/compatibility.md#upgrading-from-v051) or earlier versions |

@@ -71,7 +71,7 @@ def main():
     faults = [
         ("broken-installed-discovery", installed_metadata, discovery, "testDiscoveryReadsTheInstalledComposerPackageMetadata"),
         ("missing-manual-provider-file", fixture, originals[fixture].replace(manual_before, b"        // Planted missing application provider file."), "testManualActivationUsesTheApplicationProviderFile"),
-        ("ignored-discovery-opt-out", fixture, originals[fixture].replace(opt_out_before, b"[]"), "testOptOutLeavesDirectRulesUsableWithoutRegisteringEitherProvider"),
+        ("ignored-discovery-opt-out", fixture, originals[fixture].replace(opt_out_before, b"[]"), "testOptOutLeavesDirectRulesUsableWithoutRegisteringTheProvider"),
         ("omitted-validation-dataset-row", population, originals[population].replace(b"return $rows;", b"return array_slice($rows, 1, null, true);"), "testAllLaravelSurfaceDatasetsEqualTheRegistryAndSamples"),
     ]
     report = {"php_binary": php, "faults": {}}

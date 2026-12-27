@@ -267,14 +267,13 @@ it('enters the framework adapters with every argument the frameworks pass', func
     $invalid = count(InvalidInputs::twins(Stdnum\RO\Cnp\Cnp::class));
     $cnps = $valid + $invalid;
 
-    // Laravel calls the string rule's closure with ($attribute, $value, $parameters,
-    // $validator) for every value, under `cnp:adult` and `cnp:minor`; the replacer with
-    // ($message, $attribute, $rule, $parameters, $validator) for every failure — an invalid
-    // value fails both, a valid one exactly one; and a rule object's validate() with
-    // ($attribute, $value, $fail). Symfony calls validate($value, $constraint).
-    expect($adapters['Stdnum\\RO\\Cnp\\Laravel\\CnpServiceProvider::{closure}/4'] ?? 0)->toBe(2 * $cnps)
-        ->and($adapters['Stdnum\\RO\\Cnp\\Laravel\\CnpServiceProvider::{closure}/5'] ?? 0)->toBe(2 * $invalid + $valid)
-        ->and($adapters['Stdnum\\RO\\Cnp\\Laravel\\CnpRule::validate/3'] ?? 0)->toBe($cnps)
+    // Laravel calls the string rule with ($attribute, $value, $parameters, $validator) for
+    // every value, under the message of the package and under one of the application; the
+    // replacer with ($message, $attribute, $rule, $parameters, $validator) for every failure;
+    // and a rule object's validate() with ($attribute, $value, $fail). Symfony calls
+    // validate($value, $constraint).
+    expect($adapters['Stdnum\\Laravel\\Validation\\DeclarativeRule::validate/4'] ?? 0)->toBe(2 * $cnps)
+        ->and($adapters['Stdnum\\Laravel\\Validation\\DeclarativeRule::replace/5'] ?? 0)->toBe(2 * $invalid)
         ->and($adapters['Stdnum\\RO\\Cnp\\Symfony\\CnpConstraintValidator::validate/2'] ?? 0)->toBe($cnps)
         ->and($adapters['Stdnum\\Laravel\\Rules\\IdentifierRule::validate/3'] ?? 0)->toBe($cnps)
         ->and($adapters['Stdnum\\Symfony\\Validator\\IdentifierValidator::validate/2'] ?? 0)->toBe($cnps);

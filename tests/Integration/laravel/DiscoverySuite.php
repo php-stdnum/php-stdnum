@@ -6,6 +6,11 @@ declare(strict_types=1);
  * SPDX-License-Identifier: MIT
  */
 
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Bootstrap\BootProviders;
+use Illuminate\Foundation\Bootstrap\LoadConfiguration;
+use Illuminate\Foundation\Bootstrap\RegisterFacades;
+use Illuminate\Foundation\Bootstrap\RegisterProviders;
 use Illuminate\Foundation\PackageManifest;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Validation\Factory;
@@ -13,7 +18,6 @@ use PHPUnit\Framework\TestCase;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
 use Stdnum\Registry\Registry;
-use Stdnum\RO\Cnp\Laravel\CnpServiceProvider;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
 final class DiscoverySuite extends TestCase
@@ -50,9 +54,13 @@ final class DiscoverySuite extends TestCase
         try {
             $file = $app->basePath('bootstrap/providers.php');
             self::assertFileExists($file, 'Manual installation must execute the documented application provider list.');
-            self::assertSame([StdnumServiceProvider::class, CnpServiceProvider::class], require $file);
+            self::assertSame([StdnumServiceProvider::class], require $file);
             self::assertNotNull($app->getProvider(StdnumServiceProvider::class));
-            self::assertNotNull($app->getProvider(CnpServiceProvider::class));
+            $app->setLocale('ro');
+            self::assertSame('identificator', $app['translator']->get('stdnum::validation.resource_label'));
+            $factory = $app->make('validator');
+            self::assertSame('Valoarea din câmpul id este prea lungă pentru a fi verificată.', $factory->make(['id' => str_repeat('x', 129)], ['id' => 'stdnum:ro.cnp'])->errors()->first());
+            self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => 'stdnum:ro.cnp'])->passes());
         } finally {
             removeIdentifierTestApp($app, $this);
         }
@@ -65,15 +73,12 @@ final class DiscoverySuite extends TestCase
         $installed = json_decode(file_get_contents($vendor.'/composer/installed.json'), true, flags: JSON_THROW_ON_ERROR)['packages'];
         $package = array_values(array_filter($installed, static fn (array $package): bool => $package['name'] === 'php-stdnum/php-stdnum'));
         self::assertCount(1, $package);
-        $expected = [CnpServiceProvider::class, StdnumServiceProvider::class];
-        self::assertSame($expected, $package[0]['extra']['laravel']['providers']);
+        self::assertSame([StdnumServiceProvider::class], $package[0]['extra']['laravel']['providers']);
         $app = identifierTestApp();
         try {
-            $providers = $app->make(PackageManifest::class)->providers();
-            foreach ($expected as $provider) {
-                self::assertSame(1, count(array_keys($providers, $provider, true)));
-                self::assertCount(1, $app->getProviders($provider));
-            }
+            $providers = array_filter($app->make(PackageManifest::class)->providers(), static fn (string $provider): bool => str_starts_with($provider, 'Stdnum\\'));
+            self::assertSame([StdnumServiceProvider::class], array_values($providers));
+            self::assertCount(1, $app->getProviders(StdnumServiceProvider::class));
             self::assertFileExists($app->basePath('bootstrap/cache/packages.php'));
             self::assertSame(200, submitIdentifierRequest($app, ['identifier' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']])->getStatusCode());
         } finally {
@@ -87,29 +92,29 @@ final class DiscoverySuite extends TestCase
         try {
             $manifest = $app->basePath('bootstrap/cache/packages.php');
             self::assertFileExists($manifest);
-            unlink($manifest);
+            // A cached manifest can name a provider that the installed release does not have.
+            file_put_contents($manifest, '<?php return '.var_export(['php-stdnum/php-stdnum' => ['providers' => ['Stdnum\RO\Cnp\Laravel\CnpServiceProvider', StdnumServiceProvider::class]]], true).';');
             $console = $app->make(\Illuminate\Contracts\Console\Kernel::class);
             self::assertSame(0, $console->call('package:discover'));
-            self::assertFileExists($manifest);
             $packages = require $manifest;
             self::assertArrayHasKey('php-stdnum/php-stdnum', $packages);
-            self::assertSame([CnpServiceProvider::class, StdnumServiceProvider::class], $packages['php-stdnum/php-stdnum']['providers']);
+            self::assertSame([StdnumServiceProvider::class], $packages['php-stdnum/php-stdnum']['providers']);
+            $rebuilt = new Application($app->basePath());
+            $rebuilt->bootstrapWith([LoadConfiguration::class, RegisterFacades::class, RegisterProviders::class, BootProviders::class]);
+            self::assertSame(['stdnum'], self::ruleNames($rebuilt));
         } finally {
             removeIdentifierTestApp($app, $this);
         }
     }
 
-    public function testOptOutLeavesDirectRulesUsableWithoutRegisteringEitherProvider(): void
+    public function testOptOutLeavesDirectRulesUsableWithoutRegisteringTheProvider(): void
     {
         $app = identifierTestApp(optOut: true);
         try {
             self::assertNotContains(StdnumServiceProvider::class, $app->make(PackageManifest::class)->providers());
-            self::assertNotContains(CnpServiceProvider::class, $app->make(PackageManifest::class)->providers());
             $factory = $app->make('validator');
             self::assertSame(Factory::class, $factory::class, 'The package never installs a replacement Validator factory.');
-            $extensions = (new ReflectionProperty($factory, 'extensions'))->getValue($factory);
-            self::assertArrayNotHasKey('stdnum', $extensions);
-            self::assertArrayNotHasKey('cnp', $extensions);
+            self::assertSame([], self::ruleNames($app));
             self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => [IdentifierRule::for('ro.cnp')]])->passes());
             self::assertSame('data', JsonResource::$wrap);
         } finally {
@@ -117,26 +122,22 @@ final class DiscoverySuite extends TestCase
         }
     }
 
-    public function testManualProvidersCanBeSelectedIndependentlyAndInEitherOrder(): void
+    public function testAnApplicationRuleNamedCnpBelongsToTheApplicationInEveryBootOrder(): void
     {
-        foreach ([[StdnumServiceProvider::class], [CnpServiceProvider::class], [StdnumServiceProvider::class, CnpServiceProvider::class], [CnpServiceProvider::class, StdnumServiceProvider::class]] as $providers) {
-            $app = identifierTestApp(optOut: true, manual: true, providers: $providers);
+        foreach ([
+            // Laravel boots discovered packages before the providers the application lists.
+            'discovery' => [false, [ApplicationCnpProvider::class]],
+            'discovery and a redundant manual list' => [false, [ApplicationCnpProvider::class, StdnumServiceProvider::class]],
+            'manual, application last' => [true, [StdnumServiceProvider::class, ApplicationCnpProvider::class]],
+            'manual, application first' => [true, [ApplicationCnpProvider::class, StdnumServiceProvider::class]],
+        ] as $case => [$optOut, $providers]) {
+            $app = identifierTestApp(optOut: $optOut, manual: true, providers: $providers);
             try {
-                self::assertSame($providers, require $app->basePath('bootstrap/providers.php'));
-                $factory = $app->make('validator');
-                $extensions = (new ReflectionProperty($factory, 'extensions'))->getValue($factory);
-                $app->setLocale('ro');
-                self::assertSame('identificator', $app['translator']->get('stdnum::validation.resource_label'));
-                self::assertSame('Câmpul id nu conține un CNP valid.', $factory->make(['id' => '?'], ['id' => [new \Stdnum\RO\Cnp\Laravel\CnpRule()]])->errors()->first());
-                foreach (['stdnum' => StdnumServiceProvider::class, 'cnp' => CnpServiceProvider::class] as $rule => $provider) {
-                    $expected = in_array($provider, $providers, true);
-                    self::assertSame($expected, $app->getProvider($provider) !== null);
-                    self::assertSame($expected, array_key_exists($rule, $extensions));
-                    if ($expected) {
-                        self::assertSame('Valoarea din câmpul id este prea lungă pentru a fi verificată.', $factory->make(['id' => str_repeat('x', 129)], ['id' => [$rule === 'stdnum' ? 'stdnum:ro.cnp' : 'cnp']])->errors()->first());
-                        self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => [$rule === 'stdnum' ? 'stdnum:ro.cnp' : 'cnp']])->passes());
-                    }
-                }
+                $errors = static fn (string $value, array $messages = []): array => $app->make('validator')
+                    ->make(['id' => $value], ['id' => ['stdnum:ro.cnp', 'cnp:185']], $messages)->errors()->all();
+                self::assertSame([], $errors(IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']), $case);
+                self::assertSame(['The id must start with 185.'], $errors('5080615121007'), $case);
+                self::assertSame(['The id has an invalid format.', 'App id: 185'], $errors('?', ['id.cnp' => 'App :attribute: :prefix']), $case);
             } finally {
                 removeIdentifierTestApp($app, $this);
             }
@@ -145,26 +146,27 @@ final class DiscoverySuite extends TestCase
 
     public function testDiscoveryAndManualCoexistenceDoNotDuplicateOrReplaceRegistrations(): void
     {
-        foreach ([[StdnumServiceProvider::class, CnpServiceProvider::class], [CnpServiceProvider::class, StdnumServiceProvider::class]] as $providers) {
-            $app = identifierTestApp(manual: true, providers: $providers);
-            try {
-                $factory = $app->make('validator');
-                self::assertSame(Factory::class, $factory::class);
-                $extensions = new ReflectionProperty($factory, 'extensions');
-                $replacers = new ReflectionProperty($factory, 'replacers');
-                $before = [$extensions->getValue($factory), $replacers->getValue($factory)];
-                foreach ($providers as $provider) {
-                    self::assertCount(1, $app->getProviders($provider));
-                    $app->register($provider);
-                }
-                self::assertSame($before, [$extensions->getValue($factory), $replacers->getValue($factory)]);
-                self::assertArrayHasKey('stdnum', $before[0]);
-                self::assertArrayHasKey('cnp', $before[0]);
-                self::assertSame('data', JsonResource::$wrap);
-                self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => ['stdnum:ro.cnp', 'cnp']])->passes());
-            } finally {
-                removeIdentifierTestApp($app, $this);
-            }
+        $app = identifierTestApp(manual: true);
+        try {
+            $factory = $app->make('validator');
+            self::assertSame(Factory::class, $factory::class);
+            $extensions = new ReflectionProperty($factory, 'extensions');
+            $replacers = new ReflectionProperty($factory, 'replacers');
+            $before = [$extensions->getValue($factory), $replacers->getValue($factory)];
+            self::assertCount(1, $app->getProviders(StdnumServiceProvider::class));
+            $app->register(StdnumServiceProvider::class);
+            self::assertSame($before, [$extensions->getValue($factory), $replacers->getValue($factory)]);
+            self::assertSame([['stdnum'], ['stdnum']], array_map(array_keys(...), $before));
+            self::assertSame('data', JsonResource::$wrap);
+            self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => 'stdnum:ro.cnp'])->passes());
+        } finally {
+            removeIdentifierTestApp($app, $this);
         }
+    }
+
+    /** @return list<string> the names of the rules that providers added to the validator */
+    private static function ruleNames(Application $app): array
+    {
+        return array_keys($app->make('validator')->make([], [])->extensions);
     }
 }

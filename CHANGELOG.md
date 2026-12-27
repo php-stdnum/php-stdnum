@@ -7,6 +7,8 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Removed
 
 - **Breaking change.** VIES verification moves to [php-stdnum/online](https://github.com/php-stdnum/online). This removes `Stdnum\Vies`, `Stdnum\Verification` and the `existenceCountryCode()` and `existenceNationalNumber()` methods on the 27 national VAT types and `Stdnum\EU\Vat`. [Migrate the client, verdicts and cache](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) on v0.5.1 before updating the core.
+- **Breaking change.** The Laravel integration that served only the Romanian CNP is gone. `Stdnum\Laravel\StdnumServiceProvider` checks a CNP like every other type, with limits on age, birth date and sex. [Move a CNP check](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/cnp-migration.md)
+  - Laravel: the rule `cnp`, `RO\Cnp\Laravel\CnpRule` and `RO\Cnp\Laravel\CnpServiceProvider`. The name `cnp` is now free for a rule of your own.
 - Offline validation, canonical values and the `NationalVatNumber` contract are unchanged. [Upgrade from v0.5.1](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051)
 
 ### Added
@@ -44,6 +46,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 - **Remove every condition on the retired names.** `instanceof ExistenceVerifiable`, `method_exists()`, `class_exists()` and registry filters that refer to them become false without an error. The application then skips the VIES check and nothing reports it. [Find these conditions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#eligible-vat-types)
 - **Convert stored verification results while v0.5.1 is installed.** Without the old classes, `unserialize()` can return `false` for a whole payload and `session_start()` can discard the session. Check queues, sessions and your own storage. Restart workers after the update.
+- **Replace the old CNP rules before the update reaches production.** The plain check `stdnum:ro.cnp` already runs on v0.5.1. Change checks with an age or a sex together with the update. Search for the old names, move custom messages to the new keys and clear cached configuration. The guide lists the leftovers that fail without an error, such as a translation under an old key. [Move a CNP check](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/cnp-migration.md)
 - **Review code that stores, compares or tests masked text.** Different numbers of one type now have the same mask more often. Review each display before choosing a custom pattern.
 - **Keep a way back.** Commit the application with its `composer.json` and `composer.lock` at each step. To roll back, restore all three, run `composer install` and restart workers.
 - **Review code that uses the output of `print_r()` or `var_dump()`, such as a test or a cache key.** It no longer contains the number of the 45 types under **Changed**, so `print_r()` gives the same text for two different numbers of one type.
