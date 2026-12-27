@@ -55,7 +55,7 @@ $older = new PersonalRequirements(at: $day, minAge: 20);
 echo $older->failure($number)?->value, PHP_EOL; // requirement_mismatch
 ```
 
-Construct a new policy for each moving assessment date. `reference()` returns the original comparison day. Empty policies, negative ages and inverted bounds throw `InvalidArgumentException`. Handle a [failed parse](usage.md#handle-invalid-input) before attempting a comparison.
+In a framework rule, parsing and comparison share the current UTC day on each call. Pass `now` to the rule to use a local day for both. In plain PHP, pass the same instant to the parser and to `failure()`. An explicit `at` on the policy overrides only the comparison day. `reference()` returns that fixed instant or the current UTC time. Empty policies, negative ages and inverted bounds throw `InvalidArgumentException`. Handle a [failed parse](usage.md#handle-invalid-input) before attempting a comparison.
 
 | Result of `failure()` | Meaning | Possible next step |
 | --- | --- | --- |
@@ -192,4 +192,4 @@ Supplying an explicit birth date overrides age-based **generation** after valida
 
 ## Apply a requirement in a form
 
-Both [Laravel's object rule](../integrations/laravel.md#personal-requirements-in-a-form-request) and [Symfony's generic constraint](../integrations/symfony.md#compare-encoded-fields) report a violation for either failure after structural validation. Set a presence rule for missing inputs. Use an application clock for moving dates and [rebuild Symfony metadata on upgrade and rollback](../integrations/symfony.md#cached-constraints). Persistence through [Doctrine](../integrations/doctrine.md#read-derived-fields-after-hydration) or Eloquent does not apply the comparison automatically.
+Both [Laravel's object rule](../integrations/laravel.md#personal-requirements-in-a-form-request) and [Symfony's generic constraint](../integrations/symfony.md#compare-encoded-fields) report a violation for either failure after structural validation. Set a presence rule for missing inputs. Leave out `at` for a check as of today and [rebuild Symfony metadata on upgrade and rollback](../integrations/symfony.md#cached-constraints). Persistence through [Doctrine](../integrations/doctrine.md#read-derived-fields-after-hydration) or Eloquent does not apply the comparison automatically.

@@ -15,6 +15,7 @@ use Stdnum\Contract\EncodesBirthDateCandidates;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\InfersBirthDate;
 use Stdnum\Contract\Validator;
+use Stdnum\Support\Clock;
 
 /** Optional comparisons on decoded fields. A known mismatch takes precedence over missing data. */
 final readonly class PersonalRequirements
@@ -23,6 +24,8 @@ final readonly class PersonalRequirements
     private ?true $inferred;
 
     /**
+     * Without `at`, every comparison uses the day of its validation.
+     *
      * With several supported birth dates, a comparison needs the same answer for
      * all of them. `allowInferredBirthDate` lets the age limits use the date that
      * the type itself prefers ({@see InfersBirthDate}). It never confirms an exact
@@ -31,7 +34,7 @@ final readonly class PersonalRequirements
      * @throws InvalidArgumentException without any requirement, or for negative or inverted age bounds.
      */
     public function __construct(
-        private DateTimeImmutable $at,
+        private ?DateTimeImmutable $at = null,
         private ?int $minAge = null,
         private ?int $maxAge = null,
         #[\SensitiveParameter] private ?DateTimeImmutable $birthDate = null,
@@ -47,13 +50,18 @@ final readonly class PersonalRequirements
         $this->inferred = $allowInferredBirthDate ? true : null;
     }
 
+    /** The comparison day, or the current UTC time for a rule without one. */
     public function reference(): DateTimeImmutable
     {
-        return $this->at;
+        return Clock::now($this->at);
     }
 
-    /** Null means that every requested comparison succeeded. */
-    public function failure(#[\SensitiveParameter] Validator $identifier): ?RequirementFailure
+    /**
+     * Null means that every requested comparison succeeded.
+     *
+     * @param ?DateTimeImmutable $now The day for a rule without its own, by default the current UTC day.
+     */
+    public function failure(#[\SensitiveParameter] Validator $identifier, ?DateTimeImmutable $now = null): ?RequirementFailure
     {
         $unavailable = false;
         if ($this->sex !== null) {
@@ -67,7 +75,7 @@ final readonly class PersonalRequirements
             if (!$identifier instanceof EncodesBirthDate) {
                 return RequirementFailure::Unavailable;
             }
-            $result = $this->dateResult($this->dates($identifier));
+            $result = $this->dateResult($this->dates($identifier), $this->at ?? Clock::now($now));
             if ($result !== null) {
                 return $result;
             }
@@ -100,15 +108,15 @@ final readonly class PersonalRequirements
     }
 
     /** @param list<DateTimeImmutable> $dates */
-    private function dateResult(#[\SensitiveParameter] array $dates): ?RequirementFailure
+    private function dateResult(#[\SensitiveParameter] array $dates, DateTimeImmutable $at): ?RequirementFailure
     {
         if ($dates === []) {
             return RequirementFailure::Unavailable;
         }
 
-        $first = $this->compareDate($dates[0]);
+        $first = $this->compareDate($dates[0], $at);
         foreach (array_slice($dates, 1) as $date) {
-            if ($this->compareDate($date) !== $first) {
+            if ($this->compareDate($date, $at) !== $first) {
                 return RequirementFailure::Unavailable;
             }
         }
@@ -116,7 +124,7 @@ final readonly class PersonalRequirements
         return $first;
     }
 
-    private function compareDate(#[\SensitiveParameter] DateTimeImmutable $birth): ?RequirementFailure
+    private function compareDate(#[\SensitiveParameter] DateTimeImmutable $birth, DateTimeImmutable $at): ?RequirementFailure
     {
         if ($this->birthDate !== null && date_format($birth, 'Y-m-d') !== date_format($this->birthDate, 'Y-m-d')) {
             return RequirementFailure::Mismatch;
@@ -124,7 +132,7 @@ final readonly class PersonalRequirements
         if ($this->minAge === null && $this->maxAge === null) {
             return null;
         }
-        $age = CivilAge::fromDate($birth, $this->at);
+        $age = CivilAge::fromDate($birth, $at);
         if ($age === null) {
             return RequirementFailure::Unavailable;
         }

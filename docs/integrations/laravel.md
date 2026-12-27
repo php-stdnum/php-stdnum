@@ -264,7 +264,7 @@ return [
 ];
 ```
 
-The fixed day makes this example reproducible. For an age check as of today, read an immutable date from your application clock on each request in the intended time zone.
+The fixed day makes this example reproducible. For an age check as of today, leave out both dates. `new PersonalRequirements(minAge: 18)` compares with the current day in UTC on every validation. For another time zone, or a clock frozen with `travelTo()`, pass `now: now('Europe/Warsaw')->toImmutable()` to `IdentifierRule::for()` and leave out `at` so parsing and comparison use the same local day.
 
 A PESEL encoding a birth date of 2 March 2008 fails this rule on 1 March 2026. A birth date of 1 March 2008 meets the lower bound.
 

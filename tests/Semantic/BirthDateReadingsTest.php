@@ -170,11 +170,30 @@ it('changes nothing for a type that infers no birth date', function (): void {
     }
 });
 
+it('uses the day of each validation when a rule has no day of its own', function (): void {
+    $rule = new PersonalRequirements(minAge: 18);
+    $value = '6080616121011';
+    $day = static fn (string $date): ?string => (new IdentifierCodec('ro.cnp', now: new DateTimeImmutable($date), requirements: $rule))->failureCode($value);
+    expect($day('2026-06-15'))->toBe('requirement_mismatch')
+        ->and($day('2026-06-16'))->toBeNull()
+        // A rule with its own day keeps it.
+        ->and((new IdentifierCodec('ro.cnp', now: new DateTimeImmutable('2030-01-01'), requirements: new PersonalRequirements(new DateTimeImmutable('2026-06-15'), minAge: 18)))->failureCode($value))->toBe('requirement_mismatch')
+        ->and($rule->failure(new Cnp($value), new DateTimeImmutable('2026-06-15')))->toBe(RequirementFailure::Mismatch)
+        ->and($rule->failure(new Cnp($value), new DateTimeImmutable('2026-06-16')))->toBeNull();
+
+    // Without any configured day, the rule compares with today.
+    $age = CivilAge::years(new Cnp('1850611121013'), new DateTimeImmutable('now', new DateTimeZone('UTC')));
+    expect((new IdentifierCodec('ro.cnp', requirements: new PersonalRequirements(minAge: $age, maxAge: $age)))->failureCode('1850611121013'))->toBeNull()
+        ->and((new IdentifierCodec('ro.cnp', requirements: new PersonalRequirements(minAge: $age + 1)))->failureCode('1850611121013'))->toBe('requirement_mismatch')
+        ->and((new PersonalRequirements(minAge: $age, maxAge: $age))->failure(new Cnp('1850611121013')))->toBeNull()
+        ->and(abs((new PersonalRequirements(minAge: 18))->reference()->getTimestamp() - time()))->toBeLessThan(60);
+});
+
 it('judges an object again on the current day', function (): void {
     // The object was parsed in 2020, when 2023 was in the future.
     $cnp = new Cnp('7230611121011', new DateTimeImmutable('2020-01-01 UTC'));
     expect($cnp->getBirthDate()->format('Y'))->toBe('1923')->and(count($cnp->birthDateCandidates()))->toBe(1);
-    $code = static fn (bool $inferred): ?string => (new IdentifierCodec('ro.cnp', now: new DateTimeImmutable('2026-06-15'), requirements: new PersonalRequirements(new DateTimeImmutable('2026-06-15'), minAge: 18, allowInferredBirthDate: $inferred)))->failureCode($cnp);
+    $code = static fn (bool $inferred): ?string => (new IdentifierCodec('ro.cnp', now: new DateTimeImmutable('2026-06-15'), requirements: new PersonalRequirements(minAge: 18, allowInferredBirthDate: $inferred)))->failureCode($cnp);
     expect($code(false))->toBe('requirement_unavailable')
         ->and($code(true))->toBe('requirement_mismatch')
         // A direct comparison reads the object as it was parsed.

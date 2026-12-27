@@ -184,12 +184,12 @@ var_dump($policy->failure($value));
 echo $older->failure($value)?->name, PHP_EOL;
 ```
 
-The `PersonalRequirements` constructor takes a required `DateTimeImmutable $at` and the optional arguments `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate`, `?EncodedSex $sex` and `bool $allowInferredBirthDate`, in that order.
+The `PersonalRequirements` constructor takes the optional arguments `?DateTimeImmutable $at`, `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate`, `?EncodedSex $sex` and `bool $allowInferredBirthDate`, in that order.
 Supply at least one comparison. Empty requirements, negative or inverted bounds throw `InvalidArgumentException`.
 Both bounds are inclusive. Birth-date equality compares local calendar fields, ignoring time and offset.
-Call `PersonalRequirements::reference(): DateTimeImmutable` to retrieve the original `$at` object. This comparison reference leaves the native validation clock unchanged.
+Call `PersonalRequirements::reference(): DateTimeImmutable` to retrieve the original `$at` object, or the current UTC time without one. This comparison reference leaves the native validation clock unchanged.
 
-Call `failure(Validator $identifier): ?RequirementFailure` after native parsing. Null means all requested fields match.
+Call `failure(Validator $identifier, ?DateTimeImmutable $now = null): ?RequirementFailure` after native parsing. Null means all requested fields match. `$now` sets the day for a policy without `$at`. A framework rule passes one instant to the comparison and to any parser that accepts `now`. The instant defaults to the current UTC time on each validation.
 A known difference gives `RequirementFailure::Mismatch`. A missing, artificial or inapplicable field otherwise gives `RequirementFailure::Unavailable`. You may apply the same policy across different types. An unsupported reading stays unavailable and a separate known mismatch still decides the result.
 
 `EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. It is implemented by `be.rrn`, `be.bis` and `ro.cnp`. The comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
@@ -204,7 +204,7 @@ Sex comparisons for [Pakistani CNIC](pk.md#pk-cnic-provenance) and both [Sri Lan
 These results leave structural validity unchanged. They cannot establish issuance, identity or legal eligibility.
 The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. A temporal parser may return its native future-date failure first. Applying an age bound directly to an already parsed value before its birth date gives `Unavailable`.
 
-Keep rules containing expected personal data private to the application. `PersonalRequirements` hides its fields from PHP’s `var_dump()` and `print_r()`. Symfony VarDumper (including `dump()`), VarExporter, `var_export()`, native serialization, array casts, reflection and framework metadata caches can expose the expected details. Protect them like the original submission. Use a request-local policy for moving references and [clear cached constraints when changing versions](../integrations/symfony.md#cached-constraints).
+Keep rules containing expected personal data private to the application. `PersonalRequirements` hides its fields from PHP’s `var_dump()` and `print_r()`. Symfony VarDumper (including `dump()`), VarExporter, `var_export()`, native serialization, array casts, reflection and framework metadata caches can expose the expected details. Protect them like the original submission. Leave out `$at` for a comparison as of today and [clear cached constraints when changing versions](../integrations/symfony.md#cached-constraints).
 
 ## Registry and detection
 

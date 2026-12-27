@@ -11,7 +11,7 @@ namespace Stdnum\Detection;
 use DateTimeImmutable;
 
 /**
- * The scan's shared clock can check admission without supplying a caller's date bound.
+ * A shared clock can check admission without supplying a caller's date bound.
  *
  * @internal
  */
