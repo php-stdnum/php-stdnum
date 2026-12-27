@@ -9,21 +9,16 @@ declare(strict_types=1);
 namespace Stdnum\Tests\Integration\SymfonyApplication;
 
 use LogicException;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
-use Stdnum\RO\Cnp\Symfony\CnpConstraintValidator;
-use Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle;
 use Stdnum\Symfony\Form\Type\IdentifierType;
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
-use Stdnum\Symfony\StdnumBundle;
 use Stdnum\Symfony\Validator\Identifier;
 use Stdnum\Symfony\Validator\IdentifierValidator;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
-use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
@@ -45,7 +40,6 @@ final class InstallationSuite extends TestCase
         try {
             $kernel->boot();
             self::assertArrayHasKey('StdnumBundle', $kernel->getBundles());
-            self::assertArrayNotHasKey('StdnumRoCnpBundle', $kernel->getBundles());
             $tags = $kernel->getContainer()->getParameter('stdnum_installation.validator.constraint_validator');
             self::assertSame(class_exists(\Symfony\Component\Validator\Constraint::class) ? 1 : 0, count($tags[IdentifierValidator::class] ?? []));
             $application = new Application($kernel);
@@ -58,54 +52,43 @@ final class InstallationSuite extends TestCase
         }
     }
 
-    public static function bundleOrders(): iterable
+    public function testValidationOnlyConfigurationDisablesOtherInstalledServices(): void
     {
-        yield 'legacy only' => [[StdnumRoCnpBundle::class]];
-        yield 'legacy then generic' => [[StdnumRoCnpBundle::class, StdnumBundle::class]];
-        yield 'generic then legacy' => [[StdnumBundle::class, StdnumRoCnpBundle::class]];
-    }
-
-    #[DataProvider('bundleOrders')]
-    public function testRealManualBundleFilesPreserveLegacyCoexistence(array $classes): void
-    {
-        // The old CNP bundle intentionally needs the Validator component.
-        if (! class_exists(\Symfony\Component\Validator\Constraint::class)) {
-            self::assertSame('0', getenv('STDNUM_SYMFONY_VALIDATOR'));
-            self::assertFalse(class_exists(CnpConstraintValidator::class, false));
-
-            return;
-        }
-        $base = getenv('STDNUM_SYMFONY_ENV') ?: __DIR__;
-        $file = $base.'/var/bundles-'.getmypid().'-'.hash('sha256', serialize($classes)).'.php';
-        if (! is_dir(dirname($file))) {
-            mkdir(dirname($file), 0755, true);
-        }
-        $bundles = [FrameworkBundle::class => ['all' => true]];
-        foreach ($classes as $class) {
-            $bundles[$class] = ['all' => true];
-        }
-        file_put_contents($file, '<?php return '.var_export($bundles, true).';');
-        $kernel = new InstallationKernel($this->validationConfiguration(), $this->frameworkValidation(), $file);
+        $disabled = ['serializer' => ['enabled' => false], 'doctrine' => ['enabled' => false]];
+        $kernel = new InstallationKernel($this->validationConfiguration() + $disabled, $this->frameworkValidation());
         try {
             $kernel->boot();
-            $tags = $kernel->getContainer()->getParameter('stdnum_installation.validator.constraint_validator');
-            self::assertCount(1, $tags[CnpConstraintValidator::class]);
-            self::assertSame(in_array(StdnumBundle::class, $classes, true) ? 1 : 0, count($tags[IdentifierValidator::class] ?? []));
-            self::assertSame($classes, array_values(array_filter(array_map(static fn ($bundle): string => $bundle::class, $kernel->getBundles()), static fn (string $class): bool => $class === StdnumBundle::class || $class === StdnumRoCnpBundle::class)));
+            $container = $kernel->getContainer();
+            $validators = array_filter(
+                $container->getParameter('stdnum_installation.validator.constraint_validator'),
+                static fn (string $id): bool => str_starts_with($id, 'Stdnum\\'),
+                ARRAY_FILTER_USE_KEY,
+            );
+            self::assertSame(class_exists(\Symfony\Component\Validator\Constraint::class) ? [IdentifierValidator::class => [[]]] : [], $validators);
+            self::assertArrayNotHasKey(IdentifierType::class, $container->getParameter('stdnum_installation.form.type'));
+            self::assertArrayNotHasKey(IdentifierNormalizer::class, $container->getParameter('stdnum_installation.serializer.normalizer'));
+            self::assertFalse($container->hasParameter('stdnum.doctrine.enabled'));
         } finally {
             $kernel->shutdown();
         }
     }
 
-    public function testValidationOnlyConfigurationDisablesOtherInstalledServices(): void
+    public function testApplicationServiceWithTheSameIdHandlesTheConstraint(): void
     {
-        $kernel = new InstallationKernel($this->validationConfiguration(), $this->frameworkValidation());
+        if (! class_exists(\Symfony\Component\Validator\Constraint::class)) {
+            self::assertSame('0', getenv('STDNUM_SYMFONY_VALIDATOR'));
+
+            return;
+        }
+        require_once __DIR__.'/ApplicationTranslator.php';
+        $kernel = new InstallationKernel($this->validationConfiguration(), $this->frameworkValidation(), applicationValidator: true);
         try {
             $kernel->boot();
             $container = $kernel->getContainer();
-            self::assertArrayNotHasKey(IdentifierType::class, $container->getParameter('stdnum_installation.form.type'));
-            self::assertArrayNotHasKey(IdentifierNormalizer::class, $container->getParameter('stdnum_installation.serializer.normalizer'));
-            self::assertFalse($container->hasParameter('stdnum.doctrine.enabled'));
+            self::assertCount(1, $container->getParameter('stdnum_installation.validator.constraint_validator')[IdentifierValidator::class]);
+            $violations = $container->get('stdnum_installation.validator')->validate('11111111', new Identifier('ro.vat'));
+            self::assertCount(1, $violations);
+            self::assertSame('Application validator.', (string) $violations[0]->getMessage());
         } finally {
             $kernel->shutdown();
         }

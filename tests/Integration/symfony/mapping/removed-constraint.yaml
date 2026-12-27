@@ -1,0 +1,4 @@
+Stdnum\Tests\Integration\SymfonyApplication\MappedSubmission:
+    properties:
+        cnp:
+            - Stdnum\RO\Cnp\Symfony\CnpConstraint: { minAge: 18 }

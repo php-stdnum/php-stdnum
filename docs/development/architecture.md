@@ -44,6 +44,12 @@ Package validation messages omit caller input. Apply `#[\SensitiveParameter]` to
 
 Adapters resolve the configured selector to a native type and translate validation outcomes into the framework's own API. Preserve canonical text and leading zeros wherever persistence is allowed. Each generated Doctrine type has a stable name bound to a single identifier class. Adapter registration, null handling and contextual presentation are documented in the [Laravel](../integrations/laravel.md), [Symfony](../integrations/symfony.md) and [Doctrine](../integrations/doctrine.md) guides.
 
+Each framework has one integration for all registered types, `StdnumServiceProvider` for Laravel and `StdnumBundle` for Symfony. Do not add a provider, bundle, rule or constraint for one type. Rule names are shared by the whole application, so a new one can replace a rule the application already has.
+
+A particularity of one type belongs in its class, behind a capability interface that the shared code can read. The Romanian CNP is the example. A number that starts with 7 or 8 does not state the century, so the class lists its possible dates through `EncodesBirthDateCandidates` and names the one it prefers through `InfersBirthDate`. `PersonalRequirements` reads both interfaces and contains no selector. Add an interface only for a capability that the shared code uses.
+
+`Stdnum\RO\Cnp\Symfony\CnpConstraint` remains a migration guard in v0.6.x. Symfony filters attributes by `Constraint`, so a missing class can silently remove a check. The constructor throws an exception with the replacement. Before retiring this class, consider applications that skip v0.6, attributes declared in dependencies, delayed metadata loading and cached or serialized constraints.
+
 ## VAT and online verification
 
 `Stdnum\EU\Vat` routes a canonical VAT prefix to a registered national validator. `NationalVatNumber` describes offline dispatch. The [separate VIES client](../guide/online-verification.md#check-a-registration) decides which values it can submit and how to interpret the service response. Keep HTTP clients, cache policies and service eligibility out of identifier classes. Neither runtime nor development dependencies of the core include the online package.

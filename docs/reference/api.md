@@ -2,7 +2,7 @@
 
 [Concepts](#concepts) · [Conversions](#conversions) · [Validation](#validation) · [Typed reasons](#typed-reasons) · [Reading a value](#reading-a-value) · [Encoded components](#discover-encoded-components) · [Personal requirements](#comparing-personal-fields) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives) · [Legacy CNP functions](#legacy-romanian-cnp-functions)
 
-The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions and adapters retain their documented legacy calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [What can change between releases](../guide/compatibility.md#what-can-change-between-releases)
+The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions retain their documented calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [What can change between releases](../guide/compatibility.md#what-can-change-between-releases)
 
 Start with the [ISBN quick start](../../README.md#quick-start). For type-specific methods and options, see [IBAN components](banking-and-securities.md#global-iban-provenance), [Romanian CNP dates](ro.md#ro-cnp-provenance), [ISBN conversion](publication-examples.md#international-standard-book-numbers) and [Swiss AHV validation](ch.md#ch-ahv-provenance). The [quality overview](limitations.md) explains what a successful parse establishes. The [compatibility guide](../guide/compatibility.md) lists supported runtimes and integrations.
 
@@ -60,7 +60,7 @@ Scalar validation examines at most 128 bytes of the original input, including se
 
 ### Typed reasons
 
-Pass the **enum case** to `Stdnum\Localization\ValidationMessages`. Its string value can differ from the [public message ID](../guide/localization.md#display-a-typed-reason). Its constructor accepts `string $locale` and an optional `array $overrides = []`. Call `message(InvalidReason|string $reason, array $parameters = []): string`. Invalid configuration or parameters raise `InvalidArgumentException`. Only the two dedicated CNP age messages take parameters. Framework keys are separate.
+Pass the **enum case** to `Stdnum\Localization\ValidationMessages`. Its string value can differ from the [public message ID](../guide/localization.md#display-a-typed-reason). Its constructor accepts `string $locale` and an optional `array $overrides = []`. Call `message(InvalidReason|string $reason, array $parameters = []): string`. Invalid configuration or parameters raise `InvalidArgumentException`. Only the two age messages `cnp.min_age` and `cnp.max_age` take parameters. Framework keys are separate.
 
 The shared enums are `Stdnum\InputRejection` and `Stdnum\GenericInvalidReason`.
 

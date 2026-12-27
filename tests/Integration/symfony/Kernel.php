@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace Stdnum\Tests\Integration\SymfonyApplication;
 
-use Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle;
 use Stdnum\Symfony\StdnumBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -20,7 +19,6 @@ use Symfony\Component\HttpKernel\Kernel as BaseKernel;
 final class Kernel extends BaseKernel
 {
     public function __construct(
-        private readonly string $bundleMode = 'new',
         private readonly ?bool $translation = false,
         private readonly string $locale = 'en',
         private readonly bool $overrides = false,
@@ -42,15 +40,7 @@ final class Kernel extends BaseKernel
         if ($this->overrideBundleFirst === true) {
             yield new OverrideBundle();
         }
-        if ($this->bundleMode === 'old' || $this->bundleMode === 'both') {
-            yield new StdnumRoCnpBundle();
-        }
-        if ($this->bundleMode === 'new' || $this->bundleMode === 'both' || $this->bundleMode === 'both-new-first') {
-            yield new StdnumBundle();
-        }
-        if ($this->bundleMode === 'both-new-first') {
-            yield new StdnumRoCnpBundle();
-        }
+        yield new StdnumBundle();
         if ($this->overrideBundleFirst === false) {
             yield new OverrideBundle();
         }
@@ -71,7 +61,7 @@ final class Kernel extends BaseKernel
     {
         $base = getenv('STDNUM_SYMFONY_ENV') ?: sys_get_temp_dir();
 
-        return $base.'/var/cache/'.PHP_VERSION_ID.'/'.getmypid().'/'.$this->bundleMode.'-'.$this->translationMode().'-'.$this->locale.'-'.($this->overrides ? 'overrides' : 'defaults').'-'.($this->forms ? 'forms' : 'validation').'-'.($this->serializer ? 'serializer' : 'no_serializer').'-'.($this->stdnumSerializer ? 'enabled' : 'disabled');
+        return $base.'/var/cache/'.PHP_VERSION_ID.'/'.getmypid().'/'.$this->translationMode().'-'.$this->locale.'-'.($this->overrides ? 'overrides' : 'defaults').'-'.($this->forms ? 'forms' : 'validation').'-'.($this->serializer ? 'serializer' : 'no_serializer').'-'.($this->stdnumSerializer ? 'enabled' : 'disabled');
     }
 
     public function getLogDir(): string
@@ -90,7 +80,7 @@ final class Kernel extends BaseKernel
     {
         // Symfony caches a compiled class by name within the PHP process. Each
         // fixture configuration needs its own class, as well as its own files.
-        return parent::getContainerClass().'_'.str_replace('-', '_', $this->bundleMode)
+        return parent::getContainerClass()
             .'_'.$this->translationMode().'_'.$this->locale.'_'.($this->overrides ? 'overrides' : 'defaults').'_'.($this->forms ? 'forms' : 'validation').'_'.($this->serializer ? 'serializer' : 'no_serializer').'_'.($this->stdnumSerializer ? 'enabled' : 'disabled');
     }
 
@@ -127,8 +117,7 @@ final class Kernel extends BaseKernel
         $forms = $this->forms;
         $serializer = $this->serializer;
         $stdnumSerializer = $this->stdnumSerializer;
-        $genericBundle = $this->bundleMode !== 'old';
-        $loader->load(static function (ContainerBuilder $container) use ($translation, $locale, $overrides, $forms, $serializer, $stdnumSerializer, $genericBundle): void {
+        $loader->load(static function (ContainerBuilder $container) use ($translation, $locale, $overrides, $forms, $serializer, $stdnumSerializer): void {
             $framework = [
                 'secret' => 'disposable-framework-fixture',
                 'default_locale' => $locale,
@@ -147,9 +136,7 @@ final class Kernel extends BaseKernel
             }
             if ($serializer) {
                 $framework['serializer'] = ['enabled' => true];
-                if ($genericBundle) {
-                    $container->loadFromExtension('stdnum', ['serializer' => ['enabled' => $stdnumSerializer]]);
-                }
+                $container->loadFromExtension('stdnum', ['serializer' => ['enabled' => $stdnumSerializer]]);
                 $container->setAlias('stdnum_test.serializer', 'serializer')->setPublic(true);
             }
             $container->loadFromExtension('framework', $framework);

@@ -8,7 +8,7 @@ Use a standalone Validator constraint to check a field, or register the bundle i
 
 Install the packages for standalone validation. A translator, container, Form and Serializer are optional. Save each standalone example in a separate PHP file beside `composer.json` and run it with the PHP CLI. The examples below use synthetic values.
 
-The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051).
+The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051). If your application uses `CnpConstraint` or `StdnumRoCnpBundle`, [move it to the shared constraint](../guide/cnp-migration.md#symfony).
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6" 'symfony/validator:7.4.*'
@@ -50,18 +50,16 @@ final class Customer
 
 `Identifier` accepts `type`, named native `options`, optional `now`, `message`, `groups`, `payload` and `requirements`. The generic constraint validates its configuration eagerly. It supplies no parameters for custom messages, so `{{ reason }}` and `{{ type }}` remain literal. Null and the empty string are skipped. Add `NotNull` or `NotBlank` for presence. Strings and exact matching registered objects are reparsed under the configured policy. Other PHP types fail without coercion.
 
-Standard YAML and XML Validator mappings support both `Identifier` and `Stdnum\RO\Cnp\Symfony\CnpConstraint`. For example, in `config/validator/validation.yaml`:
+Standard YAML and XML Validator mappings support `Identifier`. For example, in `config/validator/validation.yaml`:
 
 ```yaml
 App\Dto\Customer:
     properties:
         vat:
             - Stdnum\Symfony\Validator\Identifier: { type: ro.vat }
-        personalNumber:
-            - Stdnum\RO\Cnp\Symfony\CnpConstraint: { minAge: 18 }
 ```
 
-Use PHP mapping or attributes for a reference time or another object option. In YAML, select a `Gender` with `!php/enum Stdnum\RO\Cnp\Enum\Gender::Female`. Native parser options must have their declared PHP types. In XML, a constraint option such as `minAge` becomes a number, while values nested under `options` stay strings. XML therefore cannot supply a boolean parser option, an enum or an object. Passing XML text to a typed enum or object parameter such as `gender` or `now` produces a PHP type error naming the parameter and its required type.
+Use attributes or PHP mapping for a reference time, `requirements` or another object option. To name such a rule in YAML or XML, [put it in a constraint of your own](../guide/cnp-migration.md#replace-the-constraint). Native parser options must have their declared PHP types. In XML, values nested under `options` stay strings, so XML cannot supply a boolean parser option, an enum or an object. Passing XML text to a typed parameter such as `now` produces a PHP type error naming the parameter and its required type.
 
 ## Bundle registration
 
@@ -104,12 +102,12 @@ php bin/console cache:warmup
 
 | Setting under `stdnum` | Default | Effect |
 | --- | --- | --- |
-| `validation` | `true` | Registers the generic and CNP constraint validators. Set `false` for a host without Validator. If Validator is installed, `false` does not turn the constraints off. Symfony then creates their validators by class name and ignores overrides under [named keys](#translation-discovery-and-application-overrides). |
+| `validation` | `true` | Registers the validator of `Identifier`. Set `false` for a host without Validator. If Validator is installed, `false` does not turn the constraint off. Symfony then creates its validator by class name and ignores overrides under [named keys](#translation-discovery-and-application-overrides). |
 | `forms` | `auto` | Registers a tagged form type when Form is installed. Use `true` to require Form. With `false` the bundle skips service registration. Symfony can still instantiate the field by class name. |
 | `serializer.enabled` | `false` | Registers the normalizer when explicitly enabled. Default representation is canonical. |
 | `doctrine.enabled` | `false` | Registers generated DBAL mappings through DoctrineBundle. [Doctrine setup](doctrine.md) |
 
-These features can be enabled independently. Run `php bin/console config:dump-reference stdnum` to see the same settings with their defaults. An explicitly enabled feature with a missing component fails during setup. Configure the corresponding host feature under `framework` too. The dedicated `Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle` supports CNP-specific constraints and requires Validator. It can coexist with the generic bundle.
+These features can be enabled independently. Run `php bin/console config:dump-reference stdnum` to see the same settings with their defaults. An explicitly enabled feature with a missing component fails during setup. Configure the corresponding host feature under `framework` too.
 
 To change a registered validator, [decorate its service](https://symfony.com/doc/current/service_container/service_decoration.html). Symfony finds validators by class. If you give this service id to another class, Symfony does not use your class, and your texts under [named keys](#translation-discovery-and-application-overrides) stop working.
 
@@ -234,21 +232,20 @@ Only exact registered classes use this scalar representation. Other objects proc
 
 With Symfony Translation installed and enabled, FrameworkBundle discovers [76 bundled catalogues](../development/translations.md#bundled-locales) under `src/Symfony/translations`. Use the `validators` domain. Configure the application's locale and translator fallbacks in Symfony. Host locale parents and fallbacks apply to each key. The [standalone PHP resolver](../guide/localization.md#locale-lookup-order) plays no part here.
 
-Register `Stdnum\Symfony\StdnumBundle` as [shown above](#bundle-registration) for generic integration. For dedicated CNP validation alone, register `Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle::class => ['all' => true]` instead. With both bundles, the generic bundle owns discovery. With only the dedicated bundle, it points its own conventional `kernel.bundles_metadata` path at `src/Symfony` when FrameworkBundle supplies matching metadata. This preserves its position in native discovery order. Later bundles, configured translation paths and the application translation directory retain their native precedence. Future conventional resource directories under that shared path can also be discovered for the dedicated bundle. Neither bundle forces Translation on.
+Register `Stdnum\Symfony\StdnumBundle` as [shown above](#bundle-registration). Later bundles, configured translation paths and the application translation directory retain their native precedence. The bundle does not force Translation on.
 
-Use `translations/validators.ro.yaml` to override entries in a Romanian application. The two keys below address different validation paths.
+Use `translations/validators.ro.yaml` to override entries in a Romanian application. The first key changes one failure of a CNP. The second changes a failed age or sex requirement for every type.
 
 ```yaml
 stdnum.types.ro.cnp.invalid_checksum: 'Verificați cifra de control.'
-'The value is not a valid CNP: {{ reason }}.': 'Verificați CNP-ul.'
+stdnum.requirement_mismatch: 'Datele nu respectă condiția cerută.'
 ```
 
 - **Generic validator with an injected translator.** For package defaults, try `stdnum.types.ro.cnp.invalid_checksum`, `stdnum.invalid_checksum`, then `stdnum.invalid_identifier`. The resolved text is used once. If lookup fails, the validator uses its legacy English message. Symfony's profiler, and its log with `framework.translator.logging`, can report the optional type-specific key as missing. The entry names the key and the locale, never the submitted value. A custom constraint `message` uses Symfony's own translation path.
-- **Builder only.** A translator on the Validator builder translates the original English phrase keys, such as `The identifier has an invalid checksum.`. For named type-specific lookups, inject the translator into `IdentifierValidator` through the constraint-validator factory.
+- **Builder only.** A translator on the Validator builder translates the original English phrase keys, such as `The identifier has an invalid checksum.`. For named type-specific lookups, inject the translator into `IdentifierValidator` through the constraint-validator factory, as in the [standalone example](#standalone-validator-with-translation).
 - **Form.** The default transformation failure uses `The value is not a valid identifier.` as a key. The bundled translation expresses a neutral refusal. Supply `invalid_message` and `invalid_message_parameters` for application text.
 - **Serializer.** The normalizer uses the named key order above, omitting the type key if the type is unknown. Without a translator or matching entry it reads the generated English XLIFF directly.
 - **Validation domain.** `Identifier` always translates in the `validators` domain, including a custom `message`. It does not follow `framework.validation.translation_domain`.
-- **Dedicated CNP.** The four existing English constraint messages remain literal keys. Match punctuation and placeholders exactly. Without a usable catalogue the legacy Form, builder and CNP paths can show English, including an invalidity statement or an interpolated reason even when inspection was refused.
 
 ### Standalone Validator with Translation
 
@@ -258,15 +255,17 @@ Install the components for XLIFF loading alongside Validator.
 composer require 'symfony/translation:7.4.*' 'symfony/config:7.4.*'
 ```
 
-From the project root, register the package file first, then any application resources for the same locale and domain. Set the builder's domain to `validators` so the dedicated CNP messages use it too.
+From the project root, register the package file first, then any application resources for the same locale and domain. Give the translator to `IdentifierValidator`, which reads the `validators` domain.
 
 ```php
 <?php
 require __DIR__.'/vendor/autoload.php';
 
-use Stdnum\RO\Cnp\Symfony\CnpConstraint;
+use Stdnum\Symfony\Validator\Identifier;
+use Stdnum\Symfony\Validator\IdentifierValidator;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
+use Symfony\Component\Validator\ConstraintValidatorFactory;
 use Symfony\Component\Validator\Validation;
 
 $translator = new Translator('ro');
@@ -278,30 +277,24 @@ $translator->addResource(
     'validators',
 );
 $validator = Validation::createValidatorBuilder()
-    ->setTranslator($translator)
-    ->setTranslationDomain('validators')
+    ->setConstraintValidatorFactory(new ConstraintValidatorFactory([
+        IdentifierValidator::class => new IdentifierValidator(translator: $translator),
+    ]))
     ->getValidator();
-$errors = $validator->validate('synthetic-canary', new CnpConstraint());
+$errors = $validator->validate('2700925426705', new Identifier('ro.cnp'));
 echo $errors[0]->getMessage(), PHP_EOL;
-// CNP-ul nu a putut fi validat.
+// Suma de control a identificatorului este incorectă.
 ```
 
-### CNP parameters and privacy
+<a id="cnp-parameters-and-privacy"></a>
 
-Violation codes preserve native reasons, including `input_too_large` and `unsupported_identifier_class`. The generic constraint reports `invalid_type` for an unsupported PHP type and `wrong_identifier_type` for a different registered object. The dedicated `CnpConstraint` accepts strings and skips null and the empty string. Other PHP types receive `invalid_type` with Symfony's own type message.
+### Codes and privacy
 
-Apply `CnpConstraint` as an attribute to properties or parameters. It accepts inclusive `minAge` and `maxAge`, a `Stdnum\RO\Cnp\Enum\Gender` case as `gender`, a `DateTimeImmutable` reference as `now`, plus `groups` and `payload`. Only the first failing check below emits a violation.
+Violation codes preserve native reasons, including `input_too_large` and `unsupported_identifier_class`. The constraint reports `invalid_type` for an unsupported PHP type and `wrong_identifier_type` for a different registered object. It has no message parameters. A Romanian CNP uses the same constraint, codes and messages as every other type.
 
-| Check | Code | Public message property |
-| --- | --- | --- |
-| Parse the string | Native reason token | `message` |
-| Match the requested gender | `invalid_gender_match` | `genderMessage` |
-| Reach the minimum age | `min_age` | `minAgeMessage` |
-| Stay within the maximum age | `max_age` | `maxAgeMessage` |
+The constraint only reads the number. It cannot tell whether the number was issued or belongs to the person who submits it.
 
-The bundled CNP translations omit the reason token and the expected gender from display, including in English. Application translations can still use `{{ reason }}` for `message` on parse failure and `{{ expected_gender }}` for `genderMessage` on mismatch. The latter is the lowercase configured value (`male` or `female`). The age messages receive `{{ min_age }}` or `{{ max_age }}` for inclusive bounds. Translate the original keys or set the corresponding public message properties on a constraint instance.
-
-Both constraints set the violation's invalid value to null and omit submitted identifiers from their parameters. Symfony retains the validation root, and Form errors can retain submitted view data. Applications control custom messages, invalid form text, profiler roots, request logging and third-party traces. Configuration and missing-resource failures remain installation errors. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)
+The constraint sets the violation's invalid value to null and omits submitted identifiers from the message. Symfony retains the validation root, and Form errors can retain submitted view data. Applications control custom messages, invalid form text, profiler roots, request logging and third-party traces. Configuration and missing-resource failures remain installation errors. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)
 
 ## Compare encoded fields
 
@@ -336,7 +329,7 @@ A native failure keeps its existing code. A known mismatch uses `requirement_mis
 Both yield a violation with a suppressed invalid value. Null and the empty string still skip validation. Use `NotBlank` for presence.
 Override `stdnum.types.fi.hetu.requirement_unavailable` in the bundle's validators domain or supply `message:`.
 When only the Validator builder has a translator, use the exact English phrases as override keys, including punctuation. The keys are `The identifier does not meet the requirement.` and `The identifier does not provide enough information to determine whether the requirement is met.` Avoid putting expected personal data into cached attribute metadata or messages.
-The CNP constraint, form transformer and serializer retain their existing conversion and validation behavior.
+The form transformer and the serializer take no personal requirements.
 
 For a policy failure, an injected translator checks the type-specific key and then the generic policy key. If both are missing it uses the English policy phrase. The fallback `stdnum.invalid_identifier` is reserved for ordinary failures.
 
@@ -352,14 +345,16 @@ On Symfony 6.4 and 7.4, loading an `Identifier` constraint compiled with php-std
 
 A cache hit can also bypass a new requirement silently. If the cached mapping predates the policy, Symfony can reuse the plain constraint without loading the new mapping. This can happen even between deployments using the same library version. The option marker cannot protect a policy absent from the cached metadata.
 
-The same stale mapping can hide changes to built-in Symfony constraints. Running `cache:warmup` alone does not refresh existing metadata. A shared system pool outside the kernel cache directory can survive `cache:clear`. Use a separate namespace for each release, or drain workers and clear the affected pool before rebuilding it. For the standard validator pool, run `php bin/console cache:pool:clear cache.validator` in the destination environment. Check the configured pool name and backend for custom setups. During a rolling deployment, keep old workers from repopulating a pool used by new ones.
+The same stale mapping can hide changes to built-in Symfony constraints. Running `cache:warmup` alone does not refresh every mapping. Rules in `loadValidatorMetadata()` stay old, and on Symfony 6.4 also rules in attributes. A shared system pool outside the kernel cache directory can survive `cache:clear`. Use a separate namespace for each release, or drain workers and clear the affected pool before rebuilding it. For the standard validator pool, run `php bin/console cache:pool:clear cache.validator` in the destination environment. Check the configured pool name and backend for custom setups. During a rolling deployment, keep old workers from repopulating a pool used by new ones.
 
-A relative date such as `new DateTimeImmutable('today')` in an attribute is evaluated when the metadata is created. It can stay fixed across requests. An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings. This application fragment uses a clock returning `DateTimeImmutable`, a Validator and a submitted PESEL.
+**Today’s date.** Leave out both the constraint’s `now` and the policy’s `at`, as in `new PersonalRequirements(minAge: 18)`. Every validation then compares with its own day in UTC, also when Symfony caches the attribute. A date in the attribute, such as `new DateTimeImmutable('today')`, is evaluated when the metadata is created and can stay fixed across requests. Use a fixed date for a historical cutoff.
+
+For another time zone or a clock of your application, build the constraint inside the request or job, even when reusing the Validator service. This application fragment uses a clock returning `DateTimeImmutable`, a Validator and a submitted PESEL.
 
 ```php
 use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Symfony\Validator\Identifier;
 
-$policy = new PersonalRequirements($clock->now(), minAge: 18);
-$violations = $validator->validate($submittedCode, new Identifier('pl.pesel', requirements: $policy));
+$policy = new PersonalRequirements(minAge: 18);
+$violations = $validator->validate($submittedCode, new Identifier('pl.pesel', now: $clock->now(), requirements: $policy));
 ```

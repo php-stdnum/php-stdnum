@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 use Stdnum\Localization\BundledLocales;
 use Stdnum\Localization\ValidationMessages;
-use Stdnum\RO\Cnp\Symfony\CnpConstraint;
 use Stdnum\Semantic\RequirementFailure;
 use Stdnum\Symfony\Serializer\Messages;
 use Stdnum\Symfony\Validator\IdentifierValidator;
@@ -30,14 +29,12 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
         'This identifier belongs to an unsupported identifier class.', 'The identifier input exceeds the inspection limit.',
         'The value must be a string or a matching identifier object.', 'The identifier object has the wrong registered type.',
     ];
-    $dedicated = [
+    $cnp = [
         'The value is not a valid CNP: {{ reason }}.' => 'plain_cnp_invalid',
         'The CNP must encode a {{ expected_gender }} person.' => 'plain_cnp_gender_mismatch',
         'The CNP must encode an age of at least {{ min_age }}.' => 'plain_cnp_min_age',
         'The CNP must encode an age of at most {{ max_age }}.' => 'plain_cnp_max_age',
     ];
-    $cnp = new CnpConstraint();
-    expect([$cnp->message, $cnp->genderMessage, $cnp->minAgeMessage, $cnp->maxAgeMessage])->toBe(array_keys($dedicated));
     $legacy = (new ReflectionClass(IdentifierValidator::class))->getConstant('MESSAGES');
     expect(array_values(array_unique($legacy)))->toBe($phrases);
 
@@ -62,7 +59,7 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
                 expect(Messages::text(null, $key))->toBe($target);
             }
         }
-        foreach ($dedicated as $phrase => $slot) {
+        foreach ($cnp as $phrase => $slot) {
             expect($messages[$phrase])->toBe($php[$slot]);
         }
     }

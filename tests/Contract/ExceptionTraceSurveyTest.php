@@ -274,7 +274,6 @@ it('enters the framework adapters with every argument the frameworks pass', func
     // validate($value, $constraint).
     expect($adapters['Stdnum\\Laravel\\Validation\\DeclarativeRule::validate/4'] ?? 0)->toBe(2 * $cnps)
         ->and($adapters['Stdnum\\Laravel\\Validation\\DeclarativeRule::replace/5'] ?? 0)->toBe(2 * $invalid)
-        ->and($adapters['Stdnum\\RO\\Cnp\\Symfony\\CnpConstraintValidator::validate/2'] ?? 0)->toBe($cnps)
         ->and($adapters['Stdnum\\Laravel\\Rules\\IdentifierRule::validate/3'] ?? 0)->toBe($cnps)
         ->and($adapters['Stdnum\\Symfony\\Validator\\IdentifierValidator::validate/2'] ?? 0)->toBe($cnps);
 });

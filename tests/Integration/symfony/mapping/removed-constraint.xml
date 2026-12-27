@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<constraint-mapping xmlns="http://symfony.com/schema/dic/constraint-mapping">
+    <class name="Stdnum\Tests\Integration\SymfonyApplication\MappedSubmission">
+        <property name="cnp">
+            <constraint name="Stdnum\RO\Cnp\Symfony\CnpConstraint">
+                <option name="minAge">18</option>
+            </constraint>
+        </property>
+    </class>
+</constraint-mapping>

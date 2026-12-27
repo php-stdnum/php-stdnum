@@ -9,38 +9,24 @@ declare(strict_types=1);
 namespace Stdnum\RO\Cnp\Symfony;
 
 use Attribute;
-use DateTimeImmutable;
-use Stdnum\RO\Cnp\Enum\Gender;
-use Symfony\Component\Validator\Attribute\HasNamedArguments;
+use LogicException;
 use Symfony\Component\Validator\Constraint;
 
 /**
- * Symfony Validator constraint for Romanian CNPs. Requires
- * `symfony/validator` in the host project.
+ * Stops an application that still uses this constraint, which v0.6.0 replaced
+ * with {@see \Stdnum\Symfony\Validator\Identifier} and the type `ro.cnp`.
  *
- * Empty and null values are skipped — pair with `#[NotBlank]` if
- * the field is required.
+ * Symfony filters attributes by Constraint. Keeping this class in v0.6.x
+ * prevents that filter from silently dropping the old check.
+ *
+ * @deprecated Construction throws. See docs/guide/cnp-migration.md
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER)]
 final class CnpConstraint extends Constraint
 {
-    public string $message = 'The value is not a valid CNP: {{ reason }}.';
-
-    public string $genderMessage = 'The CNP must encode a {{ expected_gender }} person.';
-
-    public string $minAgeMessage = 'The CNP must encode an age of at least {{ min_age }}.';
-
-    public string $maxAgeMessage = 'The CNP must encode an age of at most {{ max_age }}.';
-
-    #[HasNamedArguments]
-    public function __construct(
-        public ?int $minAge = null,
-        public ?int $maxAge = null,
-        public ?Gender $gender = null,
-        public ?DateTimeImmutable $now = null,
-        ?array $groups = null,
-        mixed $payload = null,
-    ) {
-        parent::__construct(null, $groups, $payload);
+    /** @throws LogicException always, with the replacement. */
+    public function __construct(#[\SensitiveParameter] mixed ...$options)
+    {
+        throw new LogicException('CnpConstraint no longer validates. Replace it with Stdnum\Symfony\Validator\Identifier and the type "ro.cnp". Move an age or a sex to its requirements. See docs/guide/cnp-migration.md in php-stdnum/php-stdnum.');
     }
 }

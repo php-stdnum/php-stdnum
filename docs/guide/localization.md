@@ -36,7 +36,7 @@ if ($reason !== null) {
 | Structure | `invalid_format`, `invalid_length`, `invalid_checksum`, `invalid_date`, `invalid_component` |
 | Specific CNP components | `invalid_gender`, `invalid_county`, `defunct_county`, `invalid_sequence` |
 | Contextual comparison | `requirement_mismatch`, `requirement_unavailable` |
-| Dedicated CNP messages | `cnp.invalid`, `cnp.gender_mismatch`, `cnp.min_age`, `cnp.max_age` |
+| CNP messages for your own checks | `cnp.invalid`, `cnp.gender_mismatch`, `cnp.min_age`, `cnp.max_age` |
 
 Only the two age IDs accept parameters. Supply exactly one integer named `min_age` or `max_age` respectively. Use these messages after your application evaluates an inclusive age policy. `ValidationMessages` never parses a value or applies a policy.
 

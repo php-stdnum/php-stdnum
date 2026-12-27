@@ -111,7 +111,7 @@ Start with a failing test, as for a new selector. The places below belong to the
 | National rule | The rule and its grade on the [reference page](../reference/README.md), [`Provenance.php`](../../src/Registry/Provenance.php) for a grade below SOURCED, and the [recorded comparison](../../tests/Oracle/README.md#recording-a-difference) if a verdict changes. Add [migration notes](releasing.md#version-and-compatibility-policy) when the type accepts less. |
 | Encoded birth date or sex | Implement the [shared contracts](../reference/api.md#comparing-personal-fields) and return null when the number leaves the field open. Age checks and the framework rules read them without further changes. Add the selector to [CapabilityRoutesTest](../../tests/Semantic/CapabilityRoutesTest.php) and to the table and count in the API reference and the README. Regenerate the inventory. |
 | Conversion | Follow the [relationship rules](architecture.md#explicit-relationships), test each direction and its null results in [`tests/Relationships`](../../tests/Relationships) and describe the operation in the [relationships guide](../guide/relationships.md). |
-| Adapter | `vendor/bin/pest tests/Integration --parallel`, then `tests/RO/Cnp` for the CNP rules or `tests/FakerPHP` for the FakerPHP provider. Finish with `composer stan:adapters` and one [application host](#local-application-matrix) of that framework. |
+| Adapter | `vendor/bin/pest tests/Integration --parallel`, then `tests/FakerPHP` for the FakerPHP provider. Finish with `composer stan:adapters` and one [application host](#local-application-matrix) of that framework. |
 
 ## Test a local package
 

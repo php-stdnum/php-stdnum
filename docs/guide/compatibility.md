@@ -36,16 +36,16 @@ Composer keeps `^0.6` below 0.7.0, so you decide when to move to the next minor 
 - **Add a `default` arm to a `match` on an enum.** A minor release can add a case, such as a new failure reason or format.
 - **Decide on `$reason` or the violation code, not on the message.** The wording of exception messages and translations can change. Message keys are part of the promise, including the English phrases that serve as keys in [Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides).
 - **Catch exceptions, do not create them.** Their constructors and factory methods serve the library. `Stdnum\RO\Cnp\Exception\InvalidCnpException` is the only concrete one that you can extend.
-- **Replace deprecated names.** A deprecated name still works. Its PHPDoc carries `@deprecated` with the replacement, and the [changelog](../../CHANGELOG.md) lists it under Deprecated. A later minor release can remove it.
+- **Replace deprecated names.** A deprecated name still works. Its PHPDoc carries `@deprecated` with the replacement, and the [changelog](../../CHANGELOG.md) lists it under Deprecated. A later minor release can remove it. `Stdnum\RO\Cnp\Symfony\CnpConstraint` is different. The package keeps it as a migration guard in v0.6.x. Its constructor throws a `LogicException` naming the replacement. [Migrate old attributes and clear cached metadata](cnp-migration.md#symfony).
 
 Contributors apply the [version and compatibility policy](../development/releasing.md#version-and-compatibility-policy).
 
 ## Upgrading from v0.5.1
 
-Composer keeps `^0.5` below 0.6.0. Version 0.6 removes the VIES client with its contracts in `Stdnum\Vies` and `Stdnum\Verification`, and the Laravel integration that served only the Romanian CNP.
+Composer keeps `^0.5` below 0.6.0. Version 0.6 removes the VIES client with its contracts in `Stdnum\Vies` and `Stdnum\Verification`, and the Laravel and Symfony integrations that served only the Romanian CNP.
 
 - **Applications that use neither** can move directly to `^0.6` once published. Parsing, detection, generation, canonical text and identifier serialization retain their existing contracts. Read the points about masks, debug output and age limits below. Check reflection-based integrations for the two [removed VAT methods](online-verification.md#eligible-vat-types).
-- **Applications that use the Laravel rule `cnp`, `CnpRule` or `CnpServiceProvider`** must [move to the shared rules](cnp-migration.md). The page has the search commands, the new code, the messages and a list of leftovers that fail without an error.
+- **Applications that use the rule `cnp`, `CnpRule`, `CnpConstraint`, `CnpServiceProvider` or `StdnumRoCnpBundle`** must [move to the shared rules](cnp-migration.md). The page has the search commands, the new code, the messages and a list of leftovers that fail without an error.
 - **Applications that display registry explanations or the [generation catalogue](../reference/faker-quality.md)** should review their snapshots. Many of these texts gained missing spaces.
 - **Applications that use VIES** should first [migrate the verifier](online-verification.md#check-a-registration) on v0.5.1. Account for the new verdicts, observer signature and cache policy. [Remove every condition on a retired name](online-verification.md#eligible-vat-types), including `instanceof`, `method_exists`, `class_exists` and registry filters. After the upgrade they silently skip verification. Migrate or expire old verification objects in sessions and queues before switching versions. Check direct and transitive constraints with `composer why php-stdnum/php-stdnum` before updating the core.
 - **Code that uses the output of `print_r()` or `var_dump()`**, such as a test or a cache key, no longer finds the number of 45 more types in it, for example `RO\Cnp\Cnp` and `US\Ssn`. Two different CNP objects now give the same `print_r()` text, so neither text makes a reliable key. Use opaque cache keys scoped to the tenant, identifier type and purpose. Raw values in shared keys can reach logs and telemetry. Value access, string conversion, JSON, native serialization and `var_export()` still expose it. [What a debug dump shows](serialization.md#protect-diagnostics-and-application-data)
@@ -87,10 +87,10 @@ Composer keeps `^0.2` below 0.3.0. To move specifically to v0.3.x, run `composer
 Version 0.3.0 adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
 
 - **[Laravel](../integrations/laravel.md#messages-and-reasons)** now uses a neutral field label in default validation messages when framework interpolation could expose submitted data. Keep Laravel patched and review custom messages and application logging.
-- **The separate Laravel rules for a CNP** existed until v0.5.1. [Move them to the shared rules](cnp-migration.md) when you go to v0.6.0.
-- **[Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides)** keeps the original English phrase keys for builder-only, Form and CNP errors. Check the `validators` domain, including on a standalone Validator builder. The dedicated CNP bundle discovers shared resources when used alone. Bundled CNP targets omit `{{ reason }}` and `{{ expected_gender }}` from display. Custom translations may still interpolate them.
+- **[Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides)** keeps the original English phrase keys for builder-only and Form errors. Check the `validators` domain, including on a standalone Validator builder.
+- **The separate CNP rules** existed until v0.5.1. [Move them to the shared rules](cnp-migration.md) when you go to v0.6.0.
 
-Without a usable Symfony catalogue, literal keys may surface as English messages, including the original CNP reason. The injected generic validator falls back to legacy English. Serializer reads the generated English XLIFF. Test native fallback settings independently of the plain PHP locale resolver.
+Without a usable Symfony catalogue, literal keys may surface as English messages. The injected generic validator falls back to legacy English. Serializer reads the generated English XLIFF. Test native fallback settings independently of the plain PHP locale resolver.
 
 ## Application profiles
 

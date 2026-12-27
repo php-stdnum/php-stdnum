@@ -6,6 +6,7 @@
     <testsuites>
         <testsuite name="Symfony application">
             <file>ApplicationSuite.php</file>
+            <file>CachedConstraintTest.php</file>
         </testsuite>
     </testsuites>
 </phpunit>

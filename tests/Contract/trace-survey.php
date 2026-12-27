@@ -193,7 +193,7 @@ function stdnumTraceSurveyCount(array $frame, int $declared, bool $variadic): vo
             $report['undeclared'][$key] = ($report['undeclared'][$key] ?? 0) + 1;
         }
     }
-    if (preg_match('/^Stdnum\\\\(?:RO\\\\Cnp\\\\)?(?:Laravel|Symfony)\\\\/', (string) ($frame['class'] ?? '')) === 1) {
+    if (preg_match('/^Stdnum\\\\(?:Laravel|Symfony)\\\\/', (string) ($frame['class'] ?? '')) === 1) {
         $name = substr(TraceSurvey::key($frame, 0), 0, -2).'/'.$passed;
         $report['adapters'][$name] = ($report['adapters'][$name] ?? 0) + 1;
     }
@@ -321,10 +321,6 @@ switch ($scenario) {
             foreach (['isValidCnp', 'extractBirthDate', 'extractGender', 'calculateAge'] as $function) {
                 $call(is_int($value) ? (string) $value : get_debug_type($value), static fn () => ('Stdnum\\RO\\Cnp\\Functions\\'.$function)($value));
             }
-        }
-        $validator = Symfony\Component\Validator\Validation::createValidator();
-        foreach ([1850327414665, 7319482650137] as $value) {
-            $call((string) $value, static fn () => $validator->validate($value, new Stdnum\RO\Cnp\Symfony\CnpConstraint()));
         }
         break;
 
@@ -464,7 +460,7 @@ switch ($scenario) {
             }
             $call($input, static fn () => Stdnum\RO\Cnp\Functions\calculateAgeAt($input, $reference));
             $validator = Symfony\Component\Validator\Validation::createValidator();
-            $call($input, static fn () => $validator->validate($input, new Stdnum\RO\Cnp\Symfony\CnpConstraint(minAge: 18, now: $reference)));
+            $call($input, static fn () => $validator->validate($input, new Stdnum\Symfony\Validator\Identifier('ro.cnp', now: $reference, requirements: $adult)));
             $factory = new Illuminate\Validation\Factory(new Illuminate\Translation\Translator(new Illuminate\Translation\ArrayLoader(), 'en'));
             $container = new Illuminate\Container\Container();
             $container->instance('validator', $factory);
@@ -473,7 +469,6 @@ switch ($scenario) {
             $request = ['rows' => [$input => $input]];
             $call($input, static fn () => $factory->make($request, ['rows.*' => [Stdnum\Laravel\Rules\IdentifierRule::for('ro.cnp', now: $reference, requirements: $adult)]])->passes());
             $call($input, static fn () => $factory->make($request, ['rows.*' => 'stdnum:ro.cnp'])->passes());
-            $call($input, static fn () => $validator->validate($input, new Stdnum\Symfony\Validator\Identifier('ro.cnp', now: $reference)));
             // A failing value reaches the replacer; an application message may name the value
             // with :input, which Laravel fills in before it calls the replacer.
             $call($input, static fn () => $factory->make($request, ['rows.*' => 'stdnum:ro.cnp'], ['rows.*.stdnum' => 'The value :input is invalid.'])->messages()->all());

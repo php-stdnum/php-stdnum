@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Stdnum\Tests\Integration\SymfonyApplication;
 
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
+use Stdnum\Symfony\Validator\IdentifierValidator;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
 
 final class InstallationKernel extends BaseKernel
@@ -23,8 +25,8 @@ final class InstallationKernel extends BaseKernel
     public function __construct(
         private readonly array $stdnum = [],
         private readonly array $framework = [],
-        private readonly string $bundlesFile = __DIR__.'/config/bundles.php',
         private readonly bool $applicationNormalizer = false,
+        private readonly bool $applicationValidator = false,
     ) {
         parent::__construct('test', true);
     }
@@ -33,7 +35,7 @@ final class InstallationKernel extends BaseKernel
     {
         // This is the real, manual application activation contract. Composer's
         // library package metadata does not add the package's bundle here.
-        $bundles = require $this->bundlesFile;
+        $bundles = require __DIR__.'/config/bundles.php';
         foreach ($bundles as $class => $environments) {
             if ($environments[$this->environment] ?? $environments['all'] ?? false) {
                 yield new $class();
@@ -80,7 +82,8 @@ final class InstallationKernel extends BaseKernel
         $stdnum = $this->stdnum;
         $framework = $this->framework;
         $applicationNormalizer = $this->applicationNormalizer;
-        $loader->load(static function (ContainerBuilder $container) use ($stdnum, $framework, $applicationNormalizer): void {
+        $applicationValidator = $this->applicationValidator;
+        $loader->load(static function (ContainerBuilder $container) use ($stdnum, $framework, $applicationNormalizer, $applicationValidator): void {
             $framework = array_replace_recursive([
                 'secret' => 'disposable-installation-fixture',
                 'http_method_override' => false,
@@ -103,12 +106,18 @@ final class InstallationKernel extends BaseKernel
             if ($applicationNormalizer) {
                 $container->register(PriorityNormalizer::class)->addTag('serializer.normalizer', ['priority' => 2000]);
             }
+            if ($applicationValidator) {
+                $container->register(ApplicationTranslator::class);
+                $container->register(IdentifierValidator::class)
+                    ->setArguments([null, new Reference(ApplicationTranslator::class)])
+                    ->addTag('validator.constraint_validator');
+            }
             $container->setParameter('stdnum_installation.normalizer_id', IdentifierNormalizer::class);
         });
     }
 
     private function configurationId(): string
     {
-        return hash('sha256', serialize([$this->stdnum, $this->framework, $this->bundlesFile, file_get_contents($this->bundlesFile), $this->applicationNormalizer]));
+        return hash('sha256', serialize([$this->stdnum, $this->framework, file_get_contents(__DIR__.'/config/bundles.php'), $this->applicationNormalizer, $this->applicationValidator]));
     }
 }

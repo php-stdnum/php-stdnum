@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace Stdnum\Tests\Integration\SymfonyApplication;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Stdnum\Integration\IdentifierCodec;
@@ -790,17 +789,9 @@ final class SerializerApplicationSuite extends TestCase
         }
     }
 
-    public static function bundleModes(): iterable
+    public function testSerializerOptInPriorityAndActualWarmup(): void
     {
-        foreach (['new', 'both', 'both-new-first'] as $mode) {
-            yield $mode => [$mode];
-        }
-    }
-
-    #[DataProvider('bundleModes')]
-    public function testSerializerOptInPriorityAndActualWarmupWithCnpBundles(string $mode): void
-    {
-        $kernel = new Kernel($mode, serializer: true);
+        $kernel = new Kernel(serializer: true);
         try {
             $kernel->boot();
             $container = $kernel->getContainer();
@@ -827,18 +818,16 @@ final class SerializerApplicationSuite extends TestCase
         }
     }
 
-    public function testInstalledSerializerIsStillOptInAndLegacyBundleKeepsItsContract(): void
+    public function testInstalledSerializerIsStillOptIn(): void
     {
-        foreach (['old', 'new'] as $mode) {
-            $kernel = new Kernel($mode, serializer: true, stdnumSerializer: false);
-            try {
-                $kernel->boot();
-                self::assertArrayNotHasKey(IdentifierNormalizer::class, $kernel->getContainer()->getParameter('stdnum_test.serializer_tags'));
-                $cnp = new Cnp(IdentifierSamples::all()[Cnp::class]['valid'], IdentifierSamples::now());
-                self::assertSame(json_encode($cnp->compact()), $kernel->getContainer()->get('stdnum_test.serializer')->serialize($cnp, 'json'));
-            } finally {
-                $kernel->shutdown();
-            }
+        $kernel = new Kernel(serializer: true, stdnumSerializer: false);
+        try {
+            $kernel->boot();
+            self::assertArrayNotHasKey(IdentifierNormalizer::class, $kernel->getContainer()->getParameter('stdnum_test.serializer_tags'));
+            $cnp = new Cnp(IdentifierSamples::all()[Cnp::class]['valid'], IdentifierSamples::now());
+            self::assertSame(json_encode($cnp->compact()), $kernel->getContainer()->get('stdnum_test.serializer')->serialize($cnp, 'json'));
+        } finally {
+            $kernel->shutdown();
         }
     }
 
