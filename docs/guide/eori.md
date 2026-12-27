@@ -71,6 +71,8 @@ Four further routes support **construction only**. The reverse would require kno
 | `toLocalRegonCandidate(PL\Regon $parent): ?PL\Regon` | Supply the nine-digit parent independently. Requires a valid NIP, a nonzero five-digit suffix and a valid resulting local REGON. The EORI omits the parent. More than one parent can pass the checks. |
 | `fromSlovenianTaxNumber(SI\Vat $taxNumber, bool $individual): Eori` | [Slovenian Customs](https://www.fu.gov.si/poslovni_dogodki_podjetja/vpis_v_eori_register_in_stevilka_eori) uses `SI` plus the tax number for economic operators. Set `individual: true` for the separate natural-person route with final letter `O`. |
 
+Pass a boolean for `individual`. In a PHP file without `declare(strict_types=1)`, the string `"false"` converts to `true`, even as a named argument. This adds the final `O`. Validate configuration strings explicitly and reject unknown values before choosing the route.
+
 The local-unit construction and reverse rely on **secondary guidance** from the [PARP/EEN webinar, 26 October 2022, slide 9, item 3](https://www.parp.gov.pl/attachments/article/83300/brexit_webinarium_26102022_www.pdf#page=9). We could not confirm that suffix rule in customs instructions. Check the assignment route and the relationship between the NIP and REGON before using it. A local suffix of `00000` produces the entity spelling and cannot be recovered.
 
 ```php
