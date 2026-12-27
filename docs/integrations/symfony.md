@@ -61,7 +61,7 @@ App\Dto\Customer:
             - Stdnum\RO\Cnp\Symfony\CnpConstraint: { minAge: 18 }
 ```
 
-Use PHP mapping or attributes for a reference time or another object option. In YAML, select a `Gender` with `!php/enum Stdnum\RO\Cnp\Enum\Gender::Female`. Native parser options must have their declared PHP types. XML mapping values are strings, so XML cannot supply a boolean, enum or object option. Passing XML text to a typed enum or object parameter such as `gender` or `now` produces a PHP type error naming the parameter and its required type.
+Use PHP mapping or attributes for a reference time or another object option. In YAML, select a `Gender` with `!php/enum Stdnum\RO\Cnp\Enum\Gender::Female`. Native parser options must have their declared PHP types. In XML, a constraint option such as `minAge` becomes a number, while values nested under `options` stay strings. XML therefore cannot supply a boolean parser option, an enum or an object. Passing XML text to a typed enum or object parameter such as `gender` or `now` produces a PHP type error naming the parameter and its required type.
 
 ## Bundle registration
 
@@ -104,12 +104,14 @@ php bin/console cache:warmup
 
 | Setting under `stdnum` | Default | Effect |
 | --- | --- | --- |
-| `validation` | `true` | Registers the generic and CNP constraint validators. Set false for a host without Validator. |
+| `validation` | `true` | Registers the generic and CNP constraint validators. Set `false` for a host without Validator. If Validator is installed, `false` does not turn the constraints off. Symfony then creates their validators by class name and ignores overrides under [named keys](#translation-discovery-and-application-overrides). |
 | `forms` | `auto` | Registers a tagged form type when Form is installed. Use `true` to require Form. With `false` the bundle skips service registration. Symfony can still instantiate the field by class name. |
 | `serializer.enabled` | `false` | Registers the normalizer when explicitly enabled. Default representation is canonical. |
 | `doctrine.enabled` | `false` | Registers generated DBAL mappings through DoctrineBundle. [Doctrine setup](doctrine.md) |
 
 These features can be enabled independently. Run `php bin/console config:dump-reference stdnum` to see the same settings with their defaults. An explicitly enabled feature with a missing component fails during setup. Configure the corresponding host feature under `framework` too. The dedicated `Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle` supports CNP-specific constraints and requires Validator. It can coexist with the generic bundle.
+
+To change a registered validator, [decorate its service](https://symfony.com/doc/current/service_container/service_decoration.html). Symfony finds validators by class. If you give this service id to another class, Symfony does not use your class, and your texts under [named keys](#translation-discovery-and-application-overrides) stop working.
 
 Use literal values for the package feature switches and default representation. These are resolved during container compilation. Choose different literals in environment-specific package files or Symfony’s `when@prod` configuration.
 
@@ -241,10 +243,11 @@ stdnum.types.ro.cnp.invalid_checksum: 'Verificați cifra de control.'
 'The value is not a valid CNP: {{ reason }}.': 'Verificați CNP-ul.'
 ```
 
-- **Generic validator with an injected translator.** For package defaults, try `stdnum.types.ro.cnp.invalid_checksum`, `stdnum.invalid_checksum`, then `stdnum.invalid_identifier`. The resolved text is used once. If lookup fails, the validator uses its legacy English message. A custom constraint `message` uses Symfony's own translation path.
+- **Generic validator with an injected translator.** For package defaults, try `stdnum.types.ro.cnp.invalid_checksum`, `stdnum.invalid_checksum`, then `stdnum.invalid_identifier`. The resolved text is used once. If lookup fails, the validator uses its legacy English message. Symfony's profiler, and its log with `framework.translator.logging`, can report the optional type-specific key as missing. The entry names the key and the locale, never the submitted value. A custom constraint `message` uses Symfony's own translation path.
 - **Builder only.** A translator on the Validator builder translates the original English phrase keys, such as `The identifier has an invalid checksum.`. For named type-specific lookups, inject the translator into `IdentifierValidator` through the constraint-validator factory.
 - **Form.** The default transformation failure uses `The value is not a valid identifier.` as a key. The bundled translation expresses a neutral refusal. Supply `invalid_message` and `invalid_message_parameters` for application text.
 - **Serializer.** The normalizer uses the named key order above, omitting the type key if the type is unknown. Without a translator or matching entry it reads the generated English XLIFF directly.
+- **Validation domain.** `Identifier` always translates in the `validators` domain, including a custom `message`. It does not follow `framework.validation.translation_domain`.
 - **Dedicated CNP.** The four existing English constraint messages remain literal keys. Match punctuation and placeholders exactly. Without a usable catalogue the legacy Form, builder and CNP paths can show English, including an invalidity statement or an interpolated reason even when inspection was refused.
 
 ### Standalone Validator with Translation
