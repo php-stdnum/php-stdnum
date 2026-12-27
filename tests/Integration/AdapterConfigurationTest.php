@@ -114,6 +114,15 @@ it('masks serialized identifiers when the bundle is configured to', function ():
     }
 })->skip(! class_exists(ContainerBuilder::class) || ! interface_exists(\Symfony\Component\Serializer\Normalizer\NormalizerInterface::class), 'Optional Symfony components are absent.');
 
+it('builds the validator without a translator', function (): void {
+    $container = new ContainerBuilder();
+    (new StdnumExtension())->load([], $container);
+    $container->getDefinition(IdentifierValidator::class)->setPublic(true);
+    $container->compile();
+
+    expect($container->get(IdentifierValidator::class))->toBeInstanceOf(IdentifierValidator::class);
+})->skip(! class_exists(ContainerBuilder::class) || ! class_exists(\Symfony\Component\Validator\Constraint::class), 'Optional Symfony components are absent.');
+
 it('checks every merged serializer block without echoing application values', function (): void {
     $extension = new StdnumExtension();
     $container = new ContainerBuilder();
