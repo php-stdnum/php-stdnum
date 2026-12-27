@@ -33,11 +33,11 @@ use Stdnum\Tests\Contract\InvalidInputs;
 function visibleInMasks(): array
 {
     return [
-        // Bank accounts and cards.
-        'global.iban' => [0, -1],
+        // Bank accounts and cards: enough to recognise the own account or card.
+        'global.iban' => [0, 1, -4, -3, -2, -1],
         'global.payment_card_pan' => [-4, -3, -2, -1],
         // Business and VAT numbers. The visible characters state no sex, birth date or region of a
-        // person. The suffix of a Dutch VAT number can suggest a sole trader.
+        // person. The Dutch subnumber alone does not identify a sole trader.
         'at.vat' => [0, -2, -1],
         'au.acn' => [0, -1],
         'au.arbn' => [0, -1],
@@ -93,6 +93,12 @@ function visibleInMasks(): array
 function reviewedMask(string $id, string $value): string
 {
     $visible = match (true) {
+        // The last characters of these accounts can state the identity number of the holder (IS), the type
+        // of account and the position of the holder in it (BR) or the currency (MU, SC).
+        $id === 'global.iban' && in_array(substr($value, 0, 2), ['BR', 'IS', 'MU', 'SC'], true) => [0, 1],
+        // A Nordea personal account in Sweden can end with the personal number, a Polish individual tax
+        // account with the PESEL and one zero, a Polish social insurance account with the tax number.
+        $id === 'global.iban' && preg_match('/\A(?:SE3000000000|PL10100071222|PL60000002026)/', substr($value, 0, 2).substr($value, 4)) === 1 => [0, 1],
         // Government departments and health authorities: GBGD001, GBHA500.
         $id === 'gb.vat' && ctype_alpha($value[2]) => [0, 1, 2, 3],
         // Customs numbers may hold asterisks. A number of nothing else is hidden with its country.

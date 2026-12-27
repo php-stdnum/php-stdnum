@@ -720,7 +720,7 @@ the corresponding `XXX` form, that does not require a parser to rewrite input.
 
 Use `countryCode()` for the two-letter prefix and `bban()` for the national component, including leading zeros. Use `bankIdentifier(): string` to read the bank field in any of the 89 profiles. `branchIdentifier(): ?string` reads the branch field in the 32 profiles that give a separate range. It returns `null` in the other 57, including the Falkland Islands (`FK`) where the range is marked `N/A`. A missing range tells you nothing about whether an account has a branch. Both methods preserve significant zeros and letters. Neither performs a directory lookup.
 
-The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` obscures the middle characters.
+The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` keeps the country code and the last four characters. For `BR`, `IS`, `MU` and `SC`, for a Nordea personal account in Sweden and for a Polish individual tax account or social insurance account, it keeps only the country code, because the last characters can state more than an account number. [What a mask shows](../guide/serialization.md#what-a-mask-shows)
 
 ```php
 <?php

@@ -49,17 +49,19 @@ A mask is for a screen, a receipt or a support message. It hides characters in o
 | Identifier | What stays visible |
 | --- | --- |
 | Every type with the `person` kind in the registry, such as a CNP, a PESEL, a US social security number or a Spanish VAT number | Nothing |
-| IBAN | The first and the last character |
+| IBAN | The country and the last four characters, as in `DE****************5140`. Only the country for Brazil, Iceland, Mauritius and Seychelles, for a Nordea personal account in Sweden and for a Polish individual tax account or social insurance account. |
 | Payment card number | The last four digits |
-| Some other business and VAT numbers, such as a German VAT number or a French SIREN | A few characters, for example the last two. They say nothing about a person, with one exception. The last two digits of a Dutch VAT number can suggest a sole trader. |
+| Some other business and VAT numbers, such as a German VAT number or a French SIREN | A few characters, for example the last two. Even a short suffix can link records. The Dutch VAT subnumber alone does not establish whether the holder is a sole trader. |
 | Some public codes, such as an ISBN, an ISIN or an ORCID iD | The first and the last character |
 | Every other type | Nothing |
 
 **Why a personal number is hidden completely.** Its digits have a meaning. A first digit can state a sex and a century, and a serial can state a sex or a region. A few visible digits can also be enough to rebuild the rest. With the sex, the birth date and the county, the last three digits of a CNP leave only a few possible numbers. The Swedish VAT number of a sole trader contains the personal number, and a British UTR belongs to a person or a company. Both are hidden too, although the registry lists them under other kinds.
 
-**When people must recognise their own number.** Show the last four digits of a card. For a personal number, ask for another fact, such as the date on which it was added. If your application needs a few digits, choose them in your own code and check what they say about the person.
+**Why some accounts show no digits.** The last characters of an Icelandic IBAN belong to the identity number of the holder. A [Nordea personal account](https://www.nordea.se/privat/produkter/konton-betalningar/clearingnummer.html) in Sweden can have the personal number of the holder as its account number, and a [Polish individual tax account](https://podatki.gov.pl/pytania-i-odpowiedzi/mikrorachunek/z-czego-sklada-sie-mikrorachunek-podatkowy) contains a PESEL or a NIP. A [Polish social insurance account](https://www.zus.pl/documents/10182/167561/Jak_wypelnic_dokument_platniczy_ulotka.pdf) can end with the NIP of the payer. In [Brazil](https://www.bcb.gov.br/Pom/Spb/Ing/IBAN-Guidelines_English.pdf) the last characters state the type of account and the position of the holder in a joint account, in Mauritius and Seychelles the currency. The linked documents describe the accounts in Sweden, Poland and Brazil. The one for Brazil is from 2013. For Iceland, Mauritius and Seychelles this list follows the examples in the [SWIFT IBAN registry](https://www.swift.com/standards/standards-resources), which does not name these fields. A bank can put other facts into its account numbers.
 
-- **The length stays the same.** It can state something too. A Czech birth number with nine digits was issued to someone born before 1954.
+**When people must recognise their own number.** Use the type’s mask for an IBAN or payment card. Taking the last four characters yourself would bypass the account exceptions above. For personal numbers, consider a label chosen by the user or the date the record was added.
+
+- **Length can reveal information.** Most native masks replace each hidden byte with one asterisk. A DOI can therefore show more asterisks than Unicode characters. The Mexican RFC counts Ñ as one character. A Czech birth number with nine digits was issued to someone born before 1954.
 - **Two numbers can have the same mask.** Do not compare, deduplicate or cache by masked text, and do not use it as a key. Review snapshots after an update of the package, because a mask can hide more.
 - **Official short forms belong to one document.** Some authorities print a part of a number in a certain letter or publication. The library does not copy these forms. [PCI DSS](https://www.pcisecuritystandards.org/faqs/1492/) limits what a card display may show. The limit is a maximum, not a duty to show digits.
 - **A mask is not anonymous data.** It gives no access control and no protection for stored values. The rules that apply to your application still apply.
@@ -132,7 +134,7 @@ The second row leaves out VAT types because businesses print their numbers on in
 
 **A number in the last row can still be personal.** `EU\Eori` and most VAT types belong there. The VAT number of a Swedish sole trader contains the personnummer. A Latvian VAT number can contain the personal code, and a Bulgarian one from before 2024 the ЕГН. [VAT numbers built from personal fields](european-business.md#personal-and-organisation-tax-fields)
 
-Outside the first row, every type has a public `value` property. An array cast and `dd()` therefore show the number too, and so can a failed PHPUnit assertion. For every type, `value()`, string conversion, JSON and native serialization return it in full. Keep these representations out of logs.
+Outside the first row, every type has a public `value` property. An array cast and `dd()` therefore show the number too, and so can a failed PHPUnit assertion. For every type, `value()`, string conversion, JSON and native serialization return it in full. Check nested objects and exceptions too. An outer object may retain the input even when the identifier hides it. Keep these representations out of logs, traces and telemetry.
 
 Library-owned diagnostics use protected parameters, value-independent messages and safe framework errors. `SensitiveIdentifier` identifies types whose package exceptions also redact the input property. Existing public exception properties for other types can retain bounded input. Frameworks may retain the submitted value in request objects, form views, violation roots and profiler data. PHP can print named-argument labels in traces, so use fixed argument names and avoid unpacking request keys into them.
 

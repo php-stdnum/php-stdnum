@@ -44,7 +44,7 @@ it('keeps international metadata separate from the embedded national banking com
         ->and($matches->best()?->corroborations)->toBe($corroborations)
         ->and($matches->best()?->hasKind(Kind::Bank))->toBeTrue();
 })->with([
-    'IBAN significant bank and account zeroes' => ['global.iban', Iban::class, 'DE44000000010000000001', 'D********************1', 'DE', [Corroboration::Checksum]],
+    'IBAN significant bank and account zeroes' => ['global.iban', Iban::class, 'DE44000000010000000001', 'DE****************0001', 'DE', [Corroboration::Checksum]],
     'BIC official fictional MyBank' => ['global.bic', Bic::class, 'ABCDBE22', 'A******2', 'BE', []],
 ]);
 

@@ -50,12 +50,12 @@ if ($account !== null) {
     $loaded = Iban::parse($stored);
     $display = $loaded->format(IbanFormat::Masked);
     echo json_encode($display, JSON_THROW_ON_ERROR), PHP_EOL;
-    // "R**********************G"
+    // "RO******************OL0G"
 }
 var_dump(Iban::tryParse('RO83 PLWR 6I9M VH8V QB7I OL0G')); // NULL
 ```
 
-Use the native format enum for one type. The shared `IdentifierPresenter` accepts `'masked'` for every type. Encoding `$loaded` directly as JSON would disclose the full canonical value. Native PHP serialization also retains the identifier and revalidates it on restoration. Only deserialize trusted data. [What a mask shows](serialization.md#what-a-mask-shows) · [Bulk CSV import with SQLite](usage.md#import-identifiers-from-a-csv)
+The mask of most IBANs keeps the country and the last four characters, so people can recognise their own account. The shared `IdentifierPresenter` accepts `'masked'` for every type. Encoding `$loaded` directly as JSON would disclose the full canonical value. Native PHP serialization also retains the identifier and revalidates it on restoration. Only deserialize trusted data. [What a mask shows](serialization.md#what-a-mask-shows) · [Bulk CSV import with SQLite](usage.md#import-identifiers-from-a-csv)
 
 ## Check a Romanian CNP
 
