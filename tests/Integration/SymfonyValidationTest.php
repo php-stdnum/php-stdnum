@@ -291,6 +291,12 @@ it('keeps a fixed reference across metadata restoration and accepts a fresh poli
         ->and($validator->validate($raw, $before)[0]->getCode())->toBe('requirement_mismatch');
 });
 
+it('refuses cached validation metadata of a type that is not registered', function (): void {
+    $cached = str_replace('"ro.vat"', '"ro.old"', serialize(new Identifier('ro.vat')));
+
+    expect(static fn () => unserialize($cached))->toThrow(InvalidArgumentException::class);
+});
+
 it('restores cached validation metadata that predates personal requirements', function (): void {
     // The old constraint has no requirements property in the serialized map.
     $legacy = new Identifier('ro.vat', groups: ['review']);
