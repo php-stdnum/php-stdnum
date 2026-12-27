@@ -27,7 +27,6 @@ use Stdnum\Support\IrishReferenceCheck;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -141,7 +140,7 @@ use Stringable;
     abbreviation: 'VAT',
     additionalKinds: [Kind::Tax, Kind::Person],
 )]
-final readonly class Vat implements BranchCorroborated, BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements BranchCorroborated, BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -346,22 +345,6 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Detectabl
      * Canonical form: the compacted eight/nine characters.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Ireland's country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'IE';
-    }
-
-    /**
-     * VIES existence-check input: the national number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

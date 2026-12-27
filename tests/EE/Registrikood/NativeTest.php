@@ -14,7 +14,6 @@ use Stdnum\EE\RegistrikoodFormat;
 use Stdnum\GenericInvalidReason;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Registrikood::class))->toBeTrue();
@@ -131,7 +130,6 @@ it('reports syntax before width and bounds the original registry code input befo
 it('keeps registry code identity separate from VAT personal and tax register formation', function (): void {
     try {
         expect(is_subclass_of(Registrikood::class, NationalVatNumber::class))->toBeFalse()
-            ->and(is_subclass_of(Registrikood::class, ExistenceVerifiable::class))->toBeFalse()
             ->and(is_subclass_of(Registrikood::class, Fakeable::class))->toBeTrue()
             ->and(method_exists(Registrikood::class, 'fake'))->toBeTrue()
             ->and(method_exists(Registrikood::class, 'getTaxRegisterCode'))->toBeFalse()

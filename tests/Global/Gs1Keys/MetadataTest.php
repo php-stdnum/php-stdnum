@@ -22,7 +22,6 @@ use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('adds two independent GS1 object keys to the existing global registry without adding holder facets', function (): void {
     expect(class_exists(Gln::class))->toBeTrue()->and(class_exists(Sscc::class))->toBeTrue();
@@ -38,7 +37,6 @@ it('adds two independent GS1 object keys to the existing global registry without
             ->and(Registry::idFor($class))->toBe($id)
             ->and(is_a($class, Fakeable::class, true))->toBeTrue()
             ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
             ->and(is_a($class, SemanticExtractor::class, true))->toBe($id === 'global.sscc')
             ->and($class::corroboration())->toBe([Corroboration::Checksum]);
         foreach (Iso::cases() as $iso) {

@@ -14,7 +14,6 @@ use Stdnum\Global\Sscc;
 use Stdnum\Global\SsccFormat;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
-use Stdnum\Verification\ExistenceVerifiable;
 
 require_once __DIR__.'/Gs1Keys/TestSupport.php';
 
@@ -33,8 +32,7 @@ it('preserves Sscc native digits and exact immutable Raw Masked contracts', func
     $reflection = new ReflectionClass(Sscc::class);
     expect($reflection->isFinal())->toBeTrue()->and($reflection->isReadOnly())->toBeTrue()
         ->and(array_map(static fn (UnitEnum $case): string => $case->name, SsccFormat::cases()))->toBe(['Raw', 'Masked'])
-        ->and(interface_exists(ExistenceVerifiable::class))->toBeTrue()
-        ->and($value)->not->toBeInstanceOf(ExistenceVerifiable::class)->not->toBeInstanceOf(NationalVatNumber::class);
+        ->and($value)->not->toBeInstanceOf(NationalVatNumber::class);
     foreach (['companyPrefix', 'locationReference', 'partyReference', 'serialReference', 'owner', 'country', 'isAssigned', 'isRegistered', 'isUnique', 'verify', 'toGtin13'] as $method) {
         expect(method_exists(Sscc::class, $method))->toBeFalse();
     }

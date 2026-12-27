@@ -26,8 +26,6 @@ use Stdnum\Tests\Contract\TraceSurvey;
  *    data file of a temporary copy of the library missing, unreadable, not a table,
  *    unparsable, or of the wrong shape — MissingResourceException, ParseError, TypeError
  *    and the ErrorException an error handler makes of a warning;
- *  - vies: Vies::verify() with an injected PSR-18 client, PSR-17 factory or PSR-7 stream
- *    that throws, and a PSR-16 store whose exception reaches the application's observer;
  *  - boundary: every entry point given a value of the wrong type (TypeError);
  *  - helpers: direct string probes of concrete, locally declared static methods of any
  *    visibility under Algorithm, Support and Internal, excluding BundledData.
@@ -36,7 +34,7 @@ use Stdnum\Tests\Contract\TraceSurvey;
  *    those from broken preconditions. Also probe modDecimalString separately;
  *  - entries: an instrumented copy of the library in which every function reads the frame
  *    it was entered with — the trace an exception created there would carry — through every
- *    entry point, detect(), the CNP functions, VIES, and the Laravel and Symfony adapters
+ *    entry point, detect(), the CNP functions, and the Laravel and Symfony adapters
  *    called by the real frameworks. There, an argument a caller passes beyond the ones the
  *    function declares is a finding whatever it holds: only a declared parameter can be
  *    marked. The Laravel HTTP host also checks the resource collection mapper’s
@@ -51,12 +49,12 @@ use Stdnum\Tests\Contract\TraceSurvey;
  * input; the parameters that hold one were found by the survey of 2026-11-04, by variation
  * with the input, and are marked. The arguments listed in TraceSurvey::NOT_THE_INPUT are not
  * read for a part of the input; each must be the same for every input on its code path,
- * which the last case proves. Frames of PHP's own functions, of the application, of a
- * framework and of an injected client are not the library's and are not read.
+ * which the last case proves. Frames of PHP's own functions, of the application or of a
+ * framework are outside the library and are skipped.
  */
 
 /**
- * Every scenario's report, computed once: the six run at the same time, each in its own
+ * Every scenario's report, computed once: the five run at the same time, each in its own
  * process, three of them against temporary copies of the library that are then removed.
  *
  * @return array<string, array<string, mixed>>
@@ -72,7 +70,7 @@ function exceptionTraceSurveyReports(): array
     $work = sys_get_temp_dir().'/stdnum-trace-survey-'.strtr(bin2hex(random_bytes(6)), '0123456789', 'ghijklmnop');
     $plain = $work.'/plain';
     $instrumented = $work.'/instrumented';
-    $libraries = ['validation' => $root, 'faults' => $plain, 'vies' => $root, 'boundary' => $root, 'helpers' => $instrumented, 'entries' => $instrumented];
+    $libraries = ['validation' => $root, 'faults' => $plain, 'boundary' => $root, 'helpers' => $instrumented, 'entries' => $instrumented];
     $reports = [];
     try {
         TraceSurvey::copyLibrary($root, $plain, false);
@@ -193,13 +191,6 @@ it('keeps the input out of the trace when a data file of the library is damaged'
             expect($result['thrown'])->toBeGreaterThan(0, "{$fault} reached no exception");
         }
     }
-});
-
-it('keeps the input out of the trace when an injected VIES client, factory, stream or store fails', function (): void {
-    $report = exceptionTraceSurvey('vies');
-
-    expect($report['findings'])->toBe([])
-        ->and($report['thrown'])->toHaveKeys([RuntimeException::class, TypeError::class, InvalidArgumentException::class, 'observed '.RuntimeException::class]);
 });
 
 it('keeps the input out of the trace when an entry point is given a value of the wrong type', function (): void {

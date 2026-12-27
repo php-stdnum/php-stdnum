@@ -25,6 +25,10 @@ it('keeps the published inventory in sync with the registry (run composer genera
         ->and($committed)->toBe((new InventoryDoc())->render());
 });
 
+it('links to the guides by address because the package ships without them', function (): void {
+    expect((new InventoryDoc())->render())->not->toMatch('~\]\((?!https://|#)~');
+});
+
 it('lists every national VAT type that offers seeded generation', function (): void {
     expect((new InventoryDoc())->render())->toContain(
         'Seeded VAT generation: AD, AT, BA, BE, BG, BH, CA, CH, CY, CZ, DE, DK, EE, EG, ES, FI, FO, FR, GB, GR, HR, HU, IE, IN, IS, IT, JP, LT, LU, LV, MT, NL, NO, OM, PL, PT, RO, SE, SI, SK, ZA.',

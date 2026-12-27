@@ -57,7 +57,8 @@ bash tests/Integration/core/run.sh php8.3 "$VERIFY_DIR"/core83 /path/to/php83-de
 ```
 
 The suite uses Pest with 28 parallel processes when the selected external tooling
-contains it, otherwise ParaTest with 28 processes. It checks
+contains it, otherwise ParaTest with 28 processes. A skipped, incomplete or
+risky test fails the run with either runner. The suite checks
 both the exact platform-only requirement keys and values. Its child probes still
 use only the physically installed production autoloader; test tooling does not
 enter the consumer graph.

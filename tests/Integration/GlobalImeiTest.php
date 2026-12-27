@@ -19,7 +19,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers two independent global device identities in Object scope', function (): void {
     foreach (['global.imei' => Imei::class, 'global.imeisv' => Imeisv::class] as $id => $class) {
@@ -30,8 +29,7 @@ it('registers two independent global device identities in Object scope', functio
             ->and(Registry::resolve($class))->toBe($entry)
             ->and(Registry::idFor($class))->toBe($id)
             ->and(array_column(Scope::global()->resolve(), 'id'))->toContain($id)
-            ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse();
+            ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse();
         foreach (Kind::cases() as $kind) {
             expect(in_array($id, array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Object);
         }

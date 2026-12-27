@@ -22,7 +22,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers independent Brazilian personal and company identities without VAT aliases', function (): void {
     foreach ([['br.cpf', Cpf::class, Kind::Person, ['person', 'tax']], ['br.cnpj', Cnpj::class, Kind::Company, ['company', 'tax', 'person']]] as [$id, $class, $kind, $kinds]) {
@@ -34,7 +33,6 @@ it('registers independent Brazilian personal and company identities without VAT 
             ->and($class::corroboration())->toBe([Corroboration::Checksum])
             ->and(is_a($class, Fakeable::class, true))->toBeTrue()
             ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
             ->and(array_column(Scope::kind($kind)->resolve(), 'class'))->toContain($class);
     }
     expect(array_column(Scope::country(Iso::BR)->resolve(), 'class'))->toBe([\Stdnum\BR\Cep::class, Cnpj::class, Cpf::class, \Stdnum\BR\Nis::class, \Stdnum\BR\Passport::class]);

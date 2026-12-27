@@ -23,8 +23,7 @@
         "test-data",
         "laravel",
         "symfony",
-        "doctrine",
-        "vies"
+        "doctrine"
     ],
     "support": {
         "email": "contact@php-stdnum.org",
@@ -53,12 +52,8 @@
         "illuminate/translation": "^11.0 || ^12.0 || ^13.0",
         "illuminate/validation": "^11.0 || ^12.0 || ^13.0",
         "laravel/pint": "^1.18",
-        "nyholm/psr7": "^1.8",
         "pestphp/pest": "^3.5",
         "phpstan/phpstan": "^2.0",
-        "psr/http-client": "^1.0",
-        "psr/http-factory": "^1.0",
-        "psr/http-message": "^2.0",
         "psr/simple-cache": "^3.0",
         "spaze/phpstan-disallowed-calls": "^4.15",
         "symfony/config": "^6.4 || ^7.0 || ^8.0",
@@ -79,9 +74,6 @@
         "symfony/validator": "For generic Identifier constraints and dedicated CNP validation",
         "symfony/http-kernel": "For Stdnum\\Symfony\\StdnumBundle or the dedicated CNP Bundle",
         "symfony/dependency-injection": "For optional Symfony validation service registration",
-        "psr/http-client": "PSR-18 HTTP client to run the VIES existence verifier (Stdnum\\Vies\\Vies)",
-        "psr/http-factory": "PSR-17 request factory for the VIES existence verifier",
-        "psr/simple-cache": "PSR-16 cache for the VIES existence verifier",
         "illuminate/validation": "For generic stdnum declarative validation and IdentifierRule",
         "illuminate/translation": "For localized Laravel validation messages",
         "symfony/config": "For optional Symfony Bundle configuration",

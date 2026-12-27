@@ -34,7 +34,7 @@ API decisions. They do not turn structure into registration or holder proof.
 **Facet.** Vat only, sourced to ESTV's explicitly designated tax identifier.
 Company, Person and general Tax facets are not inferred from a value or holder.
 No semantic extractor, NationalVatNumber, TemporalNationalVatNumber,
-ExistenceVerifiable, active-status getter or production authority service is added.
+active-status getter or production authority service is added.
 
 **Neighbours.** Context-free enterprise UID is the unchanged sibling `ch.uid`;
 AHV13 is `ch.ahv`, with generation still source-gated. Historical pre-UID VAT
@@ -197,8 +197,8 @@ and register status are equivalent predicates.
 
 **Facet.** Company only, on BFS's enterprise-identification purpose. Holders are
 not inferred juridical persons; no Vat, Person, Tax, semantic extraction, status
-getter, ExistenceVerifiable or network lookup is added. Switzerland is not an EU
-VIES delegate and no EU/VIES behavior changes.
+getter or network lookup is included in the identifier. Switzerland is outside
+the EU VAT dispatcher.
 
 **Neighbours.** Modern AHV13 is separately supported by `ch.ahv`, with generation
 still source-gated. The UID parser accepts no VAT suffix.

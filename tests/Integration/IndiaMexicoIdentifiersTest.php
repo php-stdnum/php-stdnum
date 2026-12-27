@@ -19,7 +19,6 @@ use Stdnum\Kind;
 use Stdnum\MX\Rfc;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers Indian PAN GSTIN and Mexican RFC as independent selected identities', function (): void {
     foreach ([['in.pan', Pan::class, 'IN', Kind::Tax], ['in.gstin', Gstin::class, 'IN', Kind::Vat], ['mx.rfc', Rfc::class, 'MX', Kind::Tax]] as [$id, $class, $iso, $kind]) {
@@ -29,7 +28,6 @@ it('registers Indian PAN GSTIN and Mexican RFC as independent selected identitie
             ->and($entry['kind'])->toBe($kind->value)->and(Registry::idFor($class))->toBe($id)
             ->and(Registry::resolve($class))->toBe($entry)
             ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
             ->and(is_a($class, Fakeable::class, true))->toBeTrue()
             ->and(array_column(Scope::kind($kind)->resolve(), 'class'))->toContain($class);
     }

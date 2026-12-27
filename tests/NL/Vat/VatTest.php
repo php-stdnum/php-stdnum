@@ -9,13 +9,13 @@ declare(strict_types=1);
 use Stdnum\Algorithm\Iso7064Mod97_10;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\NL\InvalidVatException;
 use Stdnum\NL\Vat;
 use Stdnum\NL\VatFormat;
 use Stdnum\Tests\NL\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the government anchor and the synthetics', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()
@@ -62,18 +62,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('000099998B57')
         ->and($vat->compact())->toBe('000099998B57')
         ->and((string) $vat)->toBe('000099998B57')
         ->and($vat->jsonSerialize())->toBe('000099998B57');
 });
 
-it('exposes pure VIES inputs (NL + the 12-char national number)', function (): void {
+it('preserves the national number under the NL prefix', function (): void {
     $vat = new Vat('000099998B57');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('NL')
-        ->and($vat->existenceNationalNumber())->toBe('000099998B57');
+    expect($eu->prefix)->toBe('NL')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('000099998B57');
 });
 
 it('formats raw / masked / separated', function (): void {

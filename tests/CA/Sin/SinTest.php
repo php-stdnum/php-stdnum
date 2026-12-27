@@ -26,7 +26,6 @@ use Stdnum\Kind;
 use Stdnum\Support\Mask;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\CA\Sin\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     // Missing implementation is an actual assertion failure, never a bootstrap error.
@@ -40,9 +39,7 @@ it('declares an immutable structural Canadian SIN with Person Tax purposes and c
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, SemanticExtractor::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class] as $contract) {
-        expect($class->implementsInterface($contract))->toBeFalse();
-    }
+    expect($class->implementsInterface(NationalVatNumber::class))->toBeFalse();
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();
     expect($metadata->id)->toBe('ca.sin')->and($metadata->iso)->toBe(Iso::CA)
         ->and($metadata->kind)->toBe(Kind::Person)->and($metadata->kinds())->toBe([Kind::Person, Kind::Tax]);

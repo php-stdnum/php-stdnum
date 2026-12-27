@@ -7,13 +7,13 @@ declare(strict_types=1);
  */
 
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\ES\InvalidVatException;
 use Stdnum\ES\Vat;
 use Stdnum\ES\VatFormat;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Tests\ES\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates DNI numbers (leading digit)', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -64,18 +64,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('B60637865')
         ->and($vat->compact())->toBe('B60637865')
         ->and((string) $vat)->toBe('B60637865')
         ->and($vat->jsonSerialize())->toBe('B60637865');
 });
 
-it('exposes pure VIES inputs (ES + the 9-char national number)', function (): void {
+it('preserves the national number under the ES prefix', function (): void {
     $vat = new Vat('B60637865');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('ES')
-        ->and($vat->existenceNationalNumber())->toBe('B60637865');
+    expect($eu->prefix)->toBe('ES')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('B60637865');
 });
 
 it('formats raw / masked / separated', function (): void {

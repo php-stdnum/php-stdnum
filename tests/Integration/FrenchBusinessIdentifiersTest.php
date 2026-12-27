@@ -19,7 +19,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('selects the two French business identities through the existing company facet', function (): void {
     foreach ([Siren::class => 'fr.siren', Siret::class => 'fr.siret'] as $class => $id) {
@@ -29,8 +28,7 @@ it('selects the two French business identities through the existing company face
             ->and(Registry::kindsOf($entry))->toBe(['company'])
             ->and(Registry::resolve($class))->toBe($entry)
             ->and(Registry::idFor($class))->toBe($id)
-            ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse();
+            ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse();
         foreach ([Scope::country(Iso::FR), Scope::region(Region::EU), Scope::kind(Kind::Company), Scope::everything()] as $scope) {
             expect(array_column($scope->resolve(), 'id'))->toContain($id);
         }

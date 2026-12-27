@@ -33,7 +33,6 @@ use Stdnum\RO\Cnp\Cnp;
 use Stdnum\Scheme;
 use Stdnum\SK\Rc as SlovakRc;
 use Stdnum\Tests\RO\Cnp\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers PAN as one sensitive global Bank identity without national or existence capabilities', function (): void {
     expect(class_exists(PaymentCardPan::class))->toBeTrue();
@@ -45,8 +44,7 @@ it('registers PAN as one sensitive global Bank identity without national or exis
         ->and(Registry::idFor(PaymentCardPan::class))->toBe('global.payment_card_pan')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.payment_card_pan')
         ->and(is_a(PaymentCardPan::class, SensitiveIdentifier::class, true))->toBeTrue()
-        ->and(is_a(PaymentCardPan::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(PaymentCardPan::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(PaymentCardPan::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.payment_card_pan', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Bank);
     }

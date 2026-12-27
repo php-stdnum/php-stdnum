@@ -27,7 +27,6 @@ use Stdnum\Support\LatvianPersonalCode;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -109,7 +108,7 @@ use Stringable;
     abbreviation: 'PVN',
     additionalKinds: [Kind::Person],
 )]
-final readonly class Vat implements BranchCorroborated, TemporalDetectable, TemporalNationalVatNumber, Fakeable, Formattable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements BranchCorroborated, TemporalDetectable, TemporalNationalVatNumber, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -288,22 +287,6 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
      * Canonical form: the eleven digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Latvian country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'LV';
-    }
-
-    /**
-     * VIES existence-check input: the eleven digits (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

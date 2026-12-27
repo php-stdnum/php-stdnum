@@ -20,7 +20,6 @@ use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('selects LEI in every applicable global scope without inferring country or holder form', function (): void {
     $entry = Registry::resolve('GLOBAL.LEI');
@@ -29,8 +28,7 @@ it('selects LEI in every applicable global scope without inferring country or ho
         'name' => 'Legal Entity Identifier', 'localName' => null, 'abbreviation' => 'LEI', 'id' => 'global.lei',
     ])->and(Registry::resolve(Lei::class))->toBe($entry)
         ->and(Registry::idFor(Lei::class))->toBe('global.lei')
-        ->and(is_a(Lei::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Lei::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Lei::class, NationalVatNumber::class, true))->toBeFalse();
     foreach ([Scope::global(), Scope::kind(Kind::Company)] as $scope) {
         $candidate = Stdnum::detect('00000000000000000098', $scope)->best();
         expect($candidate?->id)->toBe(Lei::class)->and($candidate?->iso)->toBeNull()

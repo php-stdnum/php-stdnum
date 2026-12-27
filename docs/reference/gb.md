@@ -441,8 +441,8 @@ UnsupportedIdentifierClass; no assertion that XI is inherently invalid follows.
 
 The existing EU dispatcher and its XI gap/matcher remain unchanged. A future
 explicit XI context needs its own qualification, registry/scope decision and
-independent VIES pathway. GB is outside Region::EU and implements neither
-NationalVatNumber nor ExistenceVerifiable. Ordinary GB never goes to VIES.
+independent VIES pathway. GB is outside `Region::EU`. The national validator
+does not implement `NationalVatNumber`. Ordinary GB never goes to VIES.
 [European Commission VIES](https://ec.europa.eu/taxation_customs/vies) is a separate
 registration service, not an offline formation oracle for ordinary national GB.
 Companies House registration and HMRC UTR are separate identifiers. A GB VAT number cannot be converted to either one.

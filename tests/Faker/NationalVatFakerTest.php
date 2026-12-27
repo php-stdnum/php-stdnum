@@ -254,13 +254,13 @@ it('round-trips its generated national values through the EU VAT dispatcher', fu
     $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
     foreach ([0, 1, 42, 1999, -1, PHP_INT_MIN, PHP_INT_MAX] as $seed) {
         $national = $class::fake(seed: $seed, now: $now);
-        $prefix = $national->existenceCountryCode();
+        $prefix = \Stdnum\Registry\Registry::resolve($class)['iso'];
         $value = $national->value();
         $eu = \Stdnum\EU\Vat::parse($prefix.$value, now: $now);
 
         expect($eu->delegateType())->toBe($class)
-            ->and($eu->existenceCountryCode())->toBe($prefix)
-            ->and($eu->existenceNationalNumber())->toBe($value)
+            ->and($eu->prefix)->toBe($prefix)
+            ->and($eu->toNational()->value())->toBe($value)
             ->and($eu->value())->toBe($prefix.$value)
             ->and($class::fromNationalNumber($value)->value())->toBe($value)
             ->and($class::check($prefix.$value))->toBeNull();

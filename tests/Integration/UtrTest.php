@@ -21,7 +21,6 @@ use Stdnum\Iso;
 use Stdnum\Registry\Registry;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Tests\Reality\VatRealityRouting;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('keeps UTR and the other British identifier objects exact in selected codecs', function (): void {
     expect(array_column(Registry::all(), 'id'))->toContain('gb.utr');
@@ -82,7 +81,6 @@ it('detects UTR only as structural tax checksum evidence and excludes it from VI
             ->and($utrs[0]->parsed->compact())->toBe('2234567890');
     }
     expect(is_a(Utr::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Utr::class, ExistenceVerifiable::class, true))->toBeFalse()
         ->and(VatRealityRouting::viesEligible(Utr::class))->toBeFalse()
         ->and(Stdnum\EU\Vat::isValid('GB2234567890'))->toBeFalse();
 });

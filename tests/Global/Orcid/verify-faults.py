@@ -41,15 +41,6 @@ def grade(data):
     return (json.dumps(source,ensure_ascii=False,indent=4)+'\n').encode()
 
 
-def existence_capability(data):
-    old=b'final readonly class Orcid implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable'
-    new=old+b', \\Stdnum\\Verification\\ExistenceVerifiable'
-    anchor=b'    public function value(): string'
-    methods=b"    public function existenceCountryCode(): string { return 'ZZ'; }\n    public function existenceNationalNumber(): string { return $this->value; }\n\n"
-    assert data.count(old)==data.count(anchor)==1
-    return data.replace(old,new,1).replace(anchor,methods+anchor,1)
-
-
 def faults():
     envelope="        if (str_starts_with($normalized, 'https://orcid.org/')) {"
     return [
@@ -65,7 +56,7 @@ def faults():
         ('false-ISNI-conversion-equivalence','native',NATIVE,replace('    public function value(): string',"    public function toIsni(): Isni { return Isni::parse($this->value); }\n\n    public function value(): string")),
         ('false-existence-claim','native',NATIVE,replace('    public function value(): string',"    public function exists(): bool { return true; }\n\n    public function value(): string")),
         ('false-authenticated-holder-claim','native',NATIVE,replace('    public function value(): string',"    public function isAuthenticated(): bool { return true; }\n\n    public function value(): string")),
-        ('false-existence-capability','native',NATIVE,existence_capability),
+        ('false-existence-capability','native',NATIVE,replace('    public function value(): string',"    public function existenceNationalNumber(): string { return $this->value; }\n\n    public function value(): string")),
         ('wrong-Faker-prefix','runtime',FAKER,replace("$body = '00000002';","$body = '00000003';")),
         ('wrong-Faker-decimal-domain','runtime',FAKER,replace('nextInt(0, 9)','nextInt(0, 8)')),
         ('extra-local-PRNG-draw','runtime',FAKER,replace("        $body = '00000002';","        $random->nextInt(0, 9);\n        $body = '00000002';")),

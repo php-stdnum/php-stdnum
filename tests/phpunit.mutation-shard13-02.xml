@@ -2,13 +2,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 <phpunit bootstrap="../vendor/autoload.php" failOnWarning="true" failOnRisky="true">
     <testsuites>
-        <testsuite name="Maltese, Cypriot, Portuguese, Croatian and European Union identifiers and VIES">
+        <testsuite name="Maltese, Cypriot, Portuguese, Croatian and European Union identifiers">
             <directory>CY</directory>
             <directory>EU</directory>
             <directory>HR</directory>
             <directory>MT</directory>
             <directory>PT</directory>
-            <directory>Vies</directory>
             <file>Detection/CorroborationTest.php</file>
             <file>Detection/DetectorTest.php</file>
             <file>Faker/BoundedArithmetic/FakerTest.php</file>
@@ -49,7 +48,6 @@
             <directory>../src/PT</directory>
             <directory>../src/HR</directory>
             <directory>../src/EU</directory>
-            <directory>../src/Vies</directory>
         </include>
     </source>
 </phpunit>

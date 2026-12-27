@@ -28,8 +28,8 @@ use UnexpectedValueException;
  *     that separates the two (BE KBO's `ONGELDIG`) can evidence a false
  *     positive — see {@see KboProbe}.
  *
- * This class is dev/CI-only and never reached from `src/`; the shipped VIES
- * integration lives in {@see \Stdnum\Vies\Vies}.
+ * Keep this test probe independent of the application client. It must accept
+ * raw corpus values so that a local parser regression cannot hide a rejection.
  */
 final class ViesProbe
 {

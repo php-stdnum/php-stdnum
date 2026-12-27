@@ -8,13 +8,13 @@ declare(strict_types=1);
 
 use Stdnum\Algorithm\Iso7064Mod11_10;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\HR\InvalidVatException;
 use Stdnum\HR\Vat;
 use Stdnum\HR\VatFormat;
 use Stdnum\Tests\HR\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the published anchor and the algorithm synthetics', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -48,18 +48,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('70000000004')
         ->and($vat->compact())->toBe('70000000004')
         ->and((string) $vat)->toBe('70000000004')
         ->and($vat->jsonSerialize())->toBe('70000000004');
 });
 
-it('exposes pure VIES inputs (HR + the eleven-digit national number)', function (): void {
+it('preserves the national number under the HR prefix', function (): void {
     $vat = new Vat('70000000004');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('HR')
-        ->and($vat->existenceNationalNumber())->toBe('70000000004');
+    expect($eu->prefix)->toBe('HR')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('70000000004');
 });
 
 it('formats raw / masked / separated', function (): void {

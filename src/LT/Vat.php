@@ -25,7 +25,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -86,7 +85,7 @@ use Stringable;
     localName: 'PVM mokėtojo kodas',
     abbreviation: 'PVM',
 )]
-final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -215,22 +214,6 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
      * Canonical form: the nine or twelve digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Lithuanian country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'LT';
-    }
-
-    /**
-     * VIES existence-check input: the digits (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

@@ -19,7 +19,6 @@ use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 
 it('discovers two distinct audiovisual types without changing the identity of earlier kinds', function (): void {
-    expect(interface_exists(Stdnum\Verification\ExistenceVerifiable::class))->toBeTrue();
     expect(array_column(Kind::cases(), 'value'))->toBe([
         'person', 'company', 'tax', 'vat', 'bank', 'security', 'product', 'recording', 'musical_work', 'public_identity', 'audiovisual_work', 'object', 'customs', 'document', 'postal_routing', 'economic_activity',
     ])
@@ -30,7 +29,6 @@ it('discovers two distinct audiovisual types without changing the identity of ea
             ->and(Registry::kindsOf($entry))->toBe(['audiovisual_work'])->and(Registry::idFor($class))->toBe($id)
             ->and(is_subclass_of($class, Fakeable::class))->toBeTrue()
             ->and(is_subclass_of($class, SemanticExtractor::class))->toBeTrue()
-            ->and(is_subclass_of($class, Stdnum\Verification\ExistenceVerifiable::class))->toBeFalse()
             ->and($class::corroboration())->toBe([Corroboration::Checksum]);
         foreach (Iso::cases() as $iso) {
             expect(array_column(Scope::country($iso)->resolve(), 'id'))->not->toContain($id);

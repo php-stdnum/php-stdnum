@@ -23,7 +23,6 @@ use Stdnum\InvalidNumberException;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Tests\CA\BusinessNumber\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('declares the exact format-only Canadian Business Number capability', function (): void {
     expect(class_exists(BusinessNumber::class))->toBeTrue();
@@ -34,7 +33,7 @@ it('declares the exact format-only Canadian Business Number capability', functio
     foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $interface) {
         expect($type->implementsInterface($interface))->toBeTrue();
     }
-    foreach ([SemanticExtractor::class, NationalVatNumber::class, ExistenceVerifiable::class] as $interface) {
+    foreach ([SemanticExtractor::class, NationalVatNumber::class] as $interface) {
         expect($type->implementsInterface($interface))->toBeFalse();
     }
     foreach (['verify', 'getStatus', 'getHolder', 'getGender', 'getBirthDate', 'getTaxRegistration', 'getGstHstNumber', 'fromNationalNumber'] as $method) {

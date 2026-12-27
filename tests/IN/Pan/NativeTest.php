@@ -13,7 +13,6 @@ use Stdnum\IN\Pan;
 use Stdnum\IN\PanFormat;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Pan::class))->toBeTrue();
@@ -127,8 +126,7 @@ it('checks PAN grammar at every field before components and rejects foreign alph
 
 it('keeps PAN separate from GST registration status and issuer-generated control formation', function (): void {
     try {
-        expect(is_subclass_of(Pan::class, ExistenceVerifiable::class))->toBeFalse()
-            ->and(is_subclass_of(Pan::class, Fakeable::class))->toBeTrue()
+        expect(is_subclass_of(Pan::class, Fakeable::class))->toBeTrue()
             ->and(method_exists(Pan::class, 'fake'))->toBeTrue()
             ->and(method_exists(Pan::class, 'getHolderName'))->toBeFalse()
             ->and(method_exists(Pan::class, 'getGstin'))->toBeFalse();

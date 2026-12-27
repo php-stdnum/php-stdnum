@@ -25,7 +25,7 @@ Counts by `Stdnum\Kind` facet overlap because a number can serve several purpose
 
 ## Stable integration IDs
 
-Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](docs/reference/api.md#comparing-personal-fields).
+Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields).
 
 ### National and EU identifiers
 
@@ -645,9 +645,9 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 
 ### VAT identification numbers
 
-One dispatcher `Stdnum\EU\Vat` over a standalone national validator for each of the 27 EU member states — `Stdnum\{AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK}\Vat` (Italy's national VAT is `Stdnum\IT\PartitaIva\PartitaIva`). Only these EU national delegates are VIES-verifiable via `Stdnum\EU\Vat`.
+One dispatcher `Stdnum\EU\Vat` over a standalone national validator for each of the 27 EU member states — `Stdnum\{AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK}\Vat` (Italy's national VAT is `Stdnum\IT\PartitaIva\PartitaIva`).
 
-Separate national VAT contexts outside EU delegation: AD, BA, BH, CA, CH, EG, FO, GB, IN, IS, JP, NO, OM, ZA. These types provide structural validation and do not expose VIES verification.
+National VAT contexts outside EU delegation include AD, BA, BH, CA, CH, EG, FO, GB, IN, IS, JP, NO, OM, ZA. All VAT validation runs offline.
 
 Seeded VAT generation: AD, AT, BA, BE, BG, BH, CA, CH, CY, CZ, DE, DK, EE, EG, ES, FI, FO, FR, GB, GR, HR, HU, IE, IN, IS, IT, JP, LT, LU, LV, MT, NL, NO, OM, PL, PT, RO, SE, SI, SK, ZA. See the [Faker API](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/generation.md) for generation domains and guarantees.
 

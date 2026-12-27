@@ -208,6 +208,6 @@ if ($matches->isAmbiguous()) {
 }
 ```
 
-The example prints `Review field mapping: Stdnum\FI\Vat, Stdnum\FI\Ytunnus`. Offline checks establish the rules a value satisfies. For a question about current cross-border EU VAT registration, use the separate verification client. [Online verification](online-verification.md)
+The example prints `Review field mapping: Stdnum\FI\Vat, Stdnum\FI\Ytunnus`. Offline checks establish the rules a value satisfies. For a question about current cross-border EU VAT registration, use the VIES client in `php-stdnum/online`. [Online verification](online-verification.md)
 
 For batch imports, use the column schema to choose a validator when possible. The release benchmark measures the same input through direct validation and three detection scopes. [Warm operation costs](performance.md#warm-operations)

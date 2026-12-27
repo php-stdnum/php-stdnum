@@ -21,7 +21,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers ISAN and V ISAN as separate global audiovisual work selections', function (): void {
     expect(array_column(Registry::all(), 'id'))->toContain('global.isan', 'global.visan');
@@ -31,8 +30,7 @@ it('registers ISAN and V ISAN as separate global audiovisual work selections', f
             ->and($entry['scheme'])->toBe('global')->and(Registry::kindsOf($entry))->toBe(['audiovisual_work'])
             ->and(Registry::idFor($class))->toBe($id)->and(Registry::resolve($class))->toBe($entry)
             ->and(array_column(Scope::global()->resolve(), 'id'))->toContain($id)
-            ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-            ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse();
+            ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse();
         foreach (Kind::cases() as $kind) {
             expect(in_array($id, array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::AudiovisualWork);
         }

@@ -8,13 +8,13 @@ declare(strict_types=1);
 
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\IE\InvalidVatException;
 use Stdnum\IE\Vat;
 use Stdnum\IE\VatFormat;
 use Stdnum\Tests\IE\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates both OECD examples and the algorithm synthetics', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -66,18 +66,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('1234567T')
         ->and($vat->compact())->toBe('1234567T')
         ->and((string) $vat)->toBe('1234567T')
         ->and($vat->jsonSerialize())->toBe('1234567T');
 });
 
-it('exposes pure VIES inputs (IE + the national number)', function (): void {
+it('preserves the national number under the IE prefix', function (): void {
     $vat = new Vat('1497955KA');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('IE')
-        ->and($vat->existenceNationalNumber())->toBe('1497955KA');
+    expect($eu->prefix)->toBe('IE')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('1497955KA');
 });
 
 it('formats raw / masked / separated', function (): void {

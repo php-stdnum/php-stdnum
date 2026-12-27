@@ -25,7 +25,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -92,7 +91,7 @@ use Stringable;
     abbreviation: 'ΦΠΑ',
     additionalKinds: [Kind::Person],
 )]
-final readonly class Vat implements BranchFaceted, Detectable, Fakeable, NationalVatNumber, Formattable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements BranchFaceted, Detectable, Fakeable, NationalVatNumber, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -266,22 +265,6 @@ final readonly class Vat implements BranchFaceted, Detectable, Fakeable, Nationa
      * Canonical form: the eight digits plus the check letter.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Cypriot country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'CY';
-    }
-
-    /**
-     * VIES existence-check input: the digits plus check letter (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

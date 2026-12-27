@@ -66,14 +66,15 @@ it('independently verifies 2000 Slovak seeds and national EU round trips', funct
             $thirdDigits[$value[2]] = true;
             $checks[$value[9]] = true;
             $residues[skFakerSpecRemainder(substr($value, 0, 9).'0')] = true;
+            $eu = EuVat::parse('SK'.$value);
             if (! skFakerSpecFormation($value)
                 || Vat::fake(seed: $seed)->value() !== $value
                 || Vat::parse($value)->value() !== $value
                 || Vat::fromNationalNumber($value)->value() !== $value
                 || Vat::parse($number->format(VatFormat::Separated))->value() !== $value
-                || EuVat::parse('SK'.$value)->value() !== 'SK'.$value
+                || $eu->value() !== 'SK'.$value
                 || $number->compact() !== $value || $number->jsonSerialize() !== $value || (string) $number !== $value
-                || $number->existenceCountryCode() !== 'SK' || $number->existenceNationalNumber() !== $value) {
+                || $eu->prefix !== 'SK' || $eu->toNational()->value() !== $value) {
                 $failures[] = $seed;
             }
         } catch (\Throwable $error) {

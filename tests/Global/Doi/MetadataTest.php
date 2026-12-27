@@ -14,7 +14,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum as Library;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers DOI object syntax globally without asserting holder or existence capabilities', function (): void {
     $entry = Registry::resolve('global.doi');
@@ -25,9 +24,7 @@ it('registers DOI object syntax globally without asserting holder or existence c
         ->and(Registry::resolve(Doi::class))->toBe($entry)->and(Registry::resolve('GLOBAL.DOI'))->toBe($entry)
         ->and(Registry::idFor(Doi::class))->toBe('global.doi')
         ->and(array_column(Registry::byKind(Kind::Object), 'id'))->toBe(['de.leitweg_id', 'es.cups', 'es.referencia_catastral', 'eu.banknote', 'eu.ecnumber', 'global.bitcoin', 'global.cas_rn', 'global.doi', 'global.eic', 'global.eid', 'global.eui48', 'global.gln', 'global.grid', 'global.iccid', 'global.imei', 'global.imeisv', 'global.imo', 'global.imsi', 'global.iso6346', 'global.meid', 'global.sscc', 'global.vin'])
-        ->and(is_a(Doi::class, Fakeable::class, true))->toBeTrue()
-        ->and(interface_exists(ExistenceVerifiable::class))->toBeTrue()
-        ->and(is_a(Doi::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Doi::class, Fakeable::class, true))->toBeTrue();
     foreach (Iso::cases() as $iso) {
         expect(array_column(Scope::country($iso)->resolve(), 'id'))->not->toContain('global.doi');
     }

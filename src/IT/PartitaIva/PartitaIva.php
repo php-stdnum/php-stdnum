@@ -27,7 +27,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -45,7 +44,7 @@ use Stringable;
  * "il codice identificativo della provincia" — no authoritative enumeration or
  * range exists (the oracle's set is uncited folklore), so per the format/
  * existence boundary (docs/development/architecture.md#vat-and-online-verification) offline enforces only the sourced format + Luhn
- * and defers a code's actual validity to VIES; range-checking it would risk a
+ * without inferring registration. Range-checking the code would risk a
  * CF-century-style false negative (docs/reference/it.md#it-partita-iva-provenance). Semantic extraction (province) is
  * deferred for the same reason — it needs its own sourced table.
  *
@@ -58,7 +57,7 @@ use Stringable;
  * where the Agenzia assigns it *"coincidente con il codice fiscale"*. A numeric codice
  * fiscale that is not a VAT number — an association, a public body that holds a
  * separate Partita IVA, a provisional personal code — passes too and is reported as
- * VAT: [UNSOURCED:it-partitaiva-vat-ambiguous]. VIES decides VAT existence (docs/reference/it.md#it-partita-iva-provenance).
+ * VAT: [UNSOURCED:it-partitaiva-vat-ambiguous]. VIES reports intra-EU registration (docs/reference/it.md#it-partita-iva-provenance).
  *
  * Declared in Registry\Provenance:
  *  - [CORROBORATED:it-partitaiva-luhn-attachment] the Luhn check applied to every Partita IVA;
@@ -79,7 +78,7 @@ use Stringable;
     localName: 'Partita IVA',
     abbreviation: 'P.IVA',
 )]
-final readonly class PartitaIva implements Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class PartitaIva implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -223,25 +222,6 @@ final readonly class PartitaIva implements Detectable, NationalVatNumber, Format
      * separators, so this is the identity of {@see value()}.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Italy's country code. Pure — no I/O; the
-     * {@see \Stdnum\Vies\Vies} verifier consumes this, the value object never
-     * calls the network.
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'IT';
-    }
-
-    /**
-     * VIES existence-check input: the 11-digit number (identical to the value,
-     * which carries no country prefix).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

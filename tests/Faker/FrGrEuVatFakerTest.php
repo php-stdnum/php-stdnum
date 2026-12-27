@@ -80,7 +80,7 @@ it('forwards Cyprus and Malta fixture seeds without another country or global dr
         expect($number->delegateType())->toBe($class)
             ->and($number->prefix)->toBe($country)
             ->and($number->country->value)->toBe($country)
-            ->and(hash('sha256', $number->existenceNationalNumber()))->toBe($hash)
+            ->and(hash('sha256', $number->toNational()->value()))->toBe($hash)
             ->and($number->value() === $country.$class::fake(seed: $seed, now: $now)->value())->toBeTrue()
             ->and(mt_rand())->toBe($next);
     }

@@ -25,7 +25,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -52,7 +51,7 @@ use Stringable;
  * information-free sequential number). The validator preserves its broader
  * domain, so — like the Dutch/Belgian
  * all-zero posture — a leading-zero eight-digit number that passes the mod-11
- * check is accepted here and its existence left to VIES (docs/reference/dk.md#dk-vat-provenance), although
+ * check is accepted here (docs/reference/dk.md#dk-vat-provenance), although
  * Skattestyrelsen's lookup refuses one: [UNSOURCED:dk-vat-leading-zero].
  *
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `DK`
@@ -87,7 +86,7 @@ use Stringable;
     abbreviation: 'CVR',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -209,22 +208,6 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
      * Canonical form: the fixed eight digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: Denmark's country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'DK';
-    }
-
-    /**
-     * VIES existence-check input: the eight-digit number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

@@ -19,7 +19,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers ORCID as its own global public identity with no holder or existence capability', function (): void {
     expect(array_column(Registry::all(), 'id'))->toContain('global.orcid');
@@ -29,8 +28,7 @@ it('registers ORCID as its own global public identity with no holder or existenc
         ->and(Registry::idFor(Orcid::class))->toBe('global.orcid')
         ->and(Registry::resolve(Orcid::class))->toBe($entry)
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.orcid')
-        ->and(is_a(Orcid::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Orcid::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Orcid::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.orcid', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::PublicIdentity);
     }

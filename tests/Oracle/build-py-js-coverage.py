@@ -105,7 +105,7 @@ def execute_scans(python_files, js_files):
 
 
 def php_registry(php):
-    code = r'''require 'vendor/autoload.php'; $rows = Stdnum\Registry\Registry::all(); foreach ($rows as &$row) { $class=$row['class']; $row['fakeable']=is_a($class, Stdnum\Contract\Fakeable::class, true); $row['existence_verifiable']=is_a($class, Stdnum\Verification\ExistenceVerifiable::class, true); } unset($row); echo json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);'''
+    code = r'''require 'vendor/autoload.php'; $rows = Stdnum\Registry\Registry::all(); foreach ($rows as &$row) { $class=$row['class']; $row['fakeable']=is_a($class, Stdnum\Contract\Fakeable::class, true); } unset($row); echo json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);'''
     proc = subprocess.run([php, '-r', code], cwd=ROOT, capture_output=True, text=True, check=True)
     return json.loads(proc.stdout)
 
@@ -242,7 +242,6 @@ def build(cache, download, php):
                 f['typescript_source'] = {'path': companion, 'sha256': digest(sources['js-source'][companion]),
                                           'url': 'https://github.com/koblas/stdnum-js/blob/' + PINS[project]['commit'] + '/' + companion}
             f['php_fakeable_ids'] = [i for i in ids if php_by_id[i]['fakeable']]
-            f['php_existence_verifiable_ids'] = [i for i in ids if php_by_id[i]['existence_verifiable']]
             note = (match or {}).get('note', 'No corresponding PHP identity is registered. External code is not normative authority; accepted variants and source competence need independent review.')
             records.append({'project': project, 'version': PINS[project]['version'], 'commit': PINS[project]['commit'],
                             'module': module, 'identity': identity, 'role': role, 'category': category(module), 'php_ids': ids,
@@ -261,7 +260,7 @@ def build(cache, download, php):
                            'coverage_validator_modules': dict(sorted(collections.Counter(r['coverage'] for r in vals).items())),
                            'categories': {k: dict(sorted(collections.Counter(r['coverage'] for r in vals if r['category'] == k).items())) for k in sorted({r['category'] for r in vals})}}
     matched = sorted({i for r in validation_rows for i in r['php_ids']})
-    result = {'schema_version': 1, 'scope': 'Complete pinned-release module enumeration; semantic parity NOT established. No claim about unpinned development HEADs.',
+    result = {'schema_version': 2, 'scope': 'Complete pinned-release module enumeration; semantic parity NOT established. No claim about unpinned development HEADs.',
               'pins': PINS, 'php': {'registry_population': len(registry), 'faker_population': sum(r['fakeable'] for r in registry),
                                    'registry_snapshot_sha256': digest(json_bytes(registry)), 'registry': registry,
                                    'matched_ids': matched, 'unmatched_ids': sorted(set(php_by_id) - set(matched))},

@@ -23,7 +23,6 @@ use Stdnum\Iso;
 use Stdnum\IT\PartitaIva\PartitaIva;
 use Stdnum\Kind;
 use Stdnum\Tests\EU\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 /** The evidence the national delegate itself reports (per-value if it refines). */
 function delegateEvidence(object $delegate): array
@@ -49,17 +48,14 @@ it('resolves the country from the parsed prefix (IT, DE, EL→GR)', function ():
         ->and(Vat::parse('GR060000009')->country)->toBe(Iso::GR);
 });
 
-it('canonicalizes a friendly GR prefix to EL for the value and the VIES country code', function (): void {
-    // VIES keys Greece under EL and rejects GR (INVALID_INPUT), so a GR-prefixed
-    // VAT must not reach the service as GR.
+it('canonicalizes GR to EL and keeps the leading zero of the national number', function (): void {
     $fromGr = Vat::parse('GR060000009');
     $fromEl = Vat::parse('EL060000009');
 
     expect($fromGr->prefix)->toBe('EL')
         ->and($fromGr->value())->toBe('EL060000009')
-        ->and($fromGr->existenceCountryCode())->toBe('EL')
-        ->and($fromGr->existenceNationalNumber())->toBe('060000009')
-        ->and($fromEl->existenceCountryCode())->toBe('EL');
+        ->and($fromGr->toNational()->value())->toBe('060000009')
+        ->and($fromEl->prefix)->toBe('EL');
 });
 
 it('normalizes separators, case and whitespace to the canonical form', function (string $input, string $canonical): void {
@@ -120,21 +116,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->toBeInstanceOf(Formattable::class)
         ->toBeInstanceOf(Detectable::class)
-        ->toBeInstanceOf(ExistenceVerifiable::class)
         ->and($vat->value())->toBe('DE135792460')
         ->and($vat->compact())->toBe('DE135792460')
         ->and((string) $vat)->toBe('DE135792460')
         ->and($vat->jsonSerialize())->toBe('DE135792460');
 });
 
-it('exposes the VIES inputs from the parsed prefix and national number', function (): void {
+it('exposes the parsed prefix and validated national number', function (): void {
     $it = new Vat('IT70000000011');
     $de = new Vat('DE135792460');
 
-    expect($it->existenceCountryCode())->toBe('IT')
-        ->and($it->existenceNationalNumber())->toBe('70000000011')
-        ->and($de->existenceCountryCode())->toBe('DE')
-        ->and($de->existenceNationalNumber())->toBe('135792460');
+    expect($it->prefix)->toBe('IT')
+        ->and($it->toNational()->value())->toBe('70000000011')
+        ->and($de->prefix)->toBe('DE')
+        ->and($de->toNational()->value())->toBe('135792460');
 });
 
 it('formats raw and separated', function (): void {

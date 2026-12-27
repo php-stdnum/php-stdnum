@@ -20,7 +20,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('selects CBU through Argentina and Bank scopes with two local controls', function (): void {
     expect(class_exists(Cbu::class))->toBeTrue();
@@ -29,8 +28,7 @@ it('selects CBU through Argentina and Bank scopes with two local controls', func
         ->and(Registry::resolve(Cbu::class))->toBe($entry)
         ->and(Registry::idFor(Cbu::class))->toBe('ar.cbu')
         ->and(Registry::kindsOf($entry))->toBe(['bank'])
-        ->and(is_a(Cbu::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Cbu::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Cbu::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('ar.cbu', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Bank);
     }

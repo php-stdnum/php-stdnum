@@ -26,7 +26,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\CH\Uid\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('exposes the Swiss UID structural company capability and complete immutable contract', function (): void {
     expect(class_exists(Uid::class))->toBeTrue();
@@ -36,9 +35,7 @@ it('exposes the Swiss UID structural company capability and complete immutable c
     foreach ([Validator::class, Detectable::class, Formattable::class, Fakeable::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class] as $contract) {
-        expect($class->implementsInterface($contract))->toBeFalse();
-    }
+    expect($class->implementsInterface(NationalVatNumber::class))->toBeFalse();
     expect(Uid::corroboration())->toBe([Corroboration::Checksum]);
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();
     expect($metadata->id)->toBe('ch.uid')->and($metadata->iso)->toBe(Iso::CH)->and($metadata->kinds())->toBe([Kind::Company]);

@@ -23,7 +23,6 @@ use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('selects RF creditor references through global Bank scopes without treating RF as a jurisdiction', function (): void {
     expect(class_exists(RfCreditorReference::class))->toBeTrue();
@@ -32,8 +31,7 @@ it('selects RF creditor references through global Bank scopes without treating R
         ->and($entry['scheme'])->toBe('global')->and(Registry::kindsOf($entry))->toBe(['bank'])
         ->and(Registry::resolve(RfCreditorReference::class))->toBe($entry)
         ->and(Registry::idFor(RfCreditorReference::class))->toBe('global.rf_creditor_reference')
-        ->and(is_a(RfCreditorReference::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(RfCreditorReference::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(RfCreditorReference::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.rf_creditor_reference', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Bank);
     }

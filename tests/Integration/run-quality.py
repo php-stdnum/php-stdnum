@@ -128,9 +128,10 @@ def main():
     for name in ['stan', 'stan:adapters', 'lint']:
         run([php, composer, name], name.replace(':', '-'))
     run([str(args.reuse_python.absolute()), '-m', 'reuse', 'lint'], 'reuse')
-    run([php, 'vendor/bin/pest', '--parallel', '--processes=28',
+    run([php, 'vendor/bin/pest', '--ci', '--parallel', '--processes=28',
          '--cache-directory=' + str(workspace.work / 'phpunit-cache'),
          '--log-junit=' + str(workspace.work / 'suite.xml')], 'pest')
+    run([php, 'bin/check-junit.php', str(workspace.work / 'suite.xml'), str(workspace.work / 'pest.log')], 'suite-report')
     suites = ET.parse(workspace.work / 'suite.xml').getroot().findall('testsuite')
     counts = {key: sum(int(s.get(key, '0')) for s in suites) for key in ['tests', 'assertions', 'failures', 'errors', 'skipped']}
     if counts['tests'] <= 0 or counts['assertions'] <= 0 or any(counts[k] for k in ['failures', 'errors', 'skipped']):

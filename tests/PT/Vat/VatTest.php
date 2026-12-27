@@ -8,13 +8,13 @@ declare(strict_types=1);
 
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\PT\InvalidVatException;
 use Stdnum\PT\Vat;
 use Stdnum\PT\VatFormat;
 use Stdnum\Tests\PT\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('validates the published anchor and the algorithm synthetics', function (string $vat): void {
     expect(Vat::isValid($vat))->toBeTrue()->and(Vat::check($vat))->toBeNull();
@@ -51,18 +51,20 @@ it('implements the core contracts and exposes value/compact', function (): void 
 
     expect($vat)->toBeInstanceOf(Validator::class)
         ->and($vat)->toBeInstanceOf(Formattable::class)
-        ->and($vat)->toBeInstanceOf(ExistenceVerifiable::class)
+        ->and($vat)->toBeInstanceOf(NationalVatNumber::class)
         ->and($vat->value())->toBe('111111110')
         ->and($vat->compact())->toBe('111111110')
         ->and((string) $vat)->toBe('111111110')
         ->and($vat->jsonSerialize())->toBe('111111110');
 });
 
-it('exposes pure VIES inputs (PT + the nine-digit national number)', function (): void {
+it('preserves the national number under the PT prefix', function (): void {
     $vat = new Vat('111111110');
+    $eu = Stdnum\EU\Vat::fromNational($vat);
 
-    expect($vat->existenceCountryCode())->toBe('PT')
-        ->and($vat->existenceNationalNumber())->toBe('111111110');
+    expect($eu->prefix)->toBe('PT')
+        ->and($eu->toNational())->toEqual($vat)
+        ->and($eu->toNational()->value())->toBe('111111110');
 });
 
 it('formats raw / masked / separated', function (): void {

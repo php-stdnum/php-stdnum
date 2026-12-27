@@ -2,8 +2,10 @@
 
 Install the package in a Laravel 12 or 13 application. Laravel discovers both the generic identifier service provider and the dedicated Romanian CNP provider. Component-only applications need Illuminate Validation for rules, Database for Eloquent casts and HTTP for resources. [Compatibility and tested versions](../guide/compatibility.md)
 
+The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051).
+
 ```sh
-composer require "php-stdnum/php-stdnum:^0.5.0"
+composer require "php-stdnum/php-stdnum:^0.6"
 ```
 
 [Validate an IBAN](#validate-an-iban) · [Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Providers](#manual-registration-and-existing-cnp-applications) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request) · [Related fields](#compare-related-form-fields) · [Upgrade notes](#upgrade-notes)

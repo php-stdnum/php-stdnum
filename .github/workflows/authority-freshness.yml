@@ -35,7 +35,8 @@ jobs:
         id: install
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Live VIES and register conformance
+      # Test probes need raw values, including those a regressed parser would reject.
+      - name: Reconfirm eligible VAT corpora independently of the application client
         run: |
           echo "## Authority checks · $(date -u +%F) UTC" >> "$GITHUB_STEP_SUMMARY"
           log="$RUNNER_TEMP/vies.log"

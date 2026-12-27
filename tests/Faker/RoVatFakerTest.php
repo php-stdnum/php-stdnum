@@ -31,7 +31,7 @@ it('anchors independent CUI controls including raw remainder ten', function (str
     expect(roVatFakerSpecRemainder($body))->toBe($remainder)
         ->and($check)->toBe($remainder === 10 ? 0 : $remainder)
         ->and(Vat::parse($body.$check)->value())->toBe($body.$check)
-        ->and(EuVat::parse('RO'.$body.$check)->existenceNationalNumber())->toBe($body.$check);
+        ->and(EuVat::parse('RO'.$body.$check)->toNational()->value())->toBe($body.$check);
 })->with([
     ['1', 9, 9], ['1111111', 10, 0], ['1234567', 4, 4],
     ['999999999', 4, 4], ['234567890', 3, 3], ['100000000', 4, 4],
@@ -51,7 +51,7 @@ it('generates 2000 independent CUI formations across every width and residue', f
                 || Vat::fake(seed: $seed)->value() !== $v
                 || Vat::fromNationalNumber($v)->value() !== $v
                 || Vat::parse('RO'.$v)->value() !== $v
-                || EuVat::parse('RO'.$v)->existenceNationalNumber() !== $v) {
+                || EuVat::parse('RO'.$v)->toNational()->value() !== $v) {
                 $errors[] = $seed;
             }
         } catch (Throwable $e) {

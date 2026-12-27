@@ -258,7 +258,6 @@ it('keeps issued GB VAT outside VIES EU delegation and every live result count',
         ->toBe(['ad-nrt-issued.json', 'ba-vat-issued.json', 'bh-vat-issued.json', 'ca-qst-issued.json', 'eg-tn-issued.json', 'fo-vn-issued.json', 'gb-vat-issued.json', 'in-gstin-issued.json', 'is-vsk-issued.json', 'jp-invoice-registration-number-issued.json', 'no-vat-issued.json', 'om-vatin-issued.json', 'za-vat-issued.json']);
     expect(Stdnum\Tests\Reality\VatRealityRouting::viesEligible(Stdnum\GB\Vat::class))->toBeFalse()
         ->and(is_a(Stdnum\GB\Vat::class, Stdnum\Contract\NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Stdnum\GB\Vat::class, Stdnum\Verification\ExistenceVerifiable::class, true))->toBeFalse()
         ->and(in_array(Stdnum\Iso::GB, Stdnum\Region::EU->members(), true))->toBeFalse()
         ->and(Stdnum\EU\Vat::isValid('GB434031494'))->toBeFalse()
         ->and(Stdnum\EU\Vat::isValid('XI434031494'))->toBeFalse();

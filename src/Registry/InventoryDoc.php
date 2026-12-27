@@ -17,7 +17,6 @@ use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
-use Stdnum\Verification\ExistenceVerifiable;
 
 /**
  * Renders the "Implemented numbers" inventory **from the registry and
@@ -51,8 +50,8 @@ final class InventoryDoc
         $globalCount = 0;
         /** @var array<string, true> $vatIsos */
         $vatIsos = [];
-        /** @var array<string, true> $offlineVatIsos */
-        $offlineVatIsos = [];
+        /** @var array<string, true> $otherVatIsos */
+        $otherVatIsos = [];
         /** @var array<string, true> $fakeVatIsos */
         $fakeVatIsos = [];
         /** @var array<string, string> $dualVat  registered class => display name of a VAT type with another purpose facet */
@@ -67,11 +66,10 @@ final class InventoryDoc
             if (in_array(Kind::Vat->value, $kinds, true)) {
                 if ($entry['iso'] !== Iso::EU->value) {
                     if (Region::EU->includes(Iso::from($entry['iso']))
-                        && is_a($entry['class'], NationalVatNumber::class, true)
-                        && is_a($entry['class'], ExistenceVerifiable::class, true)) {
+                        && is_a($entry['class'], NationalVatNumber::class, true)) {
                         $vatIsos[$entry['iso']] = true;
                     } else {
-                        $offlineVatIsos[$entry['iso']] = true;
+                        $otherVatIsos[$entry['iso']] = true;
                     }
                     if (is_a($entry['class'], Fakeable::class, true)) {
                         $fakeVatIsos[$entry['iso']] = true;
@@ -110,7 +108,7 @@ final class InventoryDoc
         $lines[] = '';
         $lines[] = '## Stable integration IDs';
         $lines[] = '';
-        $lines[] = 'Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](docs/reference/api.md#comparing-personal-fields).';
+        $lines[] = 'Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields).';
         foreach (['National and EU identifiers', 'Global schemes'] as $group) {
             $lines[] = '';
             $lines[] = '### '.$group;
@@ -154,18 +152,18 @@ final class InventoryDoc
         $lines[] = '### VAT identification numbers';
         $lines[] = '';
         $lines[] = sprintf(
-            'One dispatcher `Stdnum\EU\Vat` over a standalone national validator for each of the %d EU member states — `Stdnum\{%s}\Vat` (Italy\'s national VAT is `Stdnum\IT\PartitaIva\PartitaIva`). Only these EU national delegates are VIES-verifiable via `Stdnum\EU\Vat`.',
+            'One dispatcher `Stdnum\EU\Vat` over a standalone national validator for each of the %d EU member states — `Stdnum\{%s}\Vat` (Italy\'s national VAT is `Stdnum\IT\PartitaIva\PartitaIva`).',
             count($isos),
             implode(', ', $isos),
         );
 
-        if ($offlineVatIsos !== []) {
-            $offlineIsos = array_keys($offlineVatIsos);
-            sort($offlineIsos);
+        if ($otherVatIsos !== []) {
+            $otherIsos = array_keys($otherVatIsos);
+            sort($otherIsos);
             $lines[] = '';
             $lines[] = sprintf(
-                'Separate national VAT contexts outside EU delegation: %s. These types provide structural validation and do not expose VIES verification.',
-                implode(', ', $offlineIsos),
+                'National VAT contexts outside EU delegation include %s. All VAT validation runs offline.',
+                implode(', ', $otherIsos),
             );
         }
 

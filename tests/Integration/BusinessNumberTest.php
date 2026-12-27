@@ -19,7 +19,6 @@ use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\Integration\InputTypeException;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Reality\VatRealityRouting;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('preserves Canadian BN lexical text and requires explicit canonical disclosure', function (): void {
     expect(class_exists(BusinessNumber::class))->toBeTrue();
@@ -68,7 +67,7 @@ it('refuses wrong selected Canadian BN objects regardless of matching digits', f
 it('keeps Canadian BN lexical capability outside generation semantics and authority routing', function (): void {
     expect(class_exists(BusinessNumber::class))->toBeTrue();
     $value = new BusinessNumber('123456789');
-    foreach ([SemanticExtractor::class, NationalVatNumber::class, ExistenceVerifiable::class] as $capability) {
+    foreach ([SemanticExtractor::class, NationalVatNumber::class] as $capability) {
         expect($value)->not->toBeInstanceOf($capability);
     }
     expect($value)->toBeInstanceOf(Fakeable::class)

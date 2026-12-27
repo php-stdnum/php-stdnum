@@ -26,7 +26,6 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Redact;
 use Stdnum\Tests\GB\Vat\TestVectors;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('declares national GB structural VAT and conditional corroboration without existence capability', function (): void {
     expect(class_exists(Vat::class))->toBeTrue();
@@ -36,7 +35,7 @@ it('declares national GB structural VAT and conditional corroboration without ex
     foreach ([Validator::class, Detectable::class, BranchCorroborated::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    expect($class->implementsInterface(NationalVatNumber::class))->toBeFalse()->and($class->implementsInterface(ExistenceVerifiable::class))->toBeFalse();
+    expect($class->implementsInterface(NationalVatNumber::class))->toBeFalse();
     expect(Vat::corroboration())->toBe([Corroboration::Checksum]);
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();
     expect($metadata->id)->toBe('gb.vat')->and($metadata->iso)->toBe(Iso::GB)->and($metadata->kinds())->toBe([Kind::Vat]);

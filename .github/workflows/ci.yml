@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@2001cd3148dcbaf467b7fa06cd7155ebb6d4cacf # PHP 8.6 stable support
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -142,7 +142,11 @@ jobs:
         run: composer lint
 
       - name: Ordinary tests
-        run: vendor/bin/pest --parallel --processes=4 --display-deprecations
+        run: |
+          set -o pipefail
+          # Without --ci a forgotten ->only() would replace the suite with one test.
+          vendor/bin/pest --ci --parallel --processes=4 --display-deprecations --log-junit="$RUNNER_TEMP/suite.xml" 2>&1 | tee "$RUNNER_TEMP/pest.log"
+          php bin/check-junit.php "$RUNNER_TEMP/suite.xml" "$RUNNER_TEMP/pest.log"
 
       - name: Qualify the optional FakerPHP formatter in independent production installations
         run: |
@@ -232,7 +236,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup PHP
-        uses: shivammathur/setup-php@2001cd3148dcbaf467b7fa06cd7155ebb6d4cacf
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none

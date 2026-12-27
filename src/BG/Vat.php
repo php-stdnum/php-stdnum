@@ -29,7 +29,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -98,7 +97,7 @@ use Stringable;
     abbreviation: 'ДДС номер',
     additionalKinds: [Kind::Person],
 )]
-final readonly class Vat implements BranchCorroborated, TemporalDetectable, TemporalNationalVatNumber, Formattable, ExistenceVerifiable, Fakeable, JsonSerializable, Stringable
+final readonly class Vat implements BranchCorroborated, TemporalDetectable, TemporalNationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -283,22 +282,6 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
      * Canonical form: the 9 or 10 digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Bulgarian country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'BG';
-    }
-
-    /**
-     * VIES existence-check input: the digits (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

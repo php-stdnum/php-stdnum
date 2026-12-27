@@ -17,7 +17,6 @@ use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\Integration\InputTypeException;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Reality\VatRealityRouting;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('preserves complete Canadian GST HST account text and explicit disclosure', function (): void {
     expect(class_exists(GstHst::class))->toBeTrue();
@@ -62,7 +61,7 @@ it('keeps GST HST lexical failure reasons and selected BN identity distinct', fu
 it('keeps GST HST format evidence outside checksum generation and registration capabilities', function (): void {
     expect(class_exists(GstHst::class))->toBeTrue();
     $value = new GstHst('000000000RT0000');
-    foreach ([SemanticExtractor::class, NationalVatNumber::class, ExistenceVerifiable::class] as $capability) {
+    foreach ([SemanticExtractor::class, NationalVatNumber::class] as $capability) {
         expect($value)->not->toBeInstanceOf($capability);
     }
     expect($value)->toBeInstanceOf(Fakeable::class)

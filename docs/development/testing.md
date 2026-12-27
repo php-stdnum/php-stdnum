@@ -10,7 +10,7 @@ The **CI** workflow runs on pushes to `main` and on pull requests. To run the or
 
 Use a separate checkout for each 64-bit PHP runtime. The arithmetic reference tests require BCMath and the database tests use PDO SQLite. The library tests install individual Illuminate components. The [application hosts](#framework-hosts) install the full framework separately.
 
-| PHP | Full Pest suite in CI | Additional local adapter checks |
+| PHP | Full Pest suite in CI | Additional local full suites |
 | --- | --- | --- |
 | 8.3, 8.4, 8.5 | Illuminate 12 | Illuminate 13 |
 | 8.6 | Illuminate 13 | Covered by the full suite |
@@ -24,18 +24,19 @@ bash tests/Integration/laravel/install-components.sh "$major"
 composer check-platform-reqs
 composer --no-cache audit
 composer --no-cache audit --locked
-vendor/bin/pest --parallel --processes=4 --display-deprecations
+report=$(mktemp -d)
+set -o pipefail
+vendor/bin/pest --ci --parallel --processes=4 --display-deprecations --log-junit="$report/suite.xml" 2>&1 | tee "$report/pest.log" \
+    && php bin/check-junit.php "$report/suite.xml" "$report/pest.log"
 ```
+
+Without `--ci`, a forgotten `->only()` replaces the suite with one test. Pest also exits with 0 after a skipped, incomplete or risky test. The last command rejects those, any test without an assertion and any difference between the printed summary and the JUnit report. Run the suite as an ordinary user, because one test is skipped for root. [Report check](../../bin/check-junit.php)
 
 The library does not track `composer.lock`. With no lock, the script uses [temporary Composer constraints](https://getcomposer.org/doc/03-cli.md#update-u-upgrade) on Contracts, Support, Translation and Validation. It installs an existing lock as written and checks all four installed majors in either case. A plain `composer install` without a lock can select Illuminate 13 on any supported PHP. Use a fresh checkout to change families. The adapter analysis job keeps Illuminate 12 on PHP 8.3. The contracts-only consumer has its own production manifest.
 
-For the additional checks on PHP 8.3–8.5, run the same installation steps with `major=13` and replace the Pest command with the following selection.
+For every commit proposed for release, run the full Pest suite on all seven pairs, including changes to tests, documentation and CI. Repeat the matrix on every new commit ID after rewriting a series. Check both reports of every run in the same way and review each rejected case. On PHP 8.3–8.5 repeat the installation with `major=13` in a fresh checkout. On a machine with enough workers, change `--processes=4` to `--processes=28`.
 
-```sh
-vendor/bin/pest --parallel --processes=28 --display-deprecations --filter='LaravelValidationTest|CnpRuleTest|CnpServiceProviderTest|AdapterBoundariesTest|AdapterConfigurationTest|ComparisonClocksTest|TranslationCataloguesTest|IdentifierResolutionTest|NationalPassportsTest|ExceptionTraceSurveyTest|PaymentCardPanSecurityTest|GB.*Passport.*SecurityTest|RO.*Passport.*SecurityTest'
-```
-
-On PHP 8.6.1, [Illuminate Support 12.78.0](https://github.com/laravel/framework/blob/v12.78.0/src/Illuminate/Support/Str.php#L1720-L1732) calls the deprecated `mb_split()` from `Str::studly()`. Worker assignment and the per-process cache affect which tests report it. Using a supported pair in CI leaves that upstream call unchanged. To reassess a new 12.x patch, repeat the selection above on PHP 8.6 with each major in separate checkouts and `error_reporting=-1` in the CLI configuration inherited by workers. Compare reported locations and the ten validation callbacks. Check standalone `Str::studly()`, container closure construction and HTTP session handling separately.
+On PHP 8.6.1, [Illuminate Support 12.78.0](https://github.com/laravel/framework/blob/v12.78.0/src/Illuminate/Support/Str.php#L1720-L1732) calls the deprecated `mb_split()` from `Str::studly()`. Worker assignment and the per-process cache affect which tests report it. Using a supported pair in CI leaves that upstream call unchanged. To reassess a new 12.x patch, repeat the suite on PHP 8.6 with each major in separate checkouts and `error_reporting=-1` in the CLI configuration inherited by workers. Compare reported locations and the ten validation callbacks. Check standalone `Str::studly()`, container closure construction and HTTP session handling separately.
 
 Other local checks include the following.
 
@@ -54,7 +55,7 @@ The ordinary suite includes manifest, architecture, registry, typed-failure and 
 
 ### Exception trace survey
 
-Run `vendor/bin/pest tests/Contract/ExceptionTraceSurveyTest.php --parallel` for all six scenarios. To inspect the direct helper probes alone, make an instrumented copy from the repository root with development dependencies installed.
+Run `vendor/bin/pest tests/Contract/ExceptionTraceSurveyTest.php --parallel` for all five scenarios. To inspect the direct helper probes alone, make an instrumented copy from the repository root with development dependencies installed.
 
 ```sh
 survey=$(mktemp -d)
@@ -133,7 +134,9 @@ For integration and mutation runs, set `STDNUM_VERIFY_ROOT` to a writable data v
 
 Two-tree comparisons run each implementation in its own PHP process and verify both source paths. Give the runner a disposable physical baseline. It changes a known location to prove the observation responds and verifies the restored bytes. Compare verdicts, typed reasons, formats, detection order, values and generator state. [Comparison runner](../../tests/Differential/CommonSet/README.md)
 
-Ordinary CI replays the committed authority corpora offline. **Authority freshness** runs every Monday at 04:17 UTC and on manual dispatch. The VIES corpus replay reports confirmations, lapsed registrations and inconclusive lookups by corpus. The live Pest group also checks Belgium’s KBO register. The Belfiore check compares all T4 municipality codes and names with the committed snapshot. Each probe reports its own outcome in the job summary. [Authority workflow](../../.github/workflows/authority-freshness.yml) · [Corpus sources and terms](../../tests/Reality/corpora/README.md)
+Ordinary CI replays the committed authority corpora offline. The live checks use development-only probes excluded from distribution archives. They can submit a raw specimen even when a parser regression would prevent construction of a VAT object. [Routing](../../tests/Reality/VatRealityRouting.php) requires a registered national VAT delegate in an EU member state and explicit approval of its selector. Adding a parser alone cannot authorize a probe. The core tests run independently of php-stdnum/online.
+
+**Authority freshness** runs every Monday at 04:17 UTC and on manual dispatch. The VIES corpus replay reports confirmations, lapsed registrations and inconclusive lookups by corpus. The live Pest group also checks Belgium’s KBO register. The Belfiore check compares all T4 municipality codes and names with the committed snapshot. Each probe reports its own outcome in the job summary. [Authority workflow](../../.github/workflows/authority-freshness.yml) · [Corpus sources and terms](../../tests/Reality/corpora/README.md)
 
 A live contradiction, a failed offline replay, a local execution failure or an invalid response fails the workflow. A temporary outage produces an inconclusive result and a warning. Read the confirmation and skip counts, including on a green run. A lapsed VIES registration supplies no evidence about the identifier’s structure. [Rules and evidence](research.md)
 

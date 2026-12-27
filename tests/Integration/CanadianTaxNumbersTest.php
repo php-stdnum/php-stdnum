@@ -18,7 +18,6 @@ use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\Integration\InputTypeException;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Reality\VatRealityRouting;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('preserves Canadian personal tax lexical text and explicit masking through selected codecs', function (): void {
     $presenter = new IdentifierPresenter();
@@ -61,7 +60,7 @@ it('refuses wrong selected ITN TTN and SIN objects even when their strings overl
 it('keeps Canadian ITN and TTN format-only capability outside generation and authority routing', function (): void {
     foreach ([Itn::class => '080000000', Ttn::class => '010000000'] as $class => $raw) {
         $value = new $class($raw);
-        foreach ([SemanticExtractor::class, NationalVatNumber::class, ExistenceVerifiable::class] as $capability) {
+        foreach ([SemanticExtractor::class, NationalVatNumber::class] as $capability) {
             expect($value)->not->toBeInstanceOf($capability);
         }
         expect(is_a($class, Fakeable::class, true))->toBeTrue()

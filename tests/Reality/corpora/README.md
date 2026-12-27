@@ -79,9 +79,9 @@ and offers an explicit bounded refresh of only the approved filtered queries.
 See the builder's help for exact flags. Ordinary tests never make these requests.
 Generated values are never submitted to an authority.
 
-`VatRealityRouting` partitions all issued national VAT corpora. VIES requires an
-actual registered VAT type, EU jurisdiction and both NationalVatNumber and
-ExistenceVerifiable capabilities. The eligible set contains 29 EU files with 1,813 values,
+`VatRealityRouting` partitions all issued national VAT corpora. The independent
+VIES probe requires a registered VAT type in an EU member state, the
+`NationalVatNumber` interface and a selector on its explicit list. The eligible set contains 29 EU files with 1,813 values,
 including both DK and both LV siblings and Italy. Norway has no implemented live
 provider: CLI output names its file, source, count and UTC observations as
 **offline-only authority evidence**. It contributes to no live-confirmed, invalid,

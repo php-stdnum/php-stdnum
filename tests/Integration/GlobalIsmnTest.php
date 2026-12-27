@@ -20,7 +20,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers exactly one global product ISMN identity for both representations', function (): void {
     $ids = array_column(Registry::all(), 'id');
@@ -31,8 +30,7 @@ it('registers exactly one global product ISMN identity for both representations'
         ->and(Registry::resolve(Ismn::class))->toBe($entry)
         ->and(Registry::idFor(Ismn::class))->toBe('global.ismn')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.ismn')
-        ->and(is_a(Ismn::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Ismn::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Ismn::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.ismn', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Product);
     }

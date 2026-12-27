@@ -19,7 +19,6 @@ use Stdnum\Kind;
 use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('registers exactly one global recording ISRC identity without a country or product inference', function (): void {
     expect(array_column(Registry::all(), 'id'))->toContain('global.isrc');
@@ -29,8 +28,7 @@ it('registers exactly one global recording ISRC identity without a country or pr
         ->and(Registry::resolve(Isrc::class))->toBe($entry)
         ->and(Registry::idFor(Isrc::class))->toBe('global.isrc')
         ->and(array_column(Scope::global()->resolve(), 'id'))->toContain('global.isrc')
-        ->and(is_a(Isrc::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Isrc::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Isrc::class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array('global.isrc', array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Recording);
     }

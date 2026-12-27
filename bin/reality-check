@@ -180,7 +180,7 @@ fwrite(STDOUT, str_repeat('-', 78)."\n");
 $probe = new ViesProbe($http, $liveMaxAgeSeconds);
 $totalRejected = $totalInvalid = $totalUnavailable = 0;
 
-// Membership and implemented national capabilities both matter. Non-EU
+// EU membership alone does not authorize a live probe. Non-EU
 // authority evidence has no live provider and enters none of these counters.
 foreach ($vatRouting['vies'] as $corpus) {
     /** @var class-string $class */

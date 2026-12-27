@@ -29,7 +29,7 @@ foreach (['DE 135 792 460', 'DE 135 792 461'] as $input) {
 
 Choose `Stdnum\DE\Vat` for a national German field without the prefix. For a boolean alone call `Vat::isValid($input)`. For a reason alone call `Vat::check($input)`. [Validation API](../reference/api.md#validation) · [EU VAT dispatch](../reference/eu.md#eu-vat-provenance-and-dispatch)
 
-This local check cannot determine current cross-border registration. [VIES verification](online-verification.md#check-a-registration) is a separate, optional network call that sends the VAT number to the service. Only submit authorized values. If the answer is `Undetermined`, keep the check pending.
+This local check cannot determine current cross-border registration. [VIES verification](online-verification.md#check-a-registration) uses the separate `php-stdnum/online` package and can send the VAT number to the service. Only submit authorized values. If the answer is `Undetermined`, keep the check pending.
 
 ## Normalize before storage and mask for display
 

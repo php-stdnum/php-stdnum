@@ -1,7 +1,9 @@
 # Installation and compatibility
 
+This guide targets the upcoming v0.6.0 release. For the published series, use the [v0.5.1 guide](https://github.com/php-stdnum/php-stdnum/blob/v0.5.1/docs/guide/compatibility.md). After release, install the offline library with
+
 ```sh
-composer require "php-stdnum/php-stdnum:^0.5.0"
+composer require "php-stdnum/php-stdnum:^0.6"
 ```
 
 ## Core requirements
@@ -13,6 +15,15 @@ composer require "php-stdnum/php-stdnum:^0.5.0"
 | Third-party runtime packages | None for offline validation, formatting, detection, conversion and native generation |
 
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
+
+## Upgrading from v0.5.1
+
+Composer keeps `^0.5` below 0.6.0. Version 0.6 removes the VIES client and the associated contracts in `Stdnum\Vies` and `Stdnum\Verification`.
+
+- **Offline applications** can move directly to `^0.6` once published. Parsing, detection, generation, canonical text, identifier serialization and framework integrations retain their existing contracts. Check reflection-based integrations for the two [removed VAT methods](online-verification.md#eligible-vat-types).
+- **Applications that use VIES** should first [migrate the verifier](online-verification.md#check-a-registration) on v0.5.1. Account for the new verdicts, observer signature and cache policy. [Remove every condition on a retired name](online-verification.md#eligible-vat-types), including `instanceof`, `method_exists`, `class_exists` and registry filters. After the upgrade they silently skip verification. Migrate or expire old verification objects in sessions and queues before switching versions. Check direct and transitive constraints with `composer why php-stdnum/php-stdnum` before updating the core.
+
+Review and commit the application, `composer.json` and `composer.lock` together at each step. For a rollback restore all three, run `composer install`, rebuild the destination container and serializer metadata, and restart workers. Keep verification data separate across versions.
 
 ## Upgrading from v0.5.0
 

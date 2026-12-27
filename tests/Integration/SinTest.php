@@ -21,7 +21,6 @@ use Stdnum\Registry\Registry;
 use Stdnum\Tests\Reality\VatRealityRouting;
 use Stdnum\US\Ein;
 use Stdnum\US\Ssn;
-use Stdnum\Verification\ExistenceVerifiable;
 
 beforeEach(function (): void {
     expect(class_exists(Sin::class))->toBeTrue();
@@ -90,7 +89,6 @@ it('reads only the SIN series marker without demographic expiry or existence API
         expect($object)->toBeInstanceOf(SemanticExtractor::class)
             ->and($object->usesTemporarySeries())->toBe($value[0] === '9')
             ->and($object)->not->toBeInstanceOf(NationalVatNumber::class)
-            ->and($object)->not->toBeInstanceOf(ExistenceVerifiable::class)
             ->and(VatRealityRouting::viesEligible(Sin::class))->toBeFalse();
         foreach (['getBirthDate', 'getGender', 'getAge', 'getProvince', 'getRegion', 'getNationality', 'getCitizenship', 'getExpiryDate', 'isTemporary', 'isIssued', 'isWorkAuthorized'] as $method) {
             expect(method_exists($object, $method))->toBeFalse();

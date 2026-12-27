@@ -13,7 +13,6 @@ use Stdnum\EU\InvalidEoriException;
 use Stdnum\GenericInvalidReason;
 use Stdnum\InputRejection;
 use Stdnum\Support\Redact;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('accepts source first published EORI illustrations and separately constructed subsets', function (): void {
     expect(class_exists(Eori::class))->toBeTrue();
@@ -35,7 +34,7 @@ it('preserves EORI raw immutable value JSON and fully hides the national body', 
             ->and($value->jsonSerialize())->toBe($raw)->and(json_encode($value))->toBe('"'.$raw.'"')
             ->and($value->format())->toBe($raw)->and($value->format(EoriFormat::Raw))->toBe($raw)
             ->and($value->format(EoriFormat::Masked))->toBe(substr($raw, 0, 2).str_repeat('*', strlen($raw) - 2))
-            ->and($value)->not->toBeInstanceOf(ExistenceVerifiable::class)->not->toBeInstanceOf(NationalVatNumber::class);
+            ->and($value)->not->toBeInstanceOf(NationalVatNumber::class);
     }
     $reflection = new ReflectionClass(Eori::class);
     expect($reflection->isFinal())->toBeTrue()->and($reflection->isReadOnly())->toBeTrue()

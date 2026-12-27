@@ -158,4 +158,4 @@ var_dump($format('zh-Hant-HK', $app) === '請檢查格式。'); // bool(true)
 
 Escape the plain text for its destination. For Arabic, Dhivehi, Hebrew, Pashto, Persian and Urdu, set the message container to `dir="rtl"` when displaying that language. Use the actual display language after fallback. Check punctuation around Latin abbreviations, package names and ASCII age digits. If your application renders a field label separately, isolate it with `<bdi dir="auto">` or equivalent styling. Keep markup and bidi controls out of catalogues. Never treat an interpolated message as trusted HTML.
 
-Localization leaves validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior unchanged. A local check cannot establish issuance or ownership. Keep input, exception objects and decoded details out of public error responses.
+Localization leaves validation, normalization, generation, exception contracts, FakerPHP and Doctrine behavior unchanged. A local check cannot establish issuance or ownership. Keep input, exception objects and decoded details out of public error responses.

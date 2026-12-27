@@ -24,7 +24,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -88,11 +87,8 @@ use Stringable;
  * IČ DPH in the issuer's registers are divisible by 11, so roughly ten in every
  * eleven accepted bodies are of a kind those registers did not contain. The
  * published historical construction is not imposed as a universal current rule,
- * and the type offers a caller no
- * offline evidence beyond the shape. Existence is deferred to
- * VIES ({@see \Stdnum\Verification\ExistenceVerifiable}), which is the backstop
- * Vat and online verification relies on. Accepting too much is the recoverable error; rejecting an
- * issued number is not.
+ * and the type offers no offline evidence beyond the shape. A separate
+ * VIES check can establish registration for intra-EU transactions.
  *
  * `python-stdnum` additionally requires a non-zero first digit and a third digit
  * in `{2,3,4,7,8,9}`. They are not enforced as current rejection rules. The November 2020 BMF
@@ -131,7 +127,7 @@ use Stringable;
     abbreviation: 'IČ DPH',
     additionalKinds: [Kind::Company, Kind::Person],
 )]
-final readonly class Vat implements Detectable, NationalVatNumber, Fakeable, Formattable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, NationalVatNumber, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -254,22 +250,6 @@ final readonly class Vat implements Detectable, NationalVatNumber, Fakeable, For
      * Canonical form: the ten digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Slovak country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'SK';
-    }
-
-    /**
-     * VIES existence-check input: the national number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

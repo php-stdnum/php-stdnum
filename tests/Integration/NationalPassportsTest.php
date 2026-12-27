@@ -28,7 +28,6 @@ use Stdnum\Symfony\Validator\Identifier;
 use Stdnum\TravelDocument\Td3;
 use Stdnum\US\Passport as UsPassport;
 use Stdnum\US\PassportFormat as UsPassportFormat;
-use Stdnum\Verification\ExistenceVerifiable;
 use Symfony\Component\Validator\Validation;
 
 // State Department SPECIMEN and an independently constructed leading-zero GB
@@ -180,7 +179,6 @@ it('exposes national passports through their country and Document Person facets 
         ->and(Registry::resolve($class))->toBe($entry)->and(Registry::idFor($class))->toBe($id)
         ->and($entry['kind'])->toBe('document')->and(Registry::kindsOf($entry))->toBe(['document', 'person'])
         ->and(is_a($class, SensitiveIdentifier::class, true))->toBeTrue()
-        ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse()
         ->and(array_column(Scope::country(Iso::from($iso))->resolve(), 'id'))->toContain($id)
         ->and(array_column(Scope::global()->resolve(), 'id'))->not->toContain($id);
     foreach (Kind::cases() as $kind) {

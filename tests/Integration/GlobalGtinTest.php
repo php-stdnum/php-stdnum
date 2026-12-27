@@ -21,7 +21,6 @@ use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 function gtinIntegrationSpecimens(): array
 {
@@ -40,8 +39,7 @@ it('selects each exact GTIN width using the existing global product scope', func
     expect($entry['class'])->toBe($class)->and($entry['iso'])->toBeNull()
         ->and($entry['scheme'])->toBe('global')->and(Registry::kindsOf($entry))->toBe(['product'])
         ->and(Registry::resolve($class))->toBe($entry)->and(Registry::idFor($class))->toBe($id)
-        ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a($class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a($class, NationalVatNumber::class, true))->toBeFalse();
     foreach (Kind::cases() as $kind) {
         expect(in_array($id, array_column(Scope::kind($kind)->resolve(), 'id'), true))->toBe($kind === Kind::Product);
     }

@@ -43,7 +43,6 @@ foreach ([Isan::class, Visan::class, Stdnum\Global\Internal\IsanChecksum::class,
     $paths[$class] = $path;
 }
 $data = json_decode(file_get_contents($root.'/tests/Global/Isan/native.generated.json'), true, flags: JSON_THROW_ON_ERROR);
-$assert(interface_exists(Stdnum\Verification\ExistenceVerifiable::class), 'actual existence capability target');
 $assert($data['schema_version'] === 1 && $data['identities'] === ['global.isan', 'global.visan'], 'numeric fixture identity');
 $assert(count($data['official_examples']) === 5 && count($data['source_discrepancies']) === 4, 'source specimen populations');
 $assert(array_map(count(...), $data['controls']) === ['isan' => 36, 'visan' => 36] && array_map(count(...), $data['positional']) === ['isan' => 256, 'visan' => 384], 'complete control and position populations');
@@ -91,8 +90,7 @@ foreach (['isan' => Isan::class, 'visan' => Visan::class] as $key => $class) {
     $assert($class::parse(str_repeat(' ', 128 - strlen($raw)).$raw)->compact() === $raw, 'original128 bytes accepted');
     $assert($class::check(str_repeat(' ', 129 - strlen($raw)).$raw) === InputRejection::TooLarge, 'original129 bytes refused');
     $assert($class::corroboration() === [Corroboration::Checksum], 'arithmetic corroboration only');
-    $assert(! is_subclass_of($class, Stdnum\Verification\ExistenceVerifiable::class), 'no existence capability');
-    foreach (['exists', 'isRegistered', 'isAssigned', 'isUnique', 'getTitle', 'getCreator', 'getCopyrightOwner', 'getStatus'] as $method) {
+    foreach (['exists', 'existenceCountryCode', 'existenceNationalNumber', 'isRegistered', 'isAssigned', 'isUnique', 'getTitle', 'getCreator', 'getCopyrightOwner', 'getStatus'] as $method) {
         $assert(! method_exists($class, $method), 'no unsupported assignment or rights claim');
     }
     $detected = (new Detector())->detect($raw, Scope::kind(Kind::AudiovisualWork));

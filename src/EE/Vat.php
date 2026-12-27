@@ -25,7 +25,6 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
-use Stdnum\Verification\ExistenceVerifiable;
 use Stringable;
 
 /**
@@ -43,7 +42,7 @@ use Stringable;
  *
  * Residual: the all-zero value `000000000` has weighted sum 0 (≡ 0 mod 10) and is
  * accepted; it is not an issued KMKR, but the checksum alone cannot exclude it
- * (python-stdnum accepts it likewise, and VIES rejects it on existence).
+ * (python-stdnum accepts it likewise).
  *
  * Provenance: the structure and the checksum are [SOURCED] to the Maksukohustuslaste
  * registri põhimäärus § 59(3) (RT I, 29.10.2026, 13): the KMKR number is `EE` + an
@@ -75,7 +74,7 @@ use Stringable;
     localName: 'Käibemaksukohustuslase number',
     abbreviation: 'KMKR',
 )]
-final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, ExistenceVerifiable, JsonSerializable, Stringable
+final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -206,22 +205,6 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
      * Canonical form: the fixed nine digits, no separators.
      */
     public function compact(): string
-    {
-        return $this->value;
-    }
-
-    /**
-     * VIES existence-check input: the Estonian country code (pure — no I/O).
-     */
-    public function existenceCountryCode(): string
-    {
-        return 'EE';
-    }
-
-    /**
-     * VIES existence-check input: the nine-digit number (identical to the value).
-     */
-    public function existenceNationalNumber(): string
     {
         return $this->value;
     }

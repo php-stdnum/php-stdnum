@@ -21,7 +21,6 @@ use Stdnum\Region;
 use Stdnum\Registry\Registry;
 use Stdnum\Scheme;
 use Stdnum\Stdnum;
-use Stdnum\Verification\ExistenceVerifiable;
 
 it('selects ISIN by global scheme and security purpose without inferring a national jurisdiction', function (): void {
     expect(class_exists(Isin::class))->toBeTrue();
@@ -32,8 +31,7 @@ it('selects ISIN by global scheme and security purpose without inferring a natio
         'abbreviation' => 'ISIN', 'id' => 'global.isin',
     ])->and(Registry::resolve(Isin::class))->toBe($entry)
         ->and(Registry::idFor(Isin::class))->toBe('global.isin')
-        ->and(is_a(Isin::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Isin::class, ExistenceVerifiable::class, true))->toBeFalse();
+        ->and(is_a(Isin::class, NationalVatNumber::class, true))->toBeFalse();
     foreach ([Scope::global(), Scope::kind(Kind::Security), Scope::everything()] as $scope) {
         $matches = array_values(array_filter(iterator_to_array(Stdnum::detect('DE0001234565', $scope)), static fn ($candidate): bool => $candidate->id === Isin::class));
         expect($matches)->toHaveCount(1);
