@@ -110,24 +110,34 @@ use Stdnum\Semantic\PersonalRequirements;
 $at = new \DateTimeImmutable('2026-06-15 UTC');
 $adult = new PersonalRequirements($at, minAge: 18);
 $minor = new PersonalRequirements($at, maxAge: 17);
+$likelyMinor = new PersonalRequirements($at, maxAge: 17, allowInferredBirthDate: true);
 
 foreach (['7050611121013', '7150611121011'] as $text) {
     $number = Cnp::parse($text, now: $at);
     foreach ($number->birthDateCandidates() as $date) {
         echo $date->format('Y '); // 2005 1905, then 2015 1915
     }
-    foreach ([$adult, $minor] as $check) {
+    foreach ([$adult, $minor, $likelyMinor] as $check) {
         echo $check->failure($number)->value ?? 'accepted', ' ';
     }
     echo PHP_EOL;
 }
-// 2005 1905 accepted requirement_mismatch
-// 2015 1915 requirement_unavailable requirement_unavailable
+// 2005 1905 accepted requirement_mismatch requirement_mismatch
+// 2015 1915 requirement_unavailable requirement_unavailable accepted
 ```
 
 When only one date is possible, such as 11 June 1985 for `7850611121014`, an exact `birthDate` is compared with that date.
 
+`allowInferredBirthDate` lets the age limits use the date that the type itself prefers. The CNP is the only registered type that implements `Stdnum\Contract\InfersBirthDate`. It prefers the most recent possible date. If an application class returns `null` or a date outside its list, the comparison still uses all candidates.
+
+- **The date is a guess.** It proves neither an age nor an identity. Use the option when a wrong century is acceptable, for example to choose a form for minors.
+- **An exact date stays strict.** The option never confirms a `birthDate`. `encodedBirthDate()` and `CivilAge::years()` still return null.
+- **Other types do not change.** The Belgian numbers and the CURP give the same result with and without the option.
+- **A minimum age does not need it.** If the most recent date is old enough, every earlier date is too. Only the reason for a refusal differs.
+
 An object keeps the dates that were possible on the day it was parsed. A framework rule parses the value again for each check.
+
+When deploying or rolling back, rebuild policies from their settings. A serialized `PersonalRequirements` from v0.6.0 can fail to load in v0.5.1 even with a fixed date and the strict default. Drain queues that contain these objects or keep them separate by version. Clear shared policy caches or use versioned keys.
 
 ## Localize a comparison failure
 

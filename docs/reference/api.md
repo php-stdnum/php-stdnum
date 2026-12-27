@@ -184,7 +184,7 @@ var_dump($policy->failure($value));
 echo $older->failure($value)?->name, PHP_EOL;
 ```
 
-The `PersonalRequirements` constructor takes a required `DateTimeImmutable $at` and optional `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate` and `?EncodedSex $sex`, in that order.
+The `PersonalRequirements` constructor takes a required `DateTimeImmutable $at` and the optional arguments `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate`, `?EncodedSex $sex` and `bool $allowInferredBirthDate`, in that order.
 Supply at least one comparison. Empty requirements, negative or inverted bounds throw `InvalidArgumentException`.
 Both bounds are inclusive. Birth-date equality compares local calendar fields, ignoring time and offset.
 Call `PersonalRequirements::reference(): DateTimeImmutable` to retrieve the original `$at` object. This comparison reference leaves the native validation clock unchanged.
@@ -194,7 +194,7 @@ A known difference gives `RequirementFailure::Mismatch`. A missing, artificial o
 
 `EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. It is implemented by `be.rrn`, `be.bis` and `ro.cnp`. The comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
 
-For a Romanian CNP that starts with 7 or 8, `getBirthDate()` prefers the most recent date in the list. `PersonalRequirements`, `encodedBirthDate()` and `CivilAge::years()` never use this preference. [Example](../guide/personal-requirements.md#romanian-cnp-without-a-stated-century) · [CNP date rules](ro.md#ro-cnp-provenance)
+`InfersBirthDate::inferredBirthDate()` returns a preferred member of the list at midnight UTC, or `null` when the type has no preference. If the result is absent or outside the list, age limits use all candidates. Of the registered types, only `ro.cnp` implements it. For a number that starts with 7 or 8 the result is a guess. For any other CNP it is the stated date. `PersonalRequirements` ignores it unless you pass `allowInferredBirthDate: true`, and then uses it for `minAge` and `maxAge` only. `encodedBirthDate()` and `CivilAge::years()` never use it. [Example](../guide/personal-requirements.md#romanian-cnp-without-a-stated-century) · [CNP date rules](ro.md#ro-cnp-provenance)
 
 A Mexican CURP with a digit at position 17 yields no complete date and no list. An age-only requirement is `Unavailable` even if all plausible readings would satisfy it. [CURP date rules](mx.md#mx-curp-provenance)
 

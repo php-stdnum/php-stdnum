@@ -12,7 +12,8 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Added
 
 - Every registered identifier now supports `mask()` and `mask(pattern: ...)`. The default matches the existing masked presentation. A [custom pattern](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-visible-positions) can reveal different characters. `IdentifierPresenter::mask()` accepts the same patterns.
-- `RO\Cnp\Cnp` lists its possible birth dates through `Contract\EncodesBirthDateCandidates`.
+- `PersonalRequirements` has the option `allowInferredBirthDate`. A CNP that starts with 7 or 8 does not state the century of birth. With the option, an age limit uses the most recent possible date. [Example](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/personal-requirements.md#romanian-cnp-without-a-stated-century)
+- `RO\Cnp\Cnp` lists its possible birth dates through `Contract\EncodesBirthDateCandidates`. The new interface `Contract\InfersBirthDate` adds the date that a type prefers. Only `RO\Cnp\Cnp` implements it.
 
 ### Changed
 

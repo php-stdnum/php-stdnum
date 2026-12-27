@@ -59,7 +59,7 @@ var_dump(array_map(fn ($d) => $d->format('Y-m-d'), $cnp->getBirthDateCandidates(
     === ['2001-02-03', '1901-02-03']); // bool(true)
 ```
 
-`encodedSex()` maps the CNP gender enum when known. `encodedBirthDate()` withholds an inferred century on S=7/8. The shared civil age is then unavailable, while the established CNP age methods still use the selected date. Its century is right for anyone under 100 on the reference day. [Personal requirements](../guide/personal-requirements.md#romanian-cnp-without-a-stated-century) compare every date in `birthDateCandidates()`, the same list as `getBirthDateCandidates()`.
+`encodedSex()` maps the CNP gender enum when known. `encodedBirthDate()` withholds an inferred century on S=7/8. The shared civil age is then unavailable, while the established CNP age methods still use the selected date. For S=7/8 this is the most recent reading the library supports. The number alone cannot confirm the century. [Personal requirements](../guide/personal-requirements.md#romanian-cnp-without-a-stated-century) compare every date in `birthDateCandidates()`, the same list as `getBirthDateCandidates()`. With `allowInferredBirthDate: true` they use the selected date for age limits.
 
 `getBirthDate()` returns the selected birth date. `getAge(at: $now)` calculates years, months and days using the local calendar date in `$now`. With no reference, it uses the current UTC day. `getAgeInYears()` and age-based checks such as `isAdult()` give the same result throughout the local birthday.
 
