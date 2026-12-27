@@ -30,6 +30,10 @@ final readonly class IdentifierCast implements CastsAttributes, SerializesCastab
 
     private IdentifierCodec $codec;
 
+    /**
+     * @throws InvalidArgumentException for an unknown selector or a second argument.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function __construct(string $type)
     {
         // Eloquent passes every comma-separated argument, and PHP drops the surplus silently.

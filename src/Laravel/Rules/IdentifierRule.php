@@ -32,7 +32,11 @@ final readonly class IdentifierRule implements ValidationRule, ValidatorAwareRul
         $this->codec = new IdentifierCodec($type, $options, $now, $requirements);
     }
 
-    /** @param array<string, mixed> $options Native named parser options. */
+    /**
+     * @param array<string, mixed> $options Native named parser options.
+     * @throws \InvalidArgumentException for an unknown selector or a wrong parser option.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public static function for(string $type, #[\SensitiveParameter] array $options = [], ?DateTimeImmutable $now = null, #[\SensitiveParameter] ?PersonalRequirements $requirements = null): self
     {
         return new self($type, $options, $now, $requirements);

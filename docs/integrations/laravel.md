@@ -154,7 +154,7 @@ The output is “Pentru înregistrare este necesar un CNP valid al unei persoane
 
 ## Eloquent identifier attributes
 
-**Check the parser policy before choosing a cast.** `IdentifierCast` takes only the selector, refuses any other argument and uses the native defaults and clock. A rule’s options, reference day and personal requirements do not transfer to the cast. For example, the Form Request above accepts the synthetic artificial HETU `131052-900W`, but a `fi.hetu` cast rejects the write with `invalid_component`. If a value needs special options, implement the same policy for validation, storage and retrieval in your application.
+**Check the parser policy before choosing a cast.** `IdentifierCast` takes only the selector, refuses any other argument and uses the native defaults and clock. Keep cast declarations static. Never interpolate request data or secrets. Extra arguments can appear in exception traces when PHP records arguments. Enable `zend.exception_ignore_args` and restrict access to traces. A rule’s options, reference day and personal requirements do not transfer to the cast. For example, the Form Request above accepts the synthetic artificial HETU `131052-900W`, but a `fi.hetu` cast rejects the write with `invalid_component`. If a value needs special options, implement the same policy for validation, storage and retrieval in your application.
 
 Map a character column to the selected type with `IdentifierCast`. For example, a payment or invoicing model can retain the country prefix where its identifier contract includes it. These fragments belong in the model, a migration and application code respectively. The last part assumes an existing `$customer` and string columns for `vat` and `european_vat`.
 
