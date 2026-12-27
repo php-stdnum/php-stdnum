@@ -223,6 +223,17 @@ foreach (['fr.siren', 'ro.cnp', 'ro.passport', 'global.payment_card_pan'] as $id
     }
 }
 
+// unique() needs another value to move on to: three BRN examples allow three calls, a repeated seed only one.
+$faker->seed(40);
+$small = [];
+for ($call = 1; $call <= 3; $call++) {
+    $small[] = $faker->unique(reset: $call === 1, maxRetries: 200)->stdnumIdentifier('hk.brn')->compact();
+}
+verify(count(array_unique($small)) === 3, 'three unique values of a small domain');
+refusal(fn () => $faker->unique()->stdnumIdentifier('hk.brn'), OverflowException::class);
+$faker->unique()->stdnumIdentifier('ro.cnp', seed: 7, now: $now);
+refusal(fn () => $faker->unique()->stdnumIdentifier('ro.cnp', seed: 7, now: $now), OverflowException::class);
+
 echo json_encode([
     'php' => PHP_VERSION, 'fakerphp' => InstalledVersions::getPrettyVersion('fakerphp/faker'),
     'fakerphp_reference' => InstalledVersions::getReference('fakerphp/faker'),

@@ -41,7 +41,7 @@ An explicit seed preserves PHP's global MT state. Omitting it, or passing null, 
 
 Register the provider on each generator that uses it. FakerPHP gives the most recently added provider precedence and clears its resolved-formatter cache when a provider is added. Re-adding this provider restores its formatter. Unrelated formatters and existing callbacks retain their behavior. Laravel factories and locale-specific generators can be separate instances. [Laravel factory registration](laravel.md#fakerphp-in-eloquent-factories)
 
-Generated objects use the same canonical string, JSON and native serialization as parsed objects. Select a mask explicitly for display. FakerPHP’s `unique()` tracks repeats within its generator. Generated values can coincide with issued identifiers. [Presentation and persistence](../guide/serialization.md)
+Generated objects use the same canonical string, JSON and native serialization as parsed objects. Select a mask explicitly for display. FakerPHP’s `unique()` tracks repeats within its generator. It throws `OverflowException` once no new value is left. Some types draw from a few published examples, so check the [generation domain](../reference/faker-quality.md#registered-generation-domains) first. `hk.brn` allows three unique calls. A repeated explicit seed allows only one. Generated values can coincide with issued identifiers. [Presentation and persistence](../guide/serialization.md)
 
 ## Constrain a factory's personal identifier
 
