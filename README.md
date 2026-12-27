@@ -208,9 +208,11 @@ if ($reason !== null) {
 
 In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
 
-English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1. Thai (`th`) and Uzbek (`uz`) are also marked as reviewed for v0.5.1, following [feedback from a native Thai speaker](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and a [native review of the Uzbek catalogue](https://github.com/php-stdnum/php-stdnum/pull/28). The resulting corrections came after v0.5.1.
+English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1.
 
-We welcome community review of the other 72 locales. Outside English and Romanian, the original 50 messages were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
+The community reviewed [Arabic (`ar`)](https://github.com/php-stdnum/php-stdnum/pull/30), [Thai (`th`)](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [Uzbek (`uz`)](https://github.com/php-stdnum/php-stdnum/pull/28) for v0.5.1. We merged the corrections after that release. The other 71 locales are open for review.
+
+Outside English and Romanian, the original 50 messages were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 
 <a id="framework-integrations"></a>
 
@@ -237,6 +239,7 @@ Thank you to everyone who improves php-stdnum through code, documentation, ident
 
 - [@johnprox](https://github.com/johnprox) reviewed all 52 Uzbek messages and refined 19 of them in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
 - [@ffe111](https://github.com/ffe111) suggested more natural Thai wording in the [translation review](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
+- [@mahmoodmohamad](https://github.com/mahmoodmohamad) reviewed the Arabic catalogue and improved 13 messages, including those about age limits, in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
 
 [GitHub contributors](https://github.com/php-stdnum/php-stdnum/graphs/contributors) · [Review a translation](https://github.com/php-stdnum/php-stdnum/issues/16) · [Contribution guide](https://github.com/php-stdnum/php-stdnum/blob/main/CONTRIBUTING.md)
 
