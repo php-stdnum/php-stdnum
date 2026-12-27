@@ -39,7 +39,7 @@ it('offers each personal route directly and compares its result after restoratio
         $seen[] = $selector;
         expect(is_a($class, EncodesSex::class, true))->toBe(in_array($selector, $sex, true), $selector)
             ->and(is_a($class, EncodesBirthDate::class, true))->toBe(in_array($selector, $date, true), $selector)
-            ->and(is_a($class, EncodesBirthDateCandidates::class, true))->toBe(in_array($selector, ['be.bis', 'be.rrn'], true), $selector);
+            ->and(is_a($class, EncodesBirthDateCandidates::class, true))->toBe(in_array($selector, ['be.bis', 'be.rrn', 'ro.cnp'], true), $selector);
         if (! in_array($selector, $sex, true) && ! in_array($selector, $date, true)) {
             continue;
         }

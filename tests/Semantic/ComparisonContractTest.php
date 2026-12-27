@@ -29,6 +29,7 @@ it('maps the original country enums at the capability boundary', function (): vo
         expect($value instanceof EncodesSex)->toBeTrue()
             ->and($value->encodedSex())->toBe(EncodedSex::Male);
     }
+    expect((new Cnp('2901105224561', $day))->encodedSex())->toBe(EncodedSex::Female);
     expect($italian instanceof EncodesBirthDate)->toBeFalse()
         ->and($ordinary instanceof EncodesBirthDate)->toBeTrue()
         ->and($inferred->encodedBirthDate())->toBeNull()

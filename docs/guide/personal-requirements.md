@@ -91,9 +91,43 @@ echo $band->failure($number)?->value, PHP_EOL; // requirement_unavailable
 echo $young->failure($number)?->value, PHP_EOL; // requirement_mismatch
 ```
 
-Only [Belgian RRN](../reference/be.md#be-rrn-provenance) and [BIS](../reference/be.md#be-bis-provenance) implement `EncodesBirthDateCandidates`. An empty list cannot establish the date. A BIS creation date has a different meaning. Never choose the first candidate by default. For a [Romanian CNP](../reference/ro.md#ro-cnp-provenance), an inferred century can give a compatibility date through `getBirthDate()` while `encodedBirthDate()` and shared civil age remain unavailable.
+[Belgian RRN](../reference/be.md#be-rrn-provenance), [BIS](../reference/be.md#be-bis-provenance) and the [Romanian CNP](../reference/ro.md#ro-cnp-provenance) list their possible dates in `birthDateCandidates()`. The comparison checks every date in the list. An empty list cannot establish the date. A BIS creation date has a different meaning. Never choose the first candidate by default.
 
-A CNP in category 7 or 8 has its own `getBirthDateCandidates()` helper. The shared policy does not use it. A [Mexican CURP](../reference/mx.md#mx-curp-provenance) with a digit at position 17 also lacks a unique encoded birth date. In either case a date or age test alone returns `Unavailable`, even if you could deduce the same minimum age result for every plausible century. Ask for independent evidence when you need a decision. [Compare with an unambiguous CNP](recipes.md#check-a-romanian-cnp).
+A [Mexican CURP](../reference/mx.md#mx-curp-provenance) with a digit at position 17 has neither a definitive date nor a list. A date or age test alone returns `Unavailable`. Ask for independent evidence when you need a decision.
+
+### Romanian CNP without a stated century
+
+A CNP that starts with 7 or 8 belongs to a foreign resident and does not state the century of birth. The library supports births from 1900 up to the day of validation. This example compares two synthetic numbers on 15 June 2026.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\RO\Cnp\Cnp;
+use Stdnum\Semantic\PersonalRequirements;
+
+$at = new \DateTimeImmutable('2026-06-15 UTC');
+$adult = new PersonalRequirements($at, minAge: 18);
+$minor = new PersonalRequirements($at, maxAge: 17);
+
+foreach (['7050611121013', '7150611121011'] as $text) {
+    $number = Cnp::parse($text, now: $at);
+    foreach ($number->birthDateCandidates() as $date) {
+        echo $date->format('Y '); // 2005 1905, then 2015 1915
+    }
+    foreach ([$adult, $minor] as $check) {
+        echo $check->failure($number)->value ?? 'accepted', ' ';
+    }
+    echo PHP_EOL;
+}
+// 2005 1905 accepted requirement_mismatch
+// 2015 1915 requirement_unavailable requirement_unavailable
+```
+
+When only one date is possible, such as 11 June 1985 for `7850611121014`, an exact `birthDate` is compared with that date.
+
+An object keeps the dates that were possible on the day it was parsed. A framework rule parses the value again for each check.
 
 ## Localize a comparison failure
 

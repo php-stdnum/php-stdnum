@@ -464,7 +464,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `qa.passport` | `Stdnum\QA\Passport` | Qatari ordinary passport number (eight-digit family) · Passport | document, person | Faker |
 | `ro.caen_rev2` | `Stdnum\RO\CaenRev2` | Romanian classification of economic activities (CAEN Rev. 2) · Clasificarea activităților din economia națională · CAEN Rev. 2 | economic_activity | Faker, Semantics |
 | `ro.caen_rev3` | `Stdnum\RO\CaenRev3` | Romanian classification of economic activities (CAEN Rev. 3) · Clasificarea activităților din economia națională · CAEN Rev. 3 | economic_activity | Faker, Semantics |
-| `ro.cnp` | `Stdnum\RO\Cnp\Cnp` | CNP · Cod Numeric Personal | person, tax | Faker, Semantics, Encoded sex, Birth date |
+| `ro.cnp` | `Stdnum\RO\Cnp\Cnp` | CNP · Cod Numeric Personal | person, tax | Faker, Semantics, Encoded sex, Birth date, Birth date candidates |
 | `ro.cod_postal` | `Stdnum\RO\CodPostal` | Romanian postal code · Cod poștal | postal_routing | Faker |
 | `ro.nif` | `Stdnum\RO\Nif` | NIF · număr de identificare fiscală | tax, person | Faker |
 | `ro.onrc` | `Stdnum\RO\Onrc` | Romanian trade register number · Număr de ordine în registrul comerțului · ONRC | company, person | Faker, Semantics |

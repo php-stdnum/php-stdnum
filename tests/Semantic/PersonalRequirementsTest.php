@@ -37,17 +37,18 @@ it('compares a supplied civil day and inclusive bounds without redefining PESEL 
         ->and((new PersonalRequirements(new DateTimeImmutable('1999-12-31'), maxAge: 0))->failure($value))->toBe(RequirementFailure::Unavailable);
 });
 
-it('preserves CNP compatibility and declines inferred centuries even after restoration', function (): void {
+it('reads a stated century and declines an open one even after restoration', function (): void {
     $at = new DateTimeImmutable('2026-03-14');
     $age = new PersonalRequirements($at, minAge: 41);
     $cnp = new Cnp('1850314011238', $at);
-    $inferred = unserialize(serialize(new Cnp('7850418122001', $at)));
+    // Born on 18 April 1915 or 2015. The control digit was calculated outside the library.
+    $open = unserialize(serialize(new Cnp('7150418122005', $at)));
     $italian = new CodiceFiscale('XQZKWY91D08F205J', $at);
     expect($age->failure($cnp))->toBeNull()
         ->and(CivilAge::years($cnp, $at))->toBe(41)
-        ->and($inferred->getAgeInYears($at))->toBe(40)
-        ->and(CivilAge::years($inferred, $at))->toBeNull();
-    foreach ([$italian, $inferred] as $value) {
+        ->and($open->getAgeInYears($at))->toBe(10)
+        ->and(CivilAge::years($open, $at))->toBeNull();
+    foreach ([$italian, $open] as $value) {
         expect($age->failure($value))->toBe(RequirementFailure::Unavailable)
             ->and((new PersonalRequirements($at, sex: EncodedSex::Male))->failure($value))->toBeNull()
             ->and((new PersonalRequirements($at, sex: EncodedSex::Female, minAge: 0))->failure($value))->toBe(RequirementFailure::Mismatch)

@@ -152,7 +152,7 @@ These 30 selectors implement at least one of the two contracts. The table shows 
 | Encoded sex only | `ar.dni`, `ba.jmbg`, `fr.nir`, `it.codice_fiscale`, `me.jmbg`, `mk.jmbg`, `rs.jmbg`, `se.personnummer`, `se.samordningsnummer`, `si.emso`, `tw.natid`, `tw.ui`, `za.idnr` |
 
 `Stdnum\Semantic\CivilAge::years(EncodesBirthDate $identifier, DateTimeImmutable $at): ?int` counts completed years on the reference's local day.
-It returns null before birth, on an inferred CNP century or when the date is unavailable.
+It returns null before birth, for a CNP without a stated century or when the date is unavailable.
 The library counts a leap-day anniversary on 1 March in a common year. Local legal rules can differ.
 
 Internally, `CivilAge::fromDate(?DateTimeImmutable $birth, DateTimeImmutable $at): ?int` applies that calculation to an already decoded date. It compares each argument's own calendar fields and returns null for a missing or future birth date. The method is callable in PHP but marked `@internal`. Use `years()` for the supported identifier API.
@@ -192,9 +192,11 @@ Call `PersonalRequirements::reference(): DateTimeImmutable` to retrieve the orig
 Call `failure(Validator $identifier): ?RequirementFailure` after native parsing. Null means all requested fields match.
 A known difference gives `RequirementFailure::Mismatch`. A missing, artificial or inapplicable field otherwise gives `RequirementFailure::Unavailable`. You may apply the same policy across different types. An unsupported reading stays unavailable and a separate known mismatch still decides the result.
 
-`EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. For Belgian RRN and BIS the comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
+`EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. It is implemented by `be.rrn`, `be.bis` and `ro.cnp`. The comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
 
-Only `be.rrn` and `be.bis` implement this candidate contract. For a Romanian CNP with an inferred century (S=7 or 8), the compatibility getter can suggest a date and `getBirthDateCandidates()` can list possibilities. The shared policy uses `encodedBirthDate()`, which returns null in this case. A Mexican CURP with a digit at position 17 also yields no complete date. For either value an age-only requirement is `Unavailable` even if all plausible readings would satisfy it. [CNP date rules](ro.md#ro-cnp-provenance) · [CURP date rules](mx.md#mx-curp-provenance)
+For a Romanian CNP that starts with 7 or 8, `getBirthDate()` prefers the most recent date in the list. `PersonalRequirements`, `encodedBirthDate()` and `CivilAge::years()` never use this preference. [Example](../guide/personal-requirements.md#romanian-cnp-without-a-stated-century) · [CNP date rules](ro.md#ro-cnp-provenance)
+
+A Mexican CURP with a digit at position 17 yields no complete date and no list. An age-only requirement is `Unavailable` even if all plausible readings would satisfy it. [CURP date rules](mx.md#mx-curp-provenance)
 
 The Italian codice fiscale supports the sex comparison but its inferred century cannot satisfy an exact date or age comparison.
 Sex comparisons for [Pakistani CNIC](pk.md#pk-cnic-provenance) and both [Sri Lankan NIC](lk.md#lk-nic-provenance) layouts are unavailable. The documented fields do not establish an issuer rule across the supported variants and periods.
