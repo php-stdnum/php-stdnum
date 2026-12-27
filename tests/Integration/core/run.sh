@@ -41,5 +41,5 @@ if [[ -n "$tooling_dir" ]]; then
     STDNUM_CORE_CONSUMER="$consumer_dir" "$php_bin" "${runner[@]}" \
         -c "$fixture_dir/phpunit.xml" --bootstrap "$tooling_dir/vendor/autoload.php" \
         --log-junit="$consumer_dir/isolation.junit.xml" 2>&1 | tee "$consumer_dir/isolation.log"
-    "$php_bin" "$source_dir/bin/check-junit.php" "$consumer_dir/isolation.junit.xml" "$consumer_dir/isolation.log"
+    "$php_bin" "$source_dir/bin/check-junit.php" "$consumer_dir/isolation.junit.xml" "$consumer_dir/isolation.log" --host
 fi

@@ -62,7 +62,7 @@ def require_clean_report(php, work, environment):
     """Refuse a suite that raised a deprecation or notice. Pest prints them and passes, whatever phpunit.xml asks for."""
     log = work/'application.log'
     try:
-        checked_run([php, work/'package/bin/check-junit.php', work/'junit.xml', log], work, environment, work/'report.log')
+        checked_run([php, work/'package/bin/check-junit.php', work/'junit.xml', log, '--host'], work, environment, work/'report.log')
     except CommandError as error:
         raise CommandError(f'The application suite did not pass cleanly; see {log}', log) from error
 
