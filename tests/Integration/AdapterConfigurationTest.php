@@ -103,6 +103,17 @@ it('publishes the opt-in integration defaults and preserves application service 
     }
 })->skip(! class_exists(ContainerBuilder::class) || ! interface_exists(\Symfony\Component\Form\FormTypeInterface::class) || ! interface_exists(\Symfony\Component\Serializer\Normalizer\NormalizerInterface::class) || ! class_exists(\Symfony\Component\Validator\Constraint::class), 'Optional Symfony components are absent.');
 
+it('masks serialized identifiers when the bundle is configured to', function (): void {
+    $vat = \Stdnum\RO\Vat::parse('11111110');
+    foreach (['masked' => $vat->format(\Stdnum\RO\VatFormat::Masked), 'canonical' => $vat->value()] as $representation => $expected) {
+        $container = new ContainerBuilder();
+        (new StdnumExtension())->load([['serializer' => ['enabled' => true, 'representation' => $representation]]], $container);
+        $container->getDefinition(IdentifierNormalizer::class)->setPublic(true);
+        $container->compile();
+        expect($container->get(IdentifierNormalizer::class)->normalize($vat))->toBe($expected);
+    }
+})->skip(! class_exists(ContainerBuilder::class) || ! interface_exists(\Symfony\Component\Serializer\Normalizer\NormalizerInterface::class), 'Optional Symfony components are absent.');
+
 it('checks every merged serializer block without echoing application values', function (): void {
     $extension = new StdnumExtension();
     $container = new ContainerBuilder();
