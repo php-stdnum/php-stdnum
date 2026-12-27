@@ -27,7 +27,7 @@ final class Kernel extends BaseKernel
 {
     private readonly string $cache;
 
-    public function __construct(private readonly bool $lateTypeConfig = false, private readonly bool $deferConnections = false, private readonly bool $multipleContexts = false, private readonly bool $conflictingTag = false, private readonly bool $lateTypeProvider = false)
+    public function __construct(private readonly bool $lateTypeConfig = false, private readonly bool $deferConnections = false, private readonly bool $multipleContexts = false, private readonly bool $conflictingTag = false, private readonly bool $lateTypeProvider = false, private readonly bool $decoratedFactory = false)
     {
         parent::__construct('test', true);
         $this->cache = (getenv('STDNUM_DOCTRINE_ENV') ?: sys_get_temp_dir()).'/var/kernel-'.bin2hex(random_bytes(8));
@@ -85,7 +85,13 @@ final class Kernel extends BaseKernel
     {
         $multipleContexts = $this->multipleContexts;
         $conflictingTag = $this->conflictingTag;
-        $loader->load(static function (ContainerBuilder $container) use ($multipleContexts, $conflictingTag): void {
+        $decoratedFactory = $this->decoratedFactory;
+        $loader->load(static function (ContainerBuilder $container) use ($multipleContexts, $conflictingTag, $decoratedFactory): void {
+            if ($decoratedFactory) {
+                $container->register('stdnum.test.decorated_factory', DecoratedConnectionFactory::class)
+                    ->setDecoratedService('doctrine.dbal.connection_factory')
+                    ->setArguments([new Reference('.inner')]);
+            }
             if (self::usesTypeLocator()) {
                 $container->register('stdnum.test.tagged_type', StringType::class)
                     ->setShared(false)
@@ -139,5 +145,22 @@ final class Kernel extends BaseKernel
     protected function getContainerClass(): string
     {
         return 'StdnumDoctrine'.md5($this->cache).'Container';
+    }
+}
+
+/** An application service around DoctrineBundle's connection factory. */
+final class DecoratedConnectionFactory
+{
+    public static int $calls = 0;
+
+    public function __construct(private readonly object $inner)
+    {
+    }
+
+    public function createConnection(#[\SensitiveParameter] mixed ...$arguments): Connection
+    {
+        self::$calls++;
+
+        return $this->inner->createConnection(...$arguments);
     }
 }

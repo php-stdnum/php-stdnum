@@ -14,6 +14,7 @@ use Stdnum\Doctrine\IdentifierTypeRegistry;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Registry\Registry;
 use Stdnum\Symfony\DependencyInjection\StdnumExtension;
+use Stdnum\Tests\Integration\DoctrineApplication\DecoratedConnectionFactory;
 use Stdnum\Tests\Integration\DoctrineApplication\IdentifierRecord;
 use Stdnum\Tests\Integration\DoctrineApplication\Kernel;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
@@ -143,6 +144,34 @@ it('refuses a foreign global type registered after compilation before first conn
         Type::getTypeRegistry()->override('stdnum_ro_cnp', $foreign);
         expect(fn () => $kernel->getContainer()->get('stdnum.test.connection')->executeQuery('SELECT 1'))->toThrow(LogicException::class);
         expect(Type::getType('stdnum_ro_cnp'))->toBe($foreign);
+    } finally {
+        Type::getTypeRegistry()->override('stdnum_ro_cnp', $original);
+        $kernel->shutdown();
+    }
+});
+
+it('keeps an application decorator of the connection factory behind the guard', function (): void {
+    $kernel = new Kernel(decoratedFactory: true);
+    try {
+        DecoratedConnectionFactory::$calls = 0;
+        $kernel->boot();
+        $connection = $kernel->getContainer()->get('stdnum.test.connection');
+        $valid = IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid'];
+        expect($connection->executeQuery('SELECT 1')->fetchOne())->toBe(1);
+        expect($connection->convertToPHPValue($valid, 'stdnum_ro_cnp'))->toBeInstanceOf(\Stdnum\RO\Cnp\Cnp::class);
+        expect(DecoratedConnectionFactory::$calls)->toBe(1);
+    } finally {
+        $kernel->shutdown();
+    }
+
+    $original = Type::getType('stdnum_ro_cnp');
+    $kernel = new Kernel(deferConnections: true, decoratedFactory: true);
+    try {
+        $kernel->boot();
+        Type::getTypeRegistry()->override('stdnum_ro_cnp', new StringType());
+        DecoratedConnectionFactory::$calls = 0;
+        expect(fn () => $kernel->getContainer()->get('stdnum.test.connection')->executeQuery('SELECT 1'))->toThrow(LogicException::class);
+        expect(DecoratedConnectionFactory::$calls)->toBe(0);
     } finally {
         Type::getTypeRegistry()->override('stdnum_ro_cnp', $original);
         $kernel->shutdown();
