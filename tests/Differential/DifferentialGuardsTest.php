@@ -193,6 +193,9 @@ it('refuses an input file that would leave the corpus without its values', funct
         ->and($diagnostic)->toContain($path.': '.$reason)
         ->and($rows)->toBeNull();
 })->with([
+    'only empty strings' => ['tests/Reality/corpora/broken.json', '{"values": [""]}', 'no input values'],
+    'only oversized inputs' => ['tests/Oracle/fixtures/broken.json', '[{"input": "'.str_repeat('x', 4097).'"}]', 'no input values'],
+    'no usable probe' => ['tests/Differential/corpora/broken.json', '{"values": ["", "'.str_repeat('x', 4097).'"]}', 'no input values'],
     'truncated corpus' => ['tests/Reality/corpora/broken.json', '{"values": ["issued value"', 'Syntax error'],
     'corpus without values' => ['tests/Reality/corpora/broken.json', '{"value": ["issued value"]}', 'no input values'],
     'corpus with an empty list' => ['tests/Reality/corpora/broken.json', '{"values": []}', 'no input values'],
@@ -201,3 +204,16 @@ it('refuses an input file that would leave the corpus without its values', funct
     'truncated probe corpus' => ['tests/Differential/corpora/broken.json', '{"values": ["probe value"', 'Syntax error'],
     'probe corpus with numbers' => ['tests/Differential/corpora/broken.json', '{"values": [1, 2]}', 'no input values'],
 ]);
+
+it('keeps admissible strings even when it discards other values from the same file', function (): void {
+    $limit = str_repeat('x', 4096);
+    $large = $limit.'x';
+    [$exit, $diagnostic, $rows] = builtCorpus([
+        'tests/Reality/corpora/mixed.json' => json_encode(['values' => ['', '0', $limit, $large]], JSON_THROW_ON_ERROR),
+    ]);
+
+    expect($exit)->toBe(0, $diagnostic)
+        ->and($rows)->toContain('0', $limit)
+        ->and($rows)->not->toContain('')
+        ->and($rows)->not->toContain($large);
+});
