@@ -157,7 +157,8 @@ it('protects SIN input parameters and typed exception factories', function (): v
     foreach (['invalidFormat', 'invalidLength', 'invalidComponent', 'invalidChecksum'] as $method) {
         expect((new ReflectionMethod(InvalidSinException::class, $method))->getParameters()[0]->getAttributes(SensitiveParameter::class))->toHaveCount(1);
         $exception = InvalidSinException::$method(' 193-456-789 ');
-        expect($exception->value)->toBe(' 193-456-789 ')->and($exception->getMessage())->not->toContain('193456789', '193-456-789');
+        expect($exception->value)->toBe(' 193-456-789 ')
+            ->and($exception->getMessage())->not->toContain('193456789')->not->toContain('193-456-789');
     }
 });
 

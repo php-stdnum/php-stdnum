@@ -9,6 +9,7 @@ declare(strict_types=1);
 use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
+use Stdnum\Tests\Reality\CorpusRouting;
 use Stdnum\Tests\Reality\RealityCorpus;
 use Stdnum\Tests\Reality\VatRealityRouting;
 
@@ -17,30 +18,11 @@ abstract class RealityRoutingNationalOnly implements NationalVatNumber
 {
 }
 
-/** @return list<string> */
-function expectedViesCorpusFilenames(): array
-{
-    // Independent service population: every existing EU file, including both
-    // DK and LV siblings. Values are read from each actual file, never retyped.
-    return [
-        'at-vat-issued.json', 'be-vat-issued.json', 'bg-vat-issued.json',
-        'cy-vat-issued.json', 'cz-vat-issued.json', 'de-vat-issued.json',
-        'dk-vat-issued.json', 'dk-vat-se-numbers-issued.json', 'ee-vat-issued.json',
-        'es-vat-issued.json', 'fi-vat-issued.json', 'fr-vat-issued.json',
-        'gr-vat-issued.json', 'hr-vat-issued.json', 'hu-vat-issued.json',
-        'ie-vat-issued.json', 'it-vat-issued.json', 'lt-vat-issued.json',
-        'lu-vat-issued.json', 'lv-vat-issued.json', 'lv-vat-register-issued.json',
-        'mt-vat-issued.json', 'nl-vat-issued.json', 'pl-vat-issued.json',
-        'pt-vat-issued.json', 'ro-vat-issued.json', 'se-vat-issued.json',
-        'si-vat-issued.json', 'sk-vat-issued.json',
-    ];
-}
-
 /** @param list<RealityCorpus> $corpora */
 function assertOriginalViesCorpusPopulation(array $corpora): void
 {
     $expected = [];
-    foreach (expectedViesCorpusFilenames() as $name) {
+    foreach (CorpusRouting::PROBED['VIES'] as $name) {
         $file = __DIR__.'/corpora/'.$name;
         $raw = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
         $expected[$name] = [$file, $raw['identifier'], $raw['country'], $raw['expectation'], $raw['values']];
@@ -163,11 +145,10 @@ it('keeps offline-only evidence out of an unavailable live technical probe', fun
             };
         }
     }
+    foreach (['AD', 'BA', 'BH', 'CA', 'CH', 'EG', 'FO', 'GB', 'IN', 'IS', 'JP', 'NO', 'OM', 'ZA'] as $country) {
+        expect(array_column($calls, 0))->not->toContain($country);
+    }
     expect($calls)->toHaveCount(1813)
-        ->and(array_column($calls, 0))->not->toContain('NO')
-        ->and(array_column($calls, 0))->not->toContain('CH')
-        ->and(array_column($calls, 0))->not->toContain('GB')
-        ->and(array_column($calls, 0))->not->toContain('AD', 'BA', 'BH', 'CA', 'EG', 'FO', 'IS', 'JP', 'OM', 'ZA')
         ->and($liveConfirmed)->toBe(0)
         ->and($liveInvalid)->toBe(0)
         ->and($liveIndeterminate)->toBe(1813);

@@ -46,7 +46,7 @@ jobs:
           {
             echo '### VIES corpus replay'
             echo
-            sed -n -E '/^VIES (result|transport|corpus counters):|VIES-valid=|[0-9] FALSE (POSITIVE|NEGATIVE)|^Offline replay disagreement|^REALITY GATE FAILED/s/^/    /p' "$log"
+            sed -n -E '/^VIES (result|transport|corpus counters):|^Corpus routing: VIES probe exists|VIES-valid=|[0-9] FALSE (POSITIVE|NEGATIVE)|^Offline replay disagreement|^REALITY GATE FAILED/s/^/    /p' "$log"
           } >> "$GITHUB_STEP_SUMMARY"
           if (( rc != 0 )); then
             echo 'VIES check failed. See the corpus results and step log.' >> "$GITHUB_STEP_SUMMARY"

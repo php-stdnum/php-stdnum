@@ -149,7 +149,8 @@ it('protects all native inputs and typed exception-factory parameters', function
     foreach (['invalidFormat', 'invalidLength', 'invalidComponent', 'invalidChecksum'] as $method) {
         expect((new ReflectionMethod(InvalidTfnException::class, $method))->getParameters()[0]->getAttributes(SensitiveParameter::class))->toHaveCount(1);
         $exception = InvalidTfnException::$method(' 123 456 781 ');
-        expect($exception->value)->toBe(' 123 456 781 ')->and($exception->getMessage())->not->toContain('123456781', '123 456 781');
+        expect($exception->value)->toBe(' 123 456 781 ')
+            ->and($exception->getMessage())->not->toContain('123456781')->not->toContain('123 456 781');
     }
 });
 
@@ -175,7 +176,8 @@ it('protects captured exception and wrong-native-selector TypeError trace argume
                         }
                     }
                 }
-                expect($frames)->toBeGreaterThan(0)->and($exception->getMessage())->not->toContain('123456782', '123 456 781')
+                expect($frames)->toBeGreaterThan(0)->and($exception->getMessage())->not->toContain('123456782')
+                    ->not->toContain('123456781')->not->toContain('123 456 781')
                     ->and($exception->getPrevious())->toBeNull();
             }
         }

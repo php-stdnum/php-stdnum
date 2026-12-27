@@ -10,6 +10,7 @@ parameters:
         - tests/Oracle/live-differential.php
         # Include authority corpus loaders and probes.
         - tests/Reality/RealityCorpus.php
+        - tests/Reality/CorpusRouting.php
         - tests/Reality/GleifEvidence.php
         - tests/Reality/RealityGate.php
         - tests/Reality/RealityHttp.php

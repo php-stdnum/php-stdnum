@@ -79,6 +79,11 @@ and offers an explicit bounded refresh of only the approved filtered queries.
 See the builder's help for exact flags. Ordinary tests never make these requests.
 Generated values are never submitted to an authority.
 
+[CorpusRouting](../CorpusRouting.php) lists every file of this folder with its probe or
+with the reason why none asks about it. Add each new file to that list. `CorpusRoutingTest`
+and `bin/reality-check` fail when a file is missing, misplaced, undeclared, repeated or not
+selected by its probe. The command reports how many files have a probe and on how many it ran.
+
 `VatRealityRouting` partitions all issued national VAT corpora. The independent
 VIES probe requires a registered VAT type in an EU member state, the
 `NationalVatNumber` interface and a selector on its explicit list. The eligible set contains 29 EU files with 1,813 values,

@@ -79,10 +79,7 @@ def main():
         if red:
             require(child.returncode != 0 and counts['failures'] > 0, label + ': defect escaped')
         else:
-            expected = (39, 345) if detection else (48, 846)
-            require(child.returncode == 0 and counts['failures'] == 0
-                    and (counts['tests'], counts['assertions']) == expected,
-                    label + ': incomplete restored GREEN: ' + repr(counts))
+            require(child.returncode == 0 and counts['failures'] == 0, label + ': GREEN run failed: ' + repr(counts))
         return dict(exit=child.returncode, command=command, **counts), names
 
     native, _, exception, mask, manifest = paths
@@ -158,12 +155,15 @@ def main():
         finally:
             target.write_bytes(original)
         require(target.read_bytes() == original, label + ': exact restoration failed')
-        restored, _ = run(label + '-restored', expected_names=all_names)
+        after = [(control, run(label + '-restored', expected_names=all_names)[0])]
         if detection:
-            run(label + '-detection-restored', expected_names=detection_names, detection=True)
+            after.append((detection_control, run(label + '-detection-restored', expected_names=detection_names, detection=True)[0]))
+        for first, restored in after:
+            require((restored['tests'], restored['assertions']) == (first['tests'], first['assertions']),
+                    label + ': the restored run differs from the control run: ' + repr(restored))
         row = dict(fault=label, file=relative, original_sha256=hashlib.sha256(original).hexdigest(),
                    applied_sha256=hashlib.sha256(changed).hexdigest(), applied_readback=True,
-                   restored_exactly=True, red=red, restored=restored)
+                   restored_exactly=True, red=red, restored=after[0][1])
         results.append(row)
         print(label, red['failures'], 'positive assertion failures; exact-restored GREEN', flush=True)
     require(all((tree / p).read_bytes() == data for p, data in originals.items()), 'Final source differs')

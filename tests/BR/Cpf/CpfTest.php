@@ -153,7 +153,8 @@ it('protects every CPF entrypoint and exception factory with SensitiveParameter'
     foreach (['invalidFormat', 'invalidLength', 'invalidComponent', 'invalidChecksum'] as $method) {
         expect((new ReflectionMethod(InvalidCpfException::class, $method))->getParameters()[0]->getAttributes(SensitiveParameter::class))->toHaveCount(1);
         $exception = InvalidCpfException::$method(' 000.000.001-92 ');
-        expect($exception->value)->toBe(' 000.000.001-92 ')->and($exception->getMessage())->not->toContain('00000000192', '000.000.001-92');
+        expect($exception->value)->toBe(' 000.000.001-92 ')
+            ->and($exception->getMessage())->not->toContain('00000000192')->not->toContain('000.000.001-92');
     }
 });
 

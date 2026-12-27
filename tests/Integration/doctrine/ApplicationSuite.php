@@ -597,7 +597,8 @@ it('interleaves independent EntityManagers and different identifier mappings wit
 
 it('keeps interleaved connection columns and generated flyweights independent across identifier types', function (): void {
     $observed = [];
-    expect(function () use (&$observed): void {
+    $failure = null;
+    try {
         IdentifierTypeRegistry::registerAll();
         $connections = [
             DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]),
@@ -618,7 +619,10 @@ it('keeps interleaved connection columns and generated flyweights independent ac
                 $connection->close();
             }
         }
-    })->not->toThrow(Throwable::class);
+    } catch (Throwable $caught) {
+        $failure = $caught;
+    }
+    expect($failure)->toBeNull();
     $expected = [];
     foreach (['ro.cnp', 'eu.vat', 'ro.vat', 'ro.cnp'] as $id) {
         $entry = Registry::resolve($id);

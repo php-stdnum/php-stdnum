@@ -37,6 +37,31 @@ function repoRoot(): string
     return dirname(__DIR__, 2);
 }
 
+/**
+ * Run the corpus builder on a tree that holds only the given files.
+ *
+ * @param array<string, string> $files contents by relative path
+ * @return array{int, string, mixed} exit status, diagnostic, and the corpus or null when none was written
+ */
+function builtCorpus(array $files): array
+{
+    $work = sys_get_temp_dir().'/stdnum-corpus-'.bin2hex(random_bytes(8));
+    try {
+        foreach ($files as $path => $contents) {
+            @mkdir(dirname($work.'/'.$path), 0700, true);
+            file_put_contents($work.'/'.$path, $contents);
+        }
+        $process = proc_open([PHP_BINARY, repoRoot().'/bin/build-differential-corpus', $work, $work.'/inputs.json'], [2 => ['pipe', 'w']], $pipes);
+        $diagnostic = (string) stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        $exit = proc_close($process);
+
+        return [$exit, $diagnostic, is_file($work.'/inputs.json') ? json_decode((string) file_get_contents($work.'/inputs.json'), true) : null];
+    } finally {
+        @exec('rm -rf '.escapeshellarg($work));
+    }
+}
+
 it('GUARD 1 refuses two arms that are the same tree', function (): void {
     // Both arms point to the same checkout.
     $arm = new Arm(repoRoot(), 'head');
@@ -140,25 +165,39 @@ it('emits one format observation per type and input, so the stream cannot shift'
 });
 
 it('mutates whole Unicode characters in the differential corpus', function (): void {
-    $work = sys_get_temp_dir().'/stdnum-corpus-'.bin2hex(random_bytes(8));
-    $fixtures = $work.'/tests/Oracle/fixtures';
-    mkdir($fixtures, 0700, true);
-    try {
-        file_put_contents($fixtures.'/unicode.json', json_encode([['input' => 'éA']], JSON_THROW_ON_ERROR));
-        $process = proc_open([PHP_BINARY, repoRoot().'/bin/build-differential-corpus', $work, $work.'/inputs.json'], [2 => ['pipe', 'w']], $pipes);
-        $diagnostic = stream_get_contents($pipes[2]);
-        fclose($pipes[2]);
-        expect(proc_close($process))->toBe(0, $diagnostic);
-        $rows = json_decode(file_get_contents($work.'/inputs.json'), true, flags: JSON_THROW_ON_ERROR);
-        expect($rows)->toContain('éA', '0A', 'é0', 'A', 'é');
-    } finally {
-        if (is_file($work.'/inputs.json')) {
-            unlink($work.'/inputs.json');
-        }
-        unlink($fixtures.'/unicode.json');
-        rmdir($fixtures);
-        rmdir(dirname($fixtures));
-        rmdir($work.'/tests');
-        rmdir($work);
-    }
+    [$exit, $diagnostic, $rows] = builtCorpus(['tests/Oracle/fixtures/unicode.json' => json_encode([['input' => 'éA']], JSON_THROW_ON_ERROR)]);
+
+    expect($exit)->toBe(0, $diagnostic)
+        ->and($rows)->toContain('éA', '0A', 'é0', 'A', 'é');
 });
+
+it('takes the values of a corpus and the inputs of a fixture, and nothing else', function (): void {
+    [$exit, $diagnostic, $rows] = builtCorpus([
+        'tests/Reality/corpora/issued.json' => '{"note": "corpus note", "values": ["issued value"]}',
+        'tests/Oracle/fixtures/verdicts.json' => '[{"input": "fixture input", "note": "fixture note"}]',
+        'tests/Differential/corpora/probe.json' => '{"values": ["probe value"]}',
+    ]);
+
+    expect($exit)->toBe(0, $diagnostic)
+        ->and($rows)->toContain('issued value', 'fixture input', 'probe value')
+        ->and($rows)->not->toContain('corpus note')
+        ->and($rows)->not->toContain('fixture note');
+});
+
+it('refuses an input file that would leave the corpus without its values', function (string $path, string $contents, string $reason): void {
+    // Skipping the file would only make the corpus smaller, and a comparison over the rest
+    // reports its zero in the same words.
+    [$exit, $diagnostic, $rows] = builtCorpus(['tests/Oracle/fixtures/usable.json' => '[{"input": "fixture input"}]', $path => $contents]);
+
+    expect($exit)->toBe(1)
+        ->and($diagnostic)->toContain($path.': '.$reason)
+        ->and($rows)->toBeNull();
+})->with([
+    'truncated corpus' => ['tests/Reality/corpora/broken.json', '{"values": ["issued value"', 'Syntax error'],
+    'corpus without values' => ['tests/Reality/corpora/broken.json', '{"value": ["issued value"]}', 'no input values'],
+    'corpus with an empty list' => ['tests/Reality/corpora/broken.json', '{"values": []}', 'no input values'],
+    'truncated fixture' => ['tests/Oracle/fixtures/broken.json', '[{"input": "fixture input"}', 'Syntax error'],
+    'fixture without inputs' => ['tests/Oracle/fixtures/broken.json', '[{"valid": true}]', 'no input values'],
+    'truncated probe corpus' => ['tests/Differential/corpora/broken.json', '{"values": ["probe value"', 'Syntax error'],
+    'probe corpus with numbers' => ['tests/Differential/corpora/broken.json', '{"values": [1, 2]}', 'no input values'],
+]);

@@ -28,7 +28,7 @@ it('refuses a span that cannot fit an int instead of failing on the return type'
     expect(fn () => (new Random(1))->nextInt(-1, PHP_INT_MAX))->toThrow(InvalidArgumentException::class);
     // The widest span that still fits an int is accepted, so the guard is a
     // boundary and not a blanket refusal of large ranges.
-    expect(fn () => (new Random(1))->nextInt(PHP_INT_MIN, -2))->not->toThrow(InvalidArgumentException::class);
+    expect((new Random(1))->nextInt(PHP_INT_MIN, -2))->toBeLessThanOrEqual(-2);
 });
 
 it('draws both endpoints of a two-value range with large positive bounds', function (): void {

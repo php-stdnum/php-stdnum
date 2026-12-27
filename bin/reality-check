@@ -21,6 +21,7 @@ declare(strict_types=1);
 
 require __DIR__.'/../vendor/autoload.php';
 
+use Stdnum\Tests\Reality\CorpusRouting;
 use Stdnum\Tests\Reality\IrishVatHarvest;
 use Stdnum\Tests\Reality\RealityCorpus;
 use Stdnum\Tests\Reality\RealityGate;
@@ -128,6 +129,16 @@ if ($corpora === []) {
     exit(1);
 }
 
+// Settle where each file goes before the replay and the live lookups.
+$problems = CorpusRouting::problems();
+foreach ($problems as $problem) {
+    fwrite(STDERR, "REALITY GATE FAILED — {$problem}\n");
+}
+if ($problems !== []) {
+    exit(1);
+}
+$routing = new CorpusRouting();
+
 $offlineFailed = false;
 
 /** Corpora where no value could be confirmed by the authority. */
@@ -164,6 +175,7 @@ if ($offlineFailed) {
 }
 
 if (! $live) {
+    fwrite(STDOUT, "\n".implode("\n", $routing->report())."\n");
     if ($offlineFailed) {
         exit(1);
     }
@@ -189,7 +201,7 @@ foreach ($vatRouting['vies'] as $corpus) {
     $offenders = [];
 
     foreach ($corpus->values as $value) {
-        $verdict = $probe->check($corpus->country, $value);
+        $verdict = $routing->record($corpus, $probe->check($corpus->country, $value));
 
         if ($verdict === RealityVerdict::Indeterminate) {
             $indeterminate++;
@@ -250,6 +262,7 @@ fwrite(STDOUT, sprintf(
     $liveInconclusive,
     count($vatRouting['offlineOnly']),
 ));
+fwrite(STDOUT, implode("\n", $routing->report())."\n");
 
 $result = match (true) {
     $totalRejected > 0 => sprintf('DISAGREEMENT — the library rejected %d VIES-confirmed values.', $totalRejected),

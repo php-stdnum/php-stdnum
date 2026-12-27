@@ -21,11 +21,18 @@ if (! $cases || count($cases) !== (int) $suite['tests']) {
 }
 
 $assertions = 0;
+$names = [];
 foreach ($cases as $case) {
     $count = (string) $case['assertions'];
+    $name = $case['class'].'::'.$case['name'];
     if (! ctype_digit($count) || (int) $count === 0 || count($case->children()) > 0) {
-        throw new RuntimeException('Failed, skipped, incomplete or risky test: '.$case['class'].'::'.$case['name']);
+        throw new RuntimeException('Failed, skipped, incomplete or risky test: '.$name);
     }
+    // PHPUnit leaves the data set out of the name when a test description contains a dollar sign.
+    if (isset($names[$name])) {
+        throw new RuntimeException('Two tests share a name, so a failure would not tell them apart: '.$name);
+    }
+    $names[$name] = true;
     $assertions += (int) $count;
 }
 

@@ -57,8 +57,6 @@ def run(label, *, red=False, selection=None, expected_names=None):
     counts = dict(tests=len(cases), assertions=sum(int(case.get('assertions', 0)) for case in cases), failures=sum(len(case.findall('failure')) for case in cases), errors=sum(len(case.findall('error')) for case in cases), skipped=sum(len(case.findall('skipped')) for case in cases))
     require(counts['tests'] > 0 and counts['assertions'] > 0, label + ': empty population')
     require(counts['errors'] == counts['skipped'] == 0, label + ': error/skip is not behavioral discrimination: ' + repr(counts))
-    if selection is None:
-        require(counts['tests'] == 109, label + ': incomplete native population ' + repr(counts))
     if expected_names is not None:
         require(names == expected_names, label + ': changed/truncated selected population')
     if red:
@@ -116,6 +114,7 @@ for label, relative, before, after, selection, occurrences in faults:
         target.write_bytes(original)
     require(target.read_bytes() == original, label + ': restoration differs')
     restored, _ = run(label + '-restored-green', expected_names=names)
+    require(restored == control, label + ': the restored run differs from the control run: ' + repr(restored))
     row = dict(fault=label, file=relative, applied_sha256=hashlib.sha256(changed).hexdigest(), restored_sha256=hashlib.sha256(original).hexdigest(), read_back=True, exact_restoration=True, failed=failed, restored=restored)
     results.append(row)
     print(json.dumps(row), flush=True)

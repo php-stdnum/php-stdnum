@@ -60,14 +60,12 @@ def main():
         counts = dict(tests=len(cases), assertions=sum(int(case.get('assertions', 0)) for case in cases), failures=sum(len(case.findall('failure')) for case in cases), errors=sum(len(case.findall('error')) for case in cases), skipped=sum(len(case.findall('skipped')) for case in cases))
         require(counts['tests'] > 0 and counts['assertions'] > 0, label + ': empty test population')
         require(counts['errors'] == counts['skipped'] == 0, label + ': bootstrap/error/skip is not behavioral discrimination ' + repr(counts))
-        if selection is None:
-            require(counts['tests'] == 2405, label + ': incomplete native population ' + repr(counts))
         if expected_names is not None:
             require(names == expected_names, label + ': changed/truncated test population')
         if red:
             require(child.returncode != 0 and counts['failures'] > 0, label + ': source fault did not discriminate')
         else:
-            require(child.returncode == 0 and counts['failures'] == 0 and counts['assertions'] == 67849, label + ': complete restored population failed ' + repr(counts))
+            require(child.returncode == 0 and counts['failures'] == 0, label + ': complete restored population failed ' + repr(counts))
         return dict(exit=child.returncode, **counts), names
 
     fnr, dnr, exception, checksum, components, faker = paths
@@ -128,6 +126,7 @@ def main():
             target.write_bytes(original)
         require(target.read_bytes() == original, label + ': restoration differs')
         restored, _ = run(label + '-restored', expected_names=names)
+        require(restored == control, label + ': the restored run differs from the control run: ' + repr(restored))
         row = {'fault': label, 'file': relative, 'applied_sha256': hashlib.sha256(changed).hexdigest(), 'restored_sha256': hashlib.sha256(original).hexdigest(), 'applied_readback': True, 'restored_exactly': True, 'failed': failed, 'restored': restored}
         results.append(row)
         print(json.dumps(row), flush=True)

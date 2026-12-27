@@ -61,10 +61,10 @@ it('returns every RRN calendar candidate at UTC midnight in a non-UTC process', 
     $zone = date_default_timezone_get();
     try {
         date_default_timezone_set('Pacific/Kiritimati');
-        foreach (['00100911307', '84022911814'] as $code) {
-            foreach (Rrn::parse($code)->birthDateCandidates() as $date) {
-                expect($date->format('H:i:s e'))->toBe('00:00:00 UTC');
-            }
+        // The control digits fit one century of the first number and two of the second.
+        foreach ([['00100911307', ['2000-10-09']], ['84022911814', ['1984-02-29', '1884-02-29']]] as [$code, $days]) {
+            $candidates = array_map(static fn (DateTimeImmutable $date): string => $date->format('Y-m-d H:i:s e'), Rrn::parse($code)->birthDateCandidates());
+            expect($candidates)->toBe(array_map(static fn (string $day): string => $day.' 00:00:00 UTC', $days));
         }
     } finally {
         date_default_timezone_set($zone);

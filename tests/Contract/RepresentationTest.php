@@ -41,7 +41,7 @@ it('preserves canonical text across value and presentation boundaries', function
 
 it('validates restored text and hides rejected native payloads from diagnostics', function (): void {
     $marker = 'bad-passport-input';
-    foreach ([[], ['value' => 17], ['value' => $marker]] as $payload) {
+    foreach ([[], ['value' => 17], ['value' => [$marker]], ['number' => $marker], ['value' => $marker]] as $payload) {
         $target = (new ReflectionClass(\Stdnum\US\Passport::class))->newInstanceWithoutConstructor();
         try {
             $target->__unserialize($payload);
@@ -68,8 +68,10 @@ it('preserves the supplied civil day and revalidates the dated payload', functio
             $target->__unserialize($payload);
             test()->fail('A malformed reference day or invalid identifier must be rejected.');
         } catch (InvalidArgumentException|\Stdnum\TW\InvalidTaxCodeException $error) {
-            expect($error->getMessage())->not->toContain('21000301QX', 'bad-dated-input')
-                ->and($error->getPrevious())->toBeNull();
+            foreach (['21000301QX', 'bad-dated-input'] as $input) {
+                expect(\Stdnum\Tests\Contract\InvalidInputs::leak($error->getMessage(), $input))->toBeNull();
+            }
+            expect($error->getPrevious())->toBeNull();
         }
     }
 });
@@ -89,7 +91,8 @@ it('restores corroboration for checked and unchecked lexical branches', function
 it('restores every registered identifier only by validating its text again', function (string $class, array $sample): void {
     $clock = IdentifierSamples::now();
     $object = (new IdentifierCodec($class, now: $clock))->parse($sample['valid']);
-    $payloads = [[], ['value' => 17], ['value' => ''], ['value' => $sample['invalid']]];
+    // The last payload holds a valid sample under an unknown key, so the restore path refuses it in its own words.
+    $payloads = [[], ['value' => 17], ['value' => ''], ['value' => $sample['invalid']], ['number' => $sample['valid']]];
     if (in_array($class, [\Stdnum\RO\Cnp\Cnp::class, \Stdnum\IT\CodiceFiscale\CodiceFiscale::class], true)) {
         $payloads = [...$payloads, ['value' => $sample['valid']], ['value' => $sample['valid'], 'reference' => '2026-06-15'], ['value' => $sample['invalid'], 'reference' => $clock]];
     }
@@ -99,7 +102,9 @@ it('restores every registered identifier only by validating its text again', fun
             $target->__unserialize($payload);
             test()->fail('An altered serialized identifier was restored.');
         } catch (InvalidArgumentException|InvalidNumberException $error) {
-            expect($error->getPrevious())->toBeNull();
+            expect($error->getPrevious())->toBeNull()
+                ->and(\Stdnum\Tests\Contract\InvalidInputs::leak($error->getMessage(), $sample['valid']))->toBeNull()
+                ->and(\Stdnum\Tests\Contract\InvalidInputs::leak($error->getMessage(), $sample['invalid']))->toBeNull();
         }
     }
     // Earlier payloads of the identifiers without a sensitive marker held PHP's default object properties,

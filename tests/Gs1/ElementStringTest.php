@@ -124,10 +124,16 @@ it('protects GS1 messages in implicit surfaces and malformed-input exception arg
         ->and(print_r($message, true))->not->toContain($marker)
         ->and(var_export($message, true))->not->toContain($marker)
         ->and(json_encode($message, JSON_THROW_ON_ERROR))->toBe('{}')
-        ->and((array) $message)->not->toContain($marker)
-        ->and(fn () => (string) $message)->toThrow(Error::class)
-        ->and(fn () => serialize($message))->toThrow(LogicException::class)
-        ->and(fn () => $message->__unserialize([$marker]))->toThrow(LogicException::class);
+        ->and(print_r((array) $message, true))->not->toContain($marker)
+        ->and(fn () => (string) $message)->toThrow(Error::class);
+    foreach ([fn () => serialize($message), fn () => $message->__unserialize([$marker])] as $refused) {
+        try {
+            $refused();
+            test()->fail('Expected native serialization to stay disabled in both directions.');
+        } catch (LogicException $e) {
+            expect($e->getMessage())->not->toContain($marker);
+        }
+    }
     $previous = ini_set('zend.exception_ignore_args', '0');
     try {
         try {

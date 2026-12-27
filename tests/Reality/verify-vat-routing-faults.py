@@ -77,7 +77,7 @@ def main():
         $calls = array_map(static fn (string $line): array => json_decode($line, true, 512, JSON_THROW_ON_ERROR), file((string) getenv('STDNUM_ROUTING_CALLS'), FILE_IGNORE_NEW_LINES));
         expect($calls)->toHaveCount(1813);
         foreach ($calls as $call) {
-            expect($call['url'])->not->toContain('/ms/NO/', '/ms/GB/');
+            expect($call['url'])->not->toContain('/ms/NO/')->not->toContain('/ms/GB/');
         }
         expect($output)->toContain('no-vat-issued.json source=Brønnøysundregistrene endpoint=https://data.brreg.no/enhetsregisteret/api/enheter values=4 observed=', 'OFFLINE-ONLY authority evidence; replayed offline; no live provider ran.', 'VIES corpus counters: eligible=29 live-confirmed=0 live-inconclusive=29; offline-only=13 (excluded from live counters).', '29 corpora were INCONCLUSIVE');
         $corpora = [...Stdnum\\Tests\\Reality\\RealityCorpus::forIdentifier(Stdnum\\NO\\Vat::class), ...Stdnum\\Tests\\Reality\\RealityCorpus::forIdentifier(Stdnum\\GB\\Vat::class)];
@@ -88,14 +88,17 @@ def main():
         expect($output)->toContain('gb-vat-issued.json');
         expect($output)->not->toContain('Reality gate passed:');
         expect(substr_count($output, ' checked  '))->toBe(64);
+        expect($output)->toContain('VIES probe exists for files=29 ran-on=29; values asked=1813 answered=0.', 'KBO probe exists for files=1 ran-on=0; values asked=0 answered=0.');
     });
     ''')
     def run(label, selection, cli=False, red=False):
         if cli:
-            Path(env['STDNUM_ROUTING_CALLS']).unlink(missing_ok=True)
+            Path(env['STDNUM_ROUTING_CALLS']).write_bytes(b'')
             proc = subprocess.run([php, 'bin/reality-check', '--live'], cwd=tree, env=env, capture_output=True)
             Path(env['STDNUM_ROUTING_OUTPUT']).write_bytes(proc.stdout + proc.stderr)
-            if proc.returncode:
+            # The command refuses a route that contradicts the declared one before its first request.
+            refused = red and b'REALITY GATE FAILED' in proc.stderr
+            if proc.returncode and not refused:
                 raise RuntimeError('Technical CLI crashed: ' + str(proc.returncode))
         junit = out / (label + '.xml')
         log = out / (label + '.log')
@@ -115,11 +118,15 @@ def main():
 
     route = 'tests/Reality/VatRealityRouting.php'
     cli = 'bin/reality-check'
+    probe = 'tests/Reality/ViesProbe.php'
     route_test = 'tests/Reality/VatRealityRoutingTest.php'
     cli_test = 'tests/Reality/VatRealityCliControlTest.php'
     faults = [
         ('no-sent-to-vies', route, 'if (self::viesEligible($corpus->identifier)) {', "if ($corpus->country === 'NO' || self::viesEligible($corpus->identifier)) {", cli_test, True),
         ('gb-sent-to-vies', route, 'if (self::viesEligible($corpus->identifier)) {', "if ($corpus->country === 'GB' || self::viesEligible($corpus->identifier)) {", cli_test, True),
+        # A wrong country label keeps the number of calls, so only the checks on each address can notice it.
+        ('ro-asked-as-norway', probe, "return $iso === 'GR' ? 'EL' : $iso;", "return $iso === 'GR' ? 'EL' : ($iso === 'RO' ? 'NO' : $iso);", cli_test, True),
+        ('gr-asked-as-united-kingdom', probe, "return $iso === 'GR' ? 'EL' : $iso;", "return $iso === 'GR' ? 'GB' : $iso;", cli_test, True),
         ('drop-dk-sibling', route, 'foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) {', "foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) { if (basename((string) $corpus->file) === 'dk-vat-issued.json') { continue; }", route_test, False),
         ('drop-lv-sibling', route, 'foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) {', "foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) { if (basename((string) $corpus->file) === 'lv-vat-issued.json') { continue; }", route_test, False),
         ('missing-italy', route, 'foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) {', "foreach (RealityCorpus::ofKind(Kind::Vat, $corpora) as $corpus) { if ($corpus->country === 'IT') { continue; }", route_test, False),
@@ -130,6 +137,7 @@ def main():
         ('missing-no-issued-corpus', 'tests/Reality/corpora/no-vat-issued.json', None, None, 'tests/Reality/CorpusFloorTest.php', False),
         ('missing-gb-issued-corpus', 'tests/Reality/corpora/gb-vat-issued.json', None, None, 'tests/Reality/CorpusFloorTest.php', False),
         ('offline-row-hidden', cli, "fwrite(STDOUT, VatRealityRouting::offlineSummary($corpus).\"\\n\");", '/* offline evidence omitted */', cli_test, True),
+        ('probe-run-not-recorded', cli, '$routing->record($corpus, $probe->check($corpus->country, $value))', '$probe->check($corpus->country, $value)', cli_test, True),
     ]
     results = []
     try:
