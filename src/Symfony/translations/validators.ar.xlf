@@ -34,7 +34,7 @@
       </trans-unit>
       <trans-unit id="input_too_large" resname="stdnum.input_too_large">
         <source>The input is too long to check.</source>
-        <target>المدخلات أطول من أن يتسنى التحقق منها.</target>
+        <target>المدخلات أطول من الحد المسموح به للتحقق منها.</target>
       </trans-unit>
       <trans-unit id="invalid_gender" resname="stdnum.invalid_gender">
         <source>The identifier has an invalid component.</source>
@@ -90,7 +90,7 @@
       </trans-unit>
       <trans-unit id="standalone_7">
         <source>The identifier input exceeds the inspection limit.</source>
-        <target>المدخلات أطول من أن يتسنى التحقق منها.</target>
+        <target>المدخلات أطول من الحد المسموح به للتحقق منها.</target>
       </trans-unit>
       <trans-unit id="standalone_8">
         <source>The value must be a string or a matching identifier object.</source>
@@ -106,7 +106,7 @@
       </trans-unit>
       <trans-unit id="invalid_target" resname="stdnum.invalid_target">
         <source>The target must match the registered identifier class exactly.</source>
-        <target>يجب أن يتطابق الهدف تمامًا مع الفئة المسجّلة للمعرّف.</target>
+        <target>يجب أن يتطابق الهدف تمامًا مع الصنف المسجّل للمعرّف.</target>
       </trans-unit>
       <trans-unit id="invalid_context" resname="stdnum.invalid_context">
         <source>The identifier configuration is invalid.</source>

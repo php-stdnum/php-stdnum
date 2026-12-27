@@ -8,6 +8,10 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 - Thai messages use more familiar words for identifiers and check characters, the usual verb for filling in a form and a clearer configuration error. Thanks to native speaker [@ffe111](https://github.com/ffe111) for the [suggestions](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
 - Uzbek messages use standard technical terms, describe the sex and age indicated by a CNP more naturally and state more clearly when an identifier gives too little information. Thanks to native speaker [@johnprox](https://github.com/johnprox) for reviewing all 52 messages in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+- Arabic messages keep the age unit outside the counted noun, so a limit of 0, 1, 2 or 3 to 10
+  reads correctly; they name the inspection limit instead of an unfinished phrase, use the
+  standard Arabic term for a PHP class and describe a malformed CNP as a verdict on the value
+  rather than on the field's contents.
 
 ## [0.5.1] - 2026-12-23
 
