@@ -390,7 +390,7 @@ it('redacts explicit registries holding foreign application type state on regist
 it('exposes malformed lookup input as a DBAL conversion exception for entity resolution', function (): void {
     $type = new \Stdnum\Doctrine\Types\Generated\RoCnpType();
     try {
-        $type->convertToDatabaseValue('?', new \Doctrine\DBAL\Platforms\SQLitePlatform());
+        $type->convertToDatabaseValue('?', new \Doctrine\DBAL\Platforms\PostgreSQLPlatform());
         test()->fail('Malformed lookup value passed DBAL conversion.');
     } catch (\Doctrine\DBAL\Types\ConversionException $error) {
         expect($error)->toBeInstanceOf(\Stdnum\Doctrine\IdentifierConversionException::class)
