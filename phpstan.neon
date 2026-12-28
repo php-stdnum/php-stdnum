@@ -25,7 +25,6 @@ parameters:
         # ship only as `suggest`/dev dependencies (illuminate/*, symfony/*).
         # Static analysis from the host application — where those packages are
         # first-class — is authoritative. See docs/development/architecture.md.
-        - src/RO/Cnp/Laravel
         - src/RO/Cnp/Symfony
         - src/Laravel
         - src/Symfony

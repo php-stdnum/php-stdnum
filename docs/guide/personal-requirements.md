@@ -55,7 +55,7 @@ $older = new PersonalRequirements(at: $day, minAge: 20);
 echo $older->failure($number)?->value, PHP_EOL; // requirement_mismatch
 ```
 
-Construct a new policy for each moving assessment date. `reference()` returns the original comparison day. Empty policies, negative ages and inverted bounds throw `InvalidArgumentException`. Handle a [failed parse](usage.md#handle-invalid-input) before attempting a comparison.
+In a framework rule, parsing and comparison share the current UTC day on each call. Pass `now` to the rule to use a local day for both. In plain PHP, pass the same instant to the parser and to `failure()`. An explicit `at` on the policy overrides only the comparison day. `reference()` returns that fixed instant or the current UTC time. Empty policies, negative ages and inverted bounds throw `InvalidArgumentException`. Handle a [failed parse](usage.md#handle-invalid-input) before attempting a comparison.
 
 | Result of `failure()` | Meaning | Possible next step |
 | --- | --- | --- |
@@ -91,9 +91,53 @@ echo $band->failure($number)?->value, PHP_EOL; // requirement_unavailable
 echo $young->failure($number)?->value, PHP_EOL; // requirement_mismatch
 ```
 
-Only [Belgian RRN](../reference/be.md#be-rrn-provenance) and [BIS](../reference/be.md#be-bis-provenance) implement `EncodesBirthDateCandidates`. An empty list cannot establish the date. A BIS creation date has a different meaning. Never choose the first candidate by default. For a [Romanian CNP](../reference/ro.md#ro-cnp-provenance), an inferred century can give a compatibility date through `getBirthDate()` while `encodedBirthDate()` and shared civil age remain unavailable.
+[Belgian RRN](../reference/be.md#be-rrn-provenance), [BIS](../reference/be.md#be-bis-provenance) and the [Romanian CNP](../reference/ro.md#ro-cnp-provenance) list their possible dates in `birthDateCandidates()`. The comparison checks every date in the list. An empty list cannot establish the date. A BIS creation date has a different meaning. Never choose the first candidate by default.
 
-A CNP in category 7 or 8 has its own `getBirthDateCandidates()` helper. The shared policy does not use it. A [Mexican CURP](../reference/mx.md#mx-curp-provenance) with a digit at position 17 also lacks a unique encoded birth date. In either case a date or age test alone returns `Unavailable`, even if you could deduce the same minimum age result for every plausible century. Ask for independent evidence when you need a decision. [Compare with an unambiguous CNP](recipes.md#check-a-romanian-cnp).
+A [Mexican CURP](../reference/mx.md#mx-curp-provenance) with a digit at position 17 has neither a definitive date nor a list. A date or age test alone returns `Unavailable`. Ask for independent evidence when you need a decision.
+
+### Romanian CNP without a stated century
+
+A CNP that starts with 7 or 8 belongs to a foreign resident and does not state the century of birth. The library supports births from 1900 up to the day of validation. This example compares two synthetic numbers on 15 June 2026.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\RO\Cnp\Cnp;
+use Stdnum\Semantic\PersonalRequirements;
+
+$at = new \DateTimeImmutable('2026-06-15 UTC');
+$adult = new PersonalRequirements($at, minAge: 18);
+$minor = new PersonalRequirements($at, maxAge: 17);
+$likelyMinor = new PersonalRequirements($at, maxAge: 17, allowInferredBirthDate: true);
+
+foreach (['7050611121013', '7150611121011'] as $text) {
+    $number = Cnp::parse($text, now: $at);
+    foreach ($number->birthDateCandidates() as $date) {
+        echo $date->format('Y '); // 2005 1905, then 2015 1915
+    }
+    foreach ([$adult, $minor, $likelyMinor] as $check) {
+        echo $check->failure($number)->value ?? 'accepted', ' ';
+    }
+    echo PHP_EOL;
+}
+// 2005 1905 accepted requirement_mismatch requirement_mismatch
+// 2015 1915 requirement_unavailable requirement_unavailable accepted
+```
+
+When only one date is possible, such as 11 June 1985 for `7850611121014`, an exact `birthDate` is compared with that date.
+
+`allowInferredBirthDate` lets the age limits use the date that the type itself prefers. The CNP is the only registered type that implements `Stdnum\Contract\InfersBirthDate`. It prefers the most recent possible date. If an application class returns `null` or a date outside its list, the comparison still uses all candidates.
+
+- **The date is a guess.** It proves neither an age nor an identity. Use the option when a wrong century is acceptable, for example to choose a form for minors.
+- **An exact date stays strict.** The option never confirms a `birthDate`. `encodedBirthDate()` and `CivilAge::years()` still return null.
+- **Other types do not change.** The Belgian numbers and the CURP give the same result with and without the option.
+- **A minimum age does not need it.** If the most recent date is old enough, every earlier date is too. Only the reason for a refusal differs.
+
+An object keeps the dates that were possible on the day it was parsed. A framework rule parses the value again for each check. [Move from the old CNP rules](cnp-migration.md#a-cnp-that-starts-with-7-or-8)
+
+When deploying or rolling back, rebuild policies from their settings. A serialized `PersonalRequirements` from v0.6.0 can fail to load in v0.5.1 even with a fixed date and the strict default. Drain queues that contain these objects or keep them separate by version. Clear shared policy caches or use versioned keys.
 
 ## Localize a comparison failure
 
@@ -148,4 +192,4 @@ Supplying an explicit birth date overrides age-based **generation** after valida
 
 ## Apply a requirement in a form
 
-Both [Laravel's object rule](../integrations/laravel.md#personal-requirements-in-a-form-request) and [Symfony's generic constraint](../integrations/symfony.md#compare-encoded-fields) report a violation for either failure after structural validation. Set a presence rule for missing inputs. Use an application clock for moving dates and [rebuild Symfony metadata on upgrade and rollback](../integrations/symfony.md#cached-constraints). Persistence through [Doctrine](../integrations/doctrine.md#read-derived-fields-after-hydration) or Eloquent does not apply the comparison automatically.
+Both [Laravel's object rule](../integrations/laravel.md#personal-requirements-in-a-form-request) and [Symfony's generic constraint](../integrations/symfony.md#compare-encoded-fields) report a violation for either failure after structural validation. Set a presence rule for missing inputs. Leave out `at` for a check as of today and [rebuild Symfony metadata on upgrade and rollback](../integrations/symfony.md#cached-constraints). Persistence through [Doctrine](../integrations/doctrine.md#read-derived-fields-after-hydration) or Eloquent does not apply the comparison automatically.

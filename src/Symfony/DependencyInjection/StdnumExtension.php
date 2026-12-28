@@ -11,7 +11,6 @@ namespace Stdnum\Symfony\DependencyInjection;
 use LogicException;
 use Stdnum\Doctrine\IdentifierTypeRegistry;
 use Stdnum\Integration\IdentifierPresenter;
-use Stdnum\RO\Cnp\Symfony\CnpConstraintValidator;
 use Stdnum\Symfony\Form\Type\IdentifierType;
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
 use Stdnum\Symfony\Validator\IdentifierCodecFactory;
@@ -83,11 +82,6 @@ final class StdnumExtension extends Extension implements PrependExtensionInterfa
                     new Reference(IdentifierCodecFactory::class),
                     new Reference('translator', ContainerInterface::NULL_ON_INVALID_REFERENCE),
                 ])
-                ->setPublic(false)
-                ->addTag('validator.constraint_validator');
-        }
-        if (! $container->has(CnpConstraintValidator::class)) {
-            $container->register(CnpConstraintValidator::class)
                 ->setPublic(false)
                 ->addTag('validator.constraint_validator');
         }

@@ -16,10 +16,10 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\EncodesBirthDate;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
+use Stdnum\Contract\InfersBirthDate;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Detection\ImplicitReference;
@@ -75,7 +75,7 @@ use Stringable;
     // as well (docs/development/architecture.md#registry-and-detection).
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Cnp implements EncodesSex, InfersBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use MasksIdentifier;
 
@@ -374,6 +374,23 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
     public function encodedBirthDate(): ?DateTimeImmutable
     {
         return $this->centuryIsInferred ? null : $this->getBirthDate();
+    }
+
+    /**
+     * The readings of {@see getBirthDateCandidates()}. For S=7/8 this type reads
+     * births from 1900 on, up to the reference date of the validation.
+     *
+     * @return list<DateTimeImmutable>
+     */
+    public function birthDateCandidates(): array
+    {
+        return $this->getBirthDateCandidates();
+    }
+
+    /** The date of {@see getBirthDate()}, which prefers the most recent reading for S=7/8. */
+    public function inferredBirthDate(): DateTimeImmutable
+    {
+        return $this->getBirthDate();
     }
 
     public function encodedSex(): ?EncodedSex

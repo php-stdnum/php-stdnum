@@ -18,9 +18,11 @@ use ReflectionType;
 use ReflectionUnionType;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\Validator;
+use Stdnum\Detection\ImplicitReference;
 use Stdnum\InvalidNumberException;
 use Stdnum\Registry\Registry;
 use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Support\Clock;
 use UnitEnum;
 
 /**
@@ -39,6 +41,11 @@ final readonly class IdentifierCodec
     /** @var array<string, mixed> */
     private array $options;
 
+    /** The configured validation reference, also for types whose parser takes none. */
+    private ?DateTimeImmutable $now;
+
+    private bool $needsNow;
+
     private Closure $parser;
 
     private Closure $checker;
@@ -46,8 +53,9 @@ final readonly class IdentifierCodec
     /**
      * @param array<array-key, mixed> $options Native named parser options; numeric keys are refused.
      *
-     * A separate reference clock is ignored by a non-temporal type; a native
-     * `now` option is valid only when the selected parser declares it.
+     * A separate reference clock is ignored by the parser of a non-temporal
+     * type; a native `now` option is valid only when the selected parser
+     * declares it. Requirements without their own day use the same reference.
      */
     public function __construct(
         string $type,
@@ -88,6 +96,9 @@ final readonly class IdentifierCodec
             }
             $options['now'] = $now;
         }
+        $reference = $options['now'] ?? $now;
+        $this->now = $reference instanceof DateTimeImmutable ? $reference : null;
+        $this->needsNow = $requirements !== null && $this->now === null && array_key_exists('now', $allowed);
         $this->options = $options;
         $this->parser = $parse->getClosure();
         $checker = [$class, 'check'];
@@ -99,6 +110,12 @@ final readonly class IdentifierCodec
 
     /** Parse a string, or revalidate an exact matching object's canonical value. */
     public function parse(#[\SensitiveParameter] mixed $value): Validator
+    {
+        return $this->parseWithOptions($value, $this->options);
+    }
+
+    /** @param array<string, mixed> $options */
+    private function parseWithOptions(#[\SensitiveParameter] mixed $value, #[\SensitiveParameter] array $options): Validator
     {
         if (is_object($value)) {
             if ($value::class !== $this->class) {
@@ -113,7 +130,7 @@ final readonly class IdentifierCodec
         if (! is_string($value)) {
             throw new InputTypeException('invalid_type');
         }
-        $parsed = ($this->parser)($value, ...$this->options);
+        $parsed = ($this->parser)($value, ...$options);
         if (! $parsed instanceof Validator || $parsed::class !== $this->class) {
             throw new LogicException('The registered parser returned an incompatible identifier.');
         }
@@ -124,15 +141,22 @@ final readonly class IdentifierCodec
     /** Context only applies here. Parsing, persistence and the native check retain their original contracts. */
     public function failureCode(#[\SensitiveParameter] mixed $value): ?string
     {
+        $now = $this->now;
+        $options = $this->options;
+        if ($this->needsNow) {
+            // Share one instant without turning it into an explicit date bound.
+            $now = ImplicitReference::createFromInterface(Clock::now());
+            $options['now'] = $now;
+        }
         try {
-            $identifier = $this->parse($value);
+            $identifier = $this->parseWithOptions($value, $options);
         } catch (InvalidNumberException $exception) {
             return ReasonCode::for($exception->reason);
         } catch (InputTypeException $exception) {
             return $exception->reason;
         }
 
-        return $this->requirements?->failure($identifier)?->value;
+        return $this->requirements?->failure($identifier, $now)?->value;
     }
 
     /** The native reason probe, with the same validated options as parse(). */

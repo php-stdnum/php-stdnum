@@ -25,12 +25,6 @@ final class Messages
         return self::lookup(["types.$id.$token", $token, 'invalid_identifier'], $token, $translator);
     }
 
-    /** @internal Dedicated keys stay separate from the generic reason allowlist. */
-    public static function cnp(string $key, #[\SensitiveParameter] ?Translator $translator = null): string
-    {
-        return self::lookup(['cnp_'.$key], 'cnp_'.$key, $translator);
-    }
-
     /** @internal Resources have no validator to provide a display name. */
     public static function resource(string $id, string $reason): string
     {

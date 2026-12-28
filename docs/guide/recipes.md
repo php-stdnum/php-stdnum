@@ -82,7 +82,7 @@ $reason = Cnp::check('2700611426708', now: $now);
 var_dump($reason === InvalidCnpReason::InvalidChecksum); // bool(true)
 ```
 
-The mask of a personal number hides every digit. An accepted CNP can still have an uncertain century. Use [the shared comparison API](personal-requirements.md) if you need a definitive birth date or an age threshold. See [CNP county codes, date inference and historical limits](../reference/ro.md#ro-cnp-provenance).
+The mask of a CNP hides every digit. An accepted CNP can still have an uncertain century. Use [the shared comparison API](personal-requirements.md#romanian-cnp-without-a-stated-century) if you need a definitive birth date or an age threshold. See [CNP county codes, date inference and historical limits](../reference/ro.md#ro-cnp-provenance).
 
 ## Display a validation error in French
 

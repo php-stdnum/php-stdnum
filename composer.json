@@ -69,10 +69,10 @@
     },
     "suggest": {
         "fakerphp/faker": "1.24.0 or 1.24.1 for explicitly registering Stdnum\\FakerPHP\\IdentifierProvider on a Faker generator",
-        "illuminate/contracts": "For generic IdentifierRule and the dedicated CNP validation rule",
-        "illuminate/support": "For Stdnum\\Laravel\\StdnumServiceProvider and the dedicated CNP provider",
-        "symfony/validator": "For generic Identifier constraints and dedicated CNP validation",
-        "symfony/http-kernel": "For Stdnum\\Symfony\\StdnumBundle or the dedicated CNP Bundle",
+        "illuminate/contracts": "For Stdnum\\Laravel\\Rules\\IdentifierRule",
+        "illuminate/support": "For Stdnum\\Laravel\\StdnumServiceProvider",
+        "symfony/validator": "For Stdnum\\Symfony\\Validator\\Identifier constraints",
+        "symfony/http-kernel": "For Stdnum\\Symfony\\StdnumBundle",
         "symfony/dependency-injection": "For optional Symfony validation service registration",
         "illuminate/validation": "For generic stdnum declarative validation and IdentifierRule",
         "illuminate/translation": "For localized Laravel validation messages",
@@ -102,7 +102,6 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Stdnum\\RO\\Cnp\\Laravel\\CnpServiceProvider",
                 "Stdnum\\Laravel\\StdnumServiceProvider"
             ]
         }

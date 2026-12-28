@@ -7,8 +7,8 @@
             </constraint>
         </property>
         <property name="cnp">
-            <constraint name="Stdnum\RO\Cnp\Symfony\CnpConstraint">
-                <option name="minAge">18</option>
+            <constraint name="Stdnum\Symfony\Validator\Identifier">
+                <option name="type">ro.cnp</option>
             </constraint>
         </property>
     </class>

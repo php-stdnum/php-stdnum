@@ -193,7 +193,7 @@ function stdnumTraceSurveyCount(array $frame, int $declared, bool $variadic): vo
             $report['undeclared'][$key] = ($report['undeclared'][$key] ?? 0) + 1;
         }
     }
-    if (preg_match('/^Stdnum\\\\(?:RO\\\\Cnp\\\\)?(?:Laravel|Symfony)\\\\/', (string) ($frame['class'] ?? '')) === 1) {
+    if (preg_match('/^Stdnum\\\\(?:Laravel|Symfony)\\\\/', (string) ($frame['class'] ?? '')) === 1) {
         $name = substr(TraceSurvey::key($frame, 0), 0, -2).'/'.$passed;
         $report['adapters'][$name] = ($report['adapters'][$name] ?? 0) + 1;
     }
@@ -322,10 +322,6 @@ switch ($scenario) {
                 $call(is_int($value) ? (string) $value : get_debug_type($value), static fn () => ('Stdnum\\RO\\Cnp\\Functions\\'.$function)($value));
             }
         }
-        $validator = Symfony\Component\Validator\Validation::createValidator();
-        foreach ([1850327414665, 7319482650137] as $value) {
-            $call((string) $value, static fn () => $validator->validate($value, new Stdnum\RO\Cnp\Symfony\CnpConstraint()));
-        }
         break;
 
     case 'helpers':
@@ -452,6 +448,8 @@ switch ($scenario) {
         foreach ([InvalidInputs::SAMPLES['Stdnum\\EU\\Vat']] as $input) {
             $call($input, static fn () => Stdnum\EU\Vat::countryFor($input));
         }
+        // An application builds its policy before it has an input.
+        $adult = new Stdnum\Semantic\PersonalRequirements(minAge: 18, allowInferredBirthDate: true);
         foreach ([...$valid(Stdnum\RO\Cnp\Cnp::class), ...InvalidInputs::partners(Stdnum\RO\Cnp\Cnp::class)] as $input) {
             foreach (['isValidFormat', 'isValidChecksum', 'isValidCounty'] as $method) {
                 $call($input, static fn () => Stdnum\RO\Cnp\Cnp::$method($input));
@@ -462,22 +460,18 @@ switch ($scenario) {
             }
             $call($input, static fn () => Stdnum\RO\Cnp\Functions\calculateAgeAt($input, $reference));
             $validator = Symfony\Component\Validator\Validation::createValidator();
-            $call($input, static fn () => $validator->validate($input, new Stdnum\RO\Cnp\Symfony\CnpConstraint(minAge: 18, now: $reference)));
+            $call($input, static fn () => $validator->validate($input, new Stdnum\Symfony\Validator\Identifier('ro.cnp', now: $reference, requirements: $adult)));
             $factory = new Illuminate\Validation\Factory(new Illuminate\Translation\Translator(new Illuminate\Translation\ArrayLoader(), 'en'));
             $container = new Illuminate\Container\Container();
             $container->instance('validator', $factory);
-            // The facade keeps the factory it resolved first: forget it, or the provider
-            // registers its rule on the first input's factory and every later one lacks it.
-            Illuminate\Support\Facades\Facade::clearResolvedInstances();
-            Illuminate\Support\Facades\Facade::setFacadeApplication($container);
-            (new Stdnum\RO\Cnp\Laravel\CnpServiceProvider($container))->boot();
-            $call($input, static fn () => $factory->make(['cnp' => $input], ['cnp' => [new Stdnum\RO\Cnp\Laravel\CnpRule(minAge: 18, now: $reference)]])->passes());
-            $call($input, static fn () => $factory->make(['cnp' => $input], ['cnp' => 'cnp:adult'])->passes());
-            $call($input, static fn () => $factory->make(['id' => $input], ['id' => [Stdnum\Laravel\Rules\IdentifierRule::for('ro.cnp', now: $reference)]])->passes());
-            $call($input, static fn () => $validator->validate($input, new Stdnum\Symfony\Validator\Identifier('ro.cnp', now: $reference)));
+            (new Stdnum\Laravel\StdnumServiceProvider($container))->boot();
+            // A wildcard field name contains a key of the request, which can be an input too.
+            $request = ['rows' => [$input => $input]];
+            $call($input, static fn () => $factory->make($request, ['rows.*' => [Stdnum\Laravel\Rules\IdentifierRule::for('ro.cnp', now: $reference, requirements: $adult)]])->passes());
+            $call($input, static fn () => $factory->make($request, ['rows.*' => 'stdnum:ro.cnp'])->passes());
             // A failing value reaches the replacer; an application message may name the value
             // with :input, which Laravel fills in before it calls the replacer.
-            $call($input, static fn () => $factory->make(['cnp' => $input], ['cnp' => 'cnp:minor'], ['cnp.cnp' => 'The value :input is not :requirement.'])->messages()->all());
+            $call($input, static fn () => $factory->make($request, ['rows.*' => 'stdnum:ro.cnp'], ['rows.*.stdnum' => 'The value :input is invalid.'])->messages()->all());
         }
         $report['hits'] = StdnumTraceSurveyProbe::$hits;
         break;

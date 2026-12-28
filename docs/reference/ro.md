@@ -33,7 +33,7 @@ ANAF assigns the *număr de identificare fiscală* to individuals who need a Rom
 
 **Localized failures.** In [plain PHP](../guide/localization.md), pass a non-null result of `Cnp::check($input)` to `$messages->message($reason)`. Use `cnp.invalid` for a neutral refusal or `cnp.gender_mismatch`, `cnp.min_age` and `cnp.max_age` after applying a separate policy. A policy failure does not invalidate the number itself.
 
-[Laravel’s dedicated rules](../integrations/laravel.md#dedicated-cnp-messages) localize requirements and inclusive age limits. The [Symfony CNP constraint](../integrations/symfony.md#cnp-parameters-and-privacy) keeps its original translation keys in the `validators` domain. Select the reader’s locale independently of Romania. The bundled messages disclose neither a submitted CNP nor its decoded attributes.
+In a form, use the [Laravel rule](../integrations/laravel.md#romanian-cnp) `stdnum:ro.cnp` or the [Symfony constraint](../integrations/symfony.md#validate-a-field) `Identifier('ro.cnp')`. Both accept [age limits and a sex](../guide/personal-requirements.md). Select the reader’s locale independently of Romania. The bundled messages disclose neither a submitted CNP nor its decoded attributes. Version 0.6.0 removed the separate CNP rules. [Move an existing check](../guide/cnp-migration.md)
 
 The constructor and [shared parsing and validation methods](api.md#validation) take an optional `now`. Supply the same reference date when reading a historic record or reproducing a fixture. For categories 7 and 8, keep the possible birth dates alongside the inferred date.
 
@@ -59,7 +59,7 @@ var_dump(array_map(fn ($d) => $d->format('Y-m-d'), $cnp->getBirthDateCandidates(
     === ['2001-02-03', '1901-02-03']); // bool(true)
 ```
 
-`encodedSex()` maps the CNP gender enum when known. `encodedBirthDate()` withholds an inferred century on S=7/8. The shared civil age is then unavailable, while the established CNP age methods still use the selected date.
+`encodedSex()` maps the CNP gender enum when known. `encodedBirthDate()` withholds an inferred century on S=7/8. The shared civil age is then unavailable, while the established CNP age methods still use the selected date. For S=7/8 this is the most recent reading the library supports. The number alone cannot confirm the century. [Personal requirements](../guide/personal-requirements.md#romanian-cnp-without-a-stated-century) compare every date in `birthDateCandidates()`, the same list as `getBirthDateCandidates()`. With `allowInferredBirthDate: true` they use the selected date for age limits.
 
 `getBirthDate()` returns the selected birth date. `getAge(at: $now)` calculates years, months and days using the local calendar date in `$now`. With no reference, it uses the current UTC day. `getAgeInYears()` and age-based checks such as `isAdult()` give the same result throughout the local birthday.
 

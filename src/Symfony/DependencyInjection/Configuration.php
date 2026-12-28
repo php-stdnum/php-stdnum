@@ -34,7 +34,7 @@ final class Configuration implements ConfigurationInterface
         // concrete builders rather than relying on newer fluent return types.
         $children = $root->children();
         $children->booleanNode('validation')->defaultTrue()
-            ->info('Registers the validators of Identifier and CnpConstraint. Requires symfony/validator.');
+            ->info('Registers the validator of the Identifier constraint. Requires symfony/validator.');
         $children->enumNode('forms')->values(['auto', true, false])->defaultValue('auto')
             ->info('Registers IdentifierType. "auto" does so when symfony/form is installed, true requires it.');
         $serializer = $children->arrayNode('serializer')->addDefaultsIfNotSet()->children();

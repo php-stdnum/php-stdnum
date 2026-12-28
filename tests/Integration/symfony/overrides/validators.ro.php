@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 
 return [
-    'The value is not a valid CNP: {{ reason }}.' => 'Configured path {{ reason }}.',
+    'stdnum.invalid_checksum' => 'Configured path checksum.',
     'The value is not a valid identifier.' => 'Application Form override.',
     'field.refusal' => 'Application field {{ label }}.',
     'stdnum.types.ro.vat.invalid_checksum' => 'Application override.',

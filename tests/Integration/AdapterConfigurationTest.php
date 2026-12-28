@@ -11,7 +11,6 @@ use Stdnum\Doctrine\IdentifierConversionException;
 use Stdnum\Doctrine\IdentifierTypeRegistry;
 use Stdnum\Doctrine\TypeGenerator;
 use Stdnum\Doctrine\Types\Generated\RoVatType;
-use Stdnum\RO\Cnp\Symfony\CnpConstraintValidator;
 use Stdnum\Symfony\DependencyInjection\Configuration;
 use Stdnum\Symfony\DependencyInjection\StdnumExtension;
 use Stdnum\Symfony\Doctrine\IdentifierConnectionFactory;
@@ -86,7 +85,7 @@ it('publishes the opt-in integration defaults and preserves application service 
     $container = new ContainerBuilder();
     $extension = new StdnumExtension();
     $extension->load([['serializer' => ['enabled' => true]]], $container);
-    foreach ([IdentifierType::class, IdentifierNormalizer::class, IdentifierCodecFactory::class, IdentifierValidator::class, CnpConstraintValidator::class] as $service) {
+    foreach ([IdentifierType::class, IdentifierNormalizer::class, IdentifierCodecFactory::class, IdentifierValidator::class] as $service) {
         expect($container->hasDefinition($service))->toBeTrue();
         expect($container->getDefinition($service)->isPublic())->toBeFalse();
     }
@@ -94,7 +93,7 @@ it('publishes the opt-in integration defaults and preserves application service 
         ->and(array_map(strval(...), $container->getDefinition(IdentifierValidator::class)->getArguments()))->toBe([IdentifierCodecFactory::class, 'translator']);
     $app = new ContainerBuilder();
     $replacements = [];
-    foreach ([IdentifierType::class, IdentifierNormalizer::class, IdentifierCodecFactory::class, IdentifierValidator::class, CnpConstraintValidator::class] as $service) {
+    foreach ([IdentifierType::class, IdentifierNormalizer::class, IdentifierCodecFactory::class, IdentifierValidator::class] as $service) {
         $replacements[$service] = $app->register($service)->setPublic(true);
     }
     $extension->load([['forms' => true, 'serializer' => ['enabled' => true, 'representation' => 'canonical']]], $app);

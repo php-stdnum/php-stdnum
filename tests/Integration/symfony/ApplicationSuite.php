@@ -17,14 +17,13 @@ use Stdnum\Localization\BundledLocales;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Symfony\CnpConstraint;
-use Stdnum\RO\Cnp\Symfony\CnpConstraintValidator;
+use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Symfony\Validator\Identifier;
 use Stdnum\Symfony\Validator\IdentifierValidator;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
-use Symfony\Component\Process\Process;
 use Symfony\Component\Translation\Translator;
 use Symfony\Component\Validator\Validation;
 
@@ -36,7 +35,7 @@ final class ApplicationSuite extends TestCase
         try {
             $kernel->boot();
             $validator = $kernel->getContainer()->get('stdnum_test.validator');
-            $policy = new \Stdnum\Semantic\PersonalRequirements(new \DateTimeImmutable('2023-02-28'), minAge: 23);
+            $policy = new PersonalRequirements(new \DateTimeImmutable('2023-02-28'), minAge: 23);
             $constraint = new Identifier('pl.pesel', requirements: $policy);
             self::assertCount(0, $validator->validate('55030148659', $constraint));
             $violation = $validator->validate('00222901536', $constraint)[0];
@@ -65,13 +64,47 @@ final class ApplicationSuite extends TestCase
         $cnp = $metadata->getPropertyMetadata('cnp')[0]->getConstraints()[0];
         self::assertInstanceOf(Identifier::class, $vat);
         self::assertSame('ro.vat', $vat->type);
-        self::assertInstanceOf(CnpConstraint::class, $cnp);
-        self::assertSame(18, $cnp->minAge);
+        self::assertInstanceOf(Identifier::class, $cnp);
+        self::assertSame('ro.cnp', $cnp->type);
     }
 
     public static function constraintMappingFormats(): array
     {
         return [['yaml'], ['xml']];
+    }
+
+    #[DataProvider('removedConstraintMappings')]
+    public function testMappingsOfTheRemovedCnpConstraintNameItsReplacement(string $format): void
+    {
+        $builder = Validation::createValidatorBuilder();
+        if ($format === 'attribute') {
+            $builder->enableAttributeMapping();
+            $submission = new class () {
+                #[CnpConstraint(minAge: 18)]
+                public string $cnp;
+            };
+        } else {
+            require_once __DIR__.'/mapping/MappedSubmission.php';
+            $path = __DIR__.'/mapping/removed-constraint.'.$format;
+            $format === 'yaml' ? $builder->addYamlMapping($path) : $builder->addXmlMapping($path);
+            $submission = new MappedSubmission();
+        }
+        $validator = $builder->getValidator();
+        // A failed load must not leave empty metadata behind for the next validation.
+        foreach ([IdentifierSamples::all()[Cnp::class]['valid'], 'malformed', ''] as $value) {
+            $submission->cnp = $value;
+            try {
+                $validator->validate($submission);
+                self::fail('A mapping of the removed constraint must not validate.');
+            } catch (\LogicException $exception) {
+                self::assertStringContainsString('Stdnum\Symfony\Validator\Identifier and the type "ro.cnp"', $exception->getMessage());
+            }
+        }
+    }
+
+    public static function removedConstraintMappings(): array
+    {
+        return [['attribute'], ['yaml'], ['xml']];
     }
 
     public function testEoriConstraintKeepsCustomsAndVatSelectionsSeparate(): void
@@ -669,37 +702,21 @@ final class ApplicationSuite extends TestCase
         }
     }
 
-    public static function bundleModes(): iterable
+    public function testBundleContainerCompilationAndActualCacheWarmup(): void
     {
-        foreach (['old', 'new', 'both', 'both-new-first'] as $mode) {
-            yield $mode => [$mode];
-        }
-    }
-
-    #[DataProvider('bundleModes')]
-    public function testBundleCoexistenceContainerCompilationAndActualCacheWarmup(string $mode): void
-    {
-        $kernel = new Kernel($mode);
+        $kernel = new Kernel();
         try {
             $kernel->boot();
-            $expectedTags = [CnpConstraintValidator::class => 1];
-            if ($mode !== 'old') {
-                $expectedTags[IdentifierValidator::class] = 1;
-            }
-            ksort($expectedTags);
-            self::assertSame($expectedTags, $kernel->getContainer()->getParameter('stdnum_test.validator_tags'));
+            self::assertSame([IdentifierValidator::class => 1], $kernel->getContainer()->getParameter('stdnum_test.validator_tags'));
             $application = new Application($kernel);
             $application->setAutoExit(false);
             $output = new BufferedOutput();
             self::assertSame(0, $application->run(new ArrayInput(['command' => 'cache:warmup', '--no-optional-warmers' => true]), $output), $output->fetch());
             $validator = $kernel->getContainer()->get('stdnum_test.validator');
-            $sample = IdentifierSamples::all()[Cnp::class]['valid'];
-            self::assertCount(0, $validator->validate($sample, new CnpConstraint(now: IdentifierSamples::now())));
-            $violation = $validator->validate('1850314011233', new CnpConstraint())[0];
-            self::assertSame('The value is not a valid CNP: invalid_checksum.', (string) $violation->getMessage());
-            if ($mode !== 'old') {
-                self::assertCount(0, $validator->validate($sample, new Identifier(type: 'ro.cnp', now: IdentifierSamples::now())));
-            }
+            $sample = IdentifierSamples::all()[Cnp::class];
+            $constraint = new Identifier(type: 'ro.cnp', now: IdentifierSamples::now());
+            self::assertCount(0, $validator->validate($sample['valid'], $constraint));
+            self::assertSame('The identifier has an invalid checksum.', (string) $validator->validate($sample['invalid'], $constraint)[0]->getMessage());
         } finally {
             $kernel->shutdown();
         }
@@ -718,38 +735,36 @@ final class ApplicationSuite extends TestCase
         self::assertStringStartsNotWith($project, $cache);
     }
 
-    #[DataProvider('bundleModes')]
-    public function testNativeTranslationResourceOrder(string $mode): void
+    public function testNativeTranslationResourceOrder(): void
     {
         $translated = class_exists(Translator::class);
         $sample = IdentifierSamples::all()[Cnp::class];
         foreach ([false, true] as $appFirst) {
-            $kernel = new Kernel($mode, translation: $translated, locale: 'ro', overrides: $translated, overrideBundleFirst: $appFirst);
+            $kernel = new Kernel(translation: $translated, locale: 'ro', overrides: $translated, overrideBundleFirst: $appFirst);
             try {
                 $kernel->boot();
                 $validator = $kernel->getContainer()->get('stdnum_test.validator');
-                $constraint = new CnpConstraint(maxAge: 1, now: IdentifierSamples::now());
+                $constraint = new Identifier('ro.cnp', now: IdentifierSamples::now(), requirements: new PersonalRequirements(maxAge: 1));
                 $age = $validator->validate($sample['valid'], $constraint)[0];
                 if (! $translated) {
-                    self::assertSame('The CNP must encode an age of at most 1.', (string) $age->getMessage());
+                    self::assertSame('The identifier does not meet the requirement.', (string) $age->getMessage());
 
                     continue;
                 }
-                self::assertSame($appFirst ? 'Vârsta maximă admisă (în ani) este 1.' : 'Bundle age 1.', (string) $age->getMessage());
+                self::assertSame($appFirst ? 'Identificatorul nu îndeplinește cerința.' : 'Bundle requirement.', (string) $age->getMessage());
                 // Configured paths outrank both bundles, regardless of registration order.
                 $invalid = $validator->validate($sample['invalid'], $constraint)[0];
-                self::assertSame('Configured path invalid_checksum.', (string) $invalid->getMessage());
+                self::assertSame('Configured path checksum.', (string) $invalid->getMessage());
             } finally {
                 $kernel->shutdown();
             }
         }
     }
 
-    #[DataProvider('bundleModes')]
-    public function testFrameworkOwnsDefaultAndDisabledTranslation(string $mode): void
+    public function testFrameworkOwnsDefaultAndDisabledTranslation(): void
     {
         foreach ([null, false] as $section) {
-            $kernel = new Kernel($mode, translation: $section, locale: 'ro');
+            $kernel = new Kernel(translation: $section, locale: 'ro');
             try {
                 $kernel->boot();
                 $container = $kernel->getContainer();
@@ -759,43 +774,24 @@ final class ApplicationSuite extends TestCase
                 self::assertSame($active ? 1 : 0, count(array_keys($files['ro'] ?? [], $shared, true)));
                 self::assertSame('ro', $container->getParameter('kernel.default_locale'));
                 $validator = $container->get('stdnum_test.validator');
-                $violation = $validator->validate('malformed', new CnpConstraint())[0];
-                self::assertSame($active ? 'CNP-ul nu a putut fi validat.' : 'The value is not a valid CNP: invalid_format.', (string) $violation->getMessage());
+                $violation = $validator->validate('malformed', new Identifier('ro.cnp'))[0];
+                self::assertSame($active ? 'Identificatorul are un format incorect.' : 'The identifier has an invalid format.', (string) $violation->getMessage());
             } finally {
                 $kernel->shutdown();
             }
         }
     }
 
-    public static function packageScenarios(): iterable
-    {
-        foreach (['translation-dev', 'both-dev', 'full-stack', 'symfony-root'] as $scenario) {
-            yield $scenario => [$scenario];
-        }
-    }
-
-    #[DataProvider('packageScenarios')]
-    public function testTranslationAvailabilityFollowsTheInstalledFramework(string $scenario): void
-    {
-        $process = new Process([PHP_BINARY, __DIR__.'/translation-availability.php', $scenario]);
-        $messages = json_decode($process->mustRun()->getOutput(), true, 512, JSON_THROW_ON_ERROR);
-        // The generic bundle is the native reference, including on 8.2
-        // where the component's TranslationBundle owns activation.
-        self::assertContains($messages['new'], ['CNP-ul nu a putut fi validat.', 'The value is not a valid CNP: invalid_format.']);
-        self::assertSame($messages['new'], $messages['old'], $scenario);
-    }
-
-    #[DataProvider('bundleModes')]
-    public function testDedicatedTranslationsAndNativeApplicationPrecedence(string $mode): void
+    public function testApplicationTranslationsPrecedeConfiguredPathsAndBundledCatalogues(): void
     {
         $translated = class_exists(Translator::class);
-        $kernel = new Kernel($mode, translation: $translated, locale: 'ro_RO', overrides: $translated);
+        $kernel = new Kernel(translation: $translated, locale: 'ro_RO', overrides: $translated);
         $large = str_repeat('x', 129);
         $sample = IdentifierSamples::all()[Cnp::class];
-        $constraint = new CnpConstraint(minAge: 42, now: IdentifierSamples::now());
+        $constraint = new Identifier('ro.cnp', now: IdentifierSamples::now(), requirements: new PersonalRequirements(minAge: 42));
         $app = [
-            'ro' => "'The value is not a valid CNP: {{ reason }}.': 'Application {{ reason }}.'\n",
-            'zz' => "'stdnum.invalid_checksum': 'Application checksum.'\n'The value is not a valid CNP: {{ reason }}.': 'Local CNP.'\n",
+            'ro' => "'stdnum.input_too_large': 'Application limit.'\n'stdnum.invalid_checksum': 'Application checksum.'\n",
+            'zz' => "'stdnum.input_too_large': 'Local limit.'\n'stdnum.invalid_checksum': 'Local checksum.'\n",
         ];
         $translations = $kernel->getProjectDir().'/translations';
         if ($translated) {
@@ -811,27 +807,23 @@ final class ApplicationSuite extends TestCase
             self::assertSame('input_too_large', $refusal->getCode());
             self::assertNull($refusal->getInvalidValue());
             if (! $translated) {
-                self::assertSame('The value is not a valid CNP: input_too_large.', (string) $refusal->getMessage());
+                self::assertSame('The identifier input exceeds the inspection limit.', (string) $refusal->getMessage());
 
                 return;
             }
             $translator = $kernel->getContainer()->get('stdnum_test.translator');
             self::assertSame('ro_RO', $translator->getLocale());
-            self::assertSame('Application input_too_large.', (string) $refusal->getMessage());
-            self::assertSame('Vârsta minimă admisă (în ani) este 42.', (string) $validator->validate($sample['valid'], $constraint)[0]->getMessage());
-            $stock = $validator->validate(false, $constraint)[0];
-            self::assertSame($translator->trans('This value should be of type {{ type }}.', ['{{ type }}' => 'string'], 'validators'), (string) $stock->getMessage());
+            self::assertSame('Application limit.', (string) $refusal->getMessage());
+            self::assertSame('Identificatorul nu îndeplinește cerința.', (string) $validator->validate($sample['valid'], $constraint)[0]->getMessage());
             $translator->setLocale('zz');
-            self::assertSame('Local CNP.', (string) $validator->validate($large, $constraint)[0]->getMessage());
-            if ($mode !== 'old') {
-                self::assertSame('Application checksum.', (string) $validator->validate($sample['invalid'], new Identifier(type: 'ro.cnp'))[0]->getMessage());
-                // The English type override wins over the active locale's reason override.
-                self::assertSame('Application override.', (string) $validator->validate('11111111', new Identifier(type: 'ro.vat'))[0]->getMessage());
-            }
+            self::assertSame('Local limit.', (string) $validator->validate($large, $constraint)[0]->getMessage());
+            self::assertSame('Local checksum.', (string) $validator->validate($sample['invalid'], $constraint)[0]->getMessage());
+            // The English type override wins over the active locale's reason override.
+            self::assertSame('Application override.', (string) $validator->validate('11111111', new Identifier(type: 'ro.vat'))[0]->getMessage());
             $translator->setLocale('xx');
-            self::assertSame('The CNP could not be validated.', (string) $validator->validate($large, $constraint)[0]->getMessage());
+            self::assertSame('The input is too long to check.', (string) $validator->validate($large, $constraint)[0]->getMessage());
             $translator->setLocale('ro_RO');
-            self::assertSame('Application invalid_checksum.', (string) $validator->validate($sample['invalid'], $constraint)[0]->getMessage());
+            self::assertSame('Application checksum.', (string) $validator->validate($sample['invalid'], $constraint)[0]->getMessage());
             foreach ($app as $locale => $contents) {
                 self::assertSame($contents, file_get_contents($translations.'/validators.'.$locale.'.yaml'));
             }
@@ -868,9 +860,7 @@ final class ApplicationSuite extends TestCase
                 $translator->setLocale($locale);
                 $catalogue = require $path;
                 $generic = $validator->validate('synthetic-canary', new Identifier(type: 'ro.cnp'))[0];
-                $dedicated = $validator->validate('synthetic-canary', new CnpConstraint())[0];
                 self::assertSame($catalogue['plain_invalid_format'], (string) $generic->getMessage(), $locale);
-                self::assertSame($catalogue['plain_cnp_invalid'], (string) $dedicated->getMessage(), $locale);
             }
         } finally {
             $kernel->shutdown();

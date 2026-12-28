@@ -20,10 +20,12 @@ use Stdnum\Laravel\Resources\IdentifierResourceException;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
 use Stdnum\Localization\BundledLocales;
+use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
-use Stdnum\RO\Cnp\Laravel\CnpRule;
-use Stdnum\RO\Cnp\Laravel\CnpServiceProvider;
+use Stdnum\RO\Cnp\Enum\Gender;
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
 function genericLaravel(string $locale = 'en'): Factory
@@ -64,6 +66,68 @@ it('registers the generic extension and message replacer on the actual factory',
     $replacers = (new ReflectionProperty($factory, 'replacers'))->getValue($factory);
     expect($extensions)->toHaveKey('stdnum')
         ->and($replacers)->toHaveKey('stdnum');
+});
+
+it('discovers its only provider and registers no rule name beyond stdnum', function (): void {
+    $root = dirname(__DIR__, 2);
+    $shipped = [];
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/src', FilesystemIterator::SKIP_DOTS)) as $file) {
+        if (str_ends_with($file->getFilename(), 'ServiceProvider.php')) {
+            $shipped[] = 'Stdnum\\'.strtr(substr($file->getPathname(), strlen($root.'/src/'), -4), '/', '\\');
+        }
+    }
+    $discovered = json_decode((string) file_get_contents($root.'/composer.json'), true, flags: JSON_THROW_ON_ERROR)['extra']['laravel']['providers'];
+    $factory = new Factory(new Translator(new FileLoader(new Filesystem(), __DIR__), 'en'));
+    $container = new Container();
+    $container->instance('validator', $factory);
+    foreach ($discovered as $provider) {
+        (new $provider($container))->boot();
+    }
+
+    $validator = $factory->make([], []);
+    expect($discovered)->toBe([StdnumServiceProvider::class])
+        ->and($shipped)->toBe($discovered)
+        ->and([array_keys($validator->extensions), array_keys($validator->replacers)])->toBe([['stdnum'], ['stdnum']]);
+});
+
+it('waits for the validator and registers its rule on every new instance', function (): void {
+    $container = new Container();
+    // Casts and resources need no validator, so an application can omit Laravel's provider.
+    (new StdnumServiceProvider($container))->boot();
+    $container->singleton('validator', static fn (): Factory => new Factory(new Translator(new FileLoader(new Filesystem(), __DIR__), 'en')));
+    $errors = static fn (): array => $container->make('validator')->make(['id' => '?'], ['id' => 'stdnum:ro.cnp'])->errors()->all();
+
+    expect($errors())->toBe(['The id has an invalid format.']);
+    $container->forgetInstance('validator');
+    expect($errors())->toBe(['The id has an invalid format.']);
+});
+
+it('leaves the rule name cnp to the application, whichever provider boots first', function (bool $packageFirst): void {
+    $container = new Container();
+    $package = static fn () => (new StdnumServiceProvider($container))->boot();
+    $aged = static fn (string $years): IdentifierRule => IdentifierRule::for('ro.cnp', requirements: new PersonalRequirements(minAge: (int) $years, allowInferredBirthDate: true));
+    $application = static fn () => $container->afterResolving('validator', static function (Factory $factory) use ($aged): void {
+        $factory->extend('cnp', static fn (string $attribute, mixed $value, array $parameters): bool => $aged($parameters[0])->failureCode($value) === null, 'The :attribute must belong to a person aged :years or over.');
+        $factory->replacer('cnp', static fn (string $message, string $attribute, string $rule, array $parameters): string => str_replace(':years', $parameters[0], $message));
+    });
+    foreach ($packageFirst ? [$package, $application] : [$application, $package] as $boot) {
+        $boot();
+    }
+    $container->singleton('validator', static fn (): Factory => new Factory(new Translator(new FileLoader(new Filesystem(), __DIR__), 'en')));
+    $errors = static fn (string $value, array $messages = []): array => $container->make('validator')
+        ->make(['id' => $value], ['id' => ['stdnum:ro.cnp', 'cnp:18']], $messages)->errors()->all();
+
+    expect($errors('1850314011238'))->toBe([])
+        ->and($errors(Cnp::fake(minAge: 5, maxAge: 5, seed: 3)->value))->toBe(['The id must belong to a person aged 18 or over.'])
+        ->and($errors('?', ['id.cnp' => 'Ask for :years in :attribute.']))->toBe(['The id has an invalid format.', 'Ask for 18 in id.']);
+})->with(['package first' => true, 'application first' => false]);
+
+it('describes a failure the package callback did not produce', function (): void {
+    $factory = genericLaravel();
+    $factory->extend('stdnum', static fn (): bool => false);
+
+    expect($factory->make(['id' => '?'], ['id' => 'stdnum:mine'])->errors()->first())->toBe('The id could not be validated.')
+        ->and($factory->make(['id' => '?'], ['id' => 'stdnum'])->errors()->first())->toBe('The id could not be validated.');
 });
 
 it('protects wildcard request keys in retained outcomes', function (): void {
@@ -108,6 +172,63 @@ it('forwards the clock and revalidates temporal objects under the selected polic
         ->and(IdentifierRule::for($row['class'], now: IdentifierSamples::now())->failureCode($row['value']))->toBeNull();
 })->with(fn (): array => array_map(static fn (array $row): array => [$row], IdentifierSamples::temporal()));
 
+it('gives a CNP and its parsed object the same verdict on the day of the validation', function (): void {
+    $value = '7270418122008'; // Born on 18 April 1927, or 2027 once that day has come.
+    [$before, $after] = [new DateTimeImmutable('2026-06-15 UTC'), new DateTimeImmutable('2027-06-15 UTC')];
+    foreach ([[$before, null], [$after, 'requirement_unavailable']] as [$now, $expected]) {
+        $rule = IdentifierRule::for('ro.cnp', now: $now, requirements: new PersonalRequirements(minAge: 18));
+        foreach ([$value, Cnp::parse($value, $before), Cnp::parse($value, $after)] as $input) {
+            expect($rule->failureCode($input))->toBe($expected);
+        }
+        expect($rule->failureCode(new Pesel('55030148659')))->toBe('wrong_identifier_type');
+    }
+});
+
+it('compares requirements without a day on the day of the rule, or else on the current one', function (string $type, string $value, string $birth): void {
+    $code = static fn (int $minAge, ?DateTimeImmutable $now = null, array $options = []): ?string => IdentifierRule::for($type, $options, $now, new PersonalRequirements(minAge: $minAge))->failureCode($value);
+    // The rule's own calendar day counts, even when UTC has another one.
+    $eve = new DateTimeImmutable($birth.' 23:30 America/New_York +18 years -1 day');
+    $birthday = new DateTimeImmutable($birth.' 00:30 Europe/Bucharest +18 years');
+    // A year of margin on both sides keeps the current day out of the expected results.
+    $years = (int) gmdate('Y') - (int) substr($birth, 0, 4);
+
+    expect($code(18, $eve))->toBe('requirement_mismatch')
+        ->and($code(18, options: ['now' => $eve]))->toBe('requirement_mismatch')
+        ->and($code(18, $birthday))->toBeNull()
+        ->and($code($years - 1))->toBeNull()
+        ->and($code($years + 1))->toBe('requirement_mismatch');
+})->with([
+    ['ro.cnp', '1850314011238', '1985-03-14'],
+    ['pl.pesel', '55030148659', '1955-03-01'],
+]);
+
+it('accepts only the sex that a CNP encodes', function (string $value, EncodedSex $encoded): void {
+    foreach (EncodedSex::cases() as $sex) {
+        $rule = IdentifierRule::for('ro.cnp', requirements: new PersonalRequirements(sex: $sex));
+        expect($rule->failureCode($value))->toBe($sex === $encoded ? null : 'requirement_mismatch');
+    }
+})->with([
+    'male' => ['1850314011238', EncodedSex::Male],
+    'female' => ['2901105224561', EncodedSex::Female],
+]);
+
+it('reads an ambiguous century of a CNP only when the rule allows it', function (): void {
+    $factory = genericLaravel();
+    $now = new DateTimeImmutable('2026-06-14 UTC');
+    $value = '7080615471238'; // Born on 15 June 1908 or 2008.
+    $unavailable = 'id — The identifier does not provide enough information to determine whether the requirement is met.';
+    foreach ([
+        [new PersonalRequirements(minAge: 18), 'requirement_unavailable', $unavailable],
+        [new PersonalRequirements(maxAge: 17), 'requirement_unavailable', $unavailable],
+        [new PersonalRequirements(minAge: 18, allowInferredBirthDate: true), 'requirement_mismatch', 'id — The identifier does not meet the requirement.'],
+        [new PersonalRequirements(maxAge: 17, allowInferredBirthDate: true), null, ''],
+    ] as [$requirements, $code, $message]) {
+        $rule = IdentifierRule::for('ro.cnp', now: $now, requirements: $requirements);
+        expect($rule->failureCode($value))->toBe($code)
+            ->and($factory->make(['id' => $value], ['id' => $rule])->errors()->first())->toBe($message);
+    }
+});
+
 it('accepts the native exceptional formats and options without country adapter maps', function (array $row): void {
     expect(IdentifierRule::for($row['class'], options: $row['options'], now: IdentifierSamples::now())->failureCode($row['value']))->toBeNull();
 })->with(fn (): array => array_map(static fn (array $row): array => [$row], IdentifierSamples::exceptional()));
@@ -148,9 +269,16 @@ it('keeps reasons separate across fields, repeated validation and validators', f
         ->and($factory->make(['a' => '1850327414665'], ['a' => 'stdnum:ro.cnp'])->passes())->toBeTrue();
 });
 
-it('rejects declarative option languages and unsafe configuration', function (string $rule): void {
-    genericLaravel()->make(['id' => 'bad'], ['id' => $rule])->passes();
-})->with(['stdnum', 'stdnum:ro.cnp,now', 'stdnum:DateTime', 'stdnum:ro.cui'])->throws(InvalidArgumentException::class);
+it('rejects declarative option languages and unsafe configuration', function (string|array $rule): void {
+    genericLaravel()->make(['id' => '1850314011238'], ['id' => [$rule]])->passes();
+})->with([
+    'stdnum', 'stdnum:ro.cnp,now', 'stdnum:ro.cnp,adult', 'stdnum:DateTime', 'stdnum:ro.cui', 'stdnum:cnp', 'stdnum:cnp:adult',
+    'an enum case' => [['stdnum', Gender::Female]],
+])->throws(InvalidArgumentException::class);
+
+it('has no rule named cnp for an application that defines none', function (string $rule): void {
+    genericLaravel()->make(['id' => '1850314011238'], ['id' => $rule])->passes();
+})->with(['cnp', 'cnp:adult'])->throws(BadMethodCallException::class, 'validateCnp');
 
 it('validates every registered type through both real Laravel pathways', function (string $class, array $sample): void {
     $factory = genericLaravel();
@@ -201,13 +329,8 @@ it('formats translated reason text with Laravel wildcard positions and attribute
 
 it('prevents wildcard keys injecting :input into package messages and preserves trusted labels', function (string $key, string $rule, string $locale): void {
     $factory = genericLaravel($locale);
-    (new CnpServiceProvider(Container::getInstance()))->boot();
     $data = ['rows' => [$key => 'synthetic-canary']];
-    $rules = ['rows.*' => [match ($rule) {
-        IdentifierRule::class => IdentifierRule::for('ro.cnp'),
-        CnpRule::class => new CnpRule(),
-        default => $rule,
-    }]];
+    $rules = ['rows.*' => [$rule === IdentifierRule::class ? IdentifierRule::for('ro.cnp') : $rule]];
     $errors = $factory->make($data, $rules)->errors();
     expect($errors->keys())->toBe(['rows.'.$key])
         ->and($errors->first())->not->toContain('synthetic-canary')
@@ -216,15 +339,12 @@ it('prevents wildcard keys injecting :input into package messages and preserves 
     expect($trusted->errors()->first())->toContain('account');
 })->with([':input', ':Input', ':INPUT', 'a:input', 'a.:input*b', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i'])->with([
     IdentifierRule::class,
-    'generic string' => 'stdnum:ro.cnp',
-    CnpRule::class,
-    'dedicated string' => 'cnp',
+    'stdnum:ro.cnp',
 ])->with(['en', 'ro']);
 
 function historicalLaravel(string $locale): Factory
 {
     $factory = genericLaravel($locale);
-    (new CnpServiceProvider(Container::getInstance()))->boot();
     // Model only the historical passes involved. Use real wildcard expansion,
     // display names, value lookup, validation, message selection and replacers.
     $factory->resolver(static fn (...$args) => new class (...$args) extends Validator {
@@ -246,33 +366,18 @@ function historicalLaravel(string $locale): Factory
     return $factory;
 }
 
-it('renders each bundled catalogue and all twelve CNP summaries through Laravel', function (string $locale): void {
+it('renders each bundled catalogue through Laravel', function (string $locale): void {
     $factory = genericLaravel($locale);
-    (new CnpServiceProvider(Container::getInstance()))->boot();
     $translator = $factory->getTranslator();
     $catalogue = require BundledLocales::FILES[$locale];
     foreach ($catalogue as $key => $text) {
         expect($translator->get('stdnum::validation.'.$key))->toBe($text);
     }
 
-    $render = static fn (string $rule, array $messages = []): string => $factory->make(
-        ['id' => 'synthetic-canary'],
-        ['id' => $rule],
-        $messages,
-    )->errors()->first();
-    expect($render('stdnum:ro.cnp'))->toBe(str_replace(':attribute', 'id', $catalogue['invalid_format']))
+    expect($factory->make(['id' => 'synthetic-canary'], ['id' => 'stdnum:ro.cnp'])->errors()->first())
+        ->toBe(str_replace(':attribute', 'id', $catalogue['invalid_format']))
         ->and((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())
         ->toBe(str_replace(':attribute', $catalogue['resource_label'], $catalogue['invalid_type']));
-
-    foreach (['any' => '', 'male' => 'male', 'female' => 'female'] as $sex => $tag) {
-        foreach (['none' => '', 'min' => 'adult', 'max' => 'minor', 'both' => 'adult,minor'] as $bounds => $ages) {
-            $tags = trim($tag.','.$ages, ',');
-            $rule = $tags === '' ? 'cnp' : 'cnp:'.$tags;
-            $phrase = strtr($catalogue["cnp_requirement_{$sex}_$bounds"], [':min_age' => '18', ':max_age' => '17']);
-            expect($render($rule))->toBe(strtr($catalogue['cnp_summary'], [':attribute' => 'id', ':requirement' => $phrase]))
-                ->and($render($rule, ['id.cnp' => 'App :requirement']))->toBe('App '.$phrase);
-        }
-    }
 })->with(fn (): array => array_keys(BundledLocales::FILES));
 
 it('protects defaults under successive Laravel attribute and input passes', function (string $key, string $locale): void {
@@ -286,7 +391,7 @@ it('protects defaults under successive Laravel attribute and input passes', func
         $data['rows']['a'] = [substr($key, 2) => 'synthetic-canary'];
         $labels = [$attribute => 'account:code'];
     }
-    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp', 'cnp:adult'] as $rule) {
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp'] as $rule) {
         $rules = ['rows.*' => [$rule]];
         $validator = $factory->make($data, $rules);
         // Positive control: an unprotected template discloses the synthetic value.
@@ -304,85 +409,48 @@ it('keeps ordinary field names separate from every bundled Laravel template unde
     $catalogue = require BundledLocales::FILES[$locale];
     foreach (['input', 'nput', 'put', 'ut', 't'] as $attribute) {
         $validator = $factory->make([$attribute => 'synthetic-canary'], []);
-        foreach ($catalogue as $key => $text) {
-            if (str_starts_with($key, 'cnp_requirement_')) {
-                $text = str_replace(':requirement', $text, $catalogue['cnp_summary']);
-            } elseif (!str_contains($text, ':attribute') || $key === 'cnp_summary') {
-                continue;
+        foreach ($catalogue as $template) {
+            if (str_contains($template, ':attribute')) {
+                expect($validator->makeReplacements($template, $attribute, '', []))
+                    ->toBe(str_replace(':attribute', $attribute, $template));
             }
-            $template = strtr($text, [':min_age' => '18', ':max_age' => '17']);
-            expect($validator->makeReplacements($template, $attribute, '', []))
-                ->toBe(str_replace(':attribute', $attribute, $template));
         }
     }
 })->with(fn (): array => array_keys(BundledLocales::FILES));
 
-it('exposes unsafe template joins in the historical model with ordinary field names', function (string $rule, string $template, string $attribute, string $expected): void {
+it('exposes unsafe template joins in the historical model with ordinary field names', function (string $template, string $attribute, string $expected): void {
     $factory = historicalLaravel('en');
     // Controlled overrides bypass the generator to prove the risk it must exclude.
-    $factory->getTranslator()->addLines([
-        'validation.invalid_format' => $template,
-        'validation.cnp_summary' => $template,
-        'validation.cnp_requirement_any_none' => 'CNP x:inp',
-    ], 'en', 'stdnum');
-    expect($factory->make([$attribute => 'synthetic-canary'], [$attribute => $rule])->errors()->first())->toBe($expected);
+    $factory->getTranslator()->addLines(['validation.invalid_format' => $template], 'en', 'stdnum');
+    expect($factory->make([$attribute => 'synthetic-canary'], [$attribute => 'stdnum:ro.cnp'])->errors()->first())->toBe($expected);
 })->with([
-    ['stdnum:ro.cnp', 'x::attribute', 'input', 'xsynthetic-canary'],
-    ['stdnum:ro.cnp', 'x:i:attribute', 'nput', 'xsynthetic-canary'],
-    ['stdnum:ro.cnp', 'x:inp:attribute', 'ut', 'xsynthetic-canary'],
-    ['stdnum:ro.cnp', 'x: :attribute', 'input', 'x: input'],
-    ['cnp', ':requirement:attribute', 'ut', 'CNP xsynthetic-canary'],
-    ['cnp', ':requirement :attribute', 'ut', 'CNP x:inp ut'],
+    ['x::attribute', 'input', 'xsynthetic-canary'],
+    ['x:i:attribute', 'nput', 'xsynthetic-canary'],
+    ['x:inp:attribute', 'ut', 'xsynthetic-canary'],
+    ['x: :attribute', 'input', 'x: input'],
 ]);
 
 it('uses one translation context for object templates and their protected labels', function (): void {
     $factory = genericLaravel('ro');
-    (new CnpServiceProvider(Container::getInstance()))->boot();
     $data = ['rows' => [':input' => '?']];
     $message = static fn ($rule, array $labels = []) => $factory->make($data, ['rows.*' => [$rule]], [], $labels)->errors()->first();
     Container::setInstance(null);
-    $generic = IdentifierRule::for('ro.cnp');
-    $dedicated = new CnpRule();
-    expect($message($generic))->toBe('The identifier has an invalid format.')
-        ->and($message($dedicated))->toBe('The identifier is not a valid CNP.')
-        ->and($message($generic, ['rows.*' => 'account']))->toBe('The account has an invalid format.')
-        ->and($message($dedicated, ['rows.*' => 'account']))->toBe('The account is not a valid CNP.');
+    $object = IdentifierRule::for('ro.cnp');
+    expect($message($object))->toBe('The identifier has an invalid format.')
+        ->and($message($object, ['rows.*' => 'account']))->toBe('The account has an invalid format.');
 
     $containerTranslator = genericLaravel()->getTranslator();
     $containerTranslator->addLines(['validation.resource_label' => 'account number'], 'en', 'stdnum');
-    expect($message($generic))->toBe('The account number has an invalid format.')
-        ->and($message($dedicated))->toBe('The account number is not a valid CNP.')
-        ->and($message('stdnum:ro.cnp'))->toBe('Câmpul identificator are un format incorect.')
-        ->and($message('cnp'))->toBe('Câmpul identificator trebuie să conțină un CNP valid.');
+    expect($message($object))->toBe('The account number has an invalid format.')
+        ->and($message('stdnum:ro.cnp'))->toBe('Câmpul identificator are un format incorect.');
 
     $containerTranslator->setLocale('ro');
     $factory->getTranslator()->setLocale('en');
-    // Load the package group first. addLines alone would mark the whole group loaded.
-    $containerTranslator->load('stdnum', 'validation', 'ro');
-    $containerTranslator->addLines(['validation.cnp_invalid' => 'Verificați :attribute.'], 'ro', 'stdnum');
-    expect($message($generic))->toBe('Câmpul identificator are un format incorect.')
-        ->and($message($dedicated))->toBe('Verificați identificator.')
+    expect($message($object))->toBe('Câmpul identificator are un format incorect.');
+    $containerTranslator->addLines(['validation.invalid_format' => 'Verificați :attribute.'], 'ro', 'stdnum');
+    expect($message($object))->toBe('Verificați identificator.')
         ->and($factory->getTranslator()->getLocale())->toBe('en')
         ->and($containerTranslator->getLocale())->toBe('ro');
-});
-
-it('keeps :requirement literal in CNP attribute data while expanding the policy in the template', function (): void {
-    $factory = genericLaravel();
-    (new CnpServiceProvider(Container::getInstance()))->boot();
-    $rules = ['rows.*' => 'cnp:adult'];
-    $data = ['rows' => ['rows:requirement' => '?']];
-    $requirement = 'a valid CNP for someone aged at least 18';
-    expect($factory->make($data, $rules)->errors()->first())->toBe("The rows.rows:requirement must be $requirement.")
-        ->and($factory->make($data, $rules, [], ['rows.*' => 'label:requirement'])->errors()->first())
-        ->toBe("The label:requirement must be $requirement.")
-        ->and($factory->make(['rows' => ['rows:requirement' => 42]], $rules)->errors()->first())
-        ->toBe('The rows.rows:requirement must be a string.');
-
-    $factory->getTranslator()->addLines(['validation.cnp_summary' => ':requirement / :Attribute / :position'], 'en', 'stdnum');
-    $indexed = ['rows' => ['?']];
-    expect($factory->make($indexed, $rules)->errors()->first())->toBe("$requirement / Rows.0 / 1")
-        ->and($factory->make($indexed, $rules, ['rows.*.cnp' => 'App :attribute / :requirement / :input'])->errors()->first())
-        ->toBe("App rows.0 / $requirement / ?");
 });
 
 it('requests a Resource label only for messages that use it', function (): void {
@@ -436,8 +504,7 @@ it('uses the localized wildcard label in every attribute case and leaves ordinar
 
 it('leaves explicit application input placeholders with Laravel', function (): void {
     $factory = genericLaravel();
-    (new CnpServiceProvider(Container::getInstance()))->boot();
-    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp'] as $rule) {
         $custom = 'id.'.(is_string($rule) ? explode(':', $rule)[0] : $rule::class);
         $validator = $factory->make(['id' => 'synthetic-canary'], ['id' => [$rule]], [$custom => 'App :attribute / :input']);
         expect($validator->errors()->first())->toBe('App id / synthetic-canary');
@@ -468,10 +535,9 @@ it('localizes Resource labels on both data and configuration errors without mask
 
 it('protects a decoded wildcard label when Laravel removes whitespace from its token', function (): void {
     $factory = genericLaravel();
-    (new CnpServiceProvider(Container::getInstance()))->boot();
     $token = ":in\u{2009}put";
     $data = ['rows' => ["a.$token" => 'bad', 'a' => [$token => 'nested-canary']]];
-    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp'] as $rule) {
         $error = $factory->make($data, ['rows.*' => [$rule]])->errors()->first("rows.a.$token");
         expect($error)->not->toContain('nested-canary')
             ->and($error)->toContain('identifier');
@@ -481,7 +547,7 @@ it('protects a decoded wildcard label when Laravel removes whitespace from its t
 it('separates native reasons from optional personal requirements on the Laravel field', function (): void {
     $factory = genericLaravel('ro');
     $at = new DateTimeImmutable('2023-02-28 23:59 -10:00');
-    $requirements = new Stdnum\Semantic\PersonalRequirements($at, minAge: 23);
+    $requirements = new PersonalRequirements($at, minAge: 23);
     $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
     $raw = '00222901536';
     $artificial = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
@@ -501,7 +567,7 @@ it('separates native reasons from optional personal requirements on the Laravel 
 it('translates personal requirements through the Laravel catalogue', function (string $locale): void {
     $factory = genericLaravel($locale);
     $catalogue = require BundledLocales::FILES[$locale];
-    $requirements = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+    $requirements = new PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
     $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
     $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
     $rtl = in_array($locale, ['ar', 'dv', 'fa', 'he', 'ps', 'ur'], true);
@@ -522,4 +588,54 @@ it('separates Laravel field labels from the plain contextual messages', function
                 ->and($messages[$key])->toContain($messages['plain_'.$key]);
         }
     }
+});
+
+it('distinguishes a skipped legacy rule from an unknown rule and an application extension', function (): void {
+    $factory = genericLaravel();
+    $rules = ['required| cnp', 'required| cnp:adult', ['required', ' cnp :adult'], ['required', 'cnp ']];
+    expect($factory->make([], ['id' => 'cnp'])->passes())->toBeTrue()
+        ->and($factory->make(['id' => ' '], ['id' => 'cnp:adult'])->passes())->toBeTrue();
+
+    foreach ($rules as $rule) {
+        expect(fn () => $factory->make(['id' => 'malformed'], ['id' => $rule])->passes())->toThrow(BadMethodCallException::class);
+    }
+
+    $factory->extend('cnp', static fn (): bool => true);
+    foreach ($rules as $rule) {
+        expect($factory->make(['id' => 'malformed'], ['id' => $rule])->passes())->toBeTrue();
+    }
+    expect($factory->make(['id' => 'malformed'], ['id' => 'stdnum:ro.cnp'])->fails())->toBeTrue();
+});
+
+it('applies the local day to both CNP readings and the age check', function (): void {
+    $policy = new PersonalRequirements(minAge: 18);
+    // Same instants on different calendar days. Synthetic values cover both residents in summer and winter.
+    foreach (['2026-04-22' => ['7260422036420', '8260422036422'], '2026-12-27' => ['7261227036428', '8261227036421']] as $date => $values) {
+        $local = new DateTimeImmutable($date.' 00:01 Europe/Bucharest');
+        $utc = $local->setTimezone(new DateTimeZone('UTC'));
+        $shared = IdentifierRule::for('ro.cnp', now: $local, requirements: $policy);
+        $separate = IdentifierRule::for('ro.cnp', now: $utc, requirements: new PersonalRequirements(at: $local, minAge: 18));
+        foreach ($values as $value) {
+            // The newer reading only becomes possible at local midnight.
+            expect($shared->failureCode($value))->toBe('requirement_unavailable')
+                ->and($shared->failureCode(Cnp::parse($value, $utc)))->toBe('requirement_unavailable')
+                ->and($separate->failureCode($value))->toBeNull();
+        }
+    }
+});
+
+it('uses one inline message key for age and sex checks on the same field', function (): void {
+    $factory = genericLaravel();
+    $day = new DateTimeImmutable('2026-06-15 UTC');
+    $rules = ['bail', 'required', 'stdnum:ro.cnp',
+        IdentifierRule::for('ro.cnp', now: $day, requirements: new PersonalRequirements(minAge: 18)),
+        IdentifierRule::for('ro.cnp', now: $day, requirements: new PersonalRequirements(sex: EncodedSex::Female)),
+    ];
+    $messages = ['id.stdnum' => 'Enter a valid CNP.', 'id.'.IdentifierRule::class => 'Check the age and sex.'];
+    $error = static fn (string $value): string => $factory->make(['id' => $value], ['id' => $rules], $messages)->errors()->first('id');
+
+    expect($error('malformed'))->toBe('Enter a valid CNP.')
+        ->and($error('6101231155558'))->toBe('Check the age and sex.')
+        ->and($error('1850314011238'))->toBe('Check the age and sex.')
+        ->and($error('2901105224561'))->toBe('');
 });

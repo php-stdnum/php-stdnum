@@ -2,7 +2,7 @@
 
 ## Version and compatibility policy
 
-During 0.x, compatible fixes use patch versions and new capabilities use minor versions. A change to a promised selector, named argument, representation, reason or other documented contract requires a minor release and migration notes. Deprecate a name in a minor release too. Add `@deprecated` with the replacement to its PHPDoc and list it under Deprecated in the [changelog](../../CHANGELOG.md). Preserve the supported CNP compatibility spellings and wrappers. [Public API](../reference/api.md) · [Framework support](../guide/compatibility.md)
+During 0.x, compatible fixes use patch versions and new capabilities use minor versions. A change to a promised selector, named argument, representation, reason or other documented contract requires a minor release and migration notes. Deprecate a name in a minor release too. Add `@deprecated` with the replacement to its PHPDoc and list it under Deprecated in the [changelog](../../CHANGELOG.md). Preserve the documented [CNP functions](../reference/api.md#legacy-romanian-cnp-functions). [Public API](../reference/api.md) · [Framework support](../guide/compatibility.md)
 
 For a change in issuer rules, identify the exact register, field, issuance period and effective date. Preserve historical formats for their applicable periods. Document examples of both accepted and rejected inputs and the effects on detection and generation. A correction that restores a documented contract can ship as a patch. An intentional narrowing of a supported class needs migration guidance. Agreement with an external validator alone does not establish an issuer rule.
 

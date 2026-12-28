@@ -125,11 +125,12 @@ parameters:
             identifier: stdnum.clockSeam
             path: src/RO/Cnp/Functions.php
             count: 1
+        # A rule without its own day compares at the day of the validation.
         -
             identifier: stdnum.clockSeam
-            path: src/RO/Cnp/Laravel/CnpRule.php
+            path: src/Integration/IdentifierCodec.php
             count: 1
         -
             identifier: stdnum.clockSeam
-            path: src/RO/Cnp/Symfony/CnpConstraintValidator.php
-            count: 1
+            path: src/Semantic/PersonalRequirements.php
+            count: 2

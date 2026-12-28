@@ -94,3 +94,52 @@ it('reports unsupported sex comparisons and preserves an independent mismatch', 
         }
     }
 });
+
+it('uses one instant for parsing and comparison and reads it again on the next call', function (): void {
+    // Replace the clock only in a child process. The parser and the rules are the installed classes.
+    $program = <<<'PHP'
+        namespace Stdnum\Support;
+
+        use DateTimeImmutable;
+        use Stdnum\Integration\IdentifierCodec;
+        use Stdnum\RO\Cnp\Cnp;
+        use Stdnum\Semantic\PersonalRequirements;
+
+        final class Clock
+        {
+            public static DateTimeImmutable $day;
+            public static int $reads = 0;
+
+            public static function now(?DateTimeImmutable $at = null): DateTimeImmutable
+            {
+                if ($at === null) {
+                    ++self::$reads;
+                }
+
+                return $at ?? self::$day;
+            }
+        }
+
+        require $argv[1];
+        $before = new DateTimeImmutable('2000-12-31 23:59:59 UTC');
+        $after = new DateTimeImmutable('2001-01-01 UTC');
+        $cases = [];
+        // On 1 January 2001 these synthetic CNPs gain a second reading alongside 1901.
+        foreach (['7010101036422', '8010101036424'] as $value) {
+            $object = new Cnp($value, $before);
+            foreach ([new PersonalRequirements(minAge: 0), new PersonalRequirements(minAge: 0, maxAge: 130), new PersonalRequirements(minAge: 18)] as $policy) {
+                $codec = new IdentifierCodec('ro.cnp', requirements: $policy);
+                Clock::$reads = 0;
+                Clock::$day = $before;
+                $first = $codec->failureCode($value);
+                Clock::$day = $after;
+                $cases[] = [$first, $codec->failureCode($object), Clock::$reads];
+            }
+        }
+        echo json_encode($cases, JSON_THROW_ON_ERROR);
+        PHP;
+    $process = new \Symfony\Component\Process\Process([PHP_BINARY, '-r', $program, '--', dirname(__DIR__, 2).'/vendor/autoload.php']);
+    $expected = [[null, null, 2], [null, null, 2], [null, 'requirement_unavailable', 2]];
+
+    expect(json_decode($process->mustRun()->getOutput(), true, flags: JSON_THROW_ON_ERROR))->toBe([...$expected, ...$expected]);
+});

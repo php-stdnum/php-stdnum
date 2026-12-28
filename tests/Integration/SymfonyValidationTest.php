@@ -11,10 +11,13 @@ use Stdnum\Integration\ReasonCode;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Symfony\CnpConstraint;
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Symfony\DependencyInjection\StdnumExtension;
 use Stdnum\Symfony\Validator\Identifier;
 use Stdnum\Symfony\Validator\IdentifierValidator;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
+use Stdnum\Tests\RO\Cnp\TestVectors;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Validation;
@@ -166,36 +169,26 @@ it('preserves repeatable attribute metadata groups payload and safe custom messa
     expect((string) $validator->validate($dto, groups: ['other'])[0]->getMessage())->toBe('Custom identifier failure.');
 });
 
-it('preserves dedicated CNP constraint behavior alongside the generic constraint', function (): void {
-    $validator = Validation::createValidator();
-    $raw = IdentifierSamples::all()[Cnp::class]['valid'];
-    expect($validator->validate($raw, new CnpConstraint(now: IdentifierSamples::now())))->toHaveCount(0)
-        ->and($validator->validate($raw, new Identifier(type: 'ro.cnp', now: IdentifierSamples::now())))->toHaveCount(0)
-        ->and($validator->validate(new Cnp($raw), new CnpConstraint()))->toHaveCount(1);
-    $violations = $validator->validate('1850314011233', new CnpConstraint());
-    expect((string) $violations[0]->getMessage())->toBe('The value is not a valid CNP: invalid_checksum.');
-});
-
-it('keeps the submitted CNP out of every dedicated CNP constraint violation', function (): void {
-    $validator = Validation::createValidator();
-    $now = IdentifierSamples::now();
-    $sample = IdentifierSamples::all()[Cnp::class];
-    expect($validator->validate($sample['valid'], new CnpConstraint(minAge: 41, maxAge: 41, gender: Cnp::parse($sample['valid'], $now)->gender, now: $now)))->toHaveCount(0);
-    $cases = [
-        'invalid_checksum' => [$sample['invalid'], new CnpConstraint(now: $now), 'The value is not a valid CNP: invalid_checksum.', ['{{ reason }}' => 'invalid_checksum']],
-        'invalid_gender_match' => [$sample['valid'], new CnpConstraint(gender: \Stdnum\RO\Cnp\Enum\Gender::Female, now: $now), 'The CNP must encode a female person.', ['{{ expected_gender }}' => 'female']],
-        'min_age' => [$sample['valid'], new CnpConstraint(minAge: 42, now: $now), 'The CNP must encode an age of at least 42.', ['{{ min_age }}' => '42']],
-        'max_age' => [$sample['valid'], new CnpConstraint(maxAge: 40, now: $now), 'The CNP must encode an age of at most 40.', ['{{ max_age }}' => '40']],
-    ];
-    foreach ($cases as $code => [$value, $constraint, $message, $parameters]) {
-        $violations = $validator->validate($value, $constraint);
-        expect($violations)->toHaveCount(1)
-            ->and($violations[0]->getCode())->toBe($code)
-            ->and((string) $violations[0]->getMessage())->toBe($message)
-            ->and($violations[0]->getParameters())->toBe($parameters)
-            ->and($violations[0]->getInvalidValue())->toBeNull()
-            ->and($violations[0]->getRoot())->toBe($value);
+it('stops every use of the removed CNP constraint with its replacement', function (): void {
+    $replacement = 'Stdnum\Symfony\Validator\Identifier and the type "ro.cnp"';
+    $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+    $property = new class () {
+        #[CnpConstraint(minAge: 18)]
+        public ?string $cnp = null;
+    };
+    $promoted = new class () {
+        public function __construct(#[CnpConstraint] public ?string $cnp = null)
+        {
+        }
+    };
+    foreach ([$property, $promoted] as $dto) {
+        // The second call would accept everything if the first had left empty metadata behind.
+        foreach ([IdentifierSamples::all()[Cnp::class]['valid'], 'malformed', '', null] as $value) {
+            $dto->cnp = $value;
+            expect(fn () => $validator->validate($dto))->toThrow(LogicException::class, $replacement);
+        }
     }
+    expect(fn () => new CnpConstraint(minAge: 18))->toThrow(LogicException::class, $replacement);
 });
 
 it('translates injected catalogue outcomes once and preserves explicit message translation', function (): void {
@@ -217,20 +210,14 @@ it('translates injected catalogue outcomes once and preserves explicit message t
         ->toBe('Explicit application translation.');
 });
 
-it('registers exactly one generic and legacy Symfony validator in either bundle order', function (): void {
-    foreach ([false, true] as $oldFirst) {
-        $container = new ContainerBuilder();
-        $generic = new StdnumExtension();
-        $legacy = new \Stdnum\RO\Cnp\Symfony\DependencyInjection\StdnumRoCnpExtension();
-        foreach ($oldFirst ? [$legacy, $generic] : [$generic, $legacy] as $extension) {
-            $extension->load([], $container);
-        }
-        foreach ([IdentifierValidator::class, \Stdnum\RO\Cnp\Symfony\CnpConstraintValidator::class] as $id) {
-            expect($container->hasDefinition($id))->toBeTrue()
-                ->and($container->getDefinition($id)->getTag('validator.constraint_validator'))->toHaveCount(1);
-        }
-    }
-});
+it('registers exactly one constraint validator with or without the optional features', function (array $configuration): void {
+    $container = new ContainerBuilder();
+    (new StdnumExtension())->load([$configuration], $container);
+    expect($container->findTaggedServiceIds('validator.constraint_validator'))->toBe([IdentifierValidator::class => [[]]]);
+})->with([
+    'defaults' => [[]],
+    'validation only' => [['forms' => false, 'serializer' => ['enabled' => false], 'doctrine' => ['enabled' => false]]],
+]);
 
 it('allows validation and forms to be disabled without registering optional services', function (): void {
     $container = new ContainerBuilder();
@@ -291,10 +278,89 @@ it('keeps a fixed reference across metadata restoration and accepts a fresh poli
         ->and($validator->validate($raw, $before)[0]->getCode())->toBe('requirement_mismatch');
 });
 
+it('compares a requirement without its own day with the reference of the constraint', function (string $type, string $value, string $day, bool $adult): void {
+    $validator = Validation::createValidator();
+    foreach ([[new PersonalRequirements(minAge: 18), $adult], [new PersonalRequirements(maxAge: 17), ! $adult]] as [$requirements, $met]) {
+        $violations = $validator->validate($value, new Identifier($type, now: new DateTimeImmutable($day), requirements: $requirements));
+        expect(array_map(fn ($violation) => $violation->getCode(), iterator_to_array($violations)))->toBe($met ? [] : ['requirement_mismatch']);
+    }
+})->with([
+    // Synthetic births on 2008-12-04 and 2005-03-18.
+    ['ro.cnp', '5081204401231', '2026-12-04 00:30 Europe/Bucharest', true],
+    ['ro.cnp', '5081204401231', '2026-12-03 23:30 America/New_York', false],
+    ['pl.pesel', '05231808427', '2023-03-18 00:30 Europe/Warsaw', true],
+    ['pl.pesel', '05231808427', '2023-03-17 23:30 America/New_York', false],
+]);
+
+it('compares the sex that a CNP encodes with the required one', function (string $value, EncodedSex $encoded): void {
+    $validator = Validation::createValidator();
+    foreach (EncodedSex::cases() as $required) {
+        $violations = $validator->validate($value, new Identifier('ro.cnp', requirements: new PersonalRequirements(sex: $required)));
+        expect(array_map(fn ($violation) => $violation->getCode(), iterator_to_array($violations)))->toBe($required === $encoded ? [] : ['requirement_mismatch']);
+    }
+})->with([
+    ['1850314011238', EncodedSex::Male],
+    ['2901105224561', EncodedSex::Female],
+]);
+
+it('judges a parsed CNP like its text on the day of the validation', function (): void {
+    $validator = Validation::createValidator();
+    // The most recent possible birth is in 1927 before 18 April 2027 and in 2027 from that day.
+    $value = TestVectors::FOREIGN_RESIDENT_BOUNDARY['S=7 YY=27'];
+    $days = ['2026-06-15' => ['requirement_mismatch'], '2027-06-15' => []];
+    $requirements = new PersonalRequirements(maxAge: 17, allowInferredBirthDate: true);
+    foreach ($days as $day => $codes) {
+        $constraint = new Identifier('ro.cnp', now: new DateTimeImmutable($day.' UTC'), requirements: $requirements);
+        foreach ([$value, ...array_map(fn (string $parsed): Cnp => new Cnp($value, new DateTimeImmutable($parsed.' UTC')), array_keys($days))] as $input) {
+            $violations = $validator->validate($input, $constraint);
+            expect(array_map(fn ($violation) => $violation->getCode(), iterator_to_array($violations)))->toBe($codes);
+        }
+    }
+    $pesel = new Stdnum\PL\Pesel\Pesel(Stdnum\Tests\PL\Pesel\TestVectors::LEAP_2000_FEB29);
+    expect($validator->validate($pesel, new Identifier('ro.cnp'))[0]->getCode())->toBe('wrong_identifier_type');
+});
+
+it('decides an age limit by an inferred century only on request', function (): void {
+    $dto = new class () {
+        #[Identifier('ro.cnp', now: new DateTimeImmutable('2026-06-15 UTC'), groups: ['strict'], requirements: new PersonalRequirements(minAge: 18))]
+        #[Identifier('ro.cnp', now: new DateTimeImmutable('2026-06-15 UTC'), groups: ['inferred'], requirements: new PersonalRequirements(minAge: 18, allowInferredBirthDate: true))]
+        public string $cnp;
+    };
+    $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+    // Births in 2026 or 1926: the convention of the library prefers 2026.
+    $dto->cnp = TestVectors::FOREIGN_RESIDENT_BOUNDARY['S=7 YY=26'];
+    foreach (['strict' => 'requirement_unavailable', 'inferred' => 'requirement_mismatch'] as $group => $code) {
+        $violations = $validator->validate($dto, groups: [$group]);
+        expect($violations)->toHaveCount(1)
+            ->and($violations[0]->getCode())->toBe($code)
+            ->and($violations[0]->getInvalidValue())->toBeNull()
+            ->and($violations[0]->getCause())->toBeNull()
+            ->and($violations[0]->getParameters())->toBe([])
+            ->and((string) $violations)->not->toContain($dto->cnp);
+    }
+    // 2085 is in the future, so 1985 is the only possible year.
+    $dto->cnp = '7850418122001';
+    expect($validator->validate($dto, groups: ['strict', 'inferred']))->toHaveCount(0);
+});
+
 it('refuses cached validation metadata of a type that is not registered', function (): void {
     $cached = str_replace('"ro.vat"', '"ro.old"', serialize(new Identifier('ro.vat')));
 
     expect(static fn () => unserialize($cached))->toThrow(InvalidArgumentException::class);
+});
+
+it('restores requirements that predate the choice of an inferred birth date as strict', function (): void {
+    // Serialized by v0.5.1 for new PersonalRequirements(new DateTimeImmutable('2026-06-15 UTC'), minAge: 18).
+    $name = "\0Stdnum\\Semantic\\PersonalRequirements\0";
+    $cached = unserialize('O:36:"Stdnum\Semantic\PersonalRequirements":5:{'
+        .'s:40:"'.$name.'at";O:17:"DateTimeImmutable":3:{s:4:"date";s:26:"2026-06-15 00:00:00.000000";s:13:"timezone_type";i:3;s:8:"timezone";s:3:"UTC";}'
+        .'s:44:"'.$name.'minAge";i:18;s:44:"'.$name.'maxAge";N;s:47:"'.$name.'birthDate";N;s:41:"'.$name.'sex";N;}');
+    $constraint = new Identifier('ro.cnp', now: new DateTimeImmutable('2026-06-15 UTC'), requirements: $cached);
+    $validator = Validation::createValidator();
+
+    expect($validator->validate(TestVectors::FOREIGN_RESIDENT_BOUNDARY['S=7 YY=26'], $constraint)[0]->getCode())->toBe('requirement_unavailable')
+        ->and($validator->validate(TestVectors::AGE_BOUNDARY_CNPS['just_under_18'], $constraint)[0]->getCode())->toBe('requirement_mismatch')
+        ->and($validator->validate(TestVectors::AGE_BOUNDARY_CNPS['18_exact'], $constraint))->toHaveCount(0);
 });
 
 it('restores cached validation metadata that predates personal requirements', function (): void {
@@ -307,4 +373,37 @@ it('restores cached validation metadata that predates personal requirements', fu
     expect($cached->requirements)->toBeNull()
         ->and($validator->validate('11111111', $cached))->toHaveCount(0)
         ->and($validator->validate('11111111', $cached, ['review'])[0]->getCode())->toBe('invalid_checksum');
+});
+
+it('keeps the migration guard visible to the Symfony constraint filter', function (): void {
+    $dto = new class () {
+        #[CnpConstraint]
+        public string $legacy = 'malformed';
+
+        #[MissingCnpConstraint]
+        public string $missing = 'malformed';
+    };
+    foreach (['legacy' => 1, 'missing' => 0] as $property => $expected) {
+        $reflection = new ReflectionProperty($dto, $property);
+        expect($reflection->getAttributes())->toHaveCount(1)
+            ->and($reflection->getAttributes(\Symfony\Component\Validator\Constraint::class, ReflectionAttribute::IS_INSTANCEOF))->toHaveCount($expected);
+    }
+    $validator = Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator();
+    expect(fn () => $validator->getMetadataFor($dto))->toThrow(LogicException::class, 'CnpConstraint no longer validates');
+});
+
+it('protects arguments in traces of the CNP migration exception', function (): void {
+    $previous = ini_set('zend.exception_ignore_args', '0');
+    try {
+        new CnpConstraint('synthetic marker', message: 'synthetic marker');
+        $this->fail('The old constraint must fail during construction.');
+    } catch (LogicException $exception) {
+        $arguments = $exception->getTrace()[0]['args'];
+        expect($exception->getMessage())->not->toContain('synthetic marker')
+            ->and($arguments)->toHaveCount(2)
+            ->and($arguments[0])->toBeInstanceOf(SensitiveParameterValue::class)
+            ->and($arguments['message'])->toBeInstanceOf(SensitiveParameterValue::class);
+    } finally {
+        ini_set('zend.exception_ignore_args', $previous);
+    }
 });

@@ -2,7 +2,7 @@
 
 [Concepts](#concepts) · [Conversions](#conversions) · [Validation](#validation) · [Typed reasons](#typed-reasons) · [Reading a value](#reading-a-value) · [Encoded components](#discover-encoded-components) · [Personal requirements](#comparing-personal-fields) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives) · [Legacy CNP functions](#legacy-romanian-cnp-functions)
 
-The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions and adapters retain their documented legacy calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [What can change between releases](../guide/compatibility.md#what-can-change-between-releases)
+The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions retain their documented calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [What can change between releases](../guide/compatibility.md#what-can-change-between-releases)
 
 Start with the [ISBN quick start](../../README.md#quick-start). For type-specific methods and options, see [IBAN components](banking-and-securities.md#global-iban-provenance), [Romanian CNP dates](ro.md#ro-cnp-provenance), [ISBN conversion](publication-examples.md#international-standard-book-numbers) and [Swiss AHV validation](ch.md#ch-ahv-provenance). The [quality overview](limitations.md) explains what a successful parse establishes. The [compatibility guide](../guide/compatibility.md) lists supported runtimes and integrations.
 
@@ -60,7 +60,7 @@ Scalar validation examines at most 128 bytes of the original input, including se
 
 ### Typed reasons
 
-Pass the **enum case** to `Stdnum\Localization\ValidationMessages`. Its string value can differ from the [public message ID](../guide/localization.md#display-a-typed-reason). Its constructor accepts `string $locale` and an optional `array $overrides = []`. Call `message(InvalidReason|string $reason, array $parameters = []): string`. Invalid configuration or parameters raise `InvalidArgumentException`. Only the two dedicated CNP age messages take parameters. Framework keys are separate.
+Pass the **enum case** to `Stdnum\Localization\ValidationMessages`. Its string value can differ from the [public message ID](../guide/localization.md#display-a-typed-reason). Its constructor accepts `string $locale` and an optional `array $overrides = []`. Call `message(InvalidReason|string $reason, array $parameters = []): string`. Invalid configuration or parameters raise `InvalidArgumentException`. Only the two age messages `cnp.min_age` and `cnp.max_age` take parameters. Framework keys are separate.
 
 The shared enums are `Stdnum\InputRejection` and `Stdnum\GenericInvalidReason`.
 
@@ -152,7 +152,7 @@ These 30 selectors implement at least one of the two contracts. The table shows 
 | Encoded sex only | `ar.dni`, `ba.jmbg`, `fr.nir`, `it.codice_fiscale`, `me.jmbg`, `mk.jmbg`, `rs.jmbg`, `se.personnummer`, `se.samordningsnummer`, `si.emso`, `tw.natid`, `tw.ui`, `za.idnr` |
 
 `Stdnum\Semantic\CivilAge::years(EncodesBirthDate $identifier, DateTimeImmutable $at): ?int` counts completed years on the reference's local day.
-It returns null before birth, on an inferred CNP century or when the date is unavailable.
+It returns null before birth, for a CNP without a stated century or when the date is unavailable.
 The library counts a leap-day anniversary on 1 March in a common year. Local legal rules can differ.
 
 Internally, `CivilAge::fromDate(?DateTimeImmutable $birth, DateTimeImmutable $at): ?int` applies that calculation to an already decoded date. It compares each argument's own calendar fields and returns null for a missing or future birth date. The method is callable in PHP but marked `@internal`. Use `years()` for the supported identifier API.
@@ -184,17 +184,19 @@ var_dump($policy->failure($value));
 echo $older->failure($value)?->name, PHP_EOL;
 ```
 
-The `PersonalRequirements` constructor takes a required `DateTimeImmutable $at` and optional `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate` and `?EncodedSex $sex`, in that order.
+The `PersonalRequirements` constructor takes the optional arguments `?DateTimeImmutable $at`, `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate`, `?EncodedSex $sex` and `bool $allowInferredBirthDate`, in that order.
 Supply at least one comparison. Empty requirements, negative or inverted bounds throw `InvalidArgumentException`.
 Both bounds are inclusive. Birth-date equality compares local calendar fields, ignoring time and offset.
-Call `PersonalRequirements::reference(): DateTimeImmutable` to retrieve the original `$at` object. This comparison reference leaves the native validation clock unchanged.
+Call `PersonalRequirements::reference(): DateTimeImmutable` to retrieve the original `$at` object, or the current UTC time without one. This comparison reference leaves the native validation clock unchanged.
 
-Call `failure(Validator $identifier): ?RequirementFailure` after native parsing. Null means all requested fields match.
+Call `failure(Validator $identifier, ?DateTimeImmutable $now = null): ?RequirementFailure` after native parsing. Null means all requested fields match. `$now` sets the day for a policy without `$at`. A framework rule passes one instant to the comparison and to any parser that accepts `now`. The instant defaults to the current UTC time on each validation.
 A known difference gives `RequirementFailure::Mismatch`. A missing, artificial or inapplicable field otherwise gives `RequirementFailure::Unavailable`. You may apply the same policy across different types. An unsupported reading stays unavailable and a separate known mismatch still decides the result.
 
-`EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. For Belgian RRN and BIS the comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
+`EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. It is implemented by `be.rrn`, `be.bis` and `ro.cnp`. The comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
 
-Only `be.rrn` and `be.bis` implement this candidate contract. For a Romanian CNP with an inferred century (S=7 or 8), the compatibility getter can suggest a date and `getBirthDateCandidates()` can list possibilities. The shared policy uses `encodedBirthDate()`, which returns null in this case. A Mexican CURP with a digit at position 17 also yields no complete date. For either value an age-only requirement is `Unavailable` even if all plausible readings would satisfy it. [CNP date rules](ro.md#ro-cnp-provenance) · [CURP date rules](mx.md#mx-curp-provenance)
+`InfersBirthDate::inferredBirthDate()` returns a preferred member of the list at midnight UTC, or `null` when the type has no preference. If the result is absent or outside the list, age limits use all candidates. Of the registered types, only `ro.cnp` implements it. For a number that starts with 7 or 8 the result is a guess. For any other CNP it is the stated date. `PersonalRequirements` ignores it unless you pass `allowInferredBirthDate: true`, and then uses it for `minAge` and `maxAge` only. `encodedBirthDate()` and `CivilAge::years()` never use it. [Example](../guide/personal-requirements.md#romanian-cnp-without-a-stated-century) · [CNP date rules](ro.md#ro-cnp-provenance)
+
+A Mexican CURP with a digit at position 17 yields no complete date and no list. An age-only requirement is `Unavailable` even if all plausible readings would satisfy it. [CURP date rules](mx.md#mx-curp-provenance)
 
 The Italian codice fiscale supports the sex comparison but its inferred century cannot satisfy an exact date or age comparison.
 Sex comparisons for [Pakistani CNIC](pk.md#pk-cnic-provenance) and both [Sri Lankan NIC](lk.md#lk-nic-provenance) layouts are unavailable. The documented fields do not establish an issuer rule across the supported variants and periods.
@@ -202,7 +204,7 @@ Sex comparisons for [Pakistani CNIC](pk.md#pk-cnic-provenance) and both [Sri Lan
 These results leave structural validity unchanged. They cannot establish issuance, identity or legal eligibility.
 The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. A temporal parser may return its native future-date failure first. Applying an age bound directly to an already parsed value before its birth date gives `Unavailable`.
 
-Keep rules containing expected personal data private to the application. `PersonalRequirements` hides its fields from PHP’s `var_dump()` and `print_r()`. Symfony VarDumper (including `dump()`), VarExporter, `var_export()`, native serialization, array casts, reflection and framework metadata caches can expose the expected details. Protect them like the original submission. Use a request-local policy for moving references and [clear cached constraints when changing versions](../integrations/symfony.md#cached-constraints).
+Keep rules containing expected personal data private to the application. `PersonalRequirements` hides its fields from PHP’s `var_dump()` and `print_r()`. Symfony VarDumper (including `dump()`), VarExporter, `var_export()`, native serialization, array casts, reflection and framework metadata caches can expose the expected details. Protect them like the original submission. Leave out `$at` for a comparison as of today and [clear cached constraints when changing versions](../integrations/symfony.md#cached-constraints).
 
 ## Registry and detection
 

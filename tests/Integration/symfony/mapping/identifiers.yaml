@@ -3,4 +3,4 @@ Stdnum\Tests\Integration\SymfonyApplication\MappedSubmission:
         vat:
             - Stdnum\Symfony\Validator\Identifier: { type: ro.vat }
         cnp:
-            - Stdnum\RO\Cnp\Symfony\CnpConstraint: { minAge: 18 }
+            - Stdnum\Symfony\Validator\Identifier: { type: ro.cnp }

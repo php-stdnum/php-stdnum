@@ -12,6 +12,7 @@ use Illuminate\Foundation\Bootstrap\HandleExceptions;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
@@ -42,7 +43,17 @@ final class IdentifierFixtureRequest extends FormRequest
     }
 }
 
-function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative', string $presence = 'required', bool $optOut = false, bool $manual = false, ?array $providers = null, ?string $languageRoot = null): Application
+/** An application rule named cnp, with its own parameter, placeholder and message. */
+final class ApplicationCnpProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        Validator::extend('cnp', static fn (string $attribute, mixed $value, array $parameters): bool => str_starts_with($value, $parameters[0]), 'The :attribute must start with :prefix.');
+        Validator::replacer('cnp', static fn (string $message, string $attribute, string $rule, array $parameters): string => str_replace(':prefix', $parameters[0], $message));
+    }
+}
+
+function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative', string $presence = 'required', bool $optOut = false, bool $manual = false, ?array $providers = null, ?string $languageRoot = null, array $omit = []): Application
 {
     Facade::clearResolvedInstances();
     \Illuminate\Foundation\Bootstrap\RegisterProviders::flushState();
@@ -51,9 +62,10 @@ function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative'
         mkdir($base.'/'.$path, 0o700, true);
     }
     file_put_contents($base.'/composer.json', json_encode(['extra' => ['laravel' => ['dont-discover' => $optOut ? ['php-stdnum/php-stdnum'] : []]]], JSON_THROW_ON_ERROR));
-    file_put_contents($base.'/config/app.php', "<?php return ['env'=>'testing','debug'=>false,'key'=>'stdnum-integration-test-key-00000','cipher'=>'AES-256-CBC','locale'=>'en','fallback_locale'=>'en'];");
+    file_put_contents($base.'/config/app.php', "<?php return ['env'=>'testing','debug'=>false,'key'=>'stdnum-integration-test-key-00000','cipher'=>'AES-256-CBC','locale'=>'en','fallback_locale'=>'en'"
+        .($omit === [] ? '' : ",'providers'=>".var_export(ServiceProvider::defaultProviders()->except($omit)->toArray(), true)).'];');
     if ($manual) {
-        $providers ??= [\Stdnum\Laravel\StdnumServiceProvider::class, \Stdnum\RO\Cnp\Laravel\CnpServiceProvider::class];
+        $providers ??= [\Stdnum\Laravel\StdnumServiceProvider::class];
         file_put_contents($base.'/bootstrap/providers.php', '<?php return '.var_export($providers, true).';');
     }
     $app = Application::configure(basePath: $base)->withRouting(using: function (): void {
