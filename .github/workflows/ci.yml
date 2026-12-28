@@ -152,10 +152,14 @@ jobs:
 
       - name: Ordinary tests
         run: |
-          set -o pipefail
+          set -eo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          report=$(mktemp -d "$RUNNER_TEMP/suite.XXXXXXXX")
+          STDNUM_TEST_LIST="$report/expected.json" vendor/bin/pest --ci --bootstrap=bin/list-tests.php --list-tests > /dev/null
           # Without --ci a forgotten ->only() would replace the suite with one test.
-          vendor/bin/pest --ci --parallel --processes=4 --display-deprecations --log-junit="$RUNNER_TEMP/suite.xml" 2>&1 | tee "$RUNNER_TEMP/pest.log"
-          php bin/check-junit.php "$RUNNER_TEMP/suite.xml" "$RUNNER_TEMP/pest.log"
+          vendor/bin/pest --ci --parallel --processes=4 --display-deprecations --log-junit="$report/suite.xml" 2>&1 | tee "$report/pest.log"
+          php bin/check-junit.php "$report/suite.xml" "$report/pest.log" "$report/expected.json"
+          git diff --exit-code HEAD -- src tests bin phpunit.xml composer.json
 
       - name: Qualify the optional FakerPHP formatter in independent production installations
         run: |
@@ -176,6 +180,11 @@ jobs:
           python3 tests/Integration/test_host_source_bridge.py
           python3 tests/Integration/test_composer_mirror.py
           python3 tests/Integration/test_distribution.py
+          python3 tests/Integration/test_mutation_diagnostic.py
+          python3 tests/Integration/test_mutation_observation.py
+          python3 tests/Integration/test_mutation_occurrences.py
+          python3 tests/Integration/test_mutation_policy.py
+          python3 tests/Integration/test_mutation_schedule.py
           python3 -m unittest discover -s tests/Reality/builders
           wait "$hosts"
 

@@ -263,7 +263,9 @@ it('requires a separate country and the chosen foreign reference, retaining only
         ->and(Eori::fromRomanianForeignReference(Iso::GB, '012345620')?->value())->toBe('ROGB012345620');
     foreach ([Iso::EU, Iso::XK, Iso::RO, Iso::FR] as $country) {
         expect(Eori::fromRomanianForeignReference($country, '123'))->toBeNull()
-            ->and(Eori::fromLatvianForeignReference($country, '123'))->toBeNull();
+            ->and(Eori::fromLatvianForeignReference($country, '123'))->toBeNull()
+            ->and(fn () => Eori::fromRomanianForeignReference($country, '1-234'))->toThrow(InvalidArgumentException::class)
+            ->and(fn () => Eori::fromLatvianForeignReference($country, '1-234'))->toThrow(InvalidArgumentException::class);
     }
     foreach (['', "0\n", '１２３', '1-234', str_repeat('5', 129)] as $text) {
         expect(fn () => Eori::fromRomanianForeignReference(Iso::US, $text))->toThrow(InvalidArgumentException::class)

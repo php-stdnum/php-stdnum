@@ -77,9 +77,6 @@ final class RealityHttp
         private readonly int $timeoutSeconds = 30,
         private readonly int $attempts = 3,
     ) {
-        if (! is_dir($this->cacheDir) && ! mkdir($this->cacheDir, 0o775, true) && ! is_dir($this->cacheDir)) {
-            throw new RuntimeException(sprintf('Unable to create reality cache directory: %s', $this->cacheDir));
-        }
     }
 
     /**
@@ -145,8 +142,13 @@ final class RealityHttp
                 // persons; the write was unconditional, so the whole register
                 // body was persisted anyway, in a directory the caller had
                 // explicitly opted out of.
-                if ($useCache && file_put_contents($cacheFile, $body) !== strlen($body)) {
-                    throw new RuntimeException('Unable to write the reality cache.');
+                if ($useCache) {
+                    if (! is_dir($this->cacheDir) && ! mkdir($this->cacheDir, 0o775, true) && ! is_dir($this->cacheDir)) {
+                        throw new RuntimeException(sprintf('Unable to create reality cache directory: %s', $this->cacheDir));
+                    }
+                    if (file_put_contents($cacheFile, $body) !== strlen($body)) {
+                        throw new RuntimeException('Unable to write the reality cache.');
+                    }
                 }
 
                 $this->fetched++;

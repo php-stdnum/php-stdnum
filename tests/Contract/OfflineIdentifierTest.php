@@ -51,11 +51,12 @@ function externalReferences(string $source): array
             .'|Symfony/(?:Component|Contracts)/(?:HttpClient|Cache|Filesystem|Process|Mailer)|Illuminate/(?:Http/Client|(?:Contracts/)?(?:Cache|Filesystem)|Process|Redis|Mail)'
             .'|Illuminate/Support/Facades/(?:Http|Cache|File|Process|Redis|Mail|Storage)|Redis|Memcached|PDO|mysqli|SNMP|Soap(?:Client|Server)'
             .'|Dom|DOM(?:Document|Implementation)|SimpleXML(?:Element|Iterator)|XML(?:Reader|Writer)|XSLTProcessor'
-            .'|SplFile(?:Info|Object)|(?:Recursive)?DirectoryIterator|FilesystemIterator|ZipArchive|finfo)(?:/|\z)~i', str_replace('\\', '/', $types)),
-        ...preg_grep('~\A(?:(?:curl|dns|exif|ftp|ldap|mysqli|odbc|pg|simplexml|socket)_\w+|stream_(?:context|socket|wrapper)_\w+|snmp\w+|p?fsockopen'
+            .'|SplFile(?:Info|Object)|(?:Recursive)?DirectoryIterator|(?:Filesystem|Glob)Iterator|ZipArchive|Phar(?:Data)?|SQLite3|finfo|tidy|FFI)(?:/|\z)~i', str_replace('\\', '/', $types)),
+        ...preg_grep('~\A(?:(?:curl|dba|dns|exif|ftp|imap|ldap|mysqli|oci|odbc|pg|simplexml|socket)_\w+|stream_(?:context|socket|wrapper)_\w+|snmp\w+|p?fsockopen'
             .'|checkdnsrr|getmxrr|gethostby\w+|get_headers|get_meta_tags|(?:mb_send_)?mail|error_log|(?:pcntl_)?exec|shell_exec|system|passthru|popen|proc_open'
             .'|(?:bz|f|gz)open|(?:gz)?file|read(?:gz)?file|file_(?:get|put)_contents|(?:md5|sha1|hash|hash_hmac|hash_update|finfo|parse_ini|highlight)_file'
-            .'|show_source|php_strip_whitespace|getimagesize|imagecreatefrom\w+|mime_content_type|xmlwriter_open_uri'
+            .'|show_source|php_strip_whitespace|getimagesize|image(?:createfrom\w+|png|jpeg|gif|webp|avif|w?bmp|xbm|gd2?|loadfont)|mime_content_type'
+            .'|xmlwriter_open_uri|tidy_(?:parse|repair)_file|opcache_compile_file'
             .'|copy|rename|touch|unlink|mkdir|rmdir|opendir|scandir|dir|file(?:_exists|[acm]time|group|inode|owner|perms|size|type)'
             .'|is_(?:dir|executable|file|link|readable|write?able)|l?stat)\z~i', $functions),
         ...$includes,
@@ -132,15 +133,16 @@ it('finds the PHP classes and functions that open an address', function (): void
     $classes = [
         'DOMDocument', 'DOMImplementation', 'Dom\HTMLDocument', 'Dom\XMLDocument', 'SimpleXMLElement', 'SimpleXMLIterator', 'XMLReader', 'XMLWriter',
         'XSLTProcessor', 'SoapClient', 'SoapServer', 'SplFileInfo', 'SplFileObject', 'DirectoryIterator', 'FilesystemIterator', 'RecursiveDirectoryIterator',
-        'ZipArchive', 'finfo', 'PDO', 'Pdo\Pgsql', 'SNMP', 'mysqli', 'Redis', 'Memcached',
+        'GlobIterator', 'ZipArchive', 'Phar', 'PharData', 'finfo', 'tidy', 'PDO', 'Pdo\Pgsql', 'SQLite3', 'SNMP', 'mysqli', 'Redis', 'Memcached', 'FFI',
     ];
     $functions = [
         'copy', 'rename', 'touch', 'unlink', 'mkdir', 'rmdir', 'opendir', 'scandir', 'dir', 'fopen', 'gzopen', 'bzopen', 'file', 'gzfile', 'readfile', 'readgzfile',
         'file_get_contents', 'file_put_contents', 'md5_file', 'sha1_file', 'hash_file', 'hash_hmac_file', 'hash_update_file', 'finfo_file', 'parse_ini_file',
-        'highlight_file', 'show_source', 'php_strip_whitespace', 'mime_content_type', 'getimagesize', 'imagecreatefromjpeg', 'exif_imagetype', 'exif_read_data',
-        'exif_thumbnail', 'simplexml_load_file', 'simplexml_load_string', 'xmlwriter_open_uri', 'stream_context_create', 'stream_wrapper_register', 'file_exists',
+        'highlight_file', 'show_source', 'php_strip_whitespace', 'mime_content_type', 'getimagesize', 'imagecreatefromjpeg', 'imagepng', 'imagejpeg', 'imagegif',
+        'imagewebp', 'imageavif', 'imagebmp', 'imagewbmp', 'imagexbm', 'imagegd', 'imagegd2', 'imageloadfont', 'exif_imagetype', 'exif_read_data',
+        'exif_thumbnail', 'simplexml_load_file', 'simplexml_load_string', 'xmlwriter_open_uri', 'tidy_parse_file', 'tidy_repair_file', 'opcache_compile_file', 'stream_context_create', 'stream_wrapper_register', 'file_exists',
         'fileatime', 'filectime', 'filemtime', 'filegroup', 'fileinode', 'fileowner', 'fileperms', 'filesize', 'filetype', 'is_dir', 'is_executable', 'is_file',
-        'is_link', 'is_readable', 'is_writable', 'is_writeable', 'stat', 'lstat', 'error_log', 'ldap_connect', 'mysqli_connect', 'odbc_connect', 'pg_connect', 'snmpget',
+        'is_link', 'is_readable', 'is_writable', 'is_writeable', 'stat', 'lstat', 'error_log', 'dba_open', 'imap_open', 'ldap_connect', 'mysqli_connect', 'oci_connect', 'odbc_connect', 'pg_connect', 'snmpget',
     ];
 
     expect(array_filter($classes, static fn (string $class): bool => externalReferences('<?php new \\'.$class.'($address);') === []))->toBe([])

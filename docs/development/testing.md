@@ -25,12 +25,13 @@ composer check-platform-reqs
 composer --no-cache audit
 composer --no-cache audit --locked
 report=$(mktemp -d)
-set -o pipefail
+set -eo pipefail
+STDNUM_TEST_LIST="$report/expected.json" vendor/bin/pest --ci --bootstrap=bin/list-tests.php --list-tests > /dev/null
 vendor/bin/pest --ci --parallel --processes=4 --display-deprecations --log-junit="$report/suite.xml" 2>&1 | tee "$report/pest.log" \
-    && php bin/check-junit.php "$report/suite.xml" "$report/pest.log"
+    && php bin/check-junit.php "$report/suite.xml" "$report/pest.log" "$report/expected.json"
 ```
 
-Without `--ci`, a forgotten `->only()` replaces the suite with one test. Pest also exits with 0 after a skipped, incomplete or risky test. The last command rejects those, any test without an assertion, any two tests with the same name and any difference between the printed summary and the JUnit report. Run the suite as an ordinary user, because one test is skipped for root. [Report check](../../bin/check-junit.php)
+Without `--ci`, a forgotten `->only()` replaces the suite with one test. Pest also exits with 0 after a skipped, incomplete or risky test. The discovery pass lists each offline case without running it. The final check compares those classes, names and files with JUnit, checks every suite total and requires a clean runner summary. Keep all three files together in a fresh directory for each run. Verify the commit separately. JUnit alone cannot identify a revision when the tests have the same names. Run the suite as an ordinary user, because one test is skipped for root. [Report check](../../bin/check-junit.php)
 
 The library does not track `composer.lock`. With no lock, the script uses [temporary Composer constraints](https://getcomposer.org/doc/03-cli.md#update-u-upgrade) on Contracts, Support, Translation and Validation. It installs an existing lock as written and checks all four installed majors in either case. A plain `composer install` without a lock can select Illuminate 13 on any supported PHP. Use a fresh checkout to change families. The adapter analysis job keeps Illuminate 12 on PHP 8.3. The contracts-only consumer has its own production manifest.
 
@@ -143,7 +144,7 @@ From the consumer, run `composer update --no-dev` and `composer check-platform-r
 
 For integration and mutation runs, set `STDNUM_VERIFY_ROOT` to a writable data volume outside the checkout. The default is a sibling directory named `stdnum-verification`. Give each run a fresh workspace under that root. The manager sets child temporary directories, shares download caches and checks available space, inodes and output budgets. Keep incompatible runtimes, dependency graphs and databases separate. Inspect completion status and remove disposable installations after review once child processes have exited. [Workspace manager](../../tests/Integration/verification_storage.py)
 
-After changing a Python tool in `tests/Integration/`, run its test file, for example `python3 tests/Integration/test_host_matrix.py`. The PHP 8.4 job in CI runs the tests of the host runners, workspace manager, package mirror, archive check and corpus builders. The mutation workflow runs the tests of the mutation tools.
+After changing a Python tool in `tests/Integration/`, run its test file, for example `python3 tests/Integration/test_host_matrix.py`. The PHP 8.4 job in CI runs the tests of the host runners, workspace manager, package mirror, archive check, corpus builders and mutation tools. `test_mutation_resources.py` needs the pinned packages of the mutation workflow, so it runs only there.
 
 ## Behavioral comparisons and authority checks
 

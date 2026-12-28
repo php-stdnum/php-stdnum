@@ -35,8 +35,9 @@ if (! is_dir(dirname($out))) {
 }
 
 $values = [];
-$add = static function (string $v) use (&$values): void {
-    if ($v === '' || strlen($v) > 4096) {
+$admissible = static fn (string $v): bool => $v !== '' && strlen($v) <= 4096;
+$add = static function (string $v) use (&$values, $admissible): void {
+    if (! $admissible($v)) {
         return;
     }
     $values[$v] = true;
@@ -45,13 +46,13 @@ $add = static function (string $v) use (&$values): void {
 // The input strings of one JSON file. A file that does not decode, or that has none,
 // is refused by name. Skipping it would shrink the corpus without a word, and a zero
 // measured over the rest would look the same.
-$inputs = static function (string $path, bool $fixture = false): array {
+$inputs = static function (string $path, bool $fixture = false) use ($admissible): array {
     $json = json_decode((string) file_get_contents($path), true);
     $error = json_last_error() === JSON_ERROR_NONE ? 'no input values' : json_last_error_msg();
     $nodes = is_array($json) ? ($fixture ? $json : [$json['values'] ?? null]) : [];
     $strings = [];
-    array_walk_recursive($nodes, static function (mixed $value, string|int $key) use ($fixture, &$strings): void {
-        if (is_string($value) && (! $fixture || $key === 'input')) {
+    array_walk_recursive($nodes, static function (mixed $value, string|int $key) use ($fixture, $admissible, &$strings): void {
+        if (is_string($value) && (! $fixture || $key === 'input') && $admissible($value)) {
             $strings[] = $value;
         }
     });

@@ -90,6 +90,14 @@ it('counts a request as fetched only when the authority actually answered', func
     @rmdir($cacheDir);
 });
 
+it('leaves no cache folder behind when no answer was stored', function (): void {
+    $cacheDir = sys_get_temp_dir().'/stdnum-reality-cache-'.bin2hex(random_bytes(6));
+    $http = new RealityHttp($cacheDir, minIntervalSeconds: 0.0, timeoutSeconds: 2, attempts: 1);
+
+    expect($http->get('http://127.0.0.1:1/never'))->toBeNull()
+        ->and($cacheDir)->not->toBeDirectory();
+});
+
 it('does not write a body to disk when the caller opted out of the cache', function (): void {
     $server = startLoopbackServer('AUTHORITY-BODY');
     if ($server === null) {

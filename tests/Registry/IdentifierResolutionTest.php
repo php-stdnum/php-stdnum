@@ -7,6 +7,8 @@ declare(strict_types=1);
  */
 
 use Stdnum\Attribute\NumberType;
+use Stdnum\EU\Vat;
+use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\ManifestGenerator;
@@ -704,6 +706,16 @@ it('walks the manifest once for each country until the registry is flushed', fun
     Registry::flush();
     $manifest->setValue(null, []);
     expect(Registry::byIso(Iso::RO))->toBe([]);
+});
+
+it('answers a repeated lookup without walking the manifest again', function (): void {
+    $vat = Vat::parse('RO11111110');
+    $read = static fn (): array => [Registry::resolve('ro.vat'), Registry::idFor(Vat::class), $vat->kinds(), (new IdentifierPresenter())->present($vat)];
+    $first = $read();
+    // Use an empty process-local manifest. Pest resets it before every test.
+    (new ReflectionProperty(Registry::class, 'entries'))->setValue(null, []);
+
+    expect($read())->toBe($first);
 });
 
 it('applies the 256-byte lookup limit even to registered classes', function (): void {
