@@ -232,6 +232,7 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         #[\SensitiveParameter] string $national,
         #[\SensitiveParameter] string $businessCode,
     ): self {
+        // EPC262-08 §8.1.15 calls the Maltese code alphanumeric. The constructor keeps other imported codes.
         if (preg_match("~\\A[A-Z0-9/?:().,'+\\-]{3}\\z~D", $businessCode) !== 1
             || str_contains($businessCode, '//')
             || ($country === 'MT' && ! ctype_alnum($businessCode))) {

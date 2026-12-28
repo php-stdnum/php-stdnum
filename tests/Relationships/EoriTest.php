@@ -77,6 +77,7 @@ it('restores the Italian control over the original fifteen positions including o
     $customs = Eori::fromCodiceFiscale($cf);
     expect($customs->value())->toBe($text)
         ->and($customs->toCodiceFiscale($now)?->value())->toBe($code)
+        ->and($customs->toCodiceFiscale(new DateTimeImmutable('1990-06-15')))->toBeNull()
         ->and(Eori::fromCodiceFiscale((new Eori($text))->toCodiceFiscale($now)))->toEqual($customs)
         ->and($customs->toEuVatCandidate($now))->toBeNull();
 })->with([
@@ -94,6 +95,7 @@ it('selects only the supplied national registration category for customs', funct
         ->and(Eori::fromIsikukood(new Isikukood('36805287350', $now))->value())->toBe('EE36805287350')
         ->and(Eori::fromPersonasKods(new PersonasKods('16117512867', $now))->value())->toBe('LV16117512867')
         ->and(Eori::fromPersonasKods(new PersonasKods('32000000000', $now))->value())->toBe('LV32000000000')
+        ->and(Eori::fromPersonasKods(new PersonasKods('01010000018', $now))->value())->toBe('LV01010000018')
         ->and(Eori::fromRsin(new Rsin('001212126'))->value())->toBe('NL001212126')
         ->and(Eori::fromOrgnr(new Orgnr('16002000-0006'))?->value())->toBe('SE0020000006')
         ->and(Eori::fromPersonnummer(new Personnummer('198803208472', $now))->value())->toBe('SE8803208472');
@@ -103,6 +105,10 @@ it('can read a Swedish assignment explicitly even when the factory declines the 
     expect(Eori::fromOrgnr(new Orgnr($number)))->toBeNull()
         ->and(Eori::parse('SE'.$number)->nationalIdentifier())->toBe($number);
 })->with(['4440000000', '5020000005', '5164000001']);
+
+it('declines only the documented Swedish series and not their neighbours', function (string $number): void {
+    expect(Eori::fromOrgnr(new Orgnr($number))?->value())->toBe('SE'.$number);
+})->with(['4430000002', '4450000007', '5030000003', '5160000005', '5165000000']);
 
 // Slovak Financial Administration, EORI and the 26 November 2020 FAQ, p. 7.
 it('requires zero and capital I for the Slovak IČO route while keeping envelope parsing independent', function (): void {
@@ -117,6 +123,7 @@ it('requires zero and capital I for the Slovak IČO route while keeping envelope
         ->and($numeric->toSlovakIco())->toBeNull()
         ->and(fn () => Eori::fromSlovakIco($ico, '01'))->toThrow(InvalidArgumentException::class)
         ->and((new Eori('SK0I135791'))->toSlovakIco())->toBeNull()
+        ->and((new Eori('SK0I001357910001'))->toSlovakIco())->toBeNull()
         ->and((new Eori('SK0i00135791'))->toSlovakIco())->toBeNull()
         ->and(fn () => Eori::fromSlovakIco($ico, '0i'))->toThrow(InvalidArgumentException::class);
 });
@@ -208,6 +215,7 @@ it('uses all five Polish local-unit positions and requires a separately supplied
         ->and($branchEori->toLocalRegonCandidate($branch))->toBeNull()
         ->and((new Eori('PL223456789512348'))->toLocalRegonCandidate($parent))->toBeNull()
         ->and((new Eori('PL223456789412347'))->toLocalRegonCandidate($parent))->toBeNull()
+        ->and((new Eori('PL2234567895'))->toLocalRegonCandidate($parent))->toBeNull()
         ->and((new Eori('SK223456789512347'))->toLocalRegonCandidate($parent))->toBeNull();
 });
 
@@ -238,8 +246,10 @@ it('requires the UK customs suffix and retains all twelve digits across GB and X
         ->and((new Eori('GB0123456200070'))->withUkPrefix('XI'))->toBeNull()
         ->and((new Eori('XI012345620007009'))->withUkPrefix('GB'))->toBeNull()
         ->and((new Eori('SE012345620007'))->withUkPrefix('GB'))->toBeNull()
-        ->and(fn () => $gb->withUkPrefix('UK'))->toThrow(InvalidArgumentException::class);
-    foreach (['7', ' 07', '００７', "007\n"] as $suffix) {
+        ->and((new Eori('SEGB012345620007'))->withUkPrefix('GB'))->toBeNull()
+        ->and(fn () => $gb->withUkPrefix('UK'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => $gb->withUkPrefix('xi'))->toThrow(InvalidArgumentException::class);
+    foreach (['7', ' 07', '0070', '００７', "007\n"] as $suffix) {
         expect(fn () => Eori::fromGbVat(new GbVat('GB012345620'), $suffix))->toThrow(InvalidArgumentException::class);
     }
 });
@@ -259,4 +269,85 @@ it('requires a separate country and the chosen foreign reference, retaining only
         expect(fn () => Eori::fromRomanianForeignReference(Iso::US, $text))->toThrow(InvalidArgumentException::class)
             ->and(fn () => Eori::fromLatvianForeignReference(Iso::US, $text))->toThrow(InvalidArgumentException::class);
     }
+});
+
+it('never reads an identical national body under another issuer', function (): void {
+    // Any EU issuer accepts these bodies in the envelope. They imply no Dutch convention.
+    $now = new DateTimeImmutable('2026-06-15');
+    expect((new Eori('NL001234566'))->toSiren())->toBeNull()
+        ->and((new Eori('NL00123456600014'))->toSiret())->toBeNull()
+        ->and((new Eori('NL3000000-1'))->toYtunnus())->toBeNull()
+        ->and((new Eori('NL1850327414665'))->toCnp($now))->toBeNull()
+        ->and((new Eori('NLXQZKWY91D08F205'))->toCodiceFiscale($now))->toBeNull()
+        ->and((new Eori('NL0I00135791'))->toSlovakIco())->toBeNull()
+        ->and((new Eori('NL223456789512347'))->toLocalRegonCandidate(new Regon('123456785')))->toBeNull();
+});
+
+it('keeps every route argument out of exception traces', function (): void {
+    $customs = new Eori('GB012345620007');
+    $calls = [
+        fn () => Eori::fromRomanianForeignReference(Iso::US, 'synthetic reference'),
+        fn () => Eori::fromLatvianForeignReference(Iso::US, 'synthetic reference'),
+        fn () => Eori::fromSlovakIco(new Ico('00135791'), 'synthetic marker'),
+        fn () => Eori::fromGbVat(new GbVat('GB012345620'), 'synthetic suffix'),
+        fn () => $customs->withUkPrefix('synthetic prefix'),
+    ];
+    // A wrong type stops each typed route at its own boundary, with every argument in the trace.
+    foreach ((new ReflectionClass(Eori::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+        if (preg_match('/\A(?:from|to|with)[A-Z]/', $method->name) === 1 && $method->getNumberOfParameters() > 0) {
+            $arguments = array_fill(0, $method->getNumberOfParameters(), new stdClass());
+            $calls[] = fn () => $method->invoke($method->isStatic() ? null : $customs, ...$arguments);
+        }
+    }
+    $original = ini_set('zend.exception_ignore_args', '0');
+    try {
+        foreach ($calls as $call) {
+            try {
+                $call();
+                test()->fail('Expected an exception at the route boundary.');
+            } catch (InvalidArgumentException|TypeError $error) {
+                $frames = array_filter($error->getTrace(), static fn (array $frame): bool => ($frame['class'] ?? null) === Eori::class);
+                expect($frames)->not->toBeEmpty();
+                foreach ($frames as $frame) {
+                    expect($frame['args'])->not->toBeEmpty()->each->toBeInstanceOf(SensitiveParameterValue::class);
+                }
+            }
+        }
+    } finally {
+        ini_set('zend.exception_ignore_args', (string) $original);
+    }
+});
+
+it('keeps the argument names of every route', function (): void {
+    $names = [];
+    foreach ((new ReflectionClass(Eori::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+        if (preg_match('/\A(?:from|to|with)[A-Z]/', $method->name) === 1 && $method->getNumberOfParameters() > 0) {
+            $names[$method->name] = array_map(static fn (ReflectionParameter $parameter): string => $parameter->getName(), $method->getParameters());
+        }
+    }
+    expect($names)->toEqual([
+        'fromEuVat' => ['vat'],
+        'toEuVatCandidate' => ['now'],
+        'fromPolishRegistration' => ['nip', 'regon'],
+        'toLocalRegonCandidate' => ['parent'],
+        'fromSlovenianTaxNumber' => ['taxNumber', 'individual'],
+        'fromSiren' => ['siren'],
+        'fromSiret' => ['siret'],
+        'fromYtunnus' => ['businessId'],
+        'fromCnp' => ['cnp'],
+        'toCnp' => ['now'],
+        'fromRomanianForeignReference' => ['establishment', 'reference'],
+        'fromLatvianForeignReference' => ['country', 'reference'],
+        'fromRegistrikood' => ['registration'],
+        'fromIsikukood' => ['personalCode'],
+        'fromPersonasKods' => ['personalCode'],
+        'fromRsin' => ['rsin'],
+        'fromOrgnr' => ['organisation'],
+        'fromPersonnummer' => ['personalNumber'],
+        'fromCodiceFiscale' => ['code'],
+        'toCodiceFiscale' => ['now'],
+        'fromSlovakIco' => ['ico', 'marker'],
+        'fromGbVat' => ['vat', 'suffix'],
+        'withUkPrefix' => ['prefix'],
+    ]);
 });

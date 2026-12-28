@@ -51,6 +51,59 @@ it('allows a creditor substitution after the ZZZ issuance spelling on selected r
     }
 });
 
+it('applies the same business code rule on every route that takes a code', function (): void {
+    $now = new DateTimeImmutable('2025-01-01 UTC');
+    $bic = new Bic('ABCDIT0S001');
+    // The named arguments are the documented ones, in reverse order.
+    $routes = [
+        'BE28ZZZ0123000057' => fn (string $code) => Ci::fromBelgianEnterpriseNumber(businessCode: $code, number: new BelgianVat('0123000057')),
+        'HR74ZZZ00012345678' => fn (string $code) => Ci::fromCroatianOib(businessCode: $code, oib: new CroatianVat('00012345678')),
+        'EE29ZZZEE00000123456' => fn (string $code) => Ci::fromEstonianRegistryCode(businessCode: $code, code: new Registrikood('00123456')),
+        'EE38ZZZEE50001010017' => fn (string $code) => Ci::fromEstonianPersonalCode(businessCode: $code, code: new Isikukood('50001010017', $now)),
+        'FI09ZZZ01234562' => fn (string $code) => Ci::fromFinnishBusinessId(businessCode: $code, businessId: new Ytunnus('0123456-2')),
+        'IT71ZZZAAAAAA00A01H501Z' => fn (string $code) => Ci::fromItalianCodiceFiscale(businessCode: $code, code: new CodiceFiscale('AAAAAA00A01H501Z', $now)),
+        'IT67ZZZ0000001230002345' => fn (string $code) => Ci::fromItalianPartitaIva(businessCode: $code, vat: new PartitaIva('01230002345')),
+        'LV11ZZZ42000000009' => fn (string $code) => Ci::fromLatvianEnterpriseNumber(businessCode: $code, number: new LatvianVat('42000000009')),
+        'MT55ZZZ001000001M' => fn (string $code) => Ci::fromMalteseIdentityCard(businessCode: $code, card: new IdentityCard('1000001M')),
+        'NL68ZZZ012345670001' => fn (string $code) => Ci::fromDutchKvk(businessCode: $code, pspCode: '0001', kvk: new Kvk('01234567')),
+        'SM03ZZZ000000000SM00123' => fn (string $code) => Ci::fromSanMarinoCoe(businessCode: $code, coe: new Coe('SM00123')),
+        'SI72ZZZ12345679' => fn (string $code) => Ci::fromSlovenianTaxNumber(businessCode: $code, number: new SlovenianVat('12345679')),
+        'ES75ZZZ00000000T' => fn (string $code) => Ci::fromSpanishNif(businessCode: $code, nif: new SpanishVat('00000000T')),
+        'BG19ZZZ1123400008' => fn (string $code) => Ci::fromBulgarianEik(businessCode: $code, eik: new BulgarianVat('123400008')),
+        'DK92ZZZAB1Z01234560' => fn (string $code) => Ci::fromDanishCvr(businessCode: $code, pspRegistration: 'AB1Z', cvr: new DanishVat('01234560')),
+        'HU41ZZZA12345009' => fn (string $code) => Ci::fromHungarianTaxNumber(businessCode: $code, number: new HungarianVat('12345009')),
+        'PL61ZZZ2234567895' => fn (string $code) => Ci::fromPolishNip(businessCode: $code, nip: new PolishVat('2234567895')),
+        'SE17ZZZ5523456787' => fn (string $code) => Ci::fromSwedishOrganisationNumber(businessCode: $code, number: new Orgnr('552345-6787')),
+        'GB36ZZZSDDABCD000123XY0' => fn (string $code) => Ci::fromUkBic(businessCode: $code, extension: 'XY0', serviceUserNumber: '000123', bic: $bic),
+    ];
+    foreach ($routes as $text => $factory) {
+        expect($factory('ZZZ')?->compact())->toBe($text)
+            ->and($factory('000')?->compact())->toBe(substr($text, 0, 4).'000'.substr($text, 7))
+            ->and($factory('000')?->businessCode())->toBe('000');
+        // A lower-case code would otherwise be folded without notice.
+        foreach (['', 'k01', 'K0!', 'K//'] as $code) {
+            expect(fn () => $factory($code))->toThrow(InvalidArgumentException::class, 'Expected a three-character SEPA business code');
+        }
+    }
+    expect(Ci::fromItalianSedaBic(bic: $bic)?->compact())->toBe('IT38SED00000ABCDIT0S001')
+        ->and(Ci::fromNorwegianOrganisationNumber(number: new Organisasjonsnummer('123456785'))->compact())->toBe('NO38ZZZ123456785')
+        ->and(Ci::fromRomanianCnp(cnp: new Cnp('5000101470013', $now))->compact())->toBe('RO73ZZZ5000101470013')
+        ->and(Ci::fromRomanianCui(cui: new RomanianVat('1234565'))->compact())->toBe('RO93ZZZ1234565');
+});
+
+it('requires an explicit reference date for every personal code', function (): void {
+    // A default would silently tie the interpretation of an old identifier to the current day.
+    $personal = [
+        'toEstonianPersonalCode' => 'EE38ZZZEE50001010017',
+        'toItalianCodiceFiscale' => 'IT71ZZZAAAAAA00A01H501Z',
+        'toRomanianCnp' => 'RO73ZZZ5000101470013',
+    ];
+    foreach ($personal as $method => $text) {
+        expect((new Ci($text))->{$method}(now: new DateTimeImmutable('2025-01-01 UTC')))->not->toBeNull()
+            ->and(fn () => (new Ci($text))->{$method}())->toThrow(ArgumentCountError::class);
+    }
+});
+
 it('constructs only ZZZ on unused-code profiles while allowing distinct import spellings', function (): void {
     $now = new DateTimeImmutable('2025-01-01 UTC');
     $number = new Organisasjonsnummer('123456785');
@@ -186,7 +239,8 @@ it('keeps SM within the San Marino COE and excludes the ISS layout', function ()
     $ci = Ci::fromSanMarinoCoe($coe, 'A01');
     expect($ci->compact())->toBe('SM03A01000000000SM00123')
         ->and($ci->toSanMarinoCoe())->toEqual($coe)
-        ->and((new Ci('SM48A010000000000000123'))->toSanMarinoCoe())->toBeNull();
+        ->and((new Ci('SM48A010000000000000123'))->toSanMarinoCoe())->toBeNull()
+        ->and((new Ci('SM44A01100000000SM00123'))->toSanMarinoCoe())->toBeNull();
 });
 
 it('handles Spanish NIF including NIE and checks its control', function (): void {
@@ -273,8 +327,14 @@ it('rejects invalid explicit fields before normalisation could shift their bound
         expect(fn () => Ci::fromSpanishNif($nif, $code))->toThrow(InvalidArgumentException::class);
     }
     $bic = new Bic('ABCDIT0S001');
-    expect(fn () => Ci::fromDutchKvk(new Kvk('01234567'), 'A001', 'ZZZ'))->toThrow(InvalidArgumentException::class)
-        ->and(fn () => Ci::fromDanishCvr(new DanishVat('01234560'), '00 01', 'ZZZ'))->toThrow(InvalidArgumentException::class)
+    foreach (['A001', '001', '00010'] as $pspCode) {
+        expect(fn () => Ci::fromDutchKvk(new Kvk('01234567'), $pspCode, 'ZZZ'))->toThrow(InvalidArgumentException::class);
+    }
+    foreach (['00 01', '001', '00010', 'ab1z'] as $pspRegistration) {
+        expect(fn () => Ci::fromDanishCvr(new DanishVat('01234560'), $pspRegistration, 'ZZZ'))->toThrow(InvalidArgumentException::class);
+    }
+    expect(fn () => Ci::fromUkBic($bic, '00000', '', 'ZZZ'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Ci::fromUkBic($bic, '0000001', '', 'ZZZ'))->toThrow(InvalidArgumentException::class)
         ->and(fn () => Ci::fromMalteseIdentityCard(new IdentityCard('123M'), 'A?1'))->toThrow(InvalidArgumentException::class)
         ->and(fn () => Ci::fromUkBic($bic, '12345', '6', 'ZZZ'))->toThrow(InvalidArgumentException::class)
         ->and(fn () => Ci::fromUkBic($bic, '000000', '1234567890123456', 'ZZZ'))->toThrow(InvalidArgumentException::class)
