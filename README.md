@@ -12,13 +12,19 @@ The core provides **typed validation failures** and works offline with no third-
 
 Requires 64-bit PHP `^8.3` with the ctype and json extensions. Tested on PHP 8.3–8.6.
 
-This branch targets v0.6.0 (unreleased). For the published series, see [v0.5.1](https://github.com/php-stdnum/php-stdnum/tree/v0.5.1). After v0.6.0 is released, install the offline library with
+Install the offline library with Composer.
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6"
 ```
 
-**Using VIES in v0.5.1?** First [migrate your verifier](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) to the separate [php-stdnum/online](https://github.com/php-stdnum/online) package. The core runs independently. Install the online package separately for registry checks. Composer keeps `^0.5` below 0.6.0. [Upgrade notes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051) cover both paths.
+**Using VIES in v0.5.1?** [Migrate your verifier](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) while v0.5.1 is still installed. If you use the dedicated Laravel or Symfony CNP rules, [move to the shared rules](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/cnp-migration.md). Composer keeps `^0.5` below 0.6.0. [Upgrade notes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051)
+
+For a new application that also checks registrations through [php-stdnum/online](https://github.com/php-stdnum/online), declare both dependencies together.
+
+```sh
+composer require "php-stdnum/php-stdnum:^0.6" "php-stdnum/online:^0.1"
+```
 
 [Upgrading from v0.3.0](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v030) covers stored values and Symfony validator caches. Moving from `^0.2` also requires a constraint change. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
 
