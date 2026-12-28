@@ -174,7 +174,7 @@ Generated values can repeat or coincide with real identifiers. Each type documen
 
 ## Localized validation messages
 
-Choose from **76 locales across 73 primary language codes**. [See the complete language and locale list](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#bundled-locales), including both Portuguese regions, Chinese in Simplified and Traditional scripts, and Serbian in Cyrillic and Latin scripts.
+Choose from **76 locales across 73 primary language codes**. Each catalogue has 33 source messages in v0.6.0. If your application reads Laravel’s former `cnp_` keys directly, [migrate those lookups](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/cnp-migration.md#move-the-messages). [See the complete language and locale list](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#bundled-locales), including both Portuguese regions, Chinese in Simplified and Traditional scripts, and Serbian in Cyrillic and Latin scripts.
 
 **Speak another language?** [Join the translation review](https://github.com/php-stdnum/php-stdnum/issues/16). A suggestion for a single message is welcome.
 
@@ -213,7 +213,7 @@ In Laravel, select a bundled application locale and configure the translator’s
 
 English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1.
 
-The community reviewed [Arabic (`ar`)](https://github.com/php-stdnum/php-stdnum/pull/30), [Thai (`th`)](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [Uzbek (`uz`)](https://github.com/php-stdnum/php-stdnum/pull/28) for v0.5.1. We merged the corrections after that release. The other 71 locales are open for review.
+The community reviewed [Arabic (`ar`)](https://github.com/php-stdnum/php-stdnum/pull/30), [Thai (`th`)](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [Uzbek (`uz`)](https://github.com/php-stdnum/php-stdnum/pull/28) for v0.5.1. We merged the corrections after that release. Version 0.6.0 includes all 32 corrections to messages still in use. The other 71 locales are open for review.
 
 Outside English and Romanian, the original 50 messages were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 

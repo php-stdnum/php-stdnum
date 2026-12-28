@@ -57,7 +57,7 @@ If you use the VIES client in v0.5.1, install the new package alongside it. The 
 composer require "php-stdnum/php-stdnum:^0.5.1" "php-stdnum/online:^0.1"
 ```
 
-1. Replace `Stdnum\Vies\Vies` with `Stdnum\Online\Vies\ViesClient` in application services and container definitions. Wrap the PSR-18 client and PSR-17 request factory in `Stdnum\Online\Transport`. Use named arguments for cache and trader options. The old disclosure flag no longer enables storage by itself.
+1. Replace `Stdnum\Vies\Vies` with `Stdnum\Online\Vies\ViesClient` in application services and container definitions. Pass a PSR-18 client and both PSR-17 factories (request and stream) to `Stdnum\Online\Transport`. Without the stream factory, an uncached VIES check returns `Undetermined` with `ConfigurationError` before dispatch. Use named arguments for cache and trader options. The old disclosure flag no longer enables storage by itself.
 2. Update the [result handling](#registration-results) and [cache policy](#caching-and-privacy). Migrate or invalidate sessions, queued messages and stored verification results while v0.5.1 can still read their PHP classes. After the upgrade a missing enum can make `unserialize()` return `false` for the whole payload. A session read can discard unrelated fields too. Treat a failed read as missing data and keep the check pending. Preserve the original observation time if you recorded one. Keep missing metadata distinct from a negative answer.
 3. Exercise all three verdicts, including in workers. Check serializers, reflection-based method lists and service bindings for references to the retired types. Review the lock file and test the application before changing the core dependency.
 
@@ -91,8 +91,8 @@ use Stdnum\Online\VerificationVerdict;
 use Stdnum\Online\Vies\ViesClient;
 
 $mock = new MockHandler([
-    new Response(200, [], '{"isValid":true,"userError":"VALID"}'),
-    new Response(200, [], '{"isValid":false,"userError":"INVALID"}'),
+    new Response(200, [], '{"countryCode":"DE","vatNumber":"135792460","requestDate":"2026-06-15T00:00:00Z","valid":true}'),
+    new Response(200, [], '{"countryCode":"DE","vatNumber":"135792460","requestDate":"2026-06-15T00:00:00Z","valid":false}'),
     new Response(503),
 ]);
 $client = new Client(['handler' => $mock]);
@@ -120,7 +120,7 @@ The output is `Confirmed`, `Review registration` and `Pending` on separate lines
 | Old status and predicate | New verdict | Meaning |
 | --- | --- | --- |
 | `Exists`, `isExists()` | `Positive` | VIES confirmed registration for intra-EU transactions at the time checked. |
-| `NotExists`, `isNotExists()` | `Negative` | VIES returned both `INVALID` and `false`. A domestically registered trader can receive this answer. |
+| `NotExists`, `isNotExists()` | `Negative` | VIES returned `valid: false` for the requested country and number without reporting an error. A domestically registered trader can receive this answer. |
 | `Undetermined`, `isUndetermined()` | `Undetermined` | Keep the verification pending. Preserve earlier completed checks. |
 
 A result object is truthy even when verification failed. Always inspect its verdict. A bare `false`, a contradictory reply or a failed request leaves registration undetermined. No verdict establishes ownership or supplies a national validation rule. If your tests used `exists()`, `notExists()` or `undetermined()` to build results, use synthetic HTTP replies as above to exercise the client too.
@@ -135,7 +135,7 @@ For `Undetermined`, `$result->reason` now uses `Stdnum\Online\Outcome`. Map the 
 | `TransportError` | `TransportError` |
 | `MalformedResponse` | `Malformed`, `TooLarge` above 65,536 bytes or `Unavailable` for an incomplete body |
 
-The client reads these codes from the `userError` field of an HTTP 200 reply, so the status alone does not show that a check completed. A reply that reports a failed action gives `Unavailable`, whatever else it says. It has `actionSucceed` set to false or a nonempty `errorWrappers` list.
+Even an HTTP 200 response can report a service error in `errorWrappers`. An error or a failed action takes precedence over a registration flag. If you simulate responses, include the exact `countryCode`, the national `vatNumber` as a string and a JSON boolean in `valid`.
 
 `OutOfScope` and `ConfigurationError` can prevent dispatch. Repeated JSON keys, mismatched lengths, conflicting VAT echoes and a reported failure can now turn a previously conclusive answer into `Undetermined`. That includes a French number whose two-character key is `FR`, if VIES repeats the number without its key. Any exception from the HTTP client now gives `TransportError`. The v0.5.1 client let exceptions outside PSR-18 reach your code, so watch this reason where you relied on that. Keep unfamiliar reasons pending. Review `httpStatus` and `retryAfterSeconds` when available before deciding whether to retry. Update JSON consumers to use the explicit verdict and the new reason values. The diagnostic projection omits trader details.
 
@@ -166,7 +166,7 @@ You do not need to convert a national number before verification. `Vat::fromNati
 
 ### Network boundary
 
-Constructing a client makes no request. With a real transport, an uncached verification sends the prefix and national number in a GET URL to the European Commission. Submit only authorized values. Set finite connection and response timeouts, disable redirects and automatic retries, and protect request logs. The client uses the REST endpoint behind the VIES website. Its response format can change.
+Constructing a client makes no request. An uncached verification sends the prefix and national number in a JSON body to the European Commission’s [REST API](https://ec.europa.eu/taxation_customs/vies/#/technical-information). Allow POST to `https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number`. Submit only authorized values. Set finite connection and response timeouts, disable redirects and automatic retries, and keep request and response bodies out of logs.
 
 ## Caching and privacy
 

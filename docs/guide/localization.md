@@ -4,9 +4,11 @@ Use `Stdnum\Localization\ValidationMessages` to display a failure in plain PHP. 
 
 The package bundles [76 locales](../development/translations.md#bundled-locales) across 73 primary language codes, including all 24 official EU languages. Choose the reader's language independently of the identifier's country.
 
+Each locale has 33 source messages in v0.6.0. The [19 retired Laravel keys](cnp-migration.md#move-the-messages) used the prefix `cnp_`. The four dotted CNP IDs below and the Symfony translation keys are unchanged.
+
 English and Romanian are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1.
 
-The community reviewed three more locales for v0.5.1. [@mahmoodmohamad](https://github.com/mahmoodmohamad) improved [13 Arabic (`ar`) messages](https://github.com/php-stdnum/php-stdnum/pull/30), [@ffe111](https://github.com/ffe111) suggested [more natural Thai (`th`) wording](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [@johnprox](https://github.com/johnprox) reviewed [all 52 Uzbek (`uz`) messages](https://github.com/php-stdnum/php-stdnum/pull/28). We merged the corrections after that release.
+The community reviewed three more locales for v0.5.1. [@mahmoodmohamad](https://github.com/mahmoodmohamad) improved [13 Arabic (`ar`) messages](https://github.com/php-stdnum/php-stdnum/pull/30), [@ffe111](https://github.com/ffe111) suggested [more natural Thai (`th`) wording](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [@johnprox](https://github.com/johnprox) reviewed [all 52 Uzbek (`uz`) messages](https://github.com/php-stdnum/php-stdnum/pull/28). We merged the corrections after that release. Of those 54 changes, 32 apply to messages in v0.6.0. The remaining 22 affected the retired Laravel keys.
 
 The original 50 messages in the 74 locales other than English and Romanian were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales.
 

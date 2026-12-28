@@ -95,11 +95,9 @@ def read(locale):
                         and not unicodedata.category(c).startswith("M"))
         if any(sorted(TOKEN.findall(form)) != sorted(required) for form in (text, bases)):
             raise ValueError(f"{where}: expected parameters {required}")
-        # Historical Laravel scans replacements again. Protect both edges
-        # of every substitution, including the requirement in the wrapper
-        # and bounds inside a phrase. TOKEN already consumes ASCII suffixes.
-        # Neither a colon fragment nor another parameter may touch the left
-        # edge, even when marks conceal the adjacency.
+        # Historical Laravel scans replacements again. TOKEN already
+        # consumes ASCII suffixes. A colon fragment must never touch
+        # the left edge of :attribute, even when marks hide the join.
         for parameter in required:
             if parameter.startswith(":") and re.search(r":[A-Za-z0-9_-]*" + re.escape(parameter), bases):
                 raise ValueError(f"{where}: unsafe parameter boundary")
@@ -185,14 +183,14 @@ def generate():
     if len(set(LOCALES)) != len(LOCALES) or not {"en", "ro"} <= set(LOCALES):
         raise ValueError("duplicate locale or absent reference locale")
     reserved = {k for k in PHP if k.startswith("plain_")}
-    if (len(SLOTS), len(PHP), len(UNITS), len(reserved)) != (52, 56, 37, 14) or (
+    if (len(SLOTS), len(PHP), len(UNITS), len(reserved)) != (33, 37, 37, 14) or (
             len({u for u, _, _ in UNITS}) != len(UNITS) or {PHP[key] for key in reserved} != set(NEUTRAL)
             or set(PHP.values()) | {s for _, s, _ in UNITS} != set(SLOTS)):
         raise ValueError("invalid projection or reserved key collision")
     # Freeze slot/parameter and ordered lookup contracts independently of
     # editable targets and locale additions. Changing a literal is an API change.
     contract = json.dumps([list(SLOTS.items()), list(PHP.items()), UNITS], separators=(",", ":")).encode()
-    if hashlib.sha256(contract).hexdigest() != "939681781a7b2faf1caadc2c005d8a7d2ac6b907b0795f5ea34d51f0b561e88f":
+    if hashlib.sha256(contract).hexdigest() != "50d8001ba94b94400b96b2e5dcec980d3e4672202b78e737048bdaa3525611b1":
         raise ValueError("translation compatibility contract changed")
     sources = {locale: read(locale) for locale in LOCALES}
     # The standalone Validator uses the English plain text as the XLIFF key.

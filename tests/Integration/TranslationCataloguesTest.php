@@ -45,7 +45,7 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
         foreach ($requirements as $key) {
             expect($messages[$english->message($key)])->toBe($php['plain_'.$key]);
         }
-        expect($php)->toHaveCount(56)->and($messages)->toHaveCount(37);
+        expect($php)->toHaveCount(37)->and($messages)->toHaveCount(37);
         foreach (array_merge($reasons, $presentation, $requirements) as $key) {
             $target = $messages["stdnum.$key"];
             expect($target)->not->toBeEmpty()->and($php[$key])->not->toBeEmpty();
@@ -65,19 +65,13 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
     }
 });
 
-it('keeps the CNP entries and their placeholders in every bundled catalogue', function (): void {
+it('keeps only the four plain CNP templates and their placeholders in every PHP catalogue', function (): void {
     $placeholders = [
-        'cnp_string' => [':attribute'], 'cnp_invalid' => [':attribute'], 'cnp_male' => [':attribute'], 'cnp_female' => [':attribute'],
-        'cnp_min_age' => [':attribute', ':min_age'], 'cnp_max_age' => [':attribute', ':max_age'], 'cnp_summary' => [':attribute', ':requirement'],
-        'plain_cnp_invalid' => [], 'plain_cnp_gender_mismatch' => [],
-        'plain_cnp_min_age' => ['{{ min_age }}'], 'plain_cnp_max_age' => ['{{ max_age }}'],
+        'plain_cnp_gender_mismatch' => [],
+        'plain_cnp_invalid' => [],
+        'plain_cnp_max_age' => ['{{ max_age }}'],
+        'plain_cnp_min_age' => ['{{ min_age }}'],
     ];
-    foreach (['any', 'male', 'female'] as $sex) {
-        foreach (['none' => [], 'min' => [':min_age'], 'max' => [':max_age'], 'both' => [':max_age', ':min_age']] as $bounds => $expected) {
-            $placeholders["cnp_requirement_{$sex}_$bounds"] = $expected;
-        }
-    }
-    ksort($placeholders);
     foreach (BundledLocales::FILES as $locale => $path) {
         $entries = array_filter(require $path, static fn (string $key): bool => str_contains($key, 'cnp_'), ARRAY_FILTER_USE_KEY);
         ksort($entries);

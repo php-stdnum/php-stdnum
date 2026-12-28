@@ -91,19 +91,6 @@ SLOTS["field.identifier_object_required"] = (":attribute",)
 SLOTS.update({key: () for key in (*ALIASES, *PRESENTATION)})
 SLOTS.update({
     "resource_label": (),
-    "cnp_string": (":attribute",),
-    "cnp_invalid": (":attribute",),
-    "cnp_male": (":attribute",),
-    "cnp_female": (":attribute",),
-    "cnp_min_age": (":attribute", ":min_age"),
-    "cnp_max_age": (":attribute", ":max_age"),
-    "cnp_summary": (":attribute", ":requirement"),
-})
-for sex in ("any", "male", "female"):
-    for bounds, tokens in [("none", ()), ("min", (":min_age",)), ("max", (":max_age",)),
-                           ("both", (":min_age", ":max_age"))]:
-        SLOTS[f"cnp_requirement_{sex}_{bounds}"] = tokens
-SLOTS.update({
     "cnp.invalid": (),
     "cnp.gender_mismatch": (),
     "cnp.min_age": ("{{ min_age }}",),
@@ -111,10 +98,8 @@ SLOTS.update({
 })
 SLOTS.update({key: () for key in REQUIREMENTS})
 
-for key in SLOTS:
-    if key.startswith("cnp_requirement_") or key in {
-            "cnp_invalid", "cnp_male", "cnp_female", "cnp.invalid", "cnp.gender_mismatch"}:
-        PROTECTED[key] = ("CNP",)
+for key in ("cnp.invalid", "cnp.gender_mismatch"):
+    PROTECTED[key] = ("CNP",)
 
 # Retain the original key order and individually overridable component keys.
 FIELDS = ("invalid_identifier", "invalid_format", "invalid_length", "invalid_checksum",
@@ -131,7 +116,7 @@ def shared(key):
 # Flat PHP key -> slot. The plain namespace is private to the presenter.
 PHP = {key: "field." + shared(key) for key in FIELDS}
 PHP.update({key: key for key in PRESENTATION})
-PHP.update({key: key for key in SLOTS if key == "resource_label" or key.startswith("cnp_")})
+PHP["resource_label"] = "resource_label"
 PHP.update({"plain_" + key.replace(".", "_"): key for key in NEUTRAL})
 PHP.update({key: key for key in REQUIREMENTS})
 
