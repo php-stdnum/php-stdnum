@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Independent streams for the six component and receiving profiles in Deterministic generation and time."""
+"""Independent streams for the six component and receiving profiles."""
 
 import argparse
 from datetime import date

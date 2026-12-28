@@ -125,7 +125,7 @@ require __DIR__.'/vendor/autoload.php';
 use Stdnum\MX\Curp;
 use Stdnum\MX\Rfc;
 
-$day = new DateTimeImmutable('2026-06-15');
+$day = new \DateTimeImmutable('2026-06-15');
 $submitted = new Curp('AAAA000101MVZLLNA1', $day);
 $rfc = new Rfc('AAAA00010100A');
 var_dump($rfc->sharesCurpPrefix($submitted)); // bool(true)

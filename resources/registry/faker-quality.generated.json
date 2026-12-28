@@ -1105,10 +1105,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Separate MOD10 complements over7 and13 data digits;repeating9713 aligned from the rightmost body digit.",
+                    "rule": "Separate MOD10 complements over 7 and 13 data digits; repeating 9713 aligned from the rightmost body digit.",
                     "evidence_grade": "SOURCED",
-                    "source": "BCRA SNP Servicios de Pago section1.1;CIMPRA016 section4;A2741 published CBU illustration.",
-                    "scope": "Both blocks of every generated value,independently."
+                    "source": "BCRA SNP Servicios de Pago section 1.1; CIMPRA016 section 4; A2741 published CBU illustration.",
+                    "scope": "Both blocks of every generated value, independently."
                 }
             ],
             "control_applicability": "ALL",
@@ -1138,7 +1138,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "1 institution draw1..999 and17 decimal draws (4 branch+13 account)"
+                "local_draws": "1 institution draw 1..999 and 17 decimal draws (4 branch+13 account)"
             },
             "assignment": {
                 "issued": false,
@@ -1289,9 +1289,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Independent MOD10 complements over7 and13 data digits;repeating9713 aligned from the right,as explicitly referred to CBU by section2.3.2.",
+                    "rule": "Independent MOD10 complements over 7 and 13 data digits; repeating 9713 aligned from the right, as explicitly referred to CBU by section 2.3.2.",
                     "evidence_grade": "SOURCED",
-                    "source": "BCRA SNP Servicios de Pago section2.3.2,referencing section1.1;CIMPRA016 section4 control procedure.",
+                    "source": "BCRA SNP Servicios de Pago section 2.3.2, referencing section 1.1; CIMPRA016 section 4 control procedure.",
                     "scope": "Both blocks of every generated CVU."
                 }
             ],
@@ -1322,7 +1322,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "16 decimal draws:4 PSP then12 customer;controls afterward"
+                "local_draws": "16 decimal draws: 4 PSP then 12 customer; controls afterward"
             },
             "assignment": {
                 "issued": false,
@@ -1694,9 +1694,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "(6 - Luhn residue) modulo10 over seven digits after U.",
+                    "rule": "(6 - Luhn residue) modulo 10 over seven digits after U.",
                     "evidence_grade": "SOURCED",
-                    "source": "Austrian BMF UID construction rules, November2020.",
+                    "source": "Austrian BMF UID construction rules, November 2020.",
                     "scope": "all generated values"
                 }
             ],
@@ -1758,7 +1758,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights3,7,9,0,5,8,4,2,1,6 modulo11; remainder10 excluded.",
+                    "rule": "Weights 3,7,9,0,5,8,4,2,1,6 modulo 11; remainder 10 excluded.",
                     "evidence_grade": "SOURCED",
                     "source": "Dachverband administrative formation specification.",
                     "scope": "all generated values"
@@ -1795,7 +1795,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "date draw unless explicit;two-digit serial prefix draw;finite final-digit candidate draw"
+                "local_draws": "date draw unless explicit; two-digit serial prefix draw; finite final-digit candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -1821,7 +1821,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "First digit decremented; weights10,1,3,5,7,9,11,13,15,17,19, modulo89.",
+                    "rule": "First digit decremented; weights 10,1,3,5,7,9,11,13,15,17,19, modulo 89.",
                     "evidence_grade": "SOURCED",
                     "source": "ABR Format of the ABN.",
                     "scope": "all generated values"
@@ -1879,9 +1879,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights8..1; decimal complement modulo10.",
+                    "rule": "Weights 8..1; decimal complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "ASIC Datastream Messages Specification v2.80 AppendixB.",
+                    "source": "ASIC Datastream Messages Specification v2.80 Appendix B.",
                     "scope": "all generated values"
                 }
             ],
@@ -1935,9 +1935,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights8..1; decimal complement modulo10, expressly attached to ARBN.",
+                    "rule": "Weights 8..1; decimal complement modulo 10, expressly attached to ARBN.",
                     "evidence_grade": "SOURCED",
-                    "source": "ASIC Datastream Messages Specification v2.80 AppendixB.",
+                    "source": "ASIC Datastream Messages Specification v2.80 Appendix B.",
                     "scope": "all generated values"
                 }
             ],
@@ -2068,7 +2068,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "7 decimal draws; fixedPA prefix"
+                "local_draws": "7 decimal draws; fixed PA prefix"
             },
             "assignment": {
                 "issued": false,
@@ -2146,7 +2146,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights1,4,3,7,5,8,6,9,10; total divisible11.",
+                    "rule": "Weights 1,4,3,7,5,8,6,9,10; total divisible 11.",
                     "evidence_grade": "CORROBORATED",
                     "source": "Public arithmetic explanations and implementation witnesses recorded in au.tfn.",
                     "scope": "all generated values"
@@ -2178,7 +2178,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "1 inclusive body draw; at most2 body candidates"
+                "local_draws": "1 inclusive body draw; at most 2 body candidates"
             },
             "assignment": {
                 "issued": false,
@@ -2962,9 +2962,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "97 - body modulo97; prepend2 for births from2000.",
+                    "rule": "97 - body modulo 97; prepend 2 for births from 2000.",
                     "evidence_grade": "SOURCED",
-                    "source": "Royal Decrees8February1991 art4 and13October1998.",
+                    "source": "Royal Decrees 8 February 1991 art 4 and 13 October 1998.",
                     "scope": "all generated values"
                 }
             ],
@@ -3106,7 +3106,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Remainder of ten-digit body modulo97, with remainder0 represented97.",
+                    "rule": "Remainder of ten-digit body modulo 97, with remainder 0 represented 97.",
                     "evidence_grade": "SOURCED",
                     "source": "Febelfin AOS OGM-VCS v1.2 p1.",
                     "scope": "all generated values"
@@ -3191,7 +3191,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "8: two26-letter draws, sixdecimal draws"
+                "local_draws": "8: two 26-letter draws, six decimal draws"
             },
             "assignment": {
                 "issued": false,
@@ -3277,9 +3277,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "97 - body modulo97; prepend2 for births from2000.",
+                    "rule": "97 - body modulo 97; prepend 2 for births from 2000.",
                     "evidence_grade": "SOURCED",
-                    "source": "IBZ I.T.000 v15May2016 and Royal Decree25November1997.",
+                    "source": "IBZ I.T.000 v15 May 2016 and Royal Decree 25 November 1997.",
                     "scope": "all generated values"
                 }
             ],
@@ -3363,7 +3363,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "97 - body modulo97, retained as literal pair.",
+                    "rule": "97 - body modulo 97, retained as literal pair.",
                     "evidence_grade": "SOURCED",
                     "source": "Belgian KBO enterprise-number control.",
                     "scope": "all generated values"
@@ -3479,7 +3479,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights2,4,8,5,10,9,7,3,6 modulo11; remainder10 maps0.",
+                    "rule": "Weights 2,4,8,5,10,9,7,3,6 modulo 11; remainder 10 maps 0.",
                     "evidence_grade": "SOURCED",
                     "source": "Bulgarian Ordinance RD-02-20-9.",
                     "scope": "all generated values"
@@ -3727,10 +3727,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Two-pass weighted modulo11; second remainder10 maps0.",
+                    "rule": "Two-pass weighted modulo 11; second remainder 10 maps 0.",
                     "evidence_grade": "SOURCED",
-                    "source": "Registry Agency BULSTAT formation page,capture2016-01-11(the requested2015 capture redirects),with NRA-hosted ППЗДДС additional provisions§1(1)1(b)/4 VAT attachment;bg.vat.",
-                    "scope": "archived issuer EIK control publication and documented VAT attachment;not a current allocation catalogue"
+                    "source": "Registry Agency BULSTAT formation page, capture 2016-01-11 (the requested 2015 capture redirects), with NRA-hosted ППЗДДС additional provisions §1(1)1(b)/4 VAT attachment; bg.vat.",
+                    "scope": "archived issuer EIK control publication and documented VAT attachment; not a current allocation catalogue"
                 }
             ],
             "control_applicability": "ALL",
@@ -4103,7 +4103,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Map each data character to ASCII code minus48; weighted MOD11 with5,4,3,2,9,8,7,6,5,4,3,2 then6,5,4,3,2,9,8,7,6,5,4,3,2; remainder0/1 yields0.",
+                    "rule": "Map each data character to ASCII code minus 48; weighted MOD11 with 5,4,3,2,9,8,7,6,5,4,3,2 then 6,5,4,3,2,9,8,7,6,5,4,3,2; remainder 0/1 yields 0.",
                     "evidence_grade": "SOURCED",
                     "source": "RFB/SERPRO Manual de Calculo do DV do CNPJ pp3-4 and published technical example.",
                     "scope": "Both controls of every numeric and alphanumeric generated value, including first control in the second sum."
@@ -4181,9 +4181,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Two sequential MOD11 controls using descending10..2 then11..2; remainders0 and1 produce0.",
+                    "rule": "Two sequential MOD11 controls using descending 10..2 then 11..2; remainders 0 and 1 produce 0.",
                     "evidence_grade": "SOURCED",
-                    "source": "RFB e-Financeira Manual, REGRA_VALIDA_CPF (equivalent ascending weights and remainder10to0).",
+                    "source": "RFB e-Financeira Manual, REGRA_VALIDA_CPF (equivalent ascending weights and remainder 10 to 0).",
                     "scope": "Both controls on every generated value, the second includes the first."
                 }
             ],
@@ -4214,7 +4214,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "Two local draws: prefix0..99999999 then index into allowed ninth digits0..9."
+                "local_draws": "Two local draws: prefix 0..99999999 then index into allowed ninth digits 0..9."
             },
             "assignment": {
                 "issued": false,
@@ -4929,7 +4929,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "BN delegate:1 inclusive body draw;0 additional draws"
+                "local_draws": "BN delegate: 1 inclusive body draw; 0 additional draws"
             },
             "assignment": {
                 "issued": false,
@@ -4980,7 +4980,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2 draws:prefix then suffix"
+                "local_draws": "2 draws: prefix then suffix"
             },
             "assignment": {
                 "issued": false,
@@ -5161,9 +5161,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Forward Luhn weights1,2,1,2,1,2,1,2 and decimal complement.",
+                    "rule": "Forward Luhn weights 1,2,1,2,1,2,1,2 and decimal complement.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "CRA names Modulus10; exact orientation corroborated by library witnesses in ca.sin.",
+                    "source": "CRA names Modulus 10; exact orientation corroborated by library witnesses in ca.sin.",
                     "scope": "all generated values"
                 }
             ],
@@ -5295,7 +5295,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2 draws:prefix then suffix"
+                "local_draws": "2 draws: prefix then suffix"
             },
             "assignment": {
                 "issued": false,
@@ -5524,9 +5524,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "AnnexB recursive MOD10 transition table and final complement.",
+                    "rule": "Annex B recursive MOD10 transition table and final complement.",
                     "evidence_grade": "SOURCED",
-                    "source": "SIX QR-bill Implementation Guidelines2.3/2.4 AnnexB.",
+                    "source": "SIX QR-bill Implementation Guidelines 2.3/2.4 Annex B.",
                     "scope": "all generated values"
                 }
             ],
@@ -5592,7 +5592,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights5,4,3,2,7,6,5,4 and zero/unusable-ten handling.",
+                    "rule": "Weights 5,4,3,2,7,6,5,4 and zero/unusable-ten handling.",
                     "evidence_grade": "SOURCED",
                     "source": "Historical eCH-0097 v5.2.0 §2.4.2.",
                     "scope": "documented historical formation"
@@ -5630,7 +5630,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "1 seven-digit prefix draw plus1 finite candidate draw"
+                "local_draws": "1 seven-digit prefix draw plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -5702,7 +5702,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "UID delegate:2 local draws;0 additional draws"
+                "local_draws": "UID delegate: 2 local draws; 0 additional draws"
             },
             "assignment": {
                 "issued": false,
@@ -7288,9 +7288,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights8,7,6,5,4,3,2; r0/10→1,r1→0,other→11−r.",
+                    "rule": "Weights 8,7,6,5,4,3,2; r0/10→1,r1→0, other→11−r.",
                     "evidence_grade": "SOURCED",
-                    "source": "MF AA0017; ROS2.1.5 worked47117061.",
+                    "source": "MF AA0017; ROS2.1.5 worked 47117061.",
                     "scope": "all generated values"
                 }
             ],
@@ -7466,10 +7466,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Whole ten-digit number divisible11; no exceptional remainder10 output.",
+                    "rule": "Whole ten-digit number divisible 11; no exceptional remainder 10 output.",
                     "evidence_grade": "SOURCED",
-                    "source": "Czech zákon133/2000 §13 and ČSSZ standard RČ checks.",
-                    "scope": "births from1954 only; nine-digit output has no checksum"
+                    "source": "Czech zákon 133/2000 §13 and ČSSZ standard RČ checks.",
+                    "scope": "births from 1954 only; nine-digit output has no checksum"
                 }
             ],
             "control_applicability": "CONDITIONAL",
@@ -7552,10 +7552,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Whole ten-digit number divisible11; no exceptional remainder10 output.",
+                    "rule": "Whole ten-digit number divisible 11; no exceptional remainder 10 output.",
                     "evidence_grade": "SOURCED",
                     "source": "Czech Tax Code §130(3), RČ statute and ČSSZ via cz.rc.",
-                    "scope": "births from1954 only; nine-digit output has no checksum"
+                    "scope": "births from 1954 only; nine-digit output has no checksum"
                 }
             ],
             "control_applicability": "CONDITIONAL",
@@ -7628,9 +7628,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "ISO7064 MOD11,10 control.",
+                    "rule": "ISO 7064 MOD11,10 control.",
                     "evidence_grade": "SOURCED",
-                    "source": "ELSTER Prüfung der Steuer-/Steueridentifikationsnummer,2September2026.",
+                    "source": "ELSTER Prüfung der Steuer-/Steueridentifikationsnummer, 2 September 2026.",
                     "scope": "all generated values"
                 }
             ],
@@ -7660,7 +7660,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "11 draws:omitted digit,repeated digit,9 Fisher-Yates steps;leading-zero repair without draw"
+                "local_draws": "11 draws: omitted digit, repeated digit, 9 Fisher-Yates steps; leading-zero repair without draw"
             },
             "assignment": {
                 "issued": false,
@@ -7778,7 +7778,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "9 draws: initial0..5, then8 numeric1..9"
+                "local_draws": "9 draws: initial 0..5, then 8 numeric 1..9"
             },
             "assignment": {
                 "issued": false,
@@ -8054,9 +8054,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "ISO7064 MOD11,10 control.",
+                    "rule": "ISO 7064 MOD11,10 control.",
                     "evidence_grade": "SOURCED",
-                    "source": "ISO7064 and BZSt/BMF formation record in eu.vat.",
+                    "source": "ISO 7064 and BZSt/BMF formation record in eu.vat.",
                     "scope": "all generated values"
                 }
             ],
@@ -8471,15 +8471,15 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights2,7,6,5,4,3,2,1, total divisible11.",
+                    "rule": "Weights 2,7,6,5,4,3,2,1, total divisible 11.",
                     "evidence_grade": "SOURCED",
-                    "source": "Erhvervsstyrelsen Modulus11 kontrol.",
+                    "source": "Erhvervsstyrelsen Modulus 11 kontrol.",
                     "scope": "CVR formation"
                 },
                 {
                     "rule": "Same full control for VAT/SE context.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "Member-state-approved BMF UID construction rules,November2020.",
+                    "source": "Member-state-approved BMF UID construction rules, November 2020.",
                     "scope": "SE/VAT applicability"
                 }
             ],
@@ -8509,7 +8509,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "6 prefix digit draws plus1 finite candidate draw"
+                "local_draws": "6 prefix digit draws plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -9481,9 +9481,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights3,7,1 repeating, complete sum divisible10.",
+                    "rule": "Weights 3,7,1 repeating, complete sum divisible 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "Maksukohustuslaste registri põhimäärus §59(3),Vabariigi Valitsus,Riigi Teataja RTI29October2026,13,in force1November2026;ee.vat.",
+                    "source": "Maksukohustuslaste registri põhimäärus §59(3), Vabariigi Valitsus, Riigi Teataja RTI 29 October 2026, 13, in force 1 November 2026; ee.vat.",
                     "scope": "all generated values"
                 }
             ],
@@ -9934,7 +9934,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "TRWAGMYFPDXBNJZSQVHLCKE[body mod23]; X/Y/Z substituted0/1/2.",
+                    "rule": "TRWAGMYFPDXBNJZSQVHLCKE[body mod 23]; X/Y/Z substituted 0/1/2.",
                     "evidence_grade": "SOURCED",
                     "source": "Spanish Interior authority control-letter publication.",
                     "scope": "all generated values"
@@ -10233,7 +10233,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "DNI/NIE modulo23 control, no CIF construction.",
+                    "rule": "DNI/NIE modulo 23 control, no CIF construction.",
                     "evidence_grade": "SOURCED",
                     "source": "Interior control publication via es.dni.",
                     "scope": "all generated values"
@@ -10270,7 +10270,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "DNI delegate:1 body draw;0 additional draws"
+                "local_draws": "DNI delegate: 1 body draw; 0 additional draws"
             },
             "assignment": {
                 "issued": false,
@@ -11151,7 +11151,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "0123456789ABCDEFHJKLMNPRSTUVWXY[DDMMYYiii mod31].",
+                    "rule": "0123456789ABCDEFHJKLMNPRSTUVWXY[DDMMYYiii mod 31].",
                     "evidence_grade": "SOURCED",
                     "source": "Finnish HETU formation regulation.",
                     "scope": "all generated values"
@@ -11334,9 +11334,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights7,9,10,5,8,4,2,1; total divisible11; residue1 unavailable.",
+                    "rule": "Weights 7,9,10,5,8,4,2,1; total divisible 11; residue 1 unavailable.",
                     "evidence_grade": "SOURCED",
-                    "source": "Verohallinto VH/6207/00.01.00/2022 v2.0,1January2023 §1.1,with Verohallinto VAT-number page attaching Business ID to VAT;fi.vat.",
+                    "source": "Verohallinto VH/6207/00.01.00/2022 v2.0, 1 January 2023 §1.1, with Verohallinto VAT-number page attaching Business ID to VAT; fi.vat.",
                     "scope": "all generated values"
                 }
             ],
@@ -11364,7 +11364,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "6 prefix digit draws plus1 finite candidate draw"
+                "local_draws": "6 prefix digit draws plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -11456,10 +11456,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "MOD11weights7,9,10,5,8,4,2;remainder0control0,remainder1excluded,otherwise11-remainder.",
+                    "rule": "MOD11 weights 7,9,10,5,8,4,2; remainder 0 control 0, remainder 1 excluded, otherwise 11-remainder.",
                     "evidence_grade": "SOURCED",
-                    "source": "Finlex288/2001 section3 and Vero VH/6207/00.01.00/2022 v2.0 section1.1.",
-                    "scope": "Every generated body,independently of VAT registration."
+                    "source": "Finlex 288/2001 section 3 and Vero VH/6207/00.01.00/2022 v2.0 section 1.1.",
+                    "scope": "Every generated body, independently of VAT registration."
                 }
             ],
             "control_applicability": "ALL",
@@ -11489,7 +11489,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2:prefix0..999999 then one allowed final-body candidate"
+                "local_draws": "2:prefix 0..999999 then one allowed final-body candidate"
             },
             "assignment": {
                 "issued": false,
@@ -11846,9 +11846,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "97 - first13digits modulo97.",
+                    "rule": "97 - first 13 digits modulo 97.",
                     "evidence_grade": "SOURCED",
-                    "source": "INSEE/CNAV clé de contrôle record;exact NIR equation and source qualifications in fr.nir.",
+                    "source": "INSEE/CNAV clé de contrôle record; exact NIR equation and source qualifications in fr.nir.",
                     "scope": "all generated values"
                 }
             ],
@@ -11976,7 +11976,7 @@
                 {
                     "rule": "Standard right-anchored nine-digit Luhn completion.",
                     "evidence_grade": "SOURCED",
-                    "source": "INSEE Sirene newsletter16, November2013, page2; actual archived issuer PDF, with current technical validation documentation; fr.siren.",
+                    "source": "INSEE Sirene newsletter 16, November 2013, page 2; actual archived issuer PDF, with current technical validation documentation; fr.siren.",
                     "scope": "all generated ordinary values; no special-branch generation"
                 }
             ],
@@ -12042,7 +12042,7 @@
                 {
                     "rule": "Embedded nine-digit SIREN Luhn and complete fourteen-digit Luhn, with width-sensitive parity; no separate NIC Luhn.",
                     "evidence_grade": "SOURCED",
-                    "source": "INSEE Sirene newsletter16, November2013, page2; actual archived issuer PDF, with current technical validation documentation; fr.siret.",
+                    "source": "INSEE Sirene newsletter 16, November 2013, page 2; actual archived issuer PDF, with current technical validation documentation; fr.siret.",
                     "scope": "all generated ordinary values; no special-branch generation"
                 }
             ],
@@ -12113,7 +12113,7 @@
                     "scope": "all generated SIREN components; not a necessary VAT validation rule"
                 },
                 {
-                    "rule": "Numeric key=(12+3*(SIREN mod97)) mod97, padded to two decimal digits.",
+                    "rule": "Numeric key=(12+3*(SIREN mod 97)) mod 97, padded to two decimal digits.",
                     "evidence_grade": "CORROBORATED",
                     "source": "Dated DGFiP positive populations and dependent Python/JS technical witnesses, fr.vat, French VAT keys and SIREN arithmetic.",
                     "scope": "all generated numeric keys; no issuer-certified formation or universal administrative applicability"
@@ -12321,7 +12321,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2 draws:six-digit body then suffix"
+                "local_draws": "2 draws: six-digit body then suffix"
             },
             "assignment": {
                 "issued": false,
@@ -12568,9 +12568,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights6,7,8,9,10,5,4,3,2; modulo11 lookup2,1,9,8,7,6,5,4,3,2,1.",
+                    "rule": "Weights 6,7,8,9,10,5,4,3,2; modulo 11 lookup 2,1,9,8,7,6,5,4,3,2,1.",
                     "evidence_grade": "SOURCED",
-                    "source": "HMRC ReferenceChecker9947ea0, file0eb74d0 dated2023-01-24.",
+                    "source": "HMRC Reference Checker 9947ea0, file 0eb74d0 dated 2023-01-24.",
                     "scope": "all generated values"
                 }
             ],
@@ -12634,9 +12634,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Complete weighted sum8..2 and least nonnegative modulo97 complement.",
+                    "rule": "Complete weighted sum 8..2 and least nonnegative modulo 97 complement.",
                     "evidence_grade": "SOURCED",
-                    "source": "BMF November2020 GB VAT construction rules.",
+                    "source": "BMF November 2020 GB VAT construction rules.",
                     "scope": "documented historical MOD97 subset"
                 }
             ],
@@ -13194,9 +13194,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Luhn modulo10 over all11digits.",
+                    "rule": "Luhn modulo 10 over all 11 digits.",
                     "evidence_grade": "SOURCED",
-                    "source": "Region of Attica operational manual for structure staff,13June2024 pp11..12;exact AMKA Luhn specification.",
+                    "source": "Region of Attica operational manual for structure staff, 13 June 2024 pp11..12; exact AMKA Luhn specification.",
                     "scope": "all generated values"
                 }
             ],
@@ -13377,7 +13377,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Eight body digits weighted256,128,64,32,16,8,4,2; control=(sum mod11) mod10, including residues0 and10 mapping to0.",
+                    "rule": "Eight body digits weighted 256,128,64,32,16,8,4,2; control=(sum mod 11) mod 10, including residues 0 and 10 mapping to 0.",
                     "evidence_grade": "CORROBORATED",
                     "source": "Dependent Python/JS technical witnesses and finite dated issuer observations, gr.vat.",
                     "scope": "all generated values; competent AADE equation and complete historical applicability remain missing"
@@ -13410,7 +13410,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2 draws: initial7..9 then seven-digit tail; no retry"
+                "local_draws": "2 draws: initial 7..9 then seven-digit tail; no retry"
             },
             "assignment": {
                 "issued": false,
@@ -14077,9 +14077,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Character values, alternate1/2 products and decimal digit sums; the complete sum including control is divisible by10.",
+                    "rule": "Character values, alternate 1/2 products and decimal digit sums; the complete sum including control is divisible by 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "CGS Inside the Identification System2024 pp8-9; PPN factsheet2023 p1; global.cusip.",
+                    "source": "CGS Inside the Identification System 2024 pp8-9; PPN factsheet 2023 p1; global.cusip.",
                     "scope": "Every generated value."
                 }
             ],
@@ -14415,9 +14415,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Character values, alternate1/2 products and decimal digit sums; the complete sum including control is divisible by10.",
+                    "rule": "Character values, alternate 1/2 products and decimal digit sums; the complete sum including control is divisible by 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "OMG FIGI1.3 sections6.1.2/8.2.4; OpenFIGI allocation illustrations; global.figi.",
+                    "source": "OMG FIGI1.3 sections 6.1.2/8.2.4; OpenFIGI allocation illustrations; global.figi.",
                     "scope": "Every generated value."
                 }
             ],
@@ -14474,10 +14474,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Final decimal GS1 MOD10: rightmost body weight3, alternating1/3, complement modulo10.",
+                    "rule": "Final decimal GS1 MOD10: rightmost body weight 3, alternating 1/3, complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "GS1 General Specifications26.0, section7.9.1/table7-8, page544: https://ref.gs1.org/standards/genspecs/26.0.0/",
-                    "scope": "All complete 13-digit GLN representations; identity/width separately sourced in sections1.3.3–1.3.5. Checksum proves no assignment."
+                    "source": "GS1 General Specifications 26.0, section 7.9.1/table 7-8, page 544: https://ref.gs1.org/standards/genspecs/26.0.0/",
+                    "scope": "All complete 13-digit GLN representations; identity/width separately sourced in sections 1.3.3–1.3.5. Checksum proves no assignment."
                 }
             ],
             "control_applicability": "ALL",
@@ -14600,10 +14600,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Final decimal GS1 MOD10: body weights3/1 starting from right, complement modulo10.",
+                    "rule": "Final decimal GS1 MOD10: body weights 3/1 starting from right, complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "GS1 General Specifications26.0, section7.9.1, table7-8 (page544): https://ref.gs1.org/standards/genspecs/26.0.0/",
-                    "scope": "Applies to the complete 12-digit representation; width is sourced by section1.3.1/table1-8. Checksum certifies no assignment."
+                    "source": "GS1 General Specifications 26.0, section 7.9.1, table 7-8 (page 544): https://ref.gs1.org/standards/genspecs/26.0.0/",
+                    "scope": "Applies to the complete 12-digit representation; width is sourced by section 1.3.1/table 1-8. Checksum certifies no assignment."
                 }
             ],
             "control_applicability": "ALL",
@@ -14660,10 +14660,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Final decimal GS1 MOD10: body weights3/1 starting from right, complement modulo10.",
+                    "rule": "Final decimal GS1 MOD10: body weights 3/1 starting from right, complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "GS1 General Specifications26.0, section7.9.1, table7-8 (page544): https://ref.gs1.org/standards/genspecs/26.0.0/",
-                    "scope": "Applies to the complete 13-digit representation; width is sourced by section1.3.1/table1-8. Checksum certifies no assignment."
+                    "source": "GS1 General Specifications 26.0, section 7.9.1, table 7-8 (page 544): https://ref.gs1.org/standards/genspecs/26.0.0/",
+                    "scope": "Applies to the complete 13-digit representation; width is sourced by section 1.3.1/table 1-8. Checksum certifies no assignment."
                 }
             ],
             "control_applicability": "ALL",
@@ -14728,10 +14728,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Final decimal GS1 MOD10: body weights3/1 starting from right, complement modulo10.",
+                    "rule": "Final decimal GS1 MOD10: body weights 3/1 starting from right, complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "GS1 General Specifications26.0, section7.9.1, table7-8 (page544): https://ref.gs1.org/standards/genspecs/26.0.0/",
-                    "scope": "Applies to the complete 14-digit representation; width is sourced by section1.3.1/table1-8. Checksum certifies no assignment."
+                    "source": "GS1 General Specifications 26.0, section 7.9.1, table 7-8 (page 544): https://ref.gs1.org/standards/genspecs/26.0.0/",
+                    "scope": "Applies to the complete 14-digit representation; width is sourced by section 1.3.1/table 1-8. Checksum certifies no assignment."
                 }
             ],
             "control_applicability": "ALL",
@@ -14788,10 +14788,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Final decimal GS1 MOD10: body weights3/1 starting from right, complement modulo10.",
+                    "rule": "Final decimal GS1 MOD10: body weights 3/1 starting from right, complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "GS1 General Specifications26.0, section7.9.1, table7-8 (page544): https://ref.gs1.org/standards/genspecs/26.0.0/",
-                    "scope": "Applies to the complete 8-digit representation; width is sourced by section1.3.1/table1-8. Checksum certifies no assignment."
+                    "source": "GS1 General Specifications 26.0, section 7.9.1, table 7-8 (page 544): https://ref.gs1.org/standards/genspecs/26.0.0/",
+                    "scope": "Applies to the complete 8-digit representation; width is sourced by section 1.3.1/table 1-8. Checksum certifies no assignment."
                 }
             ],
             "control_applicability": "ALL",
@@ -14857,7 +14857,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Move BBAN before country plus 00, expand A=10 through Z=35, check digits=98 minus decimal remainder modulo97.",
+                    "rule": "Move BBAN before country plus 00, expand A=10 through Z=35, check digits=98 minus decimal remainder modulo 97.",
                     "evidence_grade": "SOURCED",
                     "source": "ISO 13616-1:2020 section 6.3; reviewed 2026.",
                     "scope": "international check-digit construction for all generated values; not domestic BBAN checksum layers"
@@ -14896,7 +14896,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "DE:18 decimal character draws; RO:4 letter then16 alphanumeric character draws; no retries or country draw"
+                "local_draws": "DE:18 decimal character draws; RO:4 letter then 16 alphanumeric character draws; no retries or country draw"
             },
             "assignment": {
                 "issued": false,
@@ -14988,10 +14988,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Luhn check digit over the first14 positions; double body positions2,4,6,8,10,12,14 from the left, digit-sum and complement modulo10.",
+                    "rule": "Luhn check digit over the first 14 positions; double body positions 2,4,6,8,10,12,14 from the left, digit-sum and complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "ETSI/3GPP TS23.003 v19.8.0 October2026, clauses6.2-6.3 and normative AnnexB: https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf",
-                    "scope": "Every generated checked15-digit display IMEI. No control is applied to SVN."
+                    "source": "ETSI/3GPP TS23.003 v19.8.0 October 2026, clauses 6.2-6.3 and normative Annex B: https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf",
+                    "scope": "Every generated checked 15-digit display IMEI. No control is applied to SVN."
                 }
             ],
             "control_applicability": "ALL",
@@ -15109,9 +15109,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Body weights7,6,5,4,3,2; sum modulo10 gives the final decimal control.",
+                    "rule": "Body weights 7,6,5,4,3,2; sum modulo 10 gives the final decimal control.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "Irish Revenue AIS V2 including CCI Business Rules and Conditions v3.09 (21October2026), BR7040 page34, explicitly names IMO ship N7 and works IMO7654329 sum139. Current IMO A.1215(34) Annex5 and provider texts name seven digits but omit the equation and illustrate inconsistent8712345. Issuer equation remains unlocated in acquired texts.",
+                    "source": "Irish Revenue AIS V2 including CCI Business Rules and Conditions v3.09 (21 October 2026), BR7040 page 34, explicitly names IMO ship N7 and works IMO7654329 sum 139. Current IMO A.1215(34) Annex 5 and provider texts name seven digits but omit the equation and illustrate inconsistent 8712345. Issuer equation remains unlocated in acquired texts.",
                     "scope": "All generated current seven-digit structural ship numbers; no company/owner reuse or issued-number guarantee."
                 }
             ],
@@ -15228,9 +15228,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Start product36; each hex value: sum modulo36,replace zero by36,double modulo37; final(37-product)%36 rendered0–9/A–Z. Control over sixteen hex digits.",
+                    "rule": "Start product 36; each hex value: sum modulo 36, replace zero by 36, double modulo 37; final (37-product)%36 rendered 0–9/A–Z. Control over sixteen hex digits.",
                     "evidence_grade": "SOURCED",
-                    "source": "ISAN-IA Check Characters Calculation v2.0,23February2007,pp4–7; ISO15706-2:2023 section4.3 confirms both coverage domains.",
+                    "source": "ISAN-IA Check Characters Calculation v2.0, 23 February 2007, pp4–7; ISO 15706-2:2023 section 4.3 confirms both coverage domains.",
                     "scope": "all generated structural values; never work/version registration"
                 }
             ],
@@ -15295,9 +15295,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Complete weights10..1 sum modulo11 zero; terminalX means10.",
+                    "rule": "Complete weights 10..1 sum modulo 11 zero; terminal X means 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "National Library of Canada ISBN Users Manual1984,pages7–8; US ISBN Agency terminalX passage, historical scope.",
+                    "source": "National Library of Canada ISBN Users Manual 1984, pages 7–8; US ISBN Agency terminal X passage, historical scope.",
                     "scope": "all generated values"
                 }
             ],
@@ -15363,9 +15363,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "First12 digits weighted1/3 fromleft, decimal complement modulo10.",
+                    "rule": "First 12 digits weighted 1/3 from left, decimal complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "International ISBN Agency Users Manual7, AppendixA1.1; GS1 General Specifications26.0 section7.9.1.",
+                    "source": "International ISBN Agency Users Manual 7, Appendix A1.1; GS1 General Specifications 26.0 section 7.9.1.",
                     "scope": "all generated values"
                 }
             ],
@@ -15489,9 +15489,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "A10..Z35 decimal expansion in original digit order, rightmost body digit doubled, digit-product sum complemented modulo10.",
+                    "rule": "A10..Z35 decimal expansion in original digit order, rightmost body digit doubled, digit-product sum complemented modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "Deutsche Börse Prime Standard listing control instructions; ISO6166 MOD10 Double-Add-Double.",
+                    "source": "Deutsche Börse Prime Standard listing control instructions; ISO 6166 MOD10 Double-Add-Double.",
                     "scope": "international control only; no national NSIN checksum"
                 }
             ],
@@ -15561,9 +15561,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "First12 digits alternating left weights1/3; decimal control completes a multiple of10.",
+                    "rule": "First 12 digits alternating left weights 1/3; decimal control completes a multiple of 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "International ISMN Agency Users Manual fifth revised edition2016, section2.1.4; GS1 General Specifications26.0 section7.9.1.",
+                    "source": "International ISMN Agency Users Manual fifth revised edition 2016, section 2.1.4; GS1 General Specifications 26.0 section 7.9.1.",
                     "scope": "all generated values"
                 }
             ],
@@ -15621,9 +15621,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Body weights10,5,8,4,2,1,6,3,7,9,10,5,8,4,2; final weight1; complete remainder1 modulo11;10 rendersX.",
+                    "rule": "Body weights 10,5,8,4,2,1,6,3,7,9,10,5,8,4,2; final weight 1; complete remainder 1 modulo 11; 10 renders X.",
                     "evidence_grade": "SOURCED",
-                    "source": "ISO27729:2024 edition2 November2024 complete public AnnexA, including corrected314+6=320 remainder1 example.",
+                    "source": "ISO 27729:2024 edition 2 November 2024 complete public Annex A, including corrected 314+6=320 remainder 1 example.",
                     "scope": "all generated structural values; never official allocation or public-identity existence"
                 }
             ],
@@ -15681,10 +15681,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Letter valuesA10,B12,C13,D14,E15,F16 throughZ38 skipping11/22/33;ten body weights2^0..2^9;sum modulo11;remainder10 and0 mapto0.",
+                    "rule": "Letter values A10,B12,C13,D14,E15,F16 through Z38 skipping 11/22/33; ten body weights 2^0..2^9; sum modulo 11; remainder 10 and 0 map to 0.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "ISO6346:2022 corrected2022-08 foreword/publicsample;historical BIS IS6928:2001 identicalISO6346:1995 AnnexA pp10-11 https://law.resource.org/pub/in/bis/S13/is.6928.2001.pdf;current BIC calculator https://www.bic-code.org/check-digit-calculator/. Full current normativeAnnexA not accessed.",
-                    "scope": "All generated11-character container identifiers;historical exact arithmetic is sourced,current applicability independently corroborated. No allocation or assignment claim."
+                    "source": "ISO 6346:2022 corrected 2022-08 foreword/public sample; historical BIS IS6928:2001 identical ISO6346:1995 Annex A pp10-11 https://law.resource.org/pub/in/bis/S13/is.6928.2001.pdf; current BIC calculator https://www.bic-code.org/check-digit-calculator/. Full current normative Annex A not accessed.",
+                    "scope": "All generated 11-character container identifiers; historical exact arithmetic is sourced, current applicability independently corroborated. No allocation or assignment claim."
                 }
             ],
             "control_applicability": "ALL",
@@ -15802,9 +15802,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Body weights8,7,6,5,4,3,2; control=(11-sum%11)%11;10 maps toX and0 to0.",
+                    "rule": "Body weights 8,7,6,5,4,3,2; control=(11-sum%11)%11; 10 maps to X and 0 to 0.",
                     "evidence_grade": "SOURCED",
-                    "source": "ISSN International Centre Manual, editionDecember2024, current compilation4November2026 sections2.2/2.2.2; supplied15May2025 compilation sections5.1/5.1.1.",
+                    "source": "ISSN International Centre Manual, edition December 2024, current compilation 4 November 2026 sections 2.2/2.2.2; supplied 15 May 2025 compilation sections 5.1/5.1.1.",
                     "scope": "all generated structural values; no assignment or publication status claim"
                 }
             ],
@@ -15870,9 +15870,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Prefix contribution1 plus work digits weighted1..9 from the left; decimal control completes a multiple of10, including final0.",
+                    "rule": "Prefix contribution 1 plus work digits weighted 1..9 from the left; decimal control completes a multiple of 10, including final 0.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "TeppoVuori technical ISWC description and development-oracle agreement; independent Python/JavaScript expectations. ISO15707 AnnexB exact text remains unread; global.iswc.",
+                    "source": "TeppoVuori technical ISWC description and development-oracle agreement; independent Python/JavaScript expectations. ISO 15707 Annex B exact text remains unread; global.iswc.",
                     "scope": "ordinary T structural control only; no future-prefix arithmetic is inferred"
                 }
             ],
@@ -15938,9 +15938,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "ExpandA=10 throughZ=35 in original order; append00; control=98 minus remainder modulo97, without a trailing modulo.",
+                    "rule": "Expand A=10 through Z=35 in original order; append 00; control=98 minus remainder modulo 97, without a trailing modulo.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "ExactISO17442:2019 section5.2 is SOURCED for its historical edition; currentISO17442-1:2020 section5.1 confirms full remainder one and02..98, but current section5.2 was not obtained. Current issued specimens and independent arithmetic corroborate continuity; global.lei.",
+                    "source": "Exact ISO 17442:2019 section 5.2 is SOURCED for its historical edition; current ISO 17442-1:2020 section 5.1 confirms full remainder one and 02..98, but current section 5.2 was not obtained. Current issued specimens and independent arithmetic corroborate continuity; global.lei.",
                     "scope": "all generated local structural specimens; detailed current-edition continuity remains a declared evidence residual"
                 }
             ],
@@ -16097,9 +16097,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "ISO/IEC7064 MOD11-2: starting0,each bodydigit adds then doubles; control(12-total%11)%11,10renderedX.",
+                    "rule": "ISO/IEC 7064 MOD11-2: starting 0, each body digit adds then doubles; control (12-total%11)%11,10 rendered X.",
                     "evidence_grade": "SOURCED",
-                    "source": "ORCID Structure of the ORCID Identifier,Checksum,current retrieval2026-11-10; independently compared with ISO27729:2024 AnnexA weighted/iterative arithmetic.",
+                    "source": "ORCID Structure of the ORCID Identifier, Checksum, current retrieval 2026-11-10; independently compared with ISO 27729:2024 Annex A weighted/iterative arithmetic.",
                     "scope": "all generated structural values; never record existence or authentication"
                 }
             ],
@@ -16168,7 +16168,7 @@
                 {
                     "rule": "All four selected whole specimens satisfy ordinary Luhn MOD10.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "Historical ISO/IEC 7812-1:1993 AnnexB and current Visa Acceptance valid/invalid testing specimens; complete final2017 AnnexB was not acquired. See global.payment_card_pan for current draft and access qualifications.",
+                    "source": "Historical ISO/IEC 7812-1:1993 Annex B and current Visa Acceptance valid/invalid testing specimens; complete final 2017 Annex B was not acquired. See global.payment_card_pan for current draft and access qualifications.",
                     "scope": "All four selected specimens; checksum success establishes no payment authorization."
                 }
             ],
@@ -16227,9 +16227,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Decimal letter expansion of reference+RF00; control98 minus remainder modulo97, zero padded.",
+                    "rule": "Decimal letter expansion of reference+RF00; control 98 minus remainder modulo 97, zero padded.",
                     "evidence_grade": "SOURCED",
-                    "source": "ISO11649:2009 clauses6.2–6.3 and AnnexB.1, public preview; current edition confirmed2025.",
+                    "source": "ISO 11649:2009 clauses 6.2–6.3 and Annex B.1, public preview; current edition confirmed 2025.",
                     "scope": "all generated values"
                 }
             ],
@@ -16360,9 +16360,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "LSEG character values with body weights1,3,1,7,3,9 and decimal MOD10 complement; the complete weighted sum includes control weight1.",
+                    "rule": "LSEG character values with body weights 1,3,1,7,3,9 and decimal MOD10 complement; the complete weighted sum includes control weight 1.",
                     "evidence_grade": "SOURCED",
-                    "source": "LSEG Service & Technical Guide v8.9 sections9.3-9.4, correcting v8.8 explanatory errors.",
+                    "source": "LSEG Service & Technical Guide v8.9 sections 9.3-9.4, correcting v8.8 explanatory errors.",
                     "scope": "Every generated value."
                 }
             ],
@@ -16485,10 +16485,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Final decimal GS1 MOD10: rightmost body weight3, alternating1/3, complement modulo10.",
+                    "rule": "Final decimal GS1 MOD10: rightmost body weight 3, alternating 1/3, complement modulo 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "GS1 General Specifications26.0, section7.9.1/table7-8, page544: https://ref.gs1.org/standards/genspecs/26.0.0/",
-                    "scope": "All complete 18-digit SSCC representations; identity/width separately sourced in sections1.3.3–1.3.5. Checksum proves no assignment."
+                    "source": "GS1 General Specifications 26.0, section 7.9.1/table 7-8, page 544: https://ref.gs1.org/standards/genspecs/26.0.0/",
+                    "scope": "All complete 18-digit SSCC representations; identity/width separately sourced in sections 1.3.3–1.3.5. Checksum proves no assignment."
                 }
             ],
             "control_applicability": "ALL",
@@ -16712,9 +16712,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Start product36; each hex value: sum modulo36,replace zero by36,double modulo37; final(37-product)%36 rendered0–9/A–Z. Check1 over first16hex digits; check2 over all24hex digits,excluding check1.",
+                    "rule": "Start product 36; each hex value: sum modulo 36, replace zero by 36, double modulo 37; final (37-product)%36 rendered 0–9/A–Z. Check 1 over first 16 hex digits; check 2 over all 24 hex digits, excluding check 1.",
                     "evidence_grade": "SOURCED",
-                    "source": "ISAN-IA Check Characters Calculation v2.0,23February2007,pp4–7; ISO15706-2:2023 section4.3 confirms both coverage domains.",
+                    "source": "ISAN-IA Check Characters Calculation v2.0, 23 February 2007, pp4–7; ISO 15706-2:2023 section 4.3 confirms both coverage domains.",
                     "scope": "all generated structural values; never work/version registration"
                 }
             ],
@@ -17037,7 +17037,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "ISO7064 MOD11,10 recurrence.",
+                    "rule": "ISO 7064 MOD11,10 recurrence.",
                     "evidence_grade": "SOURCED",
                     "source": "Croatian OIB competent algorithm publication.",
                     "scope": "all generated values"
@@ -17205,9 +17205,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights1..9 modulo11; unrepresentable10 excluded.",
+                    "rule": "Weights 1..9 modulo 11; unrepresentable 10 excluded.",
                     "evidence_grade": "SOURCED",
-                    "source": "1996.éviXX.törvény,1.számúmelléklet,3.pont(ActXXof1996 Annex1),consolidated2026-10-01;hu.adoazonosito.",
+                    "source": "1996. évi XX. törvény, 1. számú melléklet, 3. pont (Act XX of 1996 Annex 1), consolidated 2026-10-01; hu.adoazonosito.",
                     "scope": "all generated values"
                 }
             ],
@@ -17397,7 +17397,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights9,7,3,1 repeating; modulo10 complement.",
+                    "rule": "Weights 9,7,3,1 repeating; modulo 10 complement.",
                     "evidence_grade": "SOURCED",
                     "source": "Hungarian NAV community tax-number algorithm.",
                     "scope": "all generated values"
@@ -17760,7 +17760,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "9: oneP/L draw, one26-letter draw, sevendecimal draws"
+                "local_draws": "9: one P/L draw, one 26-letter draw, seven decimal draws"
             },
             "assignment": {
                 "issued": false,
@@ -17786,9 +17786,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights8..2 modulo23, alphabetWABCDEFGHIJKLMNOPQRSTUV.",
+                    "rule": "Weights 8..2 modulo 23, alphabet WABCDEFGHIJKLMNOPQRSTUV.",
                     "evidence_grade": "SOURCED",
-                    "source": "Ireland jurisdiction-supplied OECD TIN sheet establishes PPS identity;DG TAXUD FS-TIN Algorithms(Public)v7.00,22November2024 §2.14/Table21 gives weights and blankC9=0;ie.pps.",
+                    "source": "Ireland jurisdiction-supplied OECD TIN sheet establishes PPS identity; DG TAXUD FS-TIN Algorithms (Public) v7.00, 22 November 2024 §2.14/Table 21 gives weights and blank C9=0; ie.pps.",
                     "scope": "all generated values"
                 }
             ],
@@ -17844,9 +17844,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights8..2 modulo23, alphabetWABCDEFGHIJKLMNOPQRSTUV.",
+                    "rule": "Weights 8..2 modulo 23, alphabet WABCDEFGHIJKLMNOPQRSTUV.",
                     "evidence_grade": "SOURCED",
-                    "source": "Revenue ROS VIES Notes on Elements names Tradernumber as Irish VAT;DG TAXUD FS-TIN Algorithms(Public)v7.00Table21 supplies weights/mapping and absentC9=0;Irish VAT suffixes.",
+                    "source": "Revenue ROS VIES Notes on Elements names Tradernumber as Irish VAT; DG TAXUD FS-TIN Algorithms (Public) v7.00 Table 21 supplies weights/mapping and absent C9=0; Irish VAT suffixes.",
                     "scope": "all generated values"
                 }
             ],
@@ -19193,9 +19193,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Statutory odd/even position lookup and modulo26 letter.",
+                    "rule": "Statutory odd/even position lookup and modulo 26 letter.",
                     "evidence_grade": "SOURCED",
-                    "source": "D.M.23December1976 art7.",
+                    "source": "D.M.23 December 1976 art 7.",
                     "scope": "all generated values"
                 }
             ],
@@ -21275,7 +21275,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Two-pass weights1..9,1 then3..9,1,2,3 modulo11; second10 maps0.",
+                    "rule": "Two-pass weights 1..9,1 then 3..9,1,2,3 modulo 11; second 10 maps 0.",
                     "evidence_grade": "SOURCED",
                     "source": "Lithuanian primary formation specification recorded in lt.asmens_kodas.",
                     "scope": "all generated values"
@@ -21466,9 +21466,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Two-pass modulo11 control.",
+                    "rule": "Two-pass modulo 11 control.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BMF November2020 member-state-approved publication; no VMI algorithm text obtained.",
+                    "source": "BMF November 2020 member-state-approved publication; no VMI algorithm text obtained.",
                     "scope": "all generated values"
                 }
             ],
@@ -21584,10 +21584,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights5,4,3,2,7,6,5,4,3,2 modulo11; zero->0, remainder1 unavailable.",
+                    "rule": "Weights 5,4,3,2,7,6,5,4,3,2 modulo 11; zero->0, remainder 1 unavailable.",
                     "evidence_grade": "SOURCED",
-                    "source": "Règlement grand-ducal21December1987 art1,as replaced by RGD16March1994,ordinary control clause;lu.legal_matricule, Legal-entity matricule check series.",
-                    "scope": "ordinary formation series only;not the30March2022 second series or unpublished alternative allocations"
+                    "source": "Règlement grand-ducal 21 December 1987 art 1, as replaced by RGD 16 March 1994, ordinary control clause; lu.legal_matricule, Legal-entity matricule check series.",
+                    "scope": "ordinary formation series only; not the 30 March 2022 second series or unpublished alternative allocations"
                 }
             ],
             "control_applicability": "ALL",
@@ -21614,14 +21614,14 @@
             ],
             "clock": {
                 "policy": "REFERENCE_YEAR_UNLESS_EXPLICIT",
-                "details": "Omitted year defaults to reference civil year; explicit year0000..9999 ignores now entirely."
+                "details": "Omitted year defaults to reference civil year; explicit year 0000..9999 ignores now entirely."
             },
             "rng": {
                 "algorithm": "mulberry32",
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "serial-prefix draw;finite final-digit candidate draw"
+                "local_draws": "serial-prefix draw; finite final-digit candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -21655,7 +21655,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Two independent controls:Luhn and Verhoeff from same base.",
+                    "rule": "Two independent controls: Luhn and Verhoeff from same base.",
                     "evidence_grade": "SOURCED",
                     "source": "Luxembourg natural-person matricule law/technical specification.",
                     "scope": "all generated values"
@@ -21778,9 +21778,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "body modulo89 as literal final pair00..88.",
+                    "rule": "body modulo 89 as literal final pair 00..88.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BMF November2020 member-state-approved table; no AED algorithm text obtained.",
+                    "source": "BMF November 2020 member-state-approved table; no AED algorithm text obtained.",
                     "scope": "all generated values"
                 }
             ],
@@ -21973,7 +21973,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2 draws:second digit then nine-digit tail"
+                "local_draws": "2 draws: second digit then nine-digit tail"
             },
             "assignment": {
                 "issued": false,
@@ -22031,7 +22031,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "personal-code delegate:2 draws;0 additional draws"
+                "local_draws": "personal-code delegate: 2 draws; 0 additional draws"
             },
             "assignment": {
                 "issued": false,
@@ -23390,10 +23390,10 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Complement modulo10 of seventeen digits with repeating3,7,1 weights.",
+                    "rule": "Complement modulo 10 of seventeen digits with repeating 3,7,1 weights.",
                     "evidence_grade": "SOURCED",
-                    "source": "Banco de México Circular12/2018 Annex4; expressly identifies the ABM CLABE control used for deposit accounts and works002180032240946700.",
-                    "scope": "All generated values; reducing individual products modulo10 or only the final sum gives the same residue."
+                    "source": "Banco de México Circular 12/2018 Annex 4; expressly identifies the ABM CLABE control used for deposit accounts and works 002180032240946700.",
+                    "scope": "All generated values; reducing individual products modulo 10 or only the final sum gives the same residue."
                 }
             ],
             "control_applicability": "ALL",
@@ -24516,7 +24516,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights9,8,7,6,5,4,3,2,-1 total divisible11.",
+                    "rule": "Weights 9,8,7,6,5,4,3,2,-1 total divisible 11.",
                     "evidence_grade": "SOURCED",
                     "source": "RvIG BSN elfproef specification.",
                     "scope": "all generated values"
@@ -24548,7 +24548,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "1 seven-digit prefix draw plus1 finite candidate draw"
+                "local_draws": "1 seven-digit prefix draw plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -24717,7 +24717,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "8: one25-letter draw, six34-character draws, one1..9 digit draw"
+                "local_draws": "8: one 25-letter draw, six 34-character draws, one 1..9 digit draw"
             },
             "assignment": {
                 "issued": false,
@@ -24861,9 +24861,9 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Complete NL-prefixed alphanumeric expansion leaves remainder1 modulo97.",
+                    "rule": "Complete NL-prefixed alphanumeric expansion leaves remainder 1 modulo 97.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BMF November2020 modern NL VAT formation; no complete national issuer algorithm text obtained.",
+                    "source": "BMF November 2020 modern NL VAT formation; no complete national issuer algorithm text obtained.",
                     "scope": "all generated values"
                 }
             ],
@@ -24927,9 +24927,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Exact historical two-control weights/modulo11, zero and unusable10 handling.",
+                    "rule": "Exact historical two-control weights/modulo 11, zero and unusable 10 handling.",
                     "evidence_grade": "SOURCED",
-                    "source": "Skatteetaten2032 specification old equations; pinned issuer Java/JavaScript sources.",
+                    "source": "Skatteetaten 2032 specification old equations; pinned issuer Java/JavaScript sources.",
                     "scope": "all generated values"
                 }
             ],
@@ -24959,7 +24959,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "4 draws:year,month,day,starting individual;at most1000 candidates"
+                "local_draws": "4 draws: year, month, day, starting individual; at most 1000 candidates"
             },
             "assignment": {
                 "issued": false,
@@ -24993,9 +24993,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Exact historical two-control weights/modulo11, zero and unusable10 handling.",
+                    "rule": "Exact historical two-control weights/modulo 11, zero and unusable 10 handling.",
                     "evidence_grade": "SOURCED",
-                    "source": "Skatteetaten2032 specification old equations; pinned issuer Java/JavaScript sources.",
+                    "source": "Skatteetaten 2032 specification old equations; pinned issuer Java/JavaScript sources.",
                     "scope": "all generated values"
                 }
             ],
@@ -25025,7 +25025,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "4 draws:year,month,day,starting individual;at most1000 candidates"
+                "local_draws": "4 draws: year, month, day, starting individual; at most 1000 candidates"
             },
             "assignment": {
                 "issued": false,
@@ -25117,7 +25117,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights3,2,7,6,5,4,3,2; modulo11 complement,zero->0,remainder1 unavailable.",
+                    "rule": "Weights 3,2,7,6,5,4,3,2; modulo 11 complement, zero->0, remainder 1 unavailable.",
                     "evidence_grade": "SOURCED",
                     "source": "Brønnøysund Register Centre organisation-number control specification.",
                     "scope": "all generated values"
@@ -25149,7 +25149,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "1 seven-digit prefix draw plus1 finite candidate draw"
+                "local_draws": "1 seven-digit prefix draw plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -25288,7 +25288,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Embedded organisation-number modulo11 control.",
+                    "rule": "Embedded organisation-number modulo 11 control.",
                     "evidence_grade": "SOURCED",
                     "source": "Brønnøysund Register Centre control via no.organisasjonsnummer.",
                     "scope": "all generated values"
@@ -25320,7 +25320,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "organisation delegate:2 draws;0 additional draws"
+                "local_draws": "organisation delegate: 2 draws; 0 additional draws"
             },
             "assignment": {
                 "issued": false,
@@ -26765,7 +26765,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "9: two26-letter draws, sevendecimal draws"
+                "local_draws": "9: two 26-letter draws, seven decimal draws"
             },
             "assignment": {
                 "issued": false,
@@ -26799,7 +26799,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights1,3,7,9,1,3,7,9,1,3;decimal complement.",
+                    "rule": "Weights 1,3,7,9,1,3,7,9,1,3; decimal complement.",
                     "evidence_grade": "SOURCED",
                     "source": "Official gov.pl PESEL control specification.",
                     "scope": "all generated values"
@@ -26844,14 +26844,14 @@
             ],
             "clock": {
                 "policy": "AGE_WINDOW",
-                "details": "Written civil date/reference is normalized to UTC midnight. Explicit birthDate overrides validated age bounds; default age window0..100. Omitted now uses current UTC day."
+                "details": "Written civil date/reference is normalized to UTC midnight. Explicit birthDate overrides validated age bounds; default age window 0..100. Omitted now uses current UTC day."
             },
             "rng": {
                 "algorithm": "mulberry32",
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "sex draw unless explicit;one date draw unless explicit,occasionally second boundary fallback;serial draw and sex-digit draw"
+                "local_draws": "sex draw unless explicit; one date draw unless explicit, occasionally second boundary fallback; serial draw and sex-digit draw"
             },
             "assignment": {
                 "issued": false,
@@ -26937,7 +26937,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Separate MOD11 weights8,9,2,3,4,5,6,7 and2,4,8,5,0,9,7,3,6,1,2,4,8;remainder10maps0.",
+                    "rule": "Separate MOD11 weights 8,9,2,3,4,5,6,7 and 2,4,8,5,0,9,7,3,6,1,2,4,8; remainder 10 maps 0.",
                     "evidence_grade": "SOURCED",
                     "source": "CurrentGUS appBir251114o2.js isRegonValid issuer executable publication.",
                     "scope": "Parent control and independent full local-unit control when present."
@@ -26975,7 +26975,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "8entity or12local-unit decimal draws"
+                "local_draws": "8 entity or 12 local-unit decimal draws"
             },
             "assignment": {
                 "issued": false,
@@ -27001,7 +27001,7 @@
             "formation_rules": [],
             "control_rules": [
                 {
-                    "rule": "Weights6,5,7,2,3,4,5,6,7;remainder10 excluded.",
+                    "rule": "Weights 6,5,7,2,3,4,5,6,7; remainder 10 excluded.",
                     "evidence_grade": "SOURCED",
                     "source": "Polish NIP/TIN technical formation recorded in pl.vat.",
                     "scope": "all generated values"
@@ -27031,7 +27031,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "8 prefix digit draws plus1 finite candidate draw"
+                "local_draws": "8 prefix digit draws plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -27295,9 +27295,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights9..2;11-residue,complements10/11map0.",
+                    "rule": "Weights 9..2; 11-residue, complements 10/11 map 0.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BMF November2020 official cross-country formation;competent national equation gap in pt.vat.",
+                    "source": "BMF November 2020 official cross-country formation; competent national equation gap in pt.vat.",
                     "scope": "all generated values"
                 }
             ],
@@ -27768,9 +27768,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights279146358279 modulo11;remainder10maps1.",
+                    "rule": "Weights 279146358279 modulo 11; remainder 10 maps 1.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "Consuming ANAF/ASFR/ANOFM/ONRC specifications corroborate;competent MAI issuer equation gap remains.",
+                    "source": "Consuming ANAF/ASFR/ANOFM/ONRC specifications corroborate; competent MAI issuer equation gap remains.",
                     "scope": "all generated values"
                 }
             ],
@@ -27823,14 +27823,14 @@
             ],
             "clock": {
                 "policy": "AGE_WINDOW",
-                "details": "Written civil date/reference is normalized to UTC midnight. Explicit birthDate overrides validated age bounds; default age window0..100. Omitted now uses current UTC day."
+                "details": "Written civil date/reference is normalized to UTC midnight. Explicit birthDate overrides validated age bounds; default age window 0..100. Omitted now uses current UTC day."
             },
             "rng": {
                 "algorithm": "mulberry32",
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "gender draw unless explicit;date draw unless explicit with possible second boundary fallback;county draw unless explicit;sequence draw"
+                "local_draws": "gender draw unless explicit; date draw unless explicit with possible second boundary fallback; county draw unless explicit; sequence draw"
             },
             "assignment": {
                 "issued": false,
@@ -27916,9 +27916,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weighted CNP/NIF-field algorithm279146358279 modulo11;10maps1.",
+                    "rule": "Weighted CNP/NIF-field algorithm 279146358279 modulo 11; 10 maps 1.",
                     "evidence_grade": "SOURCED",
-                    "source": "ANAF D112 smart form explicitly labelledCNP/NIF.",
+                    "source": "ANAF D112 smart form explicitly labelled CNP/NIF.",
                     "scope": "all generated values"
                 }
             ],
@@ -28100,7 +28100,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Right-aligned753217532 weights,times10 modulo11,10maps0.",
+                    "rule": "Right-aligned 753217532 weights, times 10 modulo 11,10 maps 0.",
                     "evidence_grade": "SOURCED",
                     "source": "ANAF D300 smart form CUI/CIF equation.",
                     "scope": "all generated values"
@@ -28130,7 +28130,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "width draw,first-digit draw,then width-1 digit draws"
+                "local_draws": "width draw, first-digit draw, then width-1 digit draws"
             },
             "assignment": {
                 "issued": false,
@@ -28902,10 +28902,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Alternate2,1over9body digits,sumdecimalproducts,MOD10complement.",
+                    "rule": "Alternate 2,1 over 9 body digits, sum decimal products, MOD10 complement.",
                     "evidence_grade": "SOURCED",
-                    "source": "Skatteverket officialOCRcalculator v1.0.6 named _checkPersOrgControlDigit routine,organisation branch.",
-                    "scope": "Ten-digit organisationcore only,not a borrowed personal/VAT identity rule."
+                    "source": "Skatteverket official OCR calculator v1.0.6 named _checkPersOrgControlDigit routine, organisation branch.",
+                    "scope": "Ten-digit organisation core only, not a borrowed personal/VAT identity rule."
                 }
             ],
             "control_applicability": "ALL",
@@ -28935,7 +28935,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "9:body positions in order,third inclusive2..9,others0..9"
+                "local_draws": "9:body positions in order, third inclusive 2..9, others 0..9"
             },
             "assignment": {
                 "issued": false,
@@ -29029,9 +29029,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Luhn overYYMMDDSSS and final control.",
+                    "rule": "Luhn over YYMMDDSSS and final control.",
                     "evidence_grade": "SOURCED",
-                    "source": "Skatteverket SKV704 edition8,September2007.",
+                    "source": "Skatteverket SKV704 edition 8, September 2007.",
                     "scope": "all generated values"
                 }
             ],
@@ -29169,10 +29169,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Luhn overYYMM(DD+60)SSS and control;explicit century excluded.",
+                    "rule": "Luhn over YYMM(DD+60)SSS and control; explicit century excluded.",
                     "evidence_grade": "SOURCED",
-                    "source": "Skatteverket SKV707edition2,October2006 pp1..2;withdrawn brochure,Sweden Connect mirror.",
-                    "scope": "documented historical formation used by this historical-compatible construction subset;not a current allocation certification"
+                    "source": "Skatteverket SKV 707 edition 2, October 2006 pp1..2; withdrawn brochure, Sweden Connect mirror.",
+                    "scope": "documented historical formation used by this historical-compatible construction subset; not a current allocation certification"
                 }
             ],
             "control_applicability": "ALL",
@@ -29245,7 +29245,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Luhn over first ten digits;01 excluded from control.",
+                    "rule": "Luhn over first ten digits; 01 excluded from control.",
                     "evidence_grade": "SOURCED",
                     "source": "Skatteverket organisation/VAT formation record in se.vat.",
                     "scope": "all generated values"
@@ -29549,7 +29549,7 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights7,6,5,4,3,2,7,6,5,4,3,2;zero->0,remainder1 unavailable.",
+                    "rule": "Weights 7,6,5,4,3,2,7,6,5,4,3,2; zero->0, remainder 1 unavailable.",
                     "evidence_grade": "SOURCED",
                     "source": "Slovenian primary instruments recorded in si.emso.",
                     "scope": "all generated values"
@@ -29591,7 +29591,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "sex draw unless explicit;date draw unless explicit;serial-prefix draw;finite final-digit candidate draw"
+                "local_draws": "sex draw unless explicit; date draw unless explicit; serial-prefix draw; finite final-digit candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -29625,9 +29625,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights7,6,5,4,3,2; r0 excluded,r1→0,other→11−r.",
+                    "rule": "Weights 7,6,5,4,3,2; r0 excluded, r1→0, other→11−r.",
                     "evidence_grade": "SOURCED",
-                    "source": "Government decree30/2019 art11.",
+                    "source": "Government decree 30/2019 art 11.",
                     "scope": "all generated values"
                 }
             ],
@@ -29657,7 +29657,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "6 per body attempt; repeat while remainder0"
+                "local_draws": "6 per body attempt; repeat while remainder 0"
             },
             "assignment": {
                 "issued": false,
@@ -29803,9 +29803,9 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Weights8..2;11-residue;special residue mapping.",
+                    "rule": "Weights 8..2; 11-residue; special residue mapping.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BMF November2020 formation;FURS confirmsmodulo11 without full exact formula.",
+                    "source": "BMF November 2020 formation; FURS confirms modulo 11 without full exact formula.",
                     "scope": "all generated values"
                 }
             ],
@@ -29833,7 +29833,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "6 prefix digit draws plus1 finite candidate draw"
+                "local_draws": "6 prefix digit draws plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -30030,10 +30030,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Whole ten-digit number divisible11,without exception.",
+                    "rule": "Whole ten-digit number divisible 11, without exception.",
                     "evidence_grade": "SOURCED",
-                    "source": "Slovak zákon301/1995§2.",
-                    "scope": "births from1954;historical nine-digit output has no checksum"
+                    "source": "Slovak zákon 301/1995 §2.",
+                    "scope": "births from 1954; historical nine-digit output has no checksum"
                 }
             ],
             "control_applicability": "CONDITIONAL",
@@ -30116,10 +30116,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Entire ten-digit VAT number divisible11 in approved November2020 formation.",
+                    "rule": "Entire ten-digit VAT number divisible 11 in approved November 2020 formation.",
                     "evidence_grade": "SOURCED",
-                    "source": "Member-State-authorized BMF UID construction rules,November2020,SK table;sk.vat preserves the historical construction subset.",
-                    "scope": "documented November2020 subset"
+                    "source": "Member-State-authorized BMF UID construction rules, November 2020, SK table; sk.vat preserves the historical construction subset.",
+                    "scope": "documented November 2020 subset"
                 }
             ],
             "control_applicability": "ALL",
@@ -30148,7 +30148,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "4 prefix draws plus1 finite candidate draw"
+                "local_draws": "4 prefix draws plus 1 finite candidate draw"
             },
             "assignment": {
                 "issued": false,
@@ -32628,7 +32628,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2 draws:area then positive serial"
+                "local_draws": "2 draws: area then positive serial"
             },
             "assignment": {
                 "issued": false,
@@ -32737,7 +32737,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "2 draws:ordinary first serial digit then six-digit tail"
+                "local_draws": "2 draws: ordinary first serial digit then six-digit tail"
             },
             "assignment": {
                 "issued": false,
@@ -32795,7 +32795,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "3 draws:area,group,positive serial"
+                "local_draws": "3 draws: area, group, positive serial"
             },
             "assignment": {
                 "issued": false,
@@ -33114,10 +33114,10 @@
             ],
             "control_rules": [
                 {
-                    "rule": "Complement modulo10 of the first eight digits weighted3,7,1,3,7,1,3,7.",
+                    "rule": "Complement modulo 10 of the first eight digits weighted 3,7,1,3,7,1,3,7.",
                     "evidence_grade": "SOURCED",
-                    "source": "First Citizens NACHA File Format Specifications Rev02/2024, Routing Number Check Digit Calculation, printed page14; ABA routing-number identity qualified in us.rtn.",
-                    "scope": "All generated values; verification includes final check digit with weight1."
+                    "source": "First Citizens NACHA File Format Specifications Rev 02/2024, Routing Number Check Digit Calculation, printed page 14; ABA routing-number identity qualified in us.rtn.",
+                    "scope": "All generated values; verification includes final check digit with weight 1."
                 }
             ],
             "control_applicability": "ALL",
@@ -33205,7 +33205,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "3 draws:area,group,serial"
+                "local_draws": "3 draws: area, group, serial"
             },
             "assignment": {
                 "issued": false,

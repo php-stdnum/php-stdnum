@@ -14,7 +14,7 @@
 
 `it.codice_fiscale` · `Stdnum\IT\CodiceFiscale\CodiceFiscale`
 
-16-character statutory personal code, including supported omocodia substitutions,date/Belfiore lookup and control letter.
+16-character statutory personal code, including supported omocodia substitutions, date/Belfiore lookup and control letter.
 
 **Generation.** Complete date 2000..2099; artificial CVCVCV surname/name consonants; sex day offset; fixed H501; ordinary control.
 

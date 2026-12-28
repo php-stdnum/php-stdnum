@@ -15,7 +15,7 @@ use Illuminate\Validation\Validator;
 use Stdnum\Integration\ReasonCode;
 use Stdnum\Support\BundledData;
 
-/** Resolve locale at failure time. Application catalogues can override each type. */
+/** @internal Resolve locale at failure time. Application catalogues can override each type. */
 final class Messages
 {
     public static function text(string $id, string $reason, #[\SensitiveParameter] ?Translator $translator = null): string

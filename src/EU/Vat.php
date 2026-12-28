@@ -187,6 +187,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
      *
      * @throws InvalidArgumentException For an unregistered implementation or a missing required day.
      * @throws InvalidVatException If the EU number fails validation on that day.
+     * @throws \Stdnum\MissingResourceException When a bundled data file cannot be read.
      */
     public static function fromNational(
         #[\SensitiveParameter] NationalVatNumber $national,
@@ -243,6 +244,9 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
      * The delegate receives seed and now unchanged, with no dispatcher draw.
      * National formation options remain on the national types. No registration
      * or allocation is implied by the resulting prefixed structural value.
+     *
+     * @throws InvalidArgumentException for a country without a national VAT Faker.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public static function fake(?string $country = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
     {
@@ -346,7 +350,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
     }
 
     /**
-     * Branch-level facets (Registry and detection): the facade advertises exactly what its
+     * Branch-level facets: the facade advertises exactly what its
      * routed delegate is. A dispatcher has **no identity of its own** — it
      * validates a member state's national number, not an identifier of the
      * Union — so it carries the

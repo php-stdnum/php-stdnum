@@ -29,11 +29,11 @@ use Stringable;
 
 /**
  * Corroborated historical Latvian citizen-passport lexical representation.
- * [CORROBORATED:lv-passport-historical-envelope] Attributed EC2017 citizen specimen and independent technical descriptions.
- * [UNSOURCED:lv-passport-current-allocation-history] Current2024 and complete historical/class allocation are unqualified.
+ * [CORROBORATED:lv-passport-historical-envelope] Attributed EC 2017 citizen specimen and independent technical descriptions.
+ * [UNSOURCED:lv-passport-current-allocation-history] Current 2024 and complete historical/class allocation are unqualified.
  * Sources, rules and limitations: docs/reference/lv.md#lv-passport-qualification.
  *
- * @link https://www.clickworker.com/wp-content/uploads/2023/12/TIN_-_country_sheet_LV_en.pdf Attributed EC2017 historical citizen SPECIMEN
+ * @link https://www.clickworker.com/wp-content/uploads/2023/12/TIN_-_country_sheet_LV_en.pdf Attributed EC 2017 historical citizen SPECIMEN
  * @link https://www.mdpi.com/1999-5903/18/7/354 Independent technical grammar, not issuing law
  */
 #[NumberType(iso: Iso::LV, kind: Kind::Document, name: 'Latvian passport number (qualified historical citizen representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'lv.passport')]

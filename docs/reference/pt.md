@@ -88,7 +88,7 @@ without personal datasets, holder searches or submissions to an authority.
    [Decree-Law19/2018](https://diariodarepublica.pt/dr/detalhe/decreto-lei/19-2018-114857711),
    published 14 March 2018 in Diário da República 52/2018, changes both article 3
    and article 38-B to two letters plus six digits. Its article 6 makes the
-   amendment effective the following day,15 March 2018. Its transitional article 3
+   amendment effective the following day, 15 March 2018. Its transitional article 3
    preserves passports issued under the earlier legislation. These dates
    identify the legal provisions; the API does not require an issuance date or
    certify expiry. The consolidated text is a navigation aid; the original

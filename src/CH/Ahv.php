@@ -37,7 +37,7 @@ use Stringable;
  * Rules, sources and grades: docs/reference/ch.md#ch-ahv-provenance
  *
  * @link https://www.zas.admin.ch/de/ahv-nummer-identifikator ZAS — AHV-Nummer, published 2026-03-05
- * @link https://sozialversicherungen.admin.ch/de/d/6938/download BSV WL VA/IK, status 2025-10-01, Rz1201-1203 and Annex7
+ * @link https://sozialversicherungen.admin.ch/de/d/6938/download BSV WL VA/IK, status 2025-10-01, Rz 1201-1203 and Annex 7
  */
 #[NumberType(
     iso: Iso::CH,

@@ -52,8 +52,8 @@ use Stringable;
  * The CIF control **arithmetic** is treated as truth (algorithm = truth, like the
  * RO CNP) but is not primary-law-verified; and because the AEAT's per-org-type
  * mapping of "digit vs letter control" carries conflicting public information,
- * EITHER control form is accepted rather than risk a false negative (Vat and online verification,
- * es.vat). A registration check cannot settle the rule for an entire category.
+ * EITHER control form is accepted rather than risk a false negative
+ * (es.vat). A registration check cannot settle the rule for an entire category.
  *
  * The NIF is Spain's **universal fiscal identifier** — one number is a natural
  * person's tax ID, a company's, and the VAT number — so it registers under both
@@ -118,7 +118,7 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
             // appears to have been issued yet; the letter-middle K/L/M is a declared
             // class (UnsupportedIdentifiers, es.vat), recognised by its statutory shape
             // where the middle-digit test fails below — not validated here, as enforcing
-            // an invented checksum would violate Vat and online verification.
+            // an invented checksum could reject issued numbers.
             // Canonical guard order (docs/development/architecture.md#validation-and-typed-failures): character class before length. The NIF
             // alphabet is digits, a leading scheme letter (X/Y/Z/K/L/M/CIF) and a
             // trailing control character; empty or anything else is InvalidFormat, a

@@ -14,8 +14,7 @@ use Stdnum\InvalidNumberException;
 /**
  * Every Portuguese VAT (NIF, Número de Identificação Fiscal) validation failure.
  * Carries a {@see GenericInvalidReason}: the number validates on the shared set
- * only (format / length / checksum), so no PT-specific reason enum is introduced
- *.
+ * only (format / length / checksum), so no PT-specific reason enum is introduced.
  */
 final class InvalidVatException extends InvalidNumberException
 {

@@ -92,7 +92,7 @@ final class TestVectors
     ];
 
     /**
-     * The Vat and online verification doubled-prefix guard exists on **every** national VAT node's
+     * The doubled-prefix guard exists on **every** national VAT node's
      * prefix-free dispatch entry ({@see \Stdnum\Contract\NationalVatNumber::fromNationalNumber}),
      * yet the dispatcher-level {@see self::DOUBLED_PREFIX} corpus only exercises a
      * handful of countries — leaving the guard in the other national validators
@@ -110,8 +110,7 @@ final class TestVectors
      *  - `EU\Vat::check('P'.'P'.N)` — the doubled form the dispatcher receives —
      *    must resolve to InvalidFormat, propagated from that national guard.
      *
-     * This is exactly the `P+N` / `P+P+N` construction Vat and online verification's own no-false-
-     * negative harness used. Greece is keyed by its VAT prefix `EL` (not `GR`).
+     * Greece is keyed by its VAT prefix `EL` (not `GR`).
      *
      * @var array<string, array{class-string<\Stdnum\Contract\NationalVatNumber>, string, string}>
      */

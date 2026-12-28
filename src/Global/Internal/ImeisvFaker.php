@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use Stdnum\Support\Random;
 
-/** @internal Local TAC/SNR sampling and ordinary SVN00..98; no assignment or checksum. */
+/** @internal Local TAC/SNR sampling and ordinary SVN 00..98; no assignment or checksum. */
 final class ImeisvFaker
 {
     public static function build(#[\SensitiveParameter] Random $rng): string

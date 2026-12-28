@@ -86,8 +86,8 @@ final class Faker
         $rng = Fake::rng($seed);
 
         // Draw sex, date, serial, then sex digit. An explicit birth date
-        // skips the date draw. Deterministic generation and time defines how the shared helper
-        // samples the dates an age-constrained PESEL can encode.
+        // skips the date draw. The PHPDoc of Fake::carriedBirthDateInAgeRange() describes
+        // how an age window is limited to the dates that a PESEL can encode.
         $sex ??= $rng->nextInt(0, 1) === 0 ? Sex::Male : Sex::Female;
         $birthDate = $drawBirthDate($rng);
 

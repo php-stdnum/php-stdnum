@@ -113,7 +113,11 @@ final readonly class Curp implements EncodesBirthDate, EncodesSex, TemporalDetec
         return [Corroboration::EmbeddedDate, Corroboration::RegionTable];
     }
 
-    /** Synthetic name components and a pre-2000 civil date, with a locally selected decimal ending. */
+    /**
+     * Synthetic name components and a pre-2000 civil date, with a locally selected decimal ending.
+     *
+     * @throws InvalidArgumentException unless the reference day is between 1984-02-01 and 9999-12-31.
+     */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         $today = Fake::today($now);

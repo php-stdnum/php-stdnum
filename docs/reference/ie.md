@@ -19,7 +19,7 @@
 
 No personal-register check establishes that every issued PPS number passes these rules. Issued organisation VAT examples document overlap with PPS syntax.
 
-7 digits+[A-W] and optional permitted ninth letter,with significant/legacy second-letter control policy.
+7 digits+[A-W] and optional permitted ninth letter, with significant/legacy second-letter control policy.
 
 **Generation.** Ordinary eight-character historical form: seven digits+PPS modulo 23 letter.
 

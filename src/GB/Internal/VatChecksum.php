@@ -10,7 +10,7 @@ namespace Stdnum\GB\Internal;
 
 use Stdnum\Algorithm\Weighted;
 
-/** @internal BMF November2020, GB VAT table, printed pages8–9. */
+/** @internal BMF November 2020, GB VAT table, printed pages 8–9. */
 final class VatChecksum
 {
     private const array WEIGHTS = [8, 7, 6, 5, 4, 3, 2];

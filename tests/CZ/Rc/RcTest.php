@@ -132,7 +132,7 @@ it('accepts the authority-documented remainder-10 / check-digit-0 cohort', funct
 })->with(TestVectors::HISTORICAL_REMAINDER_10);
 
 it('accepts a remainder-10 number born after 1985 — the source refuses the upper bound', function (string $rc): void {
-    // Civil number component and presentation limits. The DASTA sentence that names 1985 continues "není vyloučeno, že se
+    // The DASTA sentence that names 1985 (docs/reference/cz.md#cz-rc-provenance) continues "není vyloučeno, že se
     // v minimálním počtu vyskytly i po tomto roce", so a 1985 cutoff is stricter
     // than the authority. It was a false-negative machine for the exceptional class.
     expect(Rc::isValid($rc))->toBeTrue("expected the post-1985 remainder-10 number $rc to validate");

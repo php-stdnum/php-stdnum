@@ -10,7 +10,7 @@ namespace Stdnum\SI\Internal;
 
 use Stdnum\Support\Random;
 
-/** @internal Source-qualified entity subset only; unit reference000, no assignment. */
+/** @internal Source-qualified entity subset only; unit reference 000, no assignment. */
 final class MaticnaFaker
 {
     public static function build(#[\SensitiveParameter] Random $rng): string

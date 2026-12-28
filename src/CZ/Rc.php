@@ -46,11 +46,11 @@ use Stringable;
  * issued only until the 1 January 1954 seam (`YY > 53 → 18YY`); and a ten-digit
  * number's **whole value must be divisible by 11**, except the historical cohort
  * whose first nine digits leave remainder 10 and whose check digit is `0`, which
- * the Czech state documents and still registers ({@see isHistoricalRemainderTenCohort()};
- * Authority and scope, Civil number component and presentation limits). The `+20` band and the `000` rule are Czech policy and live here;
+ * the Czech state documents and still registers ({@see isHistoricalRemainderTenCohort()}).
+ * The `+20` band and the `000` rule are Czech policy and live here;
  * only the century seam and the mod-11 check are the shared
- * {@see CzechoslovakBirthNumber} mechanism — the Slovak scheme differs (Portability and shared primitives,
- * cz.rc, sk.rc).
+ * {@see CzechoslovakBirthNumber} mechanism — the Slovak scheme differs
+ * (cz.rc, sk.rc).
  *
  * The `+20`/`+70` RČ+ overflow band is applied to **ten-digit numbers only**: MZ
  * ČR defines that additional allocation set as *"rodné číslo je desetimístné
@@ -178,7 +178,7 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
 
     /**
      * The historical remainder-10 cohort — **Czech-local policy, deliberately not
-     * shared with Slovakia** (Portability and shared primitives: share mechanism, not policy).
+     * shared with Slovakia** (share the mechanism, not the policy).
      *
      * When the first nine digits left remainder 10 on division by 11, the check
      * digit assigned was `0`, so the whole number is not divisible by 11. MZ ČR's
@@ -207,7 +207,7 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
      * may violate divisibility *"například není dělitelné jedenácti beze zbytku"*
      * and even *"odpovídá neexistujícímu datu narození jako 29. 2., 31. 4."*, with
      * the register required to accept and service them like standard numbers. No
-     * public oracle can size the cohort; Civil number component and presentation limits records that.
+     * public oracle can size the cohort.
      *
      * Statutorily these numbers are non-conforming — zákon 133/2000 Sb. §13(3)
      * admits no such exception, and MV calls them *"nestandardní"*. They are
@@ -231,8 +231,8 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
     }
 
     /**
-     * Ordinary complete dates1854..2053, female month+50; no overflow, EČP or
-     * exceptional remainder10 branch. Does not establish actual allocation.
+     * Ordinary complete dates 1854..2053, female month+50; no overflow, EČP or
+     * exceptional remainder-10 branch. Does not establish actual allocation.
      */
     public static function fake(
         ?DateTimeImmutable $birthDate = null,

@@ -15,8 +15,8 @@ use DateTimeImmutable;
  * and nothing else. Until the 1993 split Czechoslovakia issued one scheme, so two
  * things are provably identical in both current primary texts and are shared
  * here; everything that *differs* (month bands, serial rules, reason mapping)
- * stays in {@see \Stdnum\CZ\Rc} / {@see \Stdnum\SK\Rc} respectively (Portability and shared primitives,
- * "share mechanism, not policy"). This class deliberately carries **no policy**:
+ * stays in {@see \Stdnum\CZ\Rc} / {@see \Stdnum\SK\Rc} respectively
+ * (share the mechanism, not the policy). This class deliberately carries **no policy**:
  * it does not decode the month, does not know about the Czech `+20` extension or
  * the Czech `000`-serial rule, and never validates a whole number.
  *
@@ -66,7 +66,7 @@ final class CzechoslovakBirthNumber
      * This shared mechanism stays **strict**, and the historical `mod-11 == 10 →
      * check-digit 0` cohort is handled as *policy* by the country that documents
      * it — {@see \Stdnum\CZ\Rc::isHistoricalRemainderTenCohort()} — rather than
-     * here (Portability and shared primitives: share mechanism, not policy). That split is the whole point:
+     * here (share the mechanism, not the policy). That split is the whole point:
      * the two countries genuinely differ.
      *
      * On the **Czech** side the cohort is real and still registered. MZ ČR's DASTA

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Support;
 
 /**
- * Why a decoded (year, month, day) triple failed {@see BirthDate::check}.
+ * Why a decoded (year, month, day) triple failed {@see BirthDate::check()}.
  *
  * Both cases map to an "invalid date" for callers, but they are kept distinct
  * so each number type can phrase its own diagnostic message (an impossible

@@ -46,10 +46,10 @@ use Stringable;
  * the underlying string is a valid CF. The Belfiore place code is *resolved*,
  * not gated: a well-formed code absent from the bundled (official, but frozen-
  * at-release) T4/ISTAT snapshot yields an unresolved `placeOfBirth` (null) and a
- * shallower corroboration, never a rejection — see {@see getPlaceOfBirth()},
- * it.codice_fiscale and Vat and online verification. This models the 16-character alphanumeric CF only; the
+ * shallower corroboration, never a rejection — see {@see getPlaceOfBirth()}
+ * and it.codice_fiscale. This models the 16-character alphanumeric CF only; the
  * 11-**digit** numeric forms are separate — the company Partita IVA
- * ({@see \Stdnum\IT\PartitaIva}) and the *provisional numeric* CF the Agenzia
+ * ({@see \Stdnum\IT\PartitaIva\PartitaIva}) and the *provisional numeric* CF the Agenzia
  * delle Entrate issues to a natural person when the alphabetic CF cannot be formed
  * (a declared gap, {@see \Stdnum\Registry\UnsupportedIdentifiers}); neither is
  * validated here.
@@ -62,8 +62,8 @@ use Stringable;
  * Pass `now` to override the temporal reference for the century resolution and
  * the future-date check (default: current UTC time).
  *
- * @link https://def.finanze.it/DocTribFrontend/getAttoNormativoDetail.do?ACTION=getArticolo&id={8D93A450-E5FE-47FC-A6F0-F938769051BF}&codiceOrdinamento=200000300000000&articolo=Articolo%203 MEF D.M.23December1976, arts2–7
- * @link https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/VisualizzaTabella.php?ArcName=00T4 Agenzia delle Entrate T4: H501Roma
+ * @link https://def.finanze.it/DocTribFrontend/getAttoNormativoDetail.do?ACTION=getArticolo&id={8D93A450-E5FE-47FC-A6F0-F938769051BF}&codiceOrdinamento=200000300000000&articolo=Articolo%203 MEF D.M. 23 December 1976, arts. 2–7
+ * @link https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/VisualizzaTabella.php?ArcName=00T4 Agenzia delle Entrate T4: H501 Roma
  *
  * Rules, sources and grades: docs/reference/it.md#it-codice-fiscale-provenance
  *
@@ -400,7 +400,12 @@ final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, Te
         return ['value' => $this->value, 'reference' => $this->reference];
     }
 
-    /** @param array<array-key, mixed> $data */
+    /**
+     * @param array<array-key, mixed> $data
+     * @throws InvalidArgumentException when the payload lacks its value or reference.
+     * @throws InvalidCodiceFiscaleException when the stored value does not pass validation.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function __unserialize(#[\SensitiveParameter] array $data): void
     {
         // Earlier payloads held every property, the private reference among them.

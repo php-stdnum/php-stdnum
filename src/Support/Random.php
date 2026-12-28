@@ -55,7 +55,8 @@ final class Random
      * Floating-point spans above 2⁵³ cannot represent every integer.
      *
      * Spans through 2^32 retain the mulberry32 mapping and its pinned
-     * seed vectors. Wider spans use the full-cycle sampler in Portability and shared primitives. Every
+     * seed vectors. Wider spans use the full-cycle sampler described in
+     * docs/development/architecture.md#deterministic-generation-and-time. Every
      * successful call advances the narrow stream exactly once.
      *
      * @throws \InvalidArgumentException when the range is empty or its span

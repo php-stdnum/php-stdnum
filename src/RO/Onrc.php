@@ -164,7 +164,11 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Semant
         return [substr($value, 11, 2), substr($value, 5, 6), substr($value, 1, 4)];
     }
 
-    /** Supply any missing century. After inter-county re-registration, verify the year independently. */
+    /**
+     * Supply any missing century. After inter-county re-registration, verify the year independently.
+     *
+     * @throws InvalidArgumentException unless the registration year is null or four ASCII digits.
+     */
     public function toNationalCandidate(#[\SensitiveParameter] ?string $registrationYear = null): ?self
     {
         if ($registrationYear !== null && preg_match('/\A[0-9]{4}\z/', $registrationYear) !== 1) {

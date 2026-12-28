@@ -14,12 +14,12 @@ use InvalidArgumentException;
 use Stdnum\CZ\Rc;
 use Stdnum\Support\Fake;
 
-/** @internal Ordinary complete-date RČ; Act133/2000 §13 and MV formation guidance. */
+/** @internal Ordinary complete-date RČ; Act 133/2000 §13 and MV formation guidance. */
 final class RcFaker
 {
     /**
-     * The personal DIČ subset starts at1900 to avoid the national VAT parser's
-     * nine-digit leading6 VČP branch. The RČ subset itself starts at1854.
+     * The personal DIČ subset starts at 1900 to avoid the national VAT parser's
+     * nine-digit leading-6 VČP branch. The RČ subset itself starts at 1854.
      */
     public static function build(
         ?DateTimeImmutable $birthDate,
@@ -61,9 +61,9 @@ final class RcFaker
             return new Rc($prefix.sprintf('%03d', $rng->nextInt(1, 999)), $now);
         }
 
-        // Every ordinary ten-digit value is divisible by11. Choose directly from
+        // Every ordinary ten-digit value is divisible by 11. Choose directly from
         // the finite progression of nonzero four-digit suffixes, without the
-        // historical remainder10/control0 exception or the retired0000 ending.
+        // historical remainder 10/control 0 exception or the retired 0000 ending.
         $base = (int) $prefix * 10000;
         $first = 11 - $base % 11;
         $suffix = $first + 11 * $rng->nextInt(0, intdiv(9999 - $first, 11));

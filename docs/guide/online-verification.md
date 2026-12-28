@@ -18,7 +18,7 @@ use Stdnum\Contract\InvalidReason;
 use Stdnum\EU\InvalidVatException;
 use Stdnum\EU\Vat;
 
-function onboard(PDO $db, int $id, string $input): ?InvalidReason
+function onboard(\PDO $db, int $id, string $input): ?InvalidReason
 {
     try {
         $vat = Vat::parse($input);
@@ -34,7 +34,7 @@ function onboard(PDO $db, int $id, string $input): ?InvalidReason
     return null;
 }
 
-$db = new PDO('sqlite::memory:');
+$db = new \PDO('sqlite::memory:');
 $db->exec('CREATE TABLE suppliers (id INTEGER, vat_number TEXT)');
 
 onboard($db, 1, 'DE 135 792 460');
@@ -160,7 +160,7 @@ The client accepts `Stdnum\EU\Vat` or `Stdnum\Contract\NationalVatNumber`. The n
 - `fi.vat`, `fr.vat`, `gr.vat`, `hr.vat`, `hu.vat`, `ie.vat`, `it.partita_iva`, `lt.vat`, `lu.vat`
 - `lv.vat`, `mt.vat`, `nl.vat`, `pl.vat`, `pt.vat`, `ro.vat`, `se.vat`, `si.vat`, `sk.vat`
 
-All 28 types lose `existenceCountryCode()` and `existenceNationalNumber()`. If you also used them outside verification, read `$vat->prefix` and `$vat->toNational()->value()` from an EU VAT object. For a national object use `$national->value()` and look up its ISO code with `Stdnum\Registry\Registry::resolve($national::class)['iso']`. The Greek VAT prefix is `EL` for ISO `GR`. Keep numbers as strings to preserve leading zeros.
+All 28 types lose `existenceCountryCode()` and `existenceNationalNumber()`. If you also used them outside verification, read `$vat->prefix` and `$vat->toNational()->value()` from an EU VAT object. For a national object use `$national->value()` and look up its ISO code with `\Stdnum\Registry\Registry::resolve($national::class)['iso']`. The Greek VAT prefix is `EL` for ISO `GR`. Keep numbers as strings to preserve leading zeros.
 
 You do not need to convert a national number before verification. `Vat::fromNational()` revalidates the input. If you need that conversion for another purpose, preserve the original reference day for the date-sensitive Bulgarian, Czech and Latvian forms.
 

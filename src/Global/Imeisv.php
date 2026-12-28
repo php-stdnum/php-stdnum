@@ -32,7 +32,7 @@ use Stringable;
  * Sources, rules and limitations: docs/reference/international.md#global-imeisv-provenance.
  *
  * @link https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf Clauses 6.2–6.4 and normative Annex B
- * @link https://imeidb.gsma.com/imei/resources/documents/TS.06%20v28.1%20IMEI%20Allocation%20and%20Approval%20Process.pdf Informative Annex C: ordinary SVN00–98, reserved99
+ * @link https://imeidb.gsma.com/imei/resources/documents/TS.06%20v28.1%20IMEI%20Allocation%20and%20Approval%20Process.pdf Informative Annex C: ordinary SVN 00–98, reserved 99
  * @link https://www.rfc-editor.org/rfc/rfc7254.html Separate URN representation and privacy
  */
 #[GlobalNumberType(kind: Kind::Object, name: 'International Mobile station Equipment Identity and Software Version Number', abbreviation: 'IMEISV', id: 'global.imeisv')]
@@ -97,7 +97,7 @@ final readonly class Imeisv implements Detectable, Fakeable, SemanticExtractor, 
         return [];
     }
 
-    /** Decimal TAC/SNR and ordinary SVN00..98 only; no allocation or clock read. */
+    /** Decimal TAC/SNR and ordinary SVN 00..98 only; no allocation or clock read. */
     public static function fake(
         #[\SensitiveParameter] ?int $seed = null,
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,

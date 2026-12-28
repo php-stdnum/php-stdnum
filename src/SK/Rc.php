@@ -41,9 +41,8 @@ use Stringable;
  * numbers are for births ≤ 31 Dec 1953 (`YY > 53 → 18YY`); a ten-digit number's
  * whole value must be divisible by 11 (§2(5)). Only the century seam and the
  * mod-11 check are the shared {@see CzechoslovakBirthNumber} mechanism — the
- * Czech scheme's extra bands and serial rules are **not** shared (Portability and shared primitives,
- * sk.rc). The statute is silent on a `000` serial, so (docs/development/architecture.md#vat-and-online-verification) it
- * is not rejected here.
+ * Czech scheme's extra bands and serial rules are **not** shared
+ * (sk.rc). The statute is silent on a `000` serial, so it is not rejected here.
  *
  * The RČ **is** the individual tax number, so it registers under both
  * {@see Kind::Person} and {@see Kind::Tax} (docs/development/architecture.md#privacy-and-disclosure); it is distinct from the
@@ -184,7 +183,7 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
 
     /**
      * Generate exact dates in 1854-01-01..2053-12-31, clipped at now. Births
-     * through 1953 use nine digits; later births use ten and strict mod11.
+     * through 1953 use nine digits; later births use ten and strict mod 11.
      * sex is exactly male or female; null draws either. An explicit birthDate
      * keeps its civil day. No Czech overflow or exceptional check-digit mode.
      *

@@ -30,8 +30,8 @@ use Stringable;
  * No assignment, instrument identity/status or licensing authorization follows.
  * Sources, rules and limitations: docs/reference/banking-and-securities.md#global-sedol-provenance.
  *
- * @link https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/sedol-masterfile-service-and-technical-guide.pdf v8.9 sections9.1–9.5
- * @link https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/sedol-masterfile-service-and-technical-guide-v8.8.pdf Historical sections8.1–8.5
+ * @link https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/sedol-masterfile-service-and-technical-guide.pdf v8.9 sections 9.1–9.5
+ * @link https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/sedol-masterfile-service-and-technical-guide-v8.8.pdf Historical sections 8.1–8.5
  * @link https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/sedol-masterfile-pricing-and-policy-guidelines-2026.pdf Separate data usage policy
  */
 #[GlobalNumberType(kind: Kind::Security, name: 'Stock Exchange Daily Official List number', abbreviation: 'SEDOL', id: 'global.sedol')]

@@ -23,6 +23,8 @@ date or corresponding fødselsnummer is inferred. [Skatteetaten’s D-number gui
 
 Issuer rules and synthetic tests qualify the structural checks. No holder-register check establishes their coverage across all issued D-numbers.
 
+To accept only the historical control digits, pass the [checksum option](#no-fodselsnummer-provenance) described for the fødselsnummer.
+
 | Rule / facet | Exact competent source and period | Grade / limitation |
 | --- | --- | --- |
 | Eleven-digit D-number identity and +4 first-day-digit encoding | UDI D-number page; Skatteetaten D-number page; exact identity quotation below; retrieved 2026-11-08 | SOURCED; unchanged canonical digits, no fødselsnummer conversion. |
@@ -32,8 +34,8 @@ Issuer rules and synthetic tests qualify the structural checks. No holder-regist
 | New assignments from 2032 regardless of birth year, gender/century limits | Same issuer specification explicitly covering both identifiers | SOURCED; no assignment-date inference or wall-clock switch. |
 | Numeric calendar projection, YY00 leap and refusal of rollover | Exact issuer JavaScript source 39725c5/published 851f883 | SOURCED structural convention; not an inferred birth century. |
 | +80 synthetic months require explicit test context | 2021 issuer examples, test documentation and issuer source synthetic flag | SOURCED distinction; these ordinary native types refuse test-only months. |
-| Person and Tax purposes | Issuer D-number guidance, law§2-2 and tax-card guidance | SOURCED purposes; no per-value eligibility or tax-status determination. |
-| Inactivation is external administrative status | Skatteetaten D-number page and handbook regulation§2-2-2 | SOURCED separation; no clock-based structural expiration. |
+| Person and Tax purposes | Issuer D-number guidance, law §2-2 and tax-card guidance | SOURCED purposes; no per-value eligibility or tax-status determination. |
+| Inactivation is external administrative status | Skatteetaten D-number page and handbook regulation §2-2-2 | SOURCED separation; no clock-based structural expiration. |
 | Strict ASCII, reason order, bounded exceptions and mask | Explicit library interface/privacy policy, InputBound/Mask and Privacy and disclosure | Library policy; no hidden normalization or unmasked diagnostic expansion. |
 | Bounded ordinary-month structural Faker | Sourced components/control equations plus the native generation scope | SOURCED formation; allocation, reservation, uniqueness and non-assignment unqualified. |
 
@@ -137,6 +139,23 @@ An administrative day and month may replace the actual ones. Neither the
 century nor the assignment period follows from this field. [Skatteetaten’s fødselsnummer guidance](https://www.skatteetaten.no/person/folkeregister/identitetsnummer-og-elektronisk-id/fodselsnummer/) calls positions 7–9 “individnummer” and the final two “kontrollsiffer”. `individualNumber(): string` and `checkDigits(): string` return those fields under either policy. The 2032 transition prevents a general century or sex reading.
 
 The checks implement the documented formation rules. No personal-register check establishes that every issued fødselsnummer passes them.
+
+**Checksum option.** `Fodselsnummer` and `DNummer` take an optional `checksumPolicy` on the constructor, `parse()`, `tryParse()`, `isValid()` and `check()`. The default `PersonalChecksumPolicy::Structural` accepts the historical control digits and the expansion for new assignments from 2032. `PersonalChecksumPolicy::Legacy` applies only the historical equations. The additional numbers then fail with `InvalidChecksum`. Neither case tells you whether or when a number was assigned.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\NO\Fodselsnummer;
+use Stdnum\NO\PersonalChecksumPolicy;
+
+$input = Fodselsnummer::fake(seed: 42)->value();
+$reason = Fodselsnummer::check($input, checksumPolicy: PersonalChecksumPolicy::Legacy);
+var_dump($reason); // NULL
+```
+
+Apply the option at each call that needs it. The object does not store the choice. The Laravel rule object, the Symfony constraint, form type and serializer, and the presenter accept it among their options. Detection, the `stdnum:` rule string, Eloquent, Doctrine and native PHP restoration use the default. Generated numbers pass both checks.
 
 | Rule / facet | Exact source and period | Grade / limitation |
 | --- | --- | --- |

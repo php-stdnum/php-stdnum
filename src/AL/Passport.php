@@ -35,7 +35,7 @@ use Stringable;
  * Sources, rules and limitations: docs/reference/al.md#al-passport-provenance.
  *
  * @link https://danskebank.fi/-/media/pdf/danske-bank/fi/en/national-identifier-list-final.pdf Albanian Passport Number receiving definition
- * @link https://akd.gov.al/wp-content/uploads/2025/01/PER-MOBILE-APP.pdf Official historical ordinary SPECIMEN, page11
+ * @link https://akd.gov.al/wp-content/uploads/2025/01/PER-MOBILE-APP.pdf Official historical ordinary SPECIMEN, page 11
  */
 #[NumberType(iso: Iso::AL, kind: Kind::Document, name: 'Albanian passport number (qualified receiving representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'al.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

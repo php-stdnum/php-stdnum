@@ -43,7 +43,7 @@ final class PersonalNumberFaker
 
         // For a fixed first eight digits, the ten possible ninth digits exclude
         // at most one unusable k1 and one unusable k2: their respective slopes
-        // modulo11 are2 and (3-2*2)=-1. At least eight candidates remain in that
+        // modulo 11 are 2 and (3-2*2)=-1. At least eight candidates remain in that
         // block alone; the complete 000..999 domain therefore cannot be empty.
         throw new LogicException('Norwegian structural control candidate domain is unexpectedly empty.');
     }

@@ -199,7 +199,7 @@ final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, For
     }
 
     /**
-     * Construct within the current entity-shaped7/8/9 subset, ignoring now.
+     * Construct within the current entity-shaped 7/8/9 subset, ignoring now.
      * The control equation remains CORROBORATED (docs/reference/gr.md#gr-vat-provenance). No actual legal form,
      * assignment, registration, reservation or non-issuance is guaranteed.
      */

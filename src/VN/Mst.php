@@ -149,7 +149,11 @@ final readonly class Mst implements SemanticExtractor, Detectable, SensitiveIden
         return $this->suffix() === null ? null : new self(substr($this->value(), 0, 10));
     }
 
-    /** Add the supplied ordinal to a ten-digit tax-issued base. */
+    /**
+     * Add the supplied ordinal to a ten-digit tax-issued base.
+     *
+     * @throws InvalidArgumentException unless the suffix is between 001 and 999.
+     */
     public function withSuffix(#[\SensitiveParameter] string $suffix): ?self
     {
         if (preg_match('/\A[0-9]{3}\z/', $suffix) !== 1 || $suffix === '000') {

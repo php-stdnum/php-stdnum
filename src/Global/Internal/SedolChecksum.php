@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use InvalidArgumentException;
 
-/** @internal LSEG v8.9 sections9.3–9.4; the control completes the sum to MOD10. */
+/** @internal LSEG v8.9 sections 9.3–9.4; the control completes the sum to MOD10. */
 final class SedolChecksum
 {
     public static function checkDigit(#[\SensitiveParameter] string $body): int

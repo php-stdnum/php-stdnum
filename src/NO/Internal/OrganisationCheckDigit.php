@@ -15,7 +15,7 @@ final class OrganisationCheckDigit
 {
     private const array WEIGHTS = [3, 2, 7, 6, 5, 4, 3, 2];
 
-    /** Eight-digit body; null means the residue requires an unusable check10. */
+    /** Eight-digit body; null means the residue requires an unusable check 10. */
     public static function calculate(#[\SensitiveParameter] string $body): ?int
     {
         $remainder = Weighted::sum($body, self::WEIGHTS) % 11;

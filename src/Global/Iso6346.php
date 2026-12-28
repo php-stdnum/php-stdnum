@@ -27,7 +27,7 @@ use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
 /**
- * ISO 6346 container identification: owner3, equipment category, serial6, control.
+ * ISO 6346 container identification: three owner letters, equipment category, six serial digits, control.
  * [CORROBORATED:global-iso6346-checksum] Current Annex A is not fully accessible.
  * [UNSOURCED:global-iso6346-allocation-unchecked] Registration and assignment are unchecked.
  * Sources, rules and limitations: docs/reference/international.md#global-iso6346-provenance.

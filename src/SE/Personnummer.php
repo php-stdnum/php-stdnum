@@ -266,8 +266,8 @@ final readonly class Personnummer implements EncodesSex, TemporalDetectable, For
     }
 
     /**
-     * Canonical form: the resolved 12-digit `YYYYMMDDNNNC`, no separators
-     *. The short form's century having been resolved against
+     * Canonical form: the resolved 12-digit `YYYYMMDDNNNC`, no separators.
+     * The short form's century having been resolved against
      * `now`, this is the unambiguous long form.
      */
     public function compact(): string

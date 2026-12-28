@@ -21,10 +21,10 @@ namespace Stdnum\Support;
  * *including* its check digits and tests `≡ 1 (mod 97)` over a base-36 expansion —
  * a different mechanism.
  *
- * It lives in `Support` beside {@see modDecimalString} — which it **reuses**, so
+ * It lives in `Support` beside {@see modDecimalString()} — which it **reuses**, so
  * the 32-bit-safe digit fold is shared, not re-implemented — rather than in
  * `Stdnum\Algorithm`, which is deliberately self-contained (it depends on nothing
- * in `Support`). Portability and shared primitives.
+ * in `Support`).
  *
  * Mechanism only (docs/development/architecture.md#portability-and-shared-primitives): each caller keeps its own **policy** — how it builds
  * `body` (the French Corsica `2A`/`2B` letter substitution; the Belgian century's
@@ -39,7 +39,7 @@ final class Mod97Complement
     /**
      * `97 − (body mod 97)`, range `1..97`.
      *
-     * Precondition (inherited from {@see modDecimalString}): `$body` is ASCII
+     * Precondition (inherited from {@see modDecimalString()}): `$body` is ASCII
      * decimal digits; callers validate the character set first.
      */
     public static function of(#[\SensitiveParameter] string $body): int

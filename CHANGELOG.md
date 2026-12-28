@@ -16,10 +16,13 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - Uzbek messages use standard technical terms, describe the sex and age indicated by a CNP more naturally and state more clearly when an identifier gives too little information. Thanks to native speaker [@johnprox](https://github.com/johnprox) for reviewing all 52 messages in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
 - Arabic messages now use “in years” to avoid grammatical agreement errors with different age limits. They also clarify input length limits, PHP class terminology and CNP validity. Thanks to [@mahmoodmohamad](https://github.com/mahmoodmohamad) for reviewing the Arabic catalogue in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
 - Framework adapters, EU VAT validation and detection in one country no longer search the whole registry for every value. Results are unchanged.
+- Seven classes behind the framework adapters and the method `Registry::flush()` now carry `@internal`. No guide documents them. Static analysis can report code that uses them. The compatibility promise is unchanged.
 
 ### Fixed
 
 - `IDENTIFIERS.md` now links to the published API guide. The Composer package does not contain the file it pointed to.
+- Four error messages and three explanations in `IDENTIFIERS.md` no longer join words and numbers. The messages belong to the Austrian, Lithuanian and Slovenian generators and to the Belgian OGM/VCS check.
+- Registry explanations, the [generation catalogue](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/faker-quality.md) and the reference pages gained many missing spaces between words and numbers.
 
 ### Upgrade notes
 

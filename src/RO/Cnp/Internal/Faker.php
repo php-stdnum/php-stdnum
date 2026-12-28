@@ -101,9 +101,9 @@ final class Faker
         $rng = Fake::rng($seed);
 
         // Draw gender, date, county, then sequence. An explicit birth date
-        // skips the date draw. For an age window, Deterministic generation and time describes when
-        // the shared helper samples the complete window and when it draws
-        // from the interval that the CNP can encode.
+        // skips the date draw. The PHPDoc of Fake::carriedBirthDateInAgeRange() describes
+        // when a date from the complete age window is kept and when the date comes from
+        // the interval that the CNP can encode.
         $gender ??= $rng->nextInt(0, 1) === 0 ? Gender::Male : Gender::Female;
         $birthDate = $drawBirthDate($rng);
 

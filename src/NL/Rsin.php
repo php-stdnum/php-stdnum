@@ -150,7 +150,11 @@ final readonly class Rsin implements Detectable, SensitiveIdentifier, Fakeable, 
         return [];
     }
 
-    /** For a known RSIN-based registration. */
+    /**
+     * For a known RSIN-based registration.
+     *
+     * @throws InvalidArgumentException unless the suffix is two ASCII digits.
+     */
     public function toVat(#[\SensitiveParameter] string $suffix): Vat
     {
         if (strlen($suffix) !== 2 || ! ctype_digit($suffix)) {

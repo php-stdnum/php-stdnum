@@ -36,7 +36,7 @@ it('draws both endpoints of a two-value range with large positive bounds', funct
     $upper = $lower + 1;
     $rng = new Random(42);
 
-    // The first two Portability and shared primitives seed-42 fractions are 0.60110… and 0.44829….
+    // The first two fractions for seed 42 are 0.60110… and 0.44829….
     try {
         $draws = [$rng->nextInt($lower, $upper), $rng->nextInt($lower, $upper)];
     } catch (InvalidArgumentException $error) {

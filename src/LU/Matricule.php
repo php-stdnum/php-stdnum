@@ -51,7 +51,7 @@ use Stringable;
  * entered**, and the library cannot tell which; the month and day are the birth month
  * and day, or 00. A known month and day must be a day that month has in some year
  * (29 February is one, whatever the year); a month above 12 or a day above 31 is
- * `InvalidDate`. **future-date check** (the documented birth-date policy) rejects what cannot exist yet: a year
+ * `InvalidDate`. The **future-date check** rejects what cannot exist yet: a year
  * after the current one. Any other year passes, a date later in the current year
  * included. `now` is injectable. Only a value whose date reads as a complete birth
  * date — both fields known, a calendar date in its year, not after `now` — earns the

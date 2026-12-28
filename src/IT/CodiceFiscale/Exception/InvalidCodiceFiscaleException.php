@@ -17,7 +17,7 @@ use Stdnum\InvalidNumberException;
  * failure modes are all covered by the shared set (length / format / checksum /
  * date), so no IT-specific reason enum is introduced. An
  * unknown Belfiore place code is NOT a failure — it is a valid CF whose place
- * does not resolve offline (it.codice_fiscale, Vat and online verification).
+ * does not resolve offline (it.codice_fiscale).
  */
 final class InvalidCodiceFiscaleException extends InvalidNumberException
 {

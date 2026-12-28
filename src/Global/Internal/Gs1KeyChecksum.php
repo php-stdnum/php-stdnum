@@ -11,7 +11,7 @@ namespace Stdnum\Global\Internal;
 use InvalidArgumentException;
 use Stdnum\Algorithm\Weighted;
 
-/** @internal GS1 General Specifications26.0, section7.9.1/table7-8: GLN and SSCC controls. */
+/** @internal GS1 General Specifications 26.0, section 7.9.1/table 7-8: GLN and SSCC controls. */
 final class Gs1KeyChecksum
 {
     public static function checkDigit(#[\SensitiveParameter] string $body): int

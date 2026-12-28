@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use Stdnum\Support\Random;
 
-/** @internal Four-digit registrant-shaped sampling; fixed3 is policy, never allocation. */
+/** @internal Four-digit registrant-shaped sampling; fixed 3 is policy, never allocation. */
 final class IsmnFaker
 {
     public static function build(#[\SensitiveParameter] Random $rng): string

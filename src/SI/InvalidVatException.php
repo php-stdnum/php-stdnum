@@ -14,8 +14,8 @@ use Stdnum\InvalidNumberException;
 /**
  * Every Slovenian VAT (ID za DDV, davčna številka) validation failure. Carries a
  * {@see GenericInvalidReason}: the number validates on the shared set only
- * (format / length / checksum), so no SI-specific reason enum is introduced
- *. A leading-zero number is an `InvalidFormat` (FURS: the
+ * (format / length / checksum), so no SI-specific reason enum is introduced.
+ * A leading-zero number is an `InvalidFormat` (FURS: the
  * first digit cannot be 0), and a base whose weighted remainder is 0 — for which
  * no check digit was ever issued — fails as `InvalidChecksum`.
  */

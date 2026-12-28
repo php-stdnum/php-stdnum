@@ -109,7 +109,11 @@ final readonly class Ice implements Detectable, Fakeable, SensitiveIdentifier, F
         return $value;
     }
 
-    /** Retain the enterprise component. Supply both establishment and control, even if the control repeats. */
+    /**
+     * Retain the enterprise component. Supply both establishment and control, even if the control repeats.
+     *
+     * @throws InvalidArgumentException unless the establishment is four ASCII digits and the control two ASCII digits.
+     */
     public function withEstablishment(
         #[\SensitiveParameter] string $establishmentCode,
         #[\SensitiveParameter] string $controlDigits,

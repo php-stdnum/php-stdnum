@@ -34,7 +34,7 @@ use Stringable;
  * Document-type PA/PP and ICAO MRZ controls are separate from this national number.
  * Sources, rules and limitations: docs/reference/md.md#md-passport-provenance.
  *
- * @link https://www.legis.md/cautare/downloadpdf/135972 HG133/2023 citizen-passport annex
+ * @link https://www.legis.md/cautare/downloadpdf/135972 HG 133/2023 citizen-passport annex
  * @link https://www.asp.gov.md/ro/servicii/persoane-fizice/acte-identitate/pasaport/155 Issuer models, including 2026
  */
 #[NumberType(iso: Iso::MD, kind: Kind::Document, name: 'Moldovan passport number (qualified citizen representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'md.passport')]

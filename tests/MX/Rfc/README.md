@@ -16,7 +16,7 @@ python3 tests/MX/Rfc/compare-oracles.py --php php8.5 --cache /DATA/PINNED-PUBLIC
 
 The fault controller uses a private class copy with explicit worker bootstrap and
 path proof, bounded logs, applied-byte readback, real assertion failures and exact
-restoration. Its six defects cover `Ñ`, terminal grammar, zero month, day32,
+restoration. Its six defects cover `Ñ`, terminal grammar, zero month, day 32,
 foreign-person generic recognition and mask disclosure. Root source/dependencies
 are never mutated. The oracle recipe uses the existing pinned-archive reader,
 loads both real modules offline and requires their positive/negative controls;

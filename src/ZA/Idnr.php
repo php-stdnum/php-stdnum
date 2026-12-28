@@ -39,6 +39,7 @@ final readonly class Idnr implements EncodesSex, Fakeable, Detectable, Sensitive
 
     private SensitiveParameterValue $number;
 
+    /** @throws InvalidArgumentException unless the reference day is between 1800-01-01 and 9999-12-31. */
     public static function fake(
         #[\SensitiveParameter] ?int $seed = null,
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,

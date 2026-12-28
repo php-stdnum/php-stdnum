@@ -15,7 +15,7 @@ use Stdnum\Algorithm\Weighted;
 use Stdnum\LT\AsmensKodas;
 use Stdnum\Support\Fake;
 
-/** @internal Ordinary1..6 personal codes; no7/8 extrapolation or ILTU generation. */
+/** @internal Ordinary 1..6 personal codes; no 7/8 extrapolation or ILTU generation. */
 final class AsmensKodasFaker
 {
     public static function build(
@@ -35,7 +35,7 @@ final class AsmensKodasFaker
         if ($birthDate !== null) {
             $birthDate = Fake::explicitBirthDate($birthDate, $now, 'asmens kodas');
             if ($birthDate < $first || $birthDate > $last) {
-                throw new InvalidArgumentException('Asmens kodas Faker carries ordinary births from1800-01-01 to2099-12-31.');
+                throw new InvalidArgumentException('Asmens kodas Faker carries ordinary births from 1800-01-01 to 2099-12-31.');
             }
         } elseif ($now < $first) {
             throw new InvalidArgumentException('Asmens kodas Faker has no supported birth date at this reference day.');

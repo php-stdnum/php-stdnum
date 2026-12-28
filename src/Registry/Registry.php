@@ -67,6 +67,8 @@ final class Registry
      * Membership is checked without invoking an autoloader.
      *
      * @return ManifestEntry
+     * @throws InvalidArgumentException for an unknown or malformed selector.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public static function resolve(string $selector): array
     {
@@ -82,7 +84,12 @@ final class Registry
             ?? throw new InvalidArgumentException('Unknown or malformed registered identifier selector.');
     }
 
-    /** The stable external ID of an exact registered FQCN. */
+    /**
+     * The stable external ID of an exact registered FQCN.
+     *
+     * @throws InvalidArgumentException when the class is not registered.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public static function idFor(string $registeredClass): string
     {
         $entry = strlen($registeredClass) <= 256 ? self::find('class', $registeredClass) : null;
@@ -144,7 +151,7 @@ final class Registry
 
     /**
      * The kind facets an entry participates in: its full `kinds` list when it
-     * declares several (a personal ID that is also the tax number — Privacy and disclosure),
+     * declares several (a personal ID that is also the tax number),
      * else its lone primary `kind`. This is what {@see byKind()} indexes on.
      *
      * @param  ManifestEntry  $entry
@@ -174,7 +181,10 @@ final class Registry
     }
 
     /**
-     * Drop the in-memory cache. Primarily a test seam.
+     * Drop the in-memory cache, for the tests of this library. The registry does not
+     * change while a process runs. After an update, restart the workers instead.
+     *
+     * @internal
      */
     public static function flush(): void
     {

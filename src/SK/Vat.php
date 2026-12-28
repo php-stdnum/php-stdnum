@@ -113,7 +113,7 @@ use Stringable;
  *
  * Rules, sources and grades: docs/reference/sk.md#sk-vat-provenance
  *
- * @link https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf BMF — issuer-approved November 2020 historical generation subset, p29
+ * @link https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf BMF — issuer-approved November 2020 historical generation subset, p. 29
  * @link https://www.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html Národná rada Slovenskej republiky, via Slov-Lex — Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty, § 4 ods. 4, 6, 7, 12 (znenie účinné od…
  * @link https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Infoservis/Aktualne_informacie/dph/2016/2016.03.21_IC_DPH_EU.pdf Finančná správa Slovenskej republiky — Štruktúra identifikačných čísel DPH členských štátov EU (21.03.2016)
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/slovak-republic-tin.pdf Finančné riaditeľstvo SR / Slovak Republic, via the OECD AEO… — Jurisdiction's name: Slovak Republic — Information on Tax Identification Numbers, Section…
@@ -232,7 +232,7 @@ final readonly class Vat implements Detectable, NationalVatNumber, Fakeable, For
     /**
      * Generate the issuer-approved November 2020 construction subset.
      *
-     * This selects nonzero-leading, third-digit2/3/4/7/8/9 numbers divisible11;
+     * This selects nonzero-leading, third-digit 2/3/4/7/8/9 numbers divisible by 11;
      * current validation remains syntax-only. now does not select an issuance
      * era and is ignored. No registration or allocation is promised. See sk.vat.
      */

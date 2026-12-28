@@ -54,7 +54,10 @@ final readonly class ValidationMessages
     /** @var array<string, array<string, string>> */
     private array $overrides;
 
-    /** @param array<mixed> $overrides Partial locale → message ID → template maps. */
+    /**
+     * @param array<mixed> $overrides Partial locale → message ID → template maps.
+     * @throws InvalidArgumentException for a malformed locale or override.
+     */
     public function __construct(#[SensitiveParameter] string $locale, #[SensitiveParameter] array $overrides = [])
     {
         $this->locales = MessageLocales::candidates($locale);
@@ -82,6 +85,8 @@ final readonly class ValidationMessages
     /**
      * @param array<mixed> $parameters Only cnp.min_age and cnp.max_age take a
      *     parameter, the matching integer min_age or max_age.
+     * @throws InvalidArgumentException when a parameter is missing, unexpected or not an integer.
+     * @throws MissingResourceException when a bundled data file cannot be read.
      */
     public function message(#[SensitiveParameter] InvalidReason|string $reason, #[SensitiveParameter] array $parameters = []): string
     {

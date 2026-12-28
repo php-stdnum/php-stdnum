@@ -27,12 +27,12 @@ use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
 /**
- * One notated-music identifier: current9790 or historical M, with the same MOD10 control.
+ * One notated-music identifier: current 9790 or historical M, with the same MOD10 control.
  * [UNSOURCED:global-ismn-allocation-unchecked] structural acceptance without
  * registrant allocation, publication identity/status or rights verification.
  * Rules and limitations: docs/reference/publications-and-products.md#global-ismn-provenance.
  *
- * @link https://ismn-international.org/web_ismn_users_manual_2016/ Fifth revised edition2016, sections2/7/10
+ * @link https://ismn-international.org/web_ismn_users_manual_2016/ Fifth revised edition 2016, sections 2/7/10
  * @link https://ismn-international.org/ismn/ranges/ Structural registrant/item boundaries
  * @link https://loc.gov/ismn/structure.html Current and archival ISMN
  */
@@ -98,7 +98,7 @@ final readonly class Ismn implements Detectable, Fakeable, Formattable, JsonSeri
         return [Corroboration::Checksum];
     }
 
-    /** Fixed97903, seven decimal draws and GS1 control; now is ignored. */
+    /** Fixed 97903, seven decimal draws and GS1 control; now is ignored. */
     public static function fake(
         #[\SensitiveParameter] ?int $seed = null,
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,

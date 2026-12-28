@@ -24,7 +24,7 @@ use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
 /**
- * Format-only Canadian GST/HST CRA program account: BN9 + RT + reference4.
+ * Format-only Canadian GST/HST CRA program account: BN9 + RT + four-digit reference.
  * Accepts the complete compact or exactly single-space BN RT reference layout,
  * intact ASCII RT case folding and bounded outer SP/HT/LF/CR/VT/FF only.
  * All thirteen numeric positions, including leading zeros, remain strings.
@@ -33,7 +33,7 @@ use Stringable;
  * CRA assignment, existence, current registration, holder identity, legal form
  * or entitlement to charge tax. RT0001 and RT9999 do not select a registration
  * regime or certify status; historical simplified accounts retain their identity.
- * [UNSOURCED:ca-gst-hst-formation] Every BN9/reference4 lexical combination is
+ * [UNSOURCED:ca-gst-hst-formation] Every lexical BN9/reference combination is
  * accepted, including all zeros, without guessed checksum/allocation exclusions.
  * Generation is LEXICAL_ONLY, with no issuer-control or registration claim.
  * No status API or existence-verification capability is provided.
@@ -124,7 +124,8 @@ final readonly class GstHst implements Detectable, Fakeable, Formattable, JsonSe
      * LEXICAL_ONLY: one BN Faker call plus fixed RT0001, forwarding seed/now.
      * RT0001 supplies a representation, not ordinary registration evidence.
      * Unknown controls, assignment, reservation, uniqueness and status are unverified.
-     * now is ignored. See docs/guide/generation.md and Deterministic generation and time for exact limits.
+     * now is ignored. The exact limits are in docs/guide/generation.md and
+     * docs/development/architecture.md#deterministic-generation-and-time.
      */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {

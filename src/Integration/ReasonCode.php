@@ -12,7 +12,7 @@ use BackedEnum;
 use Stdnum\Contract\InvalidReason;
 use UnitEnum;
 
-/** Machine-readable reasons and an allowlist of safe catalogue keys. */
+/** @internal Machine-readable reasons and an allowlist of safe catalogue keys. */
 final class ReasonCode
 {
     public static function for(InvalidReason $reason): string

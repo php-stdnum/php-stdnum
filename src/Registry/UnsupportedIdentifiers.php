@@ -116,7 +116,7 @@ final class UnsupportedIdentifiers
                 'name' => 'GST Unique Identity Number and notified-person form',
                 'localName' => null,
                 'relatedType' => \Stdnum\IN\Gstin::class,
-                'reason' => 'CBIC GST Project FAQ Part2 MF-15 and the Daman&Diu Department of VAT/GST 2018 training slide78 describe the separate UIN/notified-person forms as state2/year2/country3/serial5/UIN or ONP. The matcher recognizes that published envelope only, without validating allocation, country, state, year, serial or fiscal eligibility. Other special GST registrations are not classified from an ordinary PAN/Z template. Newer or alternative UIN envelopes remain an open identity-boundary risk. Sources: https://cbic-gst.gov.in/pdf/faq-manual/faqs-registration-part2.pdf and https://ddvat.gov.in/docs/User_Manuals/GST%20User%20Manual/Taxpayer%20TDS%20%28Department%29-Presentation.pdf; in.gstin.',
+                'reason' => 'CBIC GST Project FAQ Part 2 MF-15 and the Daman & Diu Department of VAT/GST 2018 training slide 78 describe the separate UIN/notified-person forms: two state digits, two year digits, three country letters, five serial digits and UIN or ONP. The matcher recognizes that published envelope only, without validating allocation, country, state, year, serial or fiscal eligibility. Other special GST registrations are not classified from an ordinary PAN/Z template. Newer or alternative UIN envelopes remain an open identity-boundary risk. Sources: https://cbic-gst.gov.in/pdf/faq-manual/faqs-registration-part2.pdf and https://ddvat.gov.in/docs/User_Manuals/GST%20User%20Manual/Taxpayer%20TDS%20%28Department%29-Presentation.pdf; in.gstin.',
                 'source_reference' => 'docs/reference/in.md#in-gstin-provenance',
                 'matches' => \Stdnum\IN\Internal\GstinUin::matches(...),
             ],
@@ -150,7 +150,7 @@ final class UnsupportedIdentifiers
                 'name' => 'Northern Ireland cross-border VAT context',
                 'localName' => 'XI-prefixed context excluded from national GB VAT',
                 'relatedType' => \Stdnum\GB\Vat::class,
-                'reason' => 'HMRC VAT Notice725 paragraphs16.15/16.18 names XI as a separate Northern Ireland goods context. National gb.vat never relabels XI as GB. This syntactic context matcher makes no checksum, assignment or registration assertion. Future explicit XI registration and VIES integration require separate qualification; the existing EU dispatcher and its own XI matcher remain unchanged. See https://www.gov.uk/guidance/vat-on-movements-of-goods-between-northern-ireland-and-the-eu, updated2026-10-01, read2026-11-08.',
+                'reason' => 'HMRC VAT Notice 725 paragraphs 16.15 and 16.18 name XI as a separate Northern Ireland goods context. National gb.vat never relabels XI as GB. This syntactic context matcher makes no checksum, assignment or registration assertion. Future explicit XI registration and VIES integration require separate qualification; the existing EU dispatcher and its own XI matcher remain unchanged. See https://www.gov.uk/guidance/vat-on-movements-of-goods-between-northern-ireland-and-the-eu, updated 2026-10-01, read 2026-11-08.',
                 'source_reference' => 'docs/reference/gb.md#gb-vat-provenance',
                 'matches' => static function (#[\SensitiveParameter] string $value): bool {
                     $normalized = strtoupper(trim($value, " \t\n\r\v\f"));
@@ -164,7 +164,7 @@ final class UnsupportedIdentifiers
                 'name' => 'Other CRA program accounts, including payroll and corporation tax',
                 'localName' => null,
                 'relatedType' => \Stdnum\CA\BusinessNumber::class,
-                'reason' => 'CRA distinguishes a nine-digit BN from the complete BN9 plus program2 plus reference4 account. The RT GST/HST account now has its own format-only ca.gst_hst type; bare BN9 remains ca.business_number. Other programs such as RP payroll, RC corporation income tax, RR charities and RZ information returns remain outside both types, without stripping, conversion, a speculative matcher or registration inference. Import/export RM is now administered by CBSA. Source: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html (page details 2026-09-03; reread 2026-11-09), ca.gst_hst. No live CRA service is implemented.',
+                'reason' => 'CRA distinguishes a nine-digit BN from the complete program account: BN9, a two-letter program identifier and a four-digit reference. The RT GST/HST account now has its own format-only ca.gst_hst type; bare BN9 remains ca.business_number. Other programs such as RP payroll, RC corporation income tax, RR charities and RZ information returns remain outside both types, without stripping, conversion, a speculative matcher or registration inference. Import/export RM is now administered by CBSA. Source: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html (page details 2026-09-03; reread 2026-11-09), ca.gst_hst. No live CRA service is implemented.',
                 'source_reference' => 'docs/reference/ca.md#ca-gst-hst-provenance',
             ],
             [

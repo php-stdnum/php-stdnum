@@ -193,7 +193,7 @@ use Stdnum\ZA\EnterpriseRegistrationNumber;
 
 $nid = new Nid('0000012345678');
 var_dump($nid->toNid17('1985')?->toNid13Candidate()?->value() === $nid->value()); // bool(true)
-$now = new DateTimeImmutable('2026-01-01 UTC');
+$now = new \DateTimeImmutable('2026-01-01 UTC');
 $ric = new Ric('000001850101018', $now);
 echo $ric->toRic18(1985, $now)?->value(), PHP_EOL; // 00000119850101018X
 $nic = new Nic('850010023X');

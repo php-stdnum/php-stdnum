@@ -13,7 +13,7 @@ use Stdnum\Support\Random;
 /** @internal Bounded current entity-shaped AFM construction; see gr.vat. */
 final class VatFaker
 {
-    /** Two draws; the doubling polynomial equals weights256,128,...,2. */
+    /** Two draws; the doubling polynomial equals weights 256,128,...,2. */
     public static function build(#[\SensitiveParameter] Random $rng): string
     {
         $body = (string) $rng->nextInt(7, 9).sprintf('%07d', $rng->nextInt(0, 9_999_999));

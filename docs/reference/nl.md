@@ -187,7 +187,7 @@ RVO identifies the risk of using an RSIN to request information from public bodi
 
 `nl.bsn` · `Stdnum\NL\Bsn`
 
-Canonical 9 digits after optional 8-digit left-padding;nonzero complete value and negative-final elfproef.
+Canonical 9 digits after optional 8-digit left-padding; nonzero complete value and negative-final elfproef.
 
 **Generation.** Nine digits satisfying negative-final-weight elfproef; never all zero.
 

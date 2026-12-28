@@ -30,12 +30,12 @@ use Stringable;
 /**
  * Mexican ordinary passport numbers in qualified modern and historical lexical envelopes.
  * [CORROBORATED:mx-passport-modern-lexical-envelope] One uppercase ASCII letter plus eight decimals; Canadian Embassy ordinary-passport receiving guide.
- * [CORROBORATED:mx-passport-historical-numeric-envelope] Eleven decimal passport numbers on historical E/F/early-G books; Texas DMV2018 pp120/123/124 distinguishes booklet and MRZ fields.
+ * [CORROBORATED:mx-passport-historical-numeric-envelope] Eleven decimal passport numbers on historical E/F/early-G books; Texas DMV 2018 pp. 120/123/124 distinguishes booklet and MRZ fields.
  * [UNSOURCED:mx-passport-allocation-history] Complete allocations, exact overlap dates, shorter letter series and exhaustive current/historical generations remain unqualified.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/mx.md#mx-passport-provenance.
  *
- * @link https://sidof.segob.gob.mx/notas/docFuente/5630645 SRE2021 distinguishes assigned passport number from the N-series booklet serial
+ * @link https://sidof.segob.gob.mx/notas/docFuente/5630645 SRE 2021 distinguishes assigned passport number from the N-series booklet serial
  * @link https://canadaenmexico.com/2024/03/guia-para-tramitar-eta/ Ordinary passport number receiving specification
  * @link https://www.txdmv.gov/sites/default/files/body-files/FDR_Level_I_Job_Aid_2018.pdf Historical passport-number representation
  */

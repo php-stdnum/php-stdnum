@@ -14,8 +14,7 @@ use Stdnum\InvalidNumberException;
 /**
  * Every Hungarian VAT (ANUM, közösségi adószám) validation failure. Carries a
  * {@see GenericInvalidReason}: the number validates on the shared set only
- * (format / length / checksum), so no HU-specific reason enum is introduced
- *.
+ * (format / length / checksum), so no HU-specific reason enum is introduced.
  */
 final class InvalidVatException extends InvalidNumberException
 {

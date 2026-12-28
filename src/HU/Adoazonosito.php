@@ -42,8 +42,8 @@ use Stringable;
  * issued (statute), so it is rejected.
  *
  * Because the date is a pure day-count, every value resolves to a real calendar
- * date (there is no impossible-date case), so the only date rule is **future-date check**
- * (the documented birth-date policy): a birth date after `now` is rejected. `now` is injectable. The
+ * date (there is no impossible-date case), so the only date rule is the
+ * **future-date check**: a birth date after `now` is rejected. `now` is injectable. The
  * adóazonosító jel **is** the individual tax number, so it registers under both
  * {@see Kind::Person} and {@see Kind::Tax} (docs/reference/hu.md#hu-adoazonosito-provenance); it is distinct from the
  * Hungarian VAT number ({@see Vat}), which is the community tax (közösségi

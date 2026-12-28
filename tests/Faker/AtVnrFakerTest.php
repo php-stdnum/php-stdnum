@@ -111,9 +111,10 @@ it('reaches both ordinary Austrian serial endpoints with decimal fourth-position
 
 it('refuses impossible Austrian dates and strict options before any draw', function (): void {
     $now = new DateTimeImmutable('2026-06-15');
+    $range = new InvalidArgumentException('Versicherungsnummer Faker takes ordinary dates from 1800-01-01 to 2099-12-31.');
     $cases = [
-        [static fn (?int $seed) => Vnr::fake(birthDate: new DateTimeImmutable('1799-12-31'), seed: $seed, now: $now), InvalidArgumentException::class],
-        [static fn (?int $seed) => Vnr::fake(birthDate: new DateTimeImmutable('2100-01-01'), seed: $seed, now: new DateTimeImmutable('2150-01-01')), InvalidArgumentException::class],
+        [static fn (?int $seed) => Vnr::fake(birthDate: new DateTimeImmutable('1799-12-31'), seed: $seed, now: $now), $range],
+        [static fn (?int $seed) => Vnr::fake(birthDate: new DateTimeImmutable('2100-01-01'), seed: $seed, now: new DateTimeImmutable('2150-01-01')), $range],
         [static fn (?int $seed) => Vnr::fake(birthDate: $now->modify('+1 day'), seed: $seed, now: $now), InvalidArgumentException::class],
         [static fn (?int $seed) => Vnr::fake(seed: $seed, now: new DateTimeImmutable('1799-12-31')), InvalidArgumentException::class],
         [static fn (?int $seed) => Vnr::fake(seed: $seed, now: $now->setDate(10000, 1, 1)), InvalidArgumentException::class],

@@ -34,8 +34,8 @@ use Stringable;
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/uz.md#uz-passport-provenance.
  *
- * @link https://saylov.uz/storage/books-for-election/1.KITOBLAR/2023/toplam/toplam-rus.pdf CEC2023 manual page161 historical passport series and number
- * @link https://www.consilium.europa.eu/prado/en/UZB-AO-02001/index.html Historical2011 ordinary passport identity
+ * @link https://saylov.uz/storage/books-for-election/1.KITOBLAR/2023/toplam/toplam-rus.pdf CEC 2023 manual, page 161: historical passport series and number
+ * @link https://www.consilium.europa.eu/prado/en/UZB-AO-02001/index.html Historical 2011 ordinary passport identity
  */
 #[NumberType(iso: Iso::UZ, kind: Kind::Document, name: 'Uzbekistan passport number (qualified historical 2011 international lexical representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'uz.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

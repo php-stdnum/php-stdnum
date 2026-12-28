@@ -164,7 +164,12 @@ final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSeri
         return IbanProfiles::forCountry($this->countryCode()) ?? throw new LogicException('A validated IBAN has no country profile.');
     }
 
-    /** Calculate the international control for an exact, unformatted SWIFT BBAN. */
+    /**
+     * Calculate the international control for an exact, unformatted SWIFT BBAN.
+     *
+     * @throws InvalidArgumentException for an unknown country code or a BBAN in another format.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public static function fromBban(#[\SensitiveParameter] string $country, #[\SensitiveParameter] string $bban): self
     {
         $profile = strlen($country) === 2 ? IbanProfiles::forCountry($country) : null;

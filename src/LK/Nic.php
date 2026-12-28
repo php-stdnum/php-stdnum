@@ -154,7 +154,11 @@ final readonly class Nic implements SemanticExtractor, Detectable, Fakeable, Sen
         return new self('19'.substr($value, 0, 5).'0'.substr($value, 5, 4));
     }
 
-    /** Requires the original letter. A matching shape does not establish a prior issue. */
+    /**
+     * Requires the original letter. A matching shape does not establish a prior issue.
+     *
+     * @throws InvalidArgumentException unless the voter code is V or X.
+     */
     public function toLegacyCandidate(#[\SensitiveParameter] string $voterCode): ?self
     {
         if (! in_array($voterCode, ['V', 'X'], true)) {

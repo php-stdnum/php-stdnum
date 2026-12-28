@@ -30,12 +30,12 @@ use Stringable;
 /**
  * Kazakhstan ordinary passport numbers in the qualified one-letter/eight-digit envelope.
  * [CORROBORATED:kz-passport-lexical-envelope] Exact uppercase ASCII interpretation of the sourced ordinary composition; issuer blank model and independent receiving witness.
- * [UNSOURCED:kz-passport-allocation-history] Broad lexical acceptance does not qualify full alphabet allocation, serial ranges, exceptional classes or pre2008 history.
+ * [UNSOURCED:kz-passport-allocation-history] Broad lexical acceptance does not qualify full alphabet allocation, serial ranges, exceptional classes or pre-2008 history.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/kz.md#kz-passport-provenance.
  *
- * @link https://old.adilet.zan.kz/rus/docs/V2300033004 Order533/2023 Annex1 paragraph10 ordinary numbering
- * @link https://old.adilet.zan.kz/rus/docs/P080001235_ Resolution1235/2008 paragraph12 historical numbering
+ * @link https://old.adilet.zan.kz/rus/docs/V2300033004 Order 533/2023 Annex 1 paragraph 10 ordinary numbering
+ * @link https://old.adilet.zan.kz/rus/docs/P080001235_ Resolution 1235/2008 paragraph 12 historical numbering
  */
 #[NumberType(iso: Iso::KZ, kind: Kind::Document, name: 'Kazakhstan passport number (qualified ordinary lexical representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'kz.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

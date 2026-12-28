@@ -34,7 +34,7 @@ use Stringable;
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/sm.md#sm-passport-provenance.
  *
- * @link https://www.consigliograndeegenerale.sm/on-line/home/lavori-consiliari/consultazione-archivi/documento17063373.html Decree12/2014 Article8 ordinary passport numbering
+ * @link https://www.consigliograndeegenerale.sm/on-line/home/lavori-consiliari/consultazione-archivi/documento17063373.html Decree 12/2014 Article 8 ordinary passport numbering
  */
 #[NumberType(iso: Iso::SM, kind: Kind::Document, name: 'San Marino passport number (qualified 2014 ordinary lexical representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'sm.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

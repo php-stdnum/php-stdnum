@@ -29,7 +29,7 @@ use Stringable;
 
 /**
  * Irish passport numbers in the independently qualified lexical representation.
- * FAQ-qualified book families only; June2026 redesign numbering is unqualified.
+ * FAQ-qualified book families only; June 2026 redesign numbering is unqualified.
  * [UNSOURCED:ie-passport-alphabet-allocation] No universal allocation or control inference.
  * ICAO MRZ controls are separate from the national number.
  * Sources, rules and limitations: docs/reference/ie.md#ie-passport-provenance.
@@ -96,7 +96,7 @@ final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeab
         return [];
     }
 
-    /** Synthetic FAQ P/L book subset; no June2026 or allocation inference. */
+    /** Synthetic FAQ P/L book subset; no June 2026 or allocation inference. */
     public static function fake(
         #[\SensitiveParameter] ?int $seed = null,
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,

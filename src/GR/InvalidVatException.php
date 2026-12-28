@@ -14,8 +14,7 @@ use Stdnum\InvalidNumberException;
 /**
  * Every Greek VAT (ΑΦΜ, Αριθμός Φορολογικού Μητρώου / ΦΠΑ) validation failure.
  * Carries a {@see GenericInvalidReason}: the number validates on the shared set
- * only (format / length / checksum), so no GR-specific reason enum is introduced
- *.
+ * only (format / length / checksum), so no GR-specific reason enum is introduced.
  */
 final class InvalidVatException extends InvalidNumberException
 {

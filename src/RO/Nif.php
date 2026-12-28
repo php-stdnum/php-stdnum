@@ -169,7 +169,7 @@ final readonly class Nif implements Detectable, Fakeable, Formattable, JsonSeria
      * Corroboration surface: **empty**. This parser deliberately checks only
      * the published structure, leaving the conflicting authority specimens
      * accepted. It does not enforce the deployed-form checksum used by fake(),
-     * and therefore cannot claim checksum corroboration (Registry and detection, ro.nif).
+     * and therefore cannot claim checksum corroboration.
      *
      * @return list<Corroboration>
      */

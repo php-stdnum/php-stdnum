@@ -193,7 +193,7 @@ strings enter tests; document images and full MRZs are not committed.
    [passport guidance](https://www.gov.cy/moi/en/documents/passports/)
    identifies the Civil Registry Law and biometric issuance. Its
    [passport-specimen index](https://www.gov.cy/moi/en/documents/passports/passport-specimens/)
-   currently lists ordinary 2026,2020 and 2010 specimens separately from diplomatic,
+   currently lists ordinary 2026, 2020 and 2010 specimens separately from diplomatic,
    service, refugee and alien documents. Indexed official text states ordinary
    document type P becomes PP from 15 December 2025; PRADO04002 independently
    records the same change. These type fields cannot source a PP serial prefix.

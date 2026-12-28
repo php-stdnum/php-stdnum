@@ -46,7 +46,7 @@ it('rejects a non-digit value as InvalidFormat', function (string $ak): void {
 
 it('rejects a leading 0 or 9 as InvalidComponent', function (string $ak) use ($now): void {
     // A leading 0 is malformed. A leading 9 is a DECLARED ILTU foreigner code and
-    // gets its own reason -- see the Validation and typed failures case below.
+    // gets its own reason -- see the declared-gap case below.
     $expected = str_starts_with($ak, '9')
         ? GenericInvalidReason::UnsupportedIdentifierClass
         : GenericInvalidReason::InvalidComponent;

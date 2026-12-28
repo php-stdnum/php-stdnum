@@ -198,7 +198,8 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
             // of 00, and 24 are impossible day-in-month combinations that no
             // unknown-date convention explains (1930-02-30, 1920-04-31, 2013-02-29…).
             // So a value is checked as a calendar date only when it IS one; otherwise
-            // it is an administrative form and only its year is compared. See Coordination-number date and personnummer limits.
+            // it is an administrative form and only its year is compared
+            // (docs/reference/se.md#se-coordination-date-domain).
             // Century resolution shared with the personnummer via
             // Support\SwedishIdentityNumber (docs/reference/se.md#se-personnummer-provenance). The samordningsnummer's
             // date-domain policy is the `$usable` predicate: a real Gregorian date is
@@ -249,7 +250,7 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
     }
 
     /**
-     * Branch-level corroboration (Registry and detection, Coordination-number date and personnummer limits): the embedded-date dimension is
+     * Branch-level corroboration: the embedded-date dimension is
      * credited only when the number actually carries a complete calendar date. An
      * administrative form with an unknown month or day corroborates the Luhn check
      * alone, so it cannot outrank a value that resolved a real date.

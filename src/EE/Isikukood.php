@@ -88,6 +88,7 @@ final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable
 
     public string $value;
 
+    /** @throws InvalidArgumentException for an impossible request, before drawing. */
     public static function fake(
         #[\SensitiveParameter] ?int $seed = null,
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,

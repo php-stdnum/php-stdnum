@@ -136,7 +136,7 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
             // $this->reference must date this value against a SINGLE instant: reading
             // the clock twice would let a New-Year race resolve the century against
             // one day while getBirthDateCandidates() answered against another
-            // (getAge() reads its own instant, Deterministic generation and time). With $now supplied this
+            // (getAge() reads its own instant). With $now supplied this
             // reads no clock at all.
             $reference = $now ?? new DateTimeImmutable('now', new DateTimeZone('UTC'));
 
@@ -275,7 +275,7 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
     /**
      * Non-throwing reason probe. Returns null when the
      * value is a valid CNP under the given options, otherwise the typed
-     * {@see InvalidCnpReason} describing the first failure. The flat, granular
+     * {@see \Stdnum\RO\Cnp\Enum\InvalidCnpReason} describing the first failure. The flat, granular
      * complement to the component `isValid*` diagnostics.
      */
     public static function check(
@@ -477,11 +477,13 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
         return $diff->invert === 0 && $diff->y < 18;
     }
 
+    /** Compares only the age with 14 years, so it cannot show that an identity card was issued. */
     public function hasIdentityCard(?DateTimeImmutable $at = null): bool
     {
         return $this->isAdult(14, $at);
     }
 
+    /** Compares only the age with 18 years, so it cannot show citizenship or the right to vote. */
     public function canVote(?DateTimeImmutable $at = null): bool
     {
         return $this->isAdult(18, $at);
@@ -641,7 +643,11 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
         return ['value' => $this->value, 'reference' => $this->reference];
     }
 
-    /** @param array<array-key, mixed> $data */
+    /**
+     * @param array<array-key, mixed> $data
+     * @throws InvalidArgumentException when the payload lacks its value or reference.
+     * @throws InvalidCnpException when the stored value does not pass validation.
+     */
     public function __unserialize(#[\SensitiveParameter] array $data): void
     {
         // Earlier payloads held every property, the private reference among them.

@@ -38,6 +38,8 @@ var_dump($presenter->nullable(null)); // NULL
 
 The presenter accepts the exact native enum or its lowercase case name, such as `raw` or `separated`. The string `canonical` selects `compact()`. Unknown representations, a foreign enum or unsupported options are configuration errors. Canonical, raw and separated representations can reveal the complete identifier.
 
+Each type defines its own `separated` form. For national VAT numbers this can be `SK1122334455`, `RO 11111110` or `135 792 460` without the country. When a list must look uniform, pass each national object to `Stdnum\EU\Vat::fromNational()`, or parse the text with its country prefix. The separated form of the result is always the prefix, a space and the number, for example `DE 135792460`.
+
 Selecting `masked` uses the type’s native mask. A type without a mask, such as EU VAT, gets one asterisk per canonical byte. A failing native mask raises an error. Masks can retain distinguishing information. For example, the PAN mask reveals up to the last four digits. Keep masked output out of storage and editing paths that need the original value.
 
 `fromString($type, $value, representation: 'canonical', options: [], now: null)` uses the selected type’s parser. Invalid input raises `PresentationException` with a safe reason and, when available, the type. This includes the scalar input bound, reported as `input_too_large`. Invalid selectors or parser configuration raise `InvalidArgumentException`. Use `nullable()` to preserve null.

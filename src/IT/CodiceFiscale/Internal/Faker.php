@@ -15,7 +15,7 @@ use Stdnum\IT\CodiceFiscale\CodiceFiscale;
 use Stdnum\Support\Fake;
 use Stdnum\Support\Random;
 
-/** @internal Ordinary personal codes, D.M.23 December1976 arts2–5/7; Roma H501. */
+/** @internal Ordinary personal codes, D.M. 23 December 1976 arts. 2–5/7; Roma H501. */
 final class Faker
 {
     public static function build(?DateTimeImmutable $birthDate, ?string $sex, ?int $seed, ?DateTimeImmutable $now): CodiceFiscale
@@ -43,7 +43,7 @@ final class Faker
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';
         $surname = self::artificialName($rng);
         $name = self::artificialName($rng);
-        // Each name is CVCVCV with exactly three consonants. Both arts3 and4
+        // Each name is CVCVCV with exactly three consonants. Both arts. 3 and 4
         // therefore select its first three consonants, in their original order.
         $nameFields = str_replace('A', '', $surname.$name);
         $month = 'ABCDEHLMPRST'[(int) $birthDate->format('n') - 1];

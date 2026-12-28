@@ -53,7 +53,7 @@ use Stringable;
  * (`0` = month unknown). A month field of `00..12` is an ordinary RRN — not a
  * BIS — and is rejected here as `InvalidComponent`, exactly as {@see Rrn} rejects
  * a BIS-shaped month by scope. The *NISS/INSZ* social-security number is the
- * **union** of the two (be.rrn, Validation and typed failures, be.bis).
+ * **union** of the two (be.rrn, be.bis).
  *
  * Since 14 July 2010 a third form exists (Art. 5/1, inserted by the Royal Decree
  * of 22 June 2010): when no basic identification element is known, the first six
@@ -77,7 +77,7 @@ use Stringable;
  * day must be a real calendar date. The same article also provides for order-number
  * exhaustion (*"le sixième chiffre … augmenté d'une unité"*, giving `YY 40 01`,
  * `YY 40 02`, …) and for an unknown year (`00 40 01`); both are accepted.
- * **future-date check** (the documented birth-date policy) rejects a resolved birth date after `now` — here not
+ * The **future-date check** rejects a resolved birth date after `now` — here not
  * only a posture but the issuing authority's own rule: the BCSS manual states
  * *"De geboortedatum mag niet in de toekomst liggen"* (docs/reference/be.md#be-bis-provenance).
  *
@@ -92,7 +92,7 @@ use Stringable;
  * with no reality test, risks rejecting real holders; the risk is
  * declared instead (docs/reference/be.md#be-bis-partial-date-and-counter-parity). The concrete `001..998` bound is likewise sourced
  * for the RRN and only inherited to the BIS "same structure", so it is not
- * enforced either — Vat and online verification / be.bis.
+ * enforced either (be.bis).
  *
  * Input may carry `.` `-` and whitespace; pass `now` to override the future-date check
  * reference (default: current UTC time). Provenance: be.bis.
@@ -103,7 +103,7 @@ use Stringable;
  * OECD/BE names the *National Register number* (the RRN) as the Belgian TIN, while
  * an FPS Finance page mentions the *"bis number"* alongside it — so whether the BIS
  * is itself a tax identifier is genuinely **AMBIGUOUS** in the authority record.
- * Registry and detection adds only what the authority states true, so `Kind::Tax` is **not** added
+ * The registry adds only what the authority states true, so `Kind::Tax` is **not** added
  * (the BIS stays Person-only), but the ambiguity — a claim about the world, in both
  * directions — is recorded rather than asserted away as a definite "not a TIN"
  * [UNSOURCED:be-bis-tax-ambiguous].

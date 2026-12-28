@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use Stdnum\Support\Random;
 
-/** @internal No assignment rights implied; USAAA and20 are library sampling policy. */
+/** @internal No assignment rights implied; USAAA and 20 are library sampling policy. */
 final class IsrcFaker
 {
     public static function build(#[\SensitiveParameter] Random $random): string

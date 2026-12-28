@@ -19,7 +19,7 @@ final class SiretChecksum
             return true;
         }
 
-        // INSEE newsletter16 (2013), La Poste outside its head office. Undated
+        // INSEE newsletter 16 (2013), La Poste outside its head office. Undated
         // ordinary-or-special applicability remains CORROBORATED (docs/reference/fr.md#fr-siret-provenance).
         // [CORROBORATED:fr-siret-laposte-undated-control]
         return str_starts_with($value, '356000000') && array_sum(str_split($value)) % 5 === 0;

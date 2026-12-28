@@ -39,7 +39,7 @@ use Stringable;
  *
  * @link https://www.brreg.no/om-oss/registrene-vare/om-enhetsregisteret/organisasjonsnummeret/ Brreg — VAT and organisation-number numeric identity
  * @link https://info.altinn.no/starte-og-drive/drive-bedrift/juridiske-og-regulatoriske-krav/krav-til-informasjon-om-foretaket-pa-nettsider-og-forretningsdokumenter Altinn — MVA suffix and foreign-correspondence NO prefix
- * @link https://lovdata.no/dokument/NL/lov/2025-06-20-105 Enhetsregisterloven — section7-2, effective2026
+ * @link https://lovdata.no/dokument/NL/lov/2025-06-20-105 Enhetsregisterloven — section 7-2, effective 2026
  * @link https://www.skatteetaten.no/rettskilder/type/uttalelser/prinsipputtalelser/salgsdokumentets-innhold--merverdiavgift/ Skatteetaten — explanatory MVA(VAT) notation
  */
 #[NumberType(

@@ -162,7 +162,7 @@ it('keeps codice fiscale options strict positional and seeded draws isolated', f
 });
 
 it('preserves the seeded sex and artificial name draws for a supplied birth date', function (int $seed, string $body): void {
-    // Portability and shared primitives Mulberry32 draws, then the independent ministerial control calculation above.
+    // Mulberry32 draws, then the independent ministerial control calculation above.
     $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
     $birth = new DateTimeImmutable('2020-01-01', new DateTimeZone('UTC'));
     expect(CodiceFiscale::fake(birthDate: $birth, seed: $seed, now: $now)->value())

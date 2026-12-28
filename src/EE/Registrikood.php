@@ -30,10 +30,10 @@ use Stringable;
  * and universal historical leading-digit rules remain unresolved. No issuing register, legal form or
  * tax context can be inferred from this lexical envelope alone.
  * [UNSOURCED:ee-registrikood-formation-unchecked] All eight-digit shapes pass;
- * neither the personal code nor tax-register section59 arithmetic is borrowed.
+ * neither the personal code nor tax-register section 59 arithmetic is borrowed.
  * Sources, rules and limitations: docs/reference/ee.md#ee-registrikood-provenance.
  *
- * @link https://www.riigiteataja.ee/en/akt/503012023001 Commercial Register Act section22
+ * @link https://www.riigiteataja.ee/en/akt/503012023001 Commercial Register Act section 22
  * @link https://avaandmed.ariregister.rik.ee/en/rest-x-road/beneficial-owner RIK registryCode identity/width documentation
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/estonia-tin.pdf Estonia jurisdiction-supplied registration-code description
  */

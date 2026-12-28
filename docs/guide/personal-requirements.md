@@ -16,7 +16,7 @@ require __DIR__.'/vendor/autoload.php';
 use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Semantic\CivilAge;
 
-$at = new DateTimeImmutable('2026-03-01 Europe/Warsaw');
+$at = new \DateTimeImmutable('2026-03-01 Europe/Warsaw');
 $code = Pesel::parse('06230260140', now: $at);
 echo $code->encodedBirthDate()->format('Y-m-d'), PHP_EOL; // 2006-03-02
 echo CivilAge::years($code, $at), PHP_EOL; // 19
@@ -38,7 +38,7 @@ use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
 
-$day = new DateTimeImmutable('2026-03-01 UTC');
+$day = new \DateTimeImmutable('2026-03-01 UTC');
 $number = Pesel::parse('06230260140', now: $day);
 echo $number->encodedSex()->name, PHP_EOL; // Female
 
@@ -46,7 +46,7 @@ $check = new PersonalRequirements(
     at: $day,
     minAge: 18,
     maxAge: 19,
-    birthDate: new DateTimeImmutable('2006-03-02 UTC'),
+    birthDate: new \DateTimeImmutable('2006-03-02 UTC'),
     sex: EncodedSex::Female,
 );
 var_dump($check->failure($number)); // NULL
@@ -76,8 +76,8 @@ use Stdnum\BE\Rrn;
 use Stdnum\Semantic\CivilAge;
 use Stdnum\Semantic\PersonalRequirements;
 
-$at = new DateTimeImmutable('2026-03-01 UTC');
-$number = Rrn::fake(birthDate: new DateTimeImmutable('1984-02-29 UTC'), seed: 42, now: $at);
+$at = new \DateTimeImmutable('2026-03-01 UTC');
+$number = Rrn::fake(birthDate: new \DateTimeImmutable('1984-02-29 UTC'), seed: 42, now: $at);
 foreach ($number->birthDateCandidates() as $date) {
     echo $date->format('Y-m-d'), PHP_EOL; // 1984-02-29 then 1884-02-29
 }
@@ -109,7 +109,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\ZA\Idnr;
 
-$at = new DateTimeImmutable('2026-03-01 UTC');
+$at = new \DateTimeImmutable('2026-03-01 UTC');
 $number = Idnr::fake(seed: 42, now: $at, sex: EncodedSex::Female);
 $messages = new ValidationMessages('fr');
 foreach ([EncodedSex::Female, EncodedSex::Male] as $expected) {
@@ -138,7 +138,7 @@ use Stdnum\PL\Pesel\Enum\Sex;
 use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Semantic\CivilAge;
 
-$at = new DateTimeImmutable('2026-03-01 UTC');
+$at = new \DateTimeImmutable('2026-03-01 UTC');
 $fixture = Pesel::fake(sex: Sex::Female, minAge: 18, maxAge: 18, seed: 7, now: $at);
 echo CivilAge::years($fixture, $at), PHP_EOL; // 18
 echo $fixture->encodedSex()->name, PHP_EOL; // Female

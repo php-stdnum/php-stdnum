@@ -134,7 +134,11 @@ final readonly class Bic implements Detectable, Fakeable, Formattable, JsonSeria
         return new self($this->businessPartyIdentifier());
     }
 
-    /** Add or replace the branch with three uppercase ASCII letters or digits. */
+    /**
+     * Add or replace the branch with three uppercase ASCII letters or digits.
+     *
+     * @throws InvalidArgumentException unless the branch is three ASCII digits or uppercase letters.
+     */
     public function withBranch(#[\SensitiveParameter] string $branch): self
     {
         if (preg_match('/\A[A-Z0-9]{3}\z/', $branch) !== 1) {

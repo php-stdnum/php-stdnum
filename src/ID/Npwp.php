@@ -143,7 +143,11 @@ final readonly class Npwp implements Detectable, Fakeable, SemanticExtractor, Se
             ? new self(substr($value, 1)) : null;
     }
 
-    /** Historical head office to branch. Neither the branch office nor the branch number is inferred. */
+    /**
+     * Historical head office to branch. Neither the branch office nor the branch number is inferred.
+     *
+     * @throws InvalidArgumentException unless the office is three ASCII digits and the branch is between 001 and 999.
+     */
     public function toLegacyBranch(
         #[\SensitiveParameter] string $officeCode,
         #[\SensitiveParameter] string $branchCode,
@@ -157,7 +161,11 @@ final readonly class Npwp implements Detectable, Fakeable, SemanticExtractor, Se
         return $code !== null && str_ends_with($this->value(), '000') ? new self($code.$officeCode.$branchCode) : null;
     }
 
-    /** Historical branch to head office with its own office code. */
+    /**
+     * Historical branch to head office with its own office code.
+     *
+     * @throws InvalidArgumentException unless the office is three ASCII digits.
+     */
     public function toLegacyHeadOffice(#[\SensitiveParameter] string $officeCode): ?self
     {
         if (preg_match('/\A[0-9]{3}\z/', $officeCode) !== 1) {

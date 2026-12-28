@@ -27,7 +27,7 @@ dataset('invalid native generation policy inputs', [
     'unsupported control scope' => ['row', 'control_applicability', 'UNIVERSAL', 'Invalid Faker quality control scope.'],
     'empty construction subset' => ['row', 'construction_subset', '', 'Missing or invalid Faker quality field: construction_subset'],
     'missing local draws' => ['omit', 'local_draws', null, 'Missing or invalid Faker quality field: local_draws'],
-    'an unexpected selector cannot replace a registry member' => ['row', 'id', 'local.unknown', 'Faker quality policies must cover every actual registry ID exactly once in registry order.'],
+    'an unexpected selector cannot replace a registry member' => ['row', 'id', 'local.unknown', 'Faker quality policies must cover every actual registry ID exactly once in registry order. Row 1 should be ad.codi_postal, found local.unknown.'],
     'a native generator cannot carry an unavailable reason' => ['row', 'missing_generation_reason', 'Awaiting formation evidence.', 'Faker quality capability and documented generation availability differ: ad.codi_postal'],
     'unrecognized clock policy' => ['row', 'clock_policy', 'FROZEN', 'Unknown Faker quality clock policy.'],
 ]);

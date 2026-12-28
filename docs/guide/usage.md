@@ -19,7 +19,7 @@ echo $book->compact(), PHP_EOL; // 0395363411
 echo $book->format(Isbn10Format::Masked), PHP_EOL; // 0********1
 ```
 
-Pass a string so leading zeros survive. The scalar byte budget is 128 bytes before any trimming or normalization. Above it, the reason is `input_too_large`. Each type defines its input spelling, permitted separators and formats. An ISBN accepts separators, checks its control digit and preserves the leading zero. The mask is for display. Keep the original value or authorized canonical text when the field must round-trip. [Presentation and serialization](serialization.md)
+Pass a string so leading zeros survive. The scalar byte budget is 128 bytes before any trimming or normalization. Above it, the reason is `input_too_large`. Each type defines its input spelling, permitted separators and formats. Some types ignore spaces around the value and others refuse them, so trim text that people type or copy. An ISBN accepts separators, checks its control digit and preserves the leading zero. The mask is for display. Keep the original value or authorized canonical text when the field must round-trip. [Presentation and serialization](serialization.md)
 
 ## Read an encoded field
 
@@ -33,7 +33,7 @@ require __DIR__.'/vendor/autoload.php';
 use Stdnum\FI\Hetu;
 use Stdnum\Semantic\CivilAge;
 
-$at = new DateTimeImmutable('2026-06-15 Europe/Helsinki');
+$at = new \DateTimeImmutable('2026-06-15 Europe/Helsinki');
 $code = Hetu::fake(seed: 42, now: $at);
 $birthDate = $code->encodedBirthDate();
 $years = CivilAge::years($code, $at);
@@ -84,14 +84,14 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Semantic\RequirementFailure;
 
-$day = new DateTimeImmutable('2026-03-01 Europe/Brussels');
-$rrn = Rrn::fake(birthDate: new DateTimeImmutable('1984-02-29 UTC'), sex: 'female', seed: 42, now: $day);
+$day = new \DateTimeImmutable('2026-03-01 Europe/Brussels');
+$rrn = Rrn::fake(birthDate: new \DateTimeImmutable('1984-02-29 UTC'), sex: 'female', seed: 42, now: $day);
 $alternatives = $rrn->encodedBirthDate() === null ? $rrn->birthDateCandidates() : [];
 $policy = new PersonalRequirements($day, minAge: 18, maxAge: 30, sex: EncodedSex::Female);
 $outcome = match ($policy->failure($rrn)) {
     null => 'matches',
     RequirementFailure::Mismatch => 'different',
-    RequirementFailure::Unavailable => 'insufficient information',
+    default => 'insufficient information',
 };
 echo $outcome, PHP_EOL; // different
 ```
@@ -117,7 +117,7 @@ var_dump($reason === GenericInvalidReason::InvalidChecksum); // bool(true)
 
 `parse()` and the constructor throw a type-specific `Stdnum\InvalidNumberException` subclass on invalid input. Its `$reason` identifies the first failing check. Prefer `check()` when an import or form needs that reason without an exception. Some types distinguish failures such as an impossible date or a defunct administrative code. A missing required data file is an installation error and propagates through the nullable and boolean APIs too. [API contracts](../reference/api.md)
 
-For a localized error, assign `$reason = Isbn10::check($input)`. If the result is non-null, pass it to `(new Stdnum\Localization\ValidationMessages('ro'))->message($reason)`. See [localized validation messages](localization.md) for a complete example and application overrides.
+For a localized error, assign `$reason = Isbn10::check($input)`. If the result is non-null, pass it to `(new \Stdnum\Localization\ValidationMessages('ro'))->message($reason)`. See [localized validation messages](localization.md) for a complete example and application overrides.
 
 ## Import identifiers from a CSV
 
@@ -138,7 +138,7 @@ require __DIR__.'/vendor/autoload.php';
 use Stdnum\Global\InvalidIsbn10Exception;
 use Stdnum\Global\Isbn10;
 
-$db = new PDO('sqlite::memory:');
+$db = new \PDO('sqlite::memory:');
 $db->exec('CREATE TABLE titles (catalogue_key TEXT, isbn10 TEXT)');
 $db->exec('CREATE TABLE import_errors (record_number INTEGER, reason TEXT)');
 

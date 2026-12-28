@@ -156,7 +156,7 @@ final class Fake
     /**
      * An explicit birth date as a faker uses it: pinned to midnight UTC (its civil
      * date kept, {@see toUtcMidnight()}) and refused when it is after `$now`. No
-     * identifier carries a birth that has not happened (future-date check, Deterministic generation and time), so the
+     * identifier carries a birth that has not happened, so the
      * request is impossible for every seed.
      *
      * @param DateTimeImmutable $now        the faker's reference day ({@see today()})

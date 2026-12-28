@@ -185,7 +185,7 @@ it('can name the format enum of every registered Formattable', function (): void
 });
 
 it('redacts entirely rather than revealing, when the value is too short to mask', function (): void {
-    // Privacy and disclosure's decision, pinned directly on the primitive so the rule is testable
+    // The decision is pinned directly on the primitive, so the rule is testable
     // apart from any one type's use of it.
     expect(Mask::revealTrailing('19', 2))->toBe('**')          // the RO\Vat witness
         ->and(Mask::revealTrailing('190', 2))->toBe('*90')

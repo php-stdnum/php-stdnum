@@ -58,7 +58,7 @@
     {
         "input": "8501010090",
         "valid": true,
-        "note": "AGREEMENT: the authority-documented historical cohort. When the first nine digits left remainder 10 mod 11, the assigned check digit was 0, so the whole number is not divisible by 11. MZ CR's NZIS/DASTA data standard states the rule (citing FSU CVK 2898/1985, ~1000 assigned through 1985, later ones not excluded) and the MV CR register specification requires the register to accept such numbers. We accept it for CZ with no upper year bound (Civil number component and presentation limits); python-stdnum accepts it too (its mod-11 mod-10 rule). Slovakia still rejects it -- Act 301/1995 sec. 8(1)(a) renumbers non-conformers."
+        "note": "AGREEMENT: the authority-documented historical cohort. When the first nine digits left remainder 10 mod 11, the assigned check digit was 0, so the whole number is not divisible by 11. MZ CR's NZIS/DASTA data standard states the rule (citing FSU CVK 2898/1985, ~1000 assigned through 1985, later ones not excluded) and the MV CR register specification requires the register to accept such numbers. We accept it for CZ with no upper year bound (docs/reference/cz.md#cz-rc-provenance); python-stdnum accepts it too (its mod-11 mod-10 rule). Slovakia still rejects it -- Act 301/1995 sec. 8(1)(a) renumbers non-conformers."
     },
     {
         "input": "71031941",

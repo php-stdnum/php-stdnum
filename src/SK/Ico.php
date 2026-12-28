@@ -133,7 +133,11 @@ final readonly class Ico implements Detectable, Fakeable, SemanticExtractor, Sen
         return new self($this->baseNumber());
     }
 
-    /** Append or replace the four-digit unit reference without changing the base IČO. */
+    /**
+     * Append or replace the four-digit unit reference without changing the base IČO.
+     *
+     * @throws InvalidArgumentException unless the reference is four ASCII digits.
+     */
     public function withUnitReference(#[\SensitiveParameter] string $reference): self
     {
         if (preg_match('/\A[0-9]{4}\z/', $reference) !== 1) {

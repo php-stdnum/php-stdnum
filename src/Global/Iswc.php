@@ -29,12 +29,12 @@ use Stringable;
 
 /**
  * Ordinary musical-work structure; significant zeros and a dedicated weighted control.
- * [CORROBORATED:global-iswc-weighted-control] exact arithmetic has not been read in ISO AnnexB.
+ * [CORROBORATED:global-iswc-weighted-control] exact arithmetic has not been read in ISO Annex B.
  * [UNSOURCED:global-iswc-allocation-unchecked] structural acceptance proves no
  * allocation, registered work, creator, copyright, rights or recording relationship.
  * Sources, rules and limitations: docs/reference/publications-and-products.md#global-iswc-provenance.
  *
- * @link https://www.iso.org/standard/83125.html ISO15707:2022 edition2, December2022; public preview sections4/AnnexA
+ * @link https://www.iso.org/standard/83125.html ISO 15707:2022 edition 2, December 2022; public preview sections 4/Annex A
  * @link https://www.iswc.org/iswc Current T structure and dotted printed illustration
  * @link https://www.iswc.org/iswc-usage Qualified unsplit work-body grouping
  * @link https://tarkistusmerkit.teppovuori.fi/tarkmerk.htm Technical control description; not Registration Authority evidence

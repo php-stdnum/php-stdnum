@@ -199,7 +199,11 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
         return new static($body.Iso7064Mod11_10::checkDigit($body));
     }
 
-    /** WIdV §1(2) covers VAT numbers issued through 30 November 2024. */
+    /**
+     * WIdV §1(2) covers VAT numbers issued through 30 November 2024.
+     *
+     * @throws InvalidArgumentException unless the activity discriminator is null or five ASCII digits.
+     */
     public function toWIdNr(
         #[\SensitiveParameter] DateTimeImmutable $issuedOn,
         #[\SensitiveParameter] ?string $activityDiscriminator = null,

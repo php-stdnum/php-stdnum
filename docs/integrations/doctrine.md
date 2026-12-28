@@ -97,7 +97,7 @@ $entityManager = new EntityManager($connection, $config);
 
 $customer = new Customer();
 $customer->identifier = Cnp::fake(
-    seed: 42, now: new DateTimeImmutable('2026-06-15 UTC'),
+    seed: 42, now: new \DateTimeImmutable('2026-06-15 UTC'),
 );
 $entityManager->persist($customer);
 $entityManager->flush();
@@ -160,9 +160,9 @@ IdentifierTypeRegistry::registerAll();
 $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
 $db->executeStatement('CREATE TABLE customers (pesel VARCHAR(128))');
 
-$day = new DateTimeImmutable('2026-03-01 UTC');
+$day = new \DateTimeImmutable('2026-03-01 UTC');
 $fixture = Pesel::fake(
-    birthDate: new DateTimeImmutable('2006-03-02 UTC'), seed: 42, now: $day,
+    birthDate: new \DateTimeImmutable('2006-03-02 UTC'), seed: 42, now: $day,
 );
 $type = 'stdnum_pl_pesel';
 $db->insert('customers', ['pesel' => $fixture], ['pesel' => $type]);

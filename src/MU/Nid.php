@@ -97,7 +97,11 @@ final readonly class Nid implements Detectable, Fakeable, SensitiveIdentifier, F
         return [];
     }
 
-    /** Synthetic A initial and February 1984 date, with a lexical closing character. */
+    /**
+     * Synthetic A initial and February 1984 date, with a lexical closing character.
+     *
+     * @throws InvalidArgumentException unless the reference day is between 1984-02-01 and 9999-12-31.
+     */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         $today = Fake::today($now);

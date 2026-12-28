@@ -156,7 +156,11 @@ final readonly class Rfc implements Detectable, Fakeable, SemanticExtractor, For
         return $prefix === null ? null : $prefix === substr($curp->value(), 0, 10);
     }
 
-    /** FONACOT portal manual, figure 11. The caller supplies all eight remaining CURP positions. */
+    /**
+     * FONACOT portal manual, figure 11. The caller supplies all eight remaining CURP positions.
+     *
+     * @throws InvalidArgumentException unless the remaining fields are eight ASCII digits or uppercase letters.
+     */
     public function toCurpCandidate(
         #[\SensitiveParameter] string $remainingFields,
         #[\SensitiveParameter] DateTimeImmutable $now,

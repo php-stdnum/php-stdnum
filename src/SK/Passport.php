@@ -30,10 +30,10 @@ use Stringable;
 /**
  * Historical Slovak ordinary passport B-number representation only.
  * [CORROBORATED:sk-passport-historical-decimals] Decimal-tail interpretation of the historical B family.
- * [UNSOURCED:sk-passport-allocation-history] Current2024 and broader historical coverage are unqualified.
+ * [UNSOURCED:sk-passport-allocation-history] Current 2024 and broader historical coverage are unqualified.
  * Sources, rules and limitations: docs/reference/sk.md#sk-passport-provenance.
  *
- * @link https://www.zmluvy.gov.sk/data/att/105176_dokument.pdf Interior Ministry2007 procurement Annex4 section1.4
+ * @link https://www.zmluvy.gov.sk/data/att/105176_dokument.pdf Interior Ministry 2007 procurement Annex 4 section 1.4
  */
 #[NumberType(iso: Iso::SK, kind: Kind::Document, name: 'Slovak passport number (qualified historical B representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'sk.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

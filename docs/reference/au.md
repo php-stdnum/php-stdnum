@@ -350,7 +350,7 @@ issuance evidence, not a census or a universal no-false-negative claim.
 | Check-digit use; ordinary three-by-three display | OECD TFN structure section | SOURCED broad control and nine-digit presentation. |
 | Nine positional weights, modulo 11 and unrepresentable 10 | Public explanation and related implementation witnesses below; current ATO access route read | CORROBORATED exact equation, `au-tfn-mod11`; no universal all-period issuer proof. |
 | Direct first-eight weighting with width preserved | Public implementations; issuer eight-digit identity | CORROBORATED acceptance, `au-tfn-eight-digit-scope`; historical applicability remains open. |
-| Five nine-digit administrative code refusals | ATO 4.0.3§7.48; current administrative PDF for first four | SOURCED reporting-substitute identity, not payroll exemption policy. |
+| Five nine-digit administrative code refusals | ATO 4.0.3 §7.48; current administrative PDF for first four | SOURCED reporting-substitute identity, not payroll exemption policy. |
 | Eight-zero absence sentinel | Explicit project policy; inspected sources name nine-digit codes | UNSOURCED rejection of one congruent string, `au-tfn-eight-zero-sentinel`. |
 | Tax/Person/Company purposes | OECD TFN individual/non-individual scope | SOURCED possible purposes; per-value maximal application UNSOURCED, `au-tfn-holder-possibility`. |
 | ASCII grammar, outer whitespace, 128-byte bound, 3-3-2, reason order and mask | Explicit project representation/privacy policy | No issuer allocation or historical display claim. |
@@ -383,7 +383,7 @@ not the complete checksum formula.
 The complete arithmetic is **CORROBORATED**, not presented as reproduced from a
 current public ATO formation specification. [Oreon, The secret life of TFNs](https://www.oreon.com.au/the-secret-life-of-tfns/),
 updated 14 July 2024 and prepared with IFPA, publicly explains the weights and the
-253 example. [python-stdnum2.2 documentation](https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.au.tfn),
+253 example. [python-stdnum 2.2 documentation](https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.au.tfn),
 its [tagged TFN source](https://github.com/arthurdejong/python-stdnum/blob/2.2/stdnum/au/tfn.py),
 the requested current source and [PEAR Validate_AU](https://github.com/pear/Validate_AU/blob/master/Validate/AU.php)
 corroborate direct positional weighting. The two library implementations refer to
@@ -394,7 +394,7 @@ translated, linked or vendored. Source inspection is not an executed oracle run.
 
 The [ATO TFN declaration reporting index](https://softwaredevelopers.ato.gov.au/TFNspecification)
 marks 4.0.3 Current and published 19 September 2024. The actual [4.0.3 DOCX](https://softwaredevelopers.ato.gov.au/sites/default/files/2024-09/Tax_file_number_TFN_declaration_reporting_version_4.0.3.docx)
-retains an October 2021 cover date; those dates are recorded separately. Its§7.48,
+retains an October 2021 cover date; those dates are recorded separately. Its §7.48,
 “Payee tax file number”, distinguishes actual TFNs from reporting substitutes.
 Section 9 recommends the TFN algorithm but directs DSP access through sign-in and
 its collaboration hub, with a separate contact route for others. The public
@@ -412,7 +412,7 @@ redistribution permission, unrestricted ATO certification or approval of this
 library. No agreement is requested; no login, confidential specification,
 issuer contact or certified-integration claim is made.
 
-Current§7.48 identifies five nine-digit substitutes: `000000000` for absence,
+Current §7.48 identifies five nine-digit substitutes: `000000000` for absence,
 `111111111` as an interim application code, `333333333` and `444444444` for distinct
 quotation-exemption contexts, and `987654321` when quoted text cannot fit the
 numeric field. The current [ATO administrative guidance](https://www.ato.gov.au/api/public/content/0-258aad07-b824-4426-833c-ff901f74e51a),

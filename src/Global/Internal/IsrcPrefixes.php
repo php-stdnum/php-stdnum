@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\Global\Internal;
 
-/** @internal IFPI Bulletin2015/01 revision3 and October2026 agency-code policy. */
+/** @internal IFPI Bulletin 2015/01 revision 3 and October 2026 agency-code policy. */
 final class IsrcPrefixes
 {
     /** The caller supplies canonical grammar. Membership is never full allocation proof. */

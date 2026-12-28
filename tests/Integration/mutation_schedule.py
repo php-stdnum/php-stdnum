@@ -17,7 +17,7 @@ from verification_storage import digest, runtime_identity, signature, source_ide
 
 HERE = Path(__file__).resolve().parent
 SHARDS = 'tests/Integration/mutation-shards.json'
-# Portability and shared primitives permits this one Composer-preloaded procedural wrapper.
+# Composer loads this procedural wrapper before the tests start, so it cannot be mutated.
 EXCLUDED = 'src/RO/Cnp/Functions.php'
 SPLIT = 'src/Registry/UnsupportedIdentifiers.php'
 
@@ -68,7 +68,7 @@ def populations(source, php, tooling):
     require(defaults and len(set(defaults)) == len(defaults), 'Invalid plugin default mutators')
     native_core = native['rows'].pop()['files']
     files = sorted(str(path.relative_to(source)) for path in (source / 'src').rglob('*.php'))
-    require(EXCLUDED in files, 'Stale Portability and shared primitives exclusion')
+    require(EXCLUDED in files, 'The excluded file does not exist: '+EXCLUDED)
     files.remove(EXCLUDED)
     eligible = set(files)
     memberships = defaultdict(list)

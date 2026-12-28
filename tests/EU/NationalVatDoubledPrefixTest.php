@@ -13,7 +13,7 @@ use Stdnum\InvalidNumberException;
 use Stdnum\Tests\EU\TestVectors;
 
 /*
- * The Vat and online verification doubled-prefix guard is replicated on every national VAT node's
+ * The doubled-prefix guard is replicated on every national VAT node's
  * prefix-free dispatch entry (`fromNationalNumber()`), but the dispatcher-level
  * corpus only exercised a handful of countries — so the guard was reachable but
  * untested in the other national validators, and `fromNationalNumber()` was
@@ -21,8 +21,7 @@ use Stdnum\Tests\EU\TestVectors;
  * would silently re-strip and mis-accept a doubled prefix. These two tests close
  * the gap for all 27 national nodes, both directly (the national guard) and
  * through the public `EU\Vat` entry point (the routing plus the guard), with the
- * doubled forms built from committed valid specimens exactly as Vat and online verification's own
- * no-false-negative harness did.
+ * doubled forms built from committed valid specimens.
  */
 
 it('rejects a doubled prefix at each national fromNationalNumber() guard (Vat and online verification)', function (string $class, string $prefix, string $pn): void {

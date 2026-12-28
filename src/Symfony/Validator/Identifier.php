@@ -79,6 +79,9 @@ final class Identifier extends Constraint
     /**
      * Keep property-based restoration for previously compiled Validator metadata.
      * Adding __unserialize would change the object layout expected by VarExporter.
+     *
+     * @throws InvalidArgumentException when cached metadata no longer matches a valid configuration.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public function __wakeup(): void
     {

@@ -17,7 +17,7 @@ namespace Stdnum\IT\CodiceFiscale\Internal;
  * through {@see \Stdnum\Algorithm\Weighted}.
  *
  * Each of the first 15 characters contributes a value: characters in odd
- * 1-indexed positions (1, 3, …, 15) via the {@see ODD} table, even positions
+ * 1-indexed positions (1, 3, …, 15) via the {@see self::ODD} table, even positions
  * (2, 4, …, 14) via their plain value (digit face value, or letter index A=0…
  * Z=25). The sum mod 26 maps back to a letter A…Z. Digits and letters share one
  * value space (A↔0 … J↔9) so omocodia-substituted numeric positions score

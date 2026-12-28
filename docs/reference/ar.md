@@ -15,7 +15,7 @@
 
 `ar.cbu` · `Stdnum\AR\Cbu`
 
-Exactly 22 bare ASCII digits: institution 3,branch 4,control 1,account identification 13,control 1;000 identifies separate CVU and is excluded.
+Exactly 22 bare ASCII digits: institution 3, branch 4, control 1, account identification 13, control 1; 000 identifies separate CVU and is excluded.
 
 **Generation.** Institution 001..999 followed by 4 branch and 13 account digit draws, then independent block controls. Opaque structural fields, without allocation directory.
 
@@ -31,7 +31,7 @@ Exactly 22 bare ASCII digits: institution 3,branch 4,control 1,account identific
   §1.1.1.1–1.1.1.3 specify the clearing-house-assigned institution number (3),
   branch number (4), and control over those seven positions (1).
   §1.1.2.1–1.1.2.2 specify account identification (13) and its own control (1).
-  The paragraph following these clauses requires clave10, ponderador9713.
+  The paragraph following these clauses requires clave 10, ponderador 9713.
   No leading zero is discarded. The 13-digit account field is opaque: no
   universal account type/currency subfields or bank-specific formation are
   imposed. The source's institutional assignment requirement is not a licence
@@ -167,7 +167,7 @@ fixtures are retained; no complete regulatory PDF or account dataset is bundled.
   distinct alias-CVU, CBU, CUIT or an account-existence service. No separator
   normalization or bank-specific customer subdivision is invented.
 - **SOURCED — controls explicitly reuse CBU.** Section 2.3.2 directs both controls
-  to section 1.1's CBU calculation: clave10, ponderador9713, independently over
+  to section 1.1's CBU calculation: clave 10, ponderador 9713, independently over
   the first seven and next thirteen data digits. The direction and arithmetic
   are published in BCRA-hosted
   [CIMPRA016](https://www.bcra.gob.ar/archivos/Pdfs/Medios_pago/SNP3016.pdf),
@@ -192,7 +192,7 @@ fixtures are retained; no complete regulatory PDF or account dataset is bundled.
   2 October 2025, corrects only card-settlement section 7.2.3. The CVU page,
   issuer-linked consolidation and reviewed amendment trail revealed no later
   formation change. This is bounded dated verification, not a claim to have
-  read every later BCRA publication. Consolidation:1,687,400 bytes, SHA256
+  read every later BCRA publication. Consolidation: 1,687,400 bytes, SHA256
   `4c656247d668d81d8323e99235ffdcfe2e3e0f838121762a4cd92d5e7d3cbf63`.
 - **Historical identity and source limitations.**
   [A6510](https://www.argentina.gob.ar/normativa/nacional/comunicaci%C3%B3n-6510-2018-322957/texto),

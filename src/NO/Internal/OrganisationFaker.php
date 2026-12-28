@@ -25,8 +25,8 @@ final class OrganisationFaker
             }
         }
 
-        // Weight2 is invertible modulo11. At most one of these ten bodies has
-        // unusable residue1, so the list always contains nine or ten candidates.
+        // Weight 2 is invertible modulo 11. At most one of these ten bodies has
+        // unusable residue 1, so the list always contains nine or ten candidates.
         return $candidates[$rng->nextInt(0, count($candidates) - 1)];
     }
 }

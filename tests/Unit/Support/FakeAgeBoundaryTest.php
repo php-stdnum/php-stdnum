@@ -190,7 +190,7 @@ it('a leap-day reference never yields a civil age above maxAge (both faker types
 ]);
 
 /*
- * ---- Portability and shared primitives guard: non-leap reference draws are bit-for-bit unchanged -------
+ * ---- Non-leap reference draws are bit-for-bit unchanged -------
  * The fix touches only the Feb-29 endpoint arithmetic. For a non-Feb-29 `now` the
  * new computation must reproduce the exact same earliest/latest, so the PRNG draw
  * — and every pinned faker vector — is preserved. These pins fail if the

@@ -13,7 +13,7 @@ applied source change causes a behavioral test to fail and that the restored
 source passes. Use `--fault=<name>` to select one control.
 
 `compare-oracles.py --cache=<pinned-public-oracle-cache> --php=php8.4
---out=<fresh-data-directory>` verifies the established Python2.2/JS1.16.0 archive
+--out=<fresh-data-directory>` verifies the established Python 2.2/JS 1.16.0 archive
 pins and runs their actual validators on fixed source-independent probes.
 Each arm must distinguish a synthetic positive control from forbidden punctuation.
 The GSTIN positive control is an instrument control, not a normative formula

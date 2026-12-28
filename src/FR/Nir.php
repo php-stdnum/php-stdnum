@@ -57,9 +57,9 @@ use Stringable;
  *
  * Rules, sources and grades: docs/reference/fr.md#fr-nir-provenance
  *
- * @link https://xml.insee.fr/schema/nir.html INSEE NIR schema, sections3.1 and4.1
- * @link https://www.insee.fr/fr/information/6665188 INSEE RNIPP formation and Coulommiers77131
- * @link https://www.amue.fr/fileadmin/amue/ressources-humaines/veille-reglementaire/2023/JANV/3.pdf DGFiP January2023 Annexe2: ordinary NIR order001..999
+ * @link https://xml.insee.fr/schema/nir.html INSEE NIR schema, sections 3.1 and 4.1
+ * @link https://www.insee.fr/fr/information/6665188 INSEE RNIPP formation and Coulommiers 77131
+ * @link https://www.amue.fr/fileadmin/amue/ressources-humaines/veille-reglementaire/2023/JANV/3.pdf DGFiP January 2023 Annexe 2: ordinary NIR order 001..999
  * @link https://www.ameli.fr/assure/droits-demarches/principes/numero-securite-sociale Caisse nationale de l'Assurance Maladie (ameli.fr) — Le numéro de sécurité sociale
  * @link https://www.insee.fr/fr/metadonnees/definition/c1409 Institut national de la statistique et des études économique… — Définition — Numéro d'inscription au répertoire (NIR), last updated 21/05/2019
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/france-tin.pdf OECD (jurisdiction-supplied) — France - Information on Tax Identification Numbers

@@ -11,6 +11,6 @@ python3 tests/CentralEuropeanCompanyIdentifiers/export-oracle-fixtures.py --obse
 The export consumes actual measured external observations. It requires that
 explicit input rather than running in the ordinary offline builder set. Its
 native verdict/reason expectations are frozen source-first contracts; external
-labels annotate the comparison and cannot choose the PHP answer. Python2.2 has
-no `cz.ico`; JS1.16.0 has no `si.maticna`. Python already accepts7/10-position
-Slovenian codes but canonicalizes entity000 to7, unlike PHP's ten positions.
+labels annotate the comparison and cannot choose the PHP answer. Python 2.2 has
+no `cz.ico`; JS 1.16.0 has no `si.maticna`. Python already accepts 7/10-position
+Slovenian codes but canonicalizes entity 000 to 7, unlike PHP's ten positions.

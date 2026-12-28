@@ -28,7 +28,7 @@ use Stringable;
 
 /**
  * Indian GSTIN, restricted to the qualified fifteen-character envelope.
- * State2, national reference10, entity2 and final control1 remain opaque text.
+ * State (2), national reference (10), entity (2) and final control (1) remain opaque text.
  * Parsing leaves allocation, category and control unchecked. Explicit
  * projections require a supported entity code and a valid PAN or TAN field.
  * A match cannot establish the registered taxpayer's identity.
@@ -39,7 +39,7 @@ use Stringable;
  * ASCII case and outer SP/HT/LF/CR/VT/FF are tolerated; no separators are removed.
  * Sources, rules and limitations: docs/reference/in.md#in-gstin-provenance.
  *
- * @link https://cbic-gst.gov.in/pdf/05052020-CGST-Rules-2017-Part-A-Rules.pdf Rule10 names the GSTIN components
+ * @link https://cbic-gst.gov.in/pdf/05052020-CGST-Rules-2017-Part-A-Rules.pdf Rule 10 names the GSTIN components
  * @link https://tutorial.gst.gov.in/userguide/taxpayersdashboard/Search_Taxpayer_manual.htm Separate taxpayer registration search
  * @link https://ddvat.gov.in/docs/User_Manuals/GST%20User%20Manual/Taxpayer%20TDS%20%28Department%29-Presentation.pdf Special registration structures
  */

@@ -28,10 +28,10 @@ use Stringable;
 
 /**
  * Norwegian organisation number: eight body digits and the Brreg mod-11 check.
- * The issuer's table fixes weights3,2,7,6,5,4,3,2 from the first body digit;
- * remainder0 has check0, remainder1 has no representable control digit.
+ * The issuer's table fixes weights 3,2,7,6,5,4,3,2 from the first body digit;
+ * remainder 0 has check 0, remainder 1 has no representable control digit.
  *
- * Whitespace is stripped, preserving leading zeros. No unsourced leading8/9
+ * Whitespace is stripped, preserving leading zeros. No unsourced leading 8/9
  * restriction is imposed. Company is the broad entity/register facet: a parsed
  * number proves neither incorporation nor actual existence or VAT registration.
  * The distinct NO\Vat type accepts supplied MVA context; it is not accepted here.

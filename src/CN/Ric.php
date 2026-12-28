@@ -41,6 +41,7 @@ final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, Temp
 
     private SensitiveParameterValue $number;
 
+    /** @throws InvalidArgumentException for an impossible request, before drawing. */
     public static function fake(
         #[\SensitiveParameter] ?int $seed = null,
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,

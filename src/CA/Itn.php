@@ -121,7 +121,8 @@ final readonly class Itn implements Detectable, Fakeable, Formattable, JsonSeria
      * LEXICAL_ONLY: prefix 08/09, then seven padded decimal suffix digits.
      * No SIN Luhn or unknown issuer control is inferred. Values can coincide
      * with issued identifiers; no assignment, reservation or eligibility claim.
-     * now is ignored. See docs/guide/generation.md and Deterministic generation and time for exact limits.
+     * now is ignored. The exact limits are in docs/guide/generation.md and
+     * docs/development/architecture.md#deterministic-generation-and-time.
      */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {

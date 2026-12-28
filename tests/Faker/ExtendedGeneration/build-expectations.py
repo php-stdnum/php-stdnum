@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Independent reference for the bounded generation profiles authorized by Deterministic generation and time."""
+"""Independent reference for the bounded generation profiles."""
 
 import argparse
 from dataclasses import dataclass

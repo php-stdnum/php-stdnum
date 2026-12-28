@@ -44,9 +44,9 @@ require __DIR__.'/vendor/autoload.php';
 
 use Stdnum\RO\Cnp\Cnp;
 
-$now = new DateTimeImmutable('2026-06-15 UTC');
+$now = new \DateTimeImmutable('2026-06-15 UTC');
 $fixture = Cnp::fake(
-    birthDate: new DateTimeImmutable('2001-02-03 UTC'),
+    birthDate: new \DateTimeImmutable('2001-02-03 UTC'),
     county: '70',
     foreignResident: true,
     seed: 42,
@@ -79,6 +79,8 @@ The Ministry of Internal Affairs assigns a *cod numeric personal* (CNP) to peopl
 | C | Multiply the twelve body digits by the corresponding digits of `279146358279`. Take the sum modulo 11 and map remainder 10 to 1. | `InvalidChecksum` |
 
 For S=7/8 the parser first tries 20YY and then 19YY, using a real, nonfuture date. The interpretation is **UNSOURCED** as an issuance rule. `centuryIsInferred` marks it and `getBirthDateCandidates()` exposes alternatives. Rejecting a future date is library policy (`ro-cnp-future-date`). The 2016 TIN sheet allowed S=9, while the 2025 edition gives “In the range 1...8” for the CNP. Use the separate [ANAF NIF](#ro-nif-and-district-codes) for the tax-administration identifier.
+
+**Evidence limit.** Passing every check shows a well-formed number. It does not show that the CNP was issued or who holds it.
 
 **Generation.** All eight named arguments to `Cnp::fake()` default to `null`.
 
@@ -144,7 +146,7 @@ The national form has two to ten digits, starts with a nonzero digit and uses th
 
 - [Legea nr. 227/2015 privind Codul fiscal, art. 318 alin. (1), ANAF consolidated text; ro.vat cites EU/TAXUD and ONRC for the prefix][source-3] — Agenția Națională de Administrare Fiscală (ANAF), consolidated text, retrieved 2026-07-23 (status: current). «Codul de înregistrare în scopuri de TVA, atribuit conform art. 316 și 317, are prefixul RO, conform Standardului internațional ISO 3166 - alpha 2.»
 - [ANAF D300 v12.0.2, 12 February 2026][source-4], cif field calls valid.isCUI; its isNumeric function accepts decimal digits only.
-- [ANAF D300 v12.0.2][source-4] widget maxChars 10 and XML typeN(10). For a single-digit input the empty body gives control 0, while a leading 0 is forbidden: no one-digit value can pass. This is a derivation, not a separately quoted minimum-width sentence.
+- [ANAF D300 v12.0.2][source-4] widget maxChars 10 and XML type N(10). For a single-digit input the empty body gives control 0, while a leading 0 is forbidden: no one-digit value can pass. This is a derivation, not a separately quoted minimum-width sentence.
 - [ANAF D300 v12.0.2, 12 February 2026][source-4], valid.isCUI explicitly rejects a leading 0.
 - [ANAF D300 v12.0.2, named XFA script `valid.isCUI` attached to field `cif`][source-4], 12 February 2026.
 - [Legea nr. 227/2015 privind Codul fiscal, art. 316-318][source-3] — Agenția Națională de Administrare Fiscală (ANAF), consolidated text, retrieved 2026-07-23 (status: current). «Codul de înregistrare în scopuri de TVA, atribuit conform art. 316 și 317, are prefixul RO … Organele fiscale competente vor înregistra în scopuri de TVA, conform prezentului articol, orice persoană care solicită înregistrarea»

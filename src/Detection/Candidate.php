@@ -17,7 +17,7 @@ use Stdnum\Scheme;
 /**
  * One number type a value validated as, with the evidence behind the match.
  *
- * Confidence is not a magic number: it is the *depth* of {@see corroborations}
+ * Confidence is not a magic number: it is the *depth* of {@see $corroborations}
  * — the independent structural dimensions the number type validated (decision
  * scoped detection). Carrying the set, not just a score, keeps the ranking transparent
  * and testable.

@@ -122,9 +122,9 @@ it('accepts a separator inside the 12-digit form, as the personnummer does (decl
 });
 
 it('rejects future dates via future-birth-date rule (explicit long form)', function () use ($now): void {
-    // 2027-01-01 (day field 61) is after now = 2026-06-15. This is the case that
-    // gives Coordination-number date and personnummer limits's relaxation teeth: the value IS a calendar date, so it is
-    // judged as one and must NOT fall back to the administrative year comparison.
+    // 2027-01-01 (day field 61) is after now = 2026-06-15. The value IS a calendar
+    // date, so it is judged as one and must NOT fall back to the administrative
+    // year comparison (docs/reference/se.md#se-coordination-date-domain).
     expect(Samordningsnummer::check('202701611234', $now))->toBe(GenericInvalidReason::InvalidDate);
 });
 

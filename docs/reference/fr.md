@@ -195,7 +195,7 @@ Confirm VAT registration separately. The [conversion to a SIREN](../guide/europe
 
 Fresh retrieval of [DGFiP’s identifier guidance][source-3]
 confirms that the SIE assigns the exact VAT identifier after SIREN attribution,
-with countryFR, two-character key and nine-digit SIREN. It states no numeric
+with country FR, two-character key and nine-digit SIREN. It states no numeric
 key equation in the retrieved page. The freshly retrieved Austrian BMF
 [November 2020 construction publication](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf),
 page 7, explicitly says France did not authorize publication of its formation
@@ -371,7 +371,7 @@ An unissued body, including all zeros, can satisfy these arithmetic rules. The t
 
 - **Legal-unit identity, nine digits, nonsignificant body and final control.** SOURCED. INSEE, [Numéro Siren](https://www.insee.fr/fr/metadonnees/definition/c2047), updated 21 October 2025: “Le numéro SIREN est un identifiant de neuf chiffres attribué à chaque unité légale.” INSEE's [Sirene explanation](https://www.insee.fr/fr/information/1972043), updated 3 July 2023, includes natural and legal persons.
 
-- **Ordinary right-anchored Luhn, final control determined by first eight digits.** SOURCED. INSEE, *Lettre d’information aux utilisateurs de la base Sirene*, n°16, November 2013, p2, section “Vérifier la validité d’un siren”; actual PDF authorInsee, created 28 November 2013. [Original](https://www.sirene.fr/static-resources/doc/lettres/lettre-16-novembre-2013.pdf), [archived issuer PDF](https://web.archive.org/web/20230128092015id_/http://sirene.fr/static-resources/doc/lettres/lettre-16-novembre-2013.pdf). Current [INSEE-owned validinsee](https://inseefrlab.github.io/validinsee/) repeats the control; [authors/copyright](https://inseefrlab.github.io/validinsee/authors.html),2023.
+- **Ordinary right-anchored Luhn, final control determined by first eight digits.** SOURCED. INSEE, *Lettre d’information aux utilisateurs de la base Sirene*, n°16, November 2013, p2, section “Vérifier la validité d’un siren”; actual PDF author Insee, created 28 November 2013. [Original](https://www.sirene.fr/static-resources/doc/lettres/lettre-16-novembre-2013.pdf), [archived issuer PDF](https://web.archive.org/web/20230128092015id_/http://sirene.fr/static-resources/doc/lettres/lettre-16-novembre-2013.pdf). Current [INSEE-owned validinsee](https://inseefrlab.github.io/validinsee/) repeats the control; [authors/copyright](https://inseefrlab.github.io/validinsee/authors.html),2023.
 
 - **Grouping, bounds, masking, nonzero Faker sampling.** Library policies. Local library choices, separate from issuer allocation.
 
@@ -379,7 +379,7 @@ INSEE's [XML material](https://xml.insee.fr/schema/siret.html), schema 2.0, is a
 hosted schema/example publication, without a named formation author/date in its
 contents. HTTP Last-Modified 19 March 2024 is not an issuance effective date. Its
 nonnormative XSLT doubles odd positions from the left regardless of width. This
-rejects the bulletin's SIREN 120027016(sum 20 with correct parity,19 with the XSLT)
+rejects the bulletin's SIREN 120027016 (sum 20 with correct parity, 19 with the XSLT)
 and therefore is not copied as the nine-digit rule. The issuer bulletin expressly
 counts from the right. Independent vectors use independently constructed controls;
 published illustrations and real issued organisations retain their source labels.
@@ -388,7 +388,7 @@ publishes 120027016/12002701600357 as search examples, without a fictional or
 nonassignment assertion.
 
 The small `fr-siren-issued.json` corpus holds INSEE, SNCF and La Poste only, with
-exact government URLs/update contexts/retrievalUTC and corporate/administrative
+exact government URLs/update contexts/retrieval UTC and corporate/administrative
 categories. It tests ordinary rejection against fixed issued observations, not
 a universal historical no-false-negative claim. No personal/sole-trader corpus,
 status lookup, synthetic authority query or bulk Sirene harvest is used.
@@ -426,7 +426,7 @@ Fourteen decimal ASCII digits: qualified SIREN 9 plus NIC 5; whole-number Luhn o
 
 **Generation.** One ordinary non-La-Poste SIREN body/control, four-digit sequence 0000..9999 and complete-number Luhn. Body 35600000 maps to 35600001 without another draw.
 
-- **Establishment identity, fourteen digits, SIREN 9+sequence4+complete control, NIC 5.** SOURCED. INSEE [Numéro Siret](https://www.insee.fr/fr/metadonnees/definition/c1841), updated 4 December 2019: “Le numéro Siret est un identifiant d'établissement.” Complete-number control is expressly specified.
+- **Establishment identity, fourteen digits, SIREN 9 + sequence 4 + complete control, NIC 5.** SOURCED. INSEE [Numéro Siret](https://www.insee.fr/fr/metadonnees/definition/c1841), updated 4 December 2019: “Le numéro Siret est un identifiant d'établissement.” Complete-number control is expressly specified.
 
 - **Ordinary right-anchored Luhn over all fourteen positions.** SOURCED. INSEE, *Lettre d’information aux utilisateurs de la base Sirene*, n°16, November 2013, p2. [Original](https://www.sirene.fr/static-resources/doc/lettres/lettre-16-novembre-2013.pdf), [actual archived issuer PDF](https://web.archive.org/web/20230128092015id_/http://sirene.fr/static-resources/doc/lettres/lettre-16-novembre-2013.pdf); names SIREN/SIRET and counts from the right.
 
@@ -446,7 +446,7 @@ NIC 00357 Luhn sum 11 while its complete SIRET sums 30. Thus a separate NIC cont
 would reject a published positive. No example is discarded to fit the XSLT.
 
 `fr-siret-issued.json` retains four exact government observations for INSEE, SNCF
-and La Poste, with source URLs, update contexts and retrievalUTC. It is offline
+and La Poste, with source URLs, update contexts and retrieval UTC. It is offline
 and never VIES-eligible. No sole traders, officers, addresses, status inference,
 bulk harvest or generated authority submissions are retained. INSEE/administration
 facts are attributed; source publications are not relicensed by project MIT.

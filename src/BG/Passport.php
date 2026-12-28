@@ -29,8 +29,8 @@ use Stringable;
 
 /**
  * Bulgarian passport numbers in the qualified nine-digit representation.
- * [CORROBORATED:bg-passport-historical-envelope] CIK2013 receiving format and independent DLP description.
- * [UNSOURCED:bg-passport-2026-history-allocation] Current2026 and exhaustive historical coverage are unqualified.
+ * [CORROBORATED:bg-passport-historical-envelope] CIK 2013 receiving format and independent DLP description.
+ * [UNSOURCED:bg-passport-2026-history-allocation] Current 2026 and exhaustive historical coverage are unqualified.
  * ICAO MRZ controls are separate from the national number.
  * Sources, rules and limitations: docs/reference/bg.md#bg-passport-provenance.
  *

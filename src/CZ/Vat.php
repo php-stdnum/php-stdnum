@@ -48,7 +48,7 @@ use Stringable;
  *    mod-11 check digit.
  *
  * Provenance and the two deliberate divergences from `python-stdnum` are recorded
- * in cz.vat; in short (Vat and online verification, never a false-negative):
+ * in cz.vat. In short:
  *
  *  - The 8-digit **IČO check digit** is enforced and [CORROBORATED:cz-vat-ico-checksum]:
  *    the Ministry of Finance's *Katalog datových prvků* (ISPSP, verze 2026-06), data
@@ -65,13 +65,13 @@ use Stringable;
  *    structure (only the OECD Czechia sheet states it) and an
  *    [UNSOURCED, not enforced] (reverse-engineered) check digit, so it is accepted on structure
  *    alone. The python-stdnum validator enforces that check digit.
- *  - The RČ form applies **future-date check** (docs/development/architecture.md#deterministic-generation-and-time): a birth date after the
+ *  - The RČ form has a **future-date check** (docs/development/architecture.md#deterministic-generation-and-time): a birth date after the
  *    reference `now` is rejected, which python-stdnum does not do. `now` is
  *    injectable for deterministic tests and defaults to the current UTC time.
  *
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `CZ`
- * prefix; all are normalized away. The embedded-date + future-date check mechanism is the
- * shared {@see BirthDate}; CZ keeps its own century seam and reason mapping.
+ * prefix; all are normalized away. The shared {@see \Stdnum\Support\BirthDate}
+ * checks the embedded date; CZ keeps its own century seam and reason mapping.
  *
  * Declared in Registry\Provenance:
  *  - [CORROBORATED:cz-vat-ico-eight-digits] the IČO form is eight digits (the OECD sheet;
@@ -97,7 +97,7 @@ use Stringable;
     // person's number (§ 130 odst. 3 daňového řádu makes the RČ the natural-person
     // tax-subject identifier; authority person=T, tax=T). The holder class is
     // discriminable from the value (length / leading digit), so this is the MAXIMAL
-    // facet set and {@see kinds()} reports the per-value subset (Registry and detection, Registry and detection).
+    // facet set and {@see kinds()} reports the per-value subset.
     additionalKinds: [Kind::Company, Kind::Person, Kind::Tax],
 )]
 final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalDetectable, TemporalNationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
@@ -185,7 +185,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
     }
 
     /**
-     * Branch-level facets (Registry and detection, Registry and detection). All branches are the VAT number and
+     * Branch-level facets. All branches are the VAT number and
      * the tax id, so `{vat, tax}` is universal; the holder class is decided by the
      * value's own length and leading digit (the digit counts and the leading 6 come
      * from the OECD Czechia TIN sheet; whose identifier each form is, from § 130
@@ -220,7 +220,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
     }
 
     /**
-     * Personal RČ-based DIČ only, complete dates1900..2053; no IČO or VČP.
+     * Personal RČ-based DIČ only, complete dates 1900..2053; no IČO or VČP.
      * Returns the national digits, without CZ. No registration is implied.
      */
     public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static

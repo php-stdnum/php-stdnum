@@ -124,7 +124,12 @@ final readonly class Siren implements Detectable, Fakeable, Formattable, JsonSer
         return new static(SirenFaker::build(Fake::rng($seed)));
     }
 
-    /** Supply all five NIC digits. Siret validates the combined control. */
+    /**
+     * Supply all five NIC digits. Siret validates the combined control.
+     *
+     * @throws InvalidArgumentException unless the NIC is five ASCII digits.
+     * @throws InvalidSiretException when the resulting SIRET fails its checksum.
+     */
     public function toSiret(#[\SensitiveParameter] string $nic): Siret
     {
         if (strlen($nic) !== 5 || ! ctype_digit($nic)) {
@@ -138,6 +143,9 @@ final readonly class Siren implements Detectable, Fakeable, Formattable, JsonSer
      * Check the supplied VAT key format first. A malformed key raises
      * InvalidArgumentException. Then return null for a SIREN starting with `000`.
      * Otherwise, construct the VAT number. A wrong numeric key raises InvalidVatException.
+     *
+     * @throws InvalidArgumentException unless the key is two ASCII digits or uppercase letters.
+     * @throws InvalidVatException when a numeric key does not match the SIREN.
      */
     public function toVat(#[\SensitiveParameter] string $key): ?Vat
     {

@@ -157,23 +157,24 @@ it('keeps SI defaults in the finite date domain and on or before the reference d
 
 it('refuses impossible SI dates selectors and clocks before RNG creation', function (): void {
     $now = new DateTimeImmutable('2026-06-15');
+    $range = new InvalidArgumentException('EMŠO Faker birthDate must be in 1900-2099 and not after now.');
     foreach ([
-        ['birthDate' => new DateTimeImmutable('1899-12-31'), 'now' => $now],
-        ['birthDate' => new DateTimeImmutable('2100-01-01'), 'now' => new DateTimeImmutable('2150-06-15')],
-        ['birthDate' => $now->modify('+1 day'), 'now' => $now],
-        ['birthDate' => $now->setDate(10000, 1, 1), 'now' => $now],
-        ['now' => new DateTimeImmutable('1899-12-31')],
-        ['now' => $now->setDate(10000, 1, 1)],
-        ['now' => $now->setDate(PHP_INT_MIN, 1, 1)],
-        ['sex' => 'Female', 'now' => $now],
-        ['sex' => '', 'now' => $now],
-    ] as $options) {
+        [['birthDate' => new DateTimeImmutable('1899-12-31'), 'now' => $now], $range],
+        [['birthDate' => new DateTimeImmutable('2100-01-01'), 'now' => new DateTimeImmutable('2150-06-15')], $range],
+        [['birthDate' => $now->modify('+1 day'), 'now' => $now], InvalidArgumentException::class],
+        [['birthDate' => $now->setDate(10000, 1, 1), 'now' => $now], InvalidArgumentException::class],
+        [['now' => new DateTimeImmutable('1899-12-31')], InvalidArgumentException::class],
+        [['now' => $now->setDate(10000, 1, 1)], InvalidArgumentException::class],
+        [['now' => $now->setDate(PHP_INT_MIN, 1, 1)], InvalidArgumentException::class],
+        [['sex' => 'Female', 'now' => $now], InvalidArgumentException::class],
+        [['sex' => '', 'now' => $now], InvalidArgumentException::class],
+    ] as [$options, $error]) {
         foreach ([null, 0, 42, -1] as $seed) {
             mt_srand(491);
             $next = mt_rand();
             mt_srand(491);
             try {
-                expect(static fn () => Emso::fake(...[...$options, 'seed' => $seed]))->toThrow(InvalidArgumentException::class)
+                expect(static fn () => Emso::fake(...[...$options, 'seed' => $seed]))->toThrow($error)
                     ->and(mt_rand())->toBe($next);
             } finally {
                 mt_srand();

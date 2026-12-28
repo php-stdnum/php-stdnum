@@ -29,12 +29,12 @@ use Stringable;
 
 /**
  * Montenegrin passport numbers in the qualified historical alphanumeric envelope only.
- * [CORROBORATED:me-passport-lexical-envelope] Government-authored2008 annex obtained from ESI; complete original-annex acquisition remains open.
- * [UNSOURCED:me-passport-control-allocation-history] An expressly described national control has no qualified equation; current2021 and complete allocation/history remain unqualified.
+ * [CORROBORATED:me-passport-lexical-envelope] Government-authored 2008 annex obtained from ESI; complete original-annex acquisition remains open.
+ * [UNSOURCED:me-passport-control-allocation-history] An expressly described national control has no qualified equation; current 2021 and complete allocation/history remain unqualified.
  * FORMAT_ONLY: no issuance, identity, authenticity, status or travel-eligibility claim.
  * Sources, rules and limitations: docs/reference/me.md#me-passport-provenance.
  *
- * @link https://www.esiweb.org/pdf/schengen_white_list_project_MNE%20Readiness%20Report%20I%20(August%202008).pdf Government-authored2008 readiness report, Annex1 numbering
+ * @link https://www.esiweb.org/pdf/schengen_white_list_project_MNE%20Readiness%20Report%20I%20(August%202008).pdf Government-authored 2008 readiness report, Annex 1 numbering
  */
 #[NumberType(iso: Iso::ME, kind: Kind::Document, name: 'Montenegrin passport number (qualified historical alphanumeric envelope)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'me.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable

@@ -38,5 +38,5 @@ Use `--check` to replay the same captures and metadata against the saved fixture
 The source fixture is adjudicated from the specifications and independently
 constructed values. No external-library oracle execution is claimed. Historical
 and modern representations belong to one identifier; the explicit GTIN13 view
-has identical digits but remains a distinct object type. Fixed first body digit3
+has identical digits but remains a distinct object type. Fixed first body digit 3
 is a Faker sampling policy, not a reserved or unassigned range.

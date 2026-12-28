@@ -190,8 +190,7 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
     }
 
     /**
-     * Canonical form: the 9-digit representation, leading zeros restored
-     *.
+     * Canonical form: the 9-digit representation, leading zeros restored.
      */
     public function compact(): string
     {
@@ -217,7 +216,11 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
         return $this->value;
     }
 
-    /** For a known pre-2020 sole trader. */
+    /**
+     * For a known pre-2020 sole trader.
+     *
+     * @throws InvalidArgumentException unless the suffix is two ASCII digits.
+     */
     public function toHistoricalVat(#[\SensitiveParameter] string $suffix, #[\SensitiveParameter] DateTimeImmutable $asOf): ?Vat
     {
         if (strlen($suffix) !== 2 || ! ctype_digit($suffix)) {

@@ -33,9 +33,9 @@ use Stringable;
  * five-character prefix allocation, designation eligibility or recording existence.
  * Rules and limitations: docs/reference/publications-and-products.md#global-isrc-provenance.
  *
- * @link https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf Fourth edition2021, sections3.3/5
- * @link https://isrc.ifpi.org/images/downloads/Bulletin_2015-01_-_Validating_ISRC_Codes.pdf Revision3,5December2019
- * @link https://isrc.ifpi.org/images/downloads/Valid-Characters-in-the-ISRC-Prefix.pdf October2026 agency codes and TC restriction
+ * @link https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf Fourth edition 2021, sections 3.3/5
+ * @link https://isrc.ifpi.org/images/downloads/Bulletin_2015-01_-_Validating_ISRC_Codes.pdf Revision 3, 5 December 2019
+ * @link https://isrc.ifpi.org/images/downloads/Valid-Characters-in-the-ISRC-Prefix.pdf October 2026 agency codes and TC restriction
  */
 #[GlobalNumberType(kind: Kind::Recording, name: 'International Standard Recording Code', abbreviation: 'ISRC', id: 'global.isrc')]
 final readonly class Isrc implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable

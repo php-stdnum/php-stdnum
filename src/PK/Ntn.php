@@ -92,7 +92,11 @@ final readonly class Ntn implements Detectable, Fakeable, SensitiveIdentifier, F
         return new static(sprintf('%07d', Fake::rng($seed)->nextInt(0, 9_999_999)));
     }
 
-    /** SBP eight-digit ITRS field. The reporting check is supplied externally and remains unverified. */
+    /**
+     * SBP eight-digit ITRS field. The reporting check is supplied externally and remains unverified.
+     *
+     * @throws InvalidArgumentException unless the check is one ASCII digit.
+     */
     public function toNumericItrs(#[\SensitiveParameter] string $checkDigit): ?string
     {
         if (preg_match('/\A[0-9]\z/D', $checkDigit) !== 1) {

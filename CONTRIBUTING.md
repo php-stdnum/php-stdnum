@@ -22,6 +22,7 @@ vendor/bin/pest tests/DE/VatTest.php --parallel
 - **Translations** can also be submitted by pull request. Follow the [translation guide](docs/development/translations.md#editing-or-adding-a-locale), edit the source JSON and include the regenerated files. Use `Refs #16` to keep the review open.
 - **Identifier rules** need an issuing authority, the exact field and an applicable edition or period. Derive a synthetic vector independently or use an explicitly fictional issuer specimen. Change one field to exercise the rejection, assert the typed reason and see the assertion fail before editing the validator. After the change, run the focused test again. [Researching identifier rules](docs/development/research.md)
 - **New identifiers** follow a neighbouring value object. Declare the country or global scheme, purpose and stable selector. Add the contract and adapter fixtures. **New generators** also need independent seeded vectors, option boundaries and a reviewed generation domain. [Implementation contracts](docs/development/architecture.md) · [Generated files and fixtures](docs/development/testing.md#generated-files-and-fixtures)
+- **Encoded fields, conversions and adapters** follow a [short checklist](docs/development/testing.md#changing-an-existing-type-or-an-adapter).
 
 For a documentation change, check affected examples, links, metadata and generated files. For an implementation change, run the relevant Pest tests and quality checks. `--parallel` lets Pest choose the number of workers for your machine. [Testing guide](docs/development/testing.md)
 

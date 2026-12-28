@@ -90,9 +90,9 @@ use Stringable;
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `IE`
  * prefix; all are stripped/upper-cased — the same separator set the `EU\Vat`
  * dispatcher and every other national validator use, so a value validates
- * identically through either path (one policy, Vat and online verification).
+ * identically through either path.
  *
- * ## Facets: `Tax` and `Person` (Registry and detection, Registry and detection)
+ * ## Facets: `Tax` and `Person`
  *
  * The Taxes Consolidation Act 1997, s. 885(1), counts among the "tax reference
  * numbers" of an individual (or of a partnership's precedent partner) "the

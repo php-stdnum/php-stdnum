@@ -173,7 +173,7 @@ The legacy checksum and the modern-only generator retain their existing scope.
 
 The sources describe the historical and current formats. No personal-register check establishes that every issued personal code passes the rejecting rules.
 
-11 digits:legacy date/century/control form or modern 3[2-9] plus 9 digits with no date/control.
+11 digits: legacy date/century/control form or modern 3[2-9] plus 9 digits with no date/control.
 
 **Generation.** Modern post-2017 form 3[2-9] plus nine random digits.
 
@@ -243,14 +243,15 @@ Eleven national digits cover legal entities, legacy personal codes and modern ra
 - Legal-entity check: the weighted sum of all eleven digits with weights 9,1,4,8,3,10,2,5,7,6, 1 must be 3 mod 11, else InvalidChecksum (`lv-vat-legalentity-checksum`). **Corroborated**.
 - New personal code: a first digit 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone without further checks. **Sourced**.
 - In the dated personal branch positions 1–6 must form a real date (DDMMYY), else `InvalidComponent`. The year is `1800 + 100 × digit 7 + YY`. Century digits 0–2 are supported for the old personal code. The VAT parser also extrapolates digits 3–9, an [unsourced extension](../../PROVENANCE.md#lv-vat-century-extrapolation).
+- Other reasons for the same digits: the [personal code](#lv-personas-kods-provenance) reports an impossible date as `InvalidDate` and a century digit above 2 as `InvalidComponent`. Here the date is `InvalidComponent`. Digits 3–9 put a birth in the future, which is `InvalidDate`. **No separate grade**.
 - future birth date policy: an old-personal-code birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
 - Old personal code, check digit: position 11 = (1 + sum of d_i*w_i over the first ten digits, w = 10,5,8,4,2,1,6,3,7,9) mod 11 mod 10, else InvalidChecksum (`lv-personaskods-legacy-checkdigit`). **Corroborated**.
 
 **Rule sources**
 
-- [VID, Reģistrācija PVN maksātāju reģistrā2025.gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) directly supplies LV plus registration number or personal code. «Kāds ir PVN numurs» — «Reģistrācijas numurs vai personas kods ar prefiksu LV»
+- [VID, Reģistrācija PVN maksātāju reģistrā 2025. gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) directly supplies LV plus registration number or personal code. «Kāds ir PVN numurs» — «Reģistrācijas numurs vai personas kods ar prefiksu LV»
 - EU-Commission and OECD TIN country sheets, VID and MK noteikumi Nr. 98 (2009; repealed 01.06.2017), as cited in lv.vat; in force: Fizisko personu reģistra likums, Art. 6(2) (new personal code) and transitional provision 4 (old personal code). The eleven digits following `LV` can represent a legal entity, a new personal code beginning with 32 through 39, or an old personal code with a birth date and century digit.
-- [VID, Reģistrācija PVN maksātāju reģistrā2025.gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) attaches the personal code; current Natural Persons Register Act 6(2) supplies its eleven-digit domain. The broader legal/legacy rules retain their separately recorded sources. «Reģistrācijas numurs vai personas kods ar prefiksu LV»
+- [VID, Reģistrācija PVN maksātāju reģistrā 2025. gadā, 31 July 2025 p24](https://www.vid.gov.lv/lv/media/31106/download) attaches the personal code; current Natural Persons Register Act 6(2) supplies its eleven-digit domain. The broader legal/legacy rules retain their separately recorded sources. «Reģistrācijas numurs vai personas kods ar prefiksu LV»
 - no VID or Enterprise Register publication; python-stdnum and vat-validator agree and the anchor 52000000000 computes to 3.
 - Fizisko personu reģistra likums, Art. 6(2).
 - EU-Commission and OECD TIN country sheets, VID and MK noteikumi Nr. 98 (2009; repealed 01.06.2017), as cited in lv.vat; in force: Fizisko personu reģistra likums, transitional provision 4.

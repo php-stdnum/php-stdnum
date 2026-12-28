@@ -76,7 +76,7 @@ final class TestVectors
     /**
      * The rodné-číslo cohort whose first nine digits leave remainder 10 mod 11 and
      * whose check digit is therefore 0, after 1985 as before it (ČSSZ states no
-     * cutoff; Civil number component and presentation limits). Accepted in the DIČ exactly as in CZ\Rc.
+     * cutoff; docs/reference/cz.md#cz-rc-provenance). Accepted in the DIČ exactly as in CZ\Rc.
      */
     public const REMAINDER_TEN_COHORT = ['8405011330', '8501010090'];
 
@@ -94,7 +94,7 @@ final class TestVectors
      *  - `1103494097`: day 49 (10-digit).
      *  - `211238867`: day 38 (9-digit).
      *  - `552501123`: month 25 — the +20 band is ten-digit only, so a nine-digit
-     *    RČ carries no such month (Civil number component and presentation limits).
+     *    RČ carries no such month (docs/reference/cz.md#cz-rc-provenance).
      */
     public const INVALID_DATE = ['1103494097', '211238867', '552501123'];
 

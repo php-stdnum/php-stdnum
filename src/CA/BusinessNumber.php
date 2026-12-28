@@ -44,7 +44,7 @@ use Stringable;
  * Rules, sources and limitations: docs/reference/ca.md#ca-business-number-provenance
  *
  * @link https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/enabling-interoperability/gc-enterprise-data-reference-standards/data-reference-standard-business-number.html Government BN identity, CRA issuer and nine-digit representation
- * @link https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html CRA separates BN9 from program2/reference4
+ * @link https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/need-program-accounts.html CRA separates BN9 from the program identifier and reference
  */
 #[NumberType(
     iso: Iso::CA,
@@ -120,14 +120,19 @@ final readonly class BusinessNumber implements Detectable, Fakeable, Formattable
      * LEXICAL_ONLY: one nonzero decimal draw padded to nine ASCII digits.
      * Unknown issuer controls remain unverified; values can coincide with issued
      * identifiers. No assignment, reservation, uniqueness or status guarantee.
-     * now is ignored. See docs/guide/generation.md and Deterministic generation and time for exact limits.
+     * now is ignored. The exact limits are in docs/guide/generation.md and
+     * docs/development/architecture.md#deterministic-generation-and-time.
      */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('%09d', Fake::rng($seed)->nextInt(1, 999_999_999)));
     }
 
-    /** Construct the full RT account spelling without inferring registration. */
+    /**
+     * Construct the full RT account spelling without inferring registration.
+     *
+     * @throws InvalidArgumentException unless the reference is four ASCII digits.
+     */
     public function toGstHst(#[\SensitiveParameter] string $referenceNumber): GstHst
     {
         if (preg_match('/\A[0-9]{4}\z/D', $referenceNumber) !== 1) {

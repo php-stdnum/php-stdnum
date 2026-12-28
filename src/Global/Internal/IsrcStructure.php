@@ -10,7 +10,7 @@ namespace Stdnum\Global\Internal;
 
 use Stdnum\Global\InvalidIsrcException;
 
-/** @internal IFPI Handbook2021 sections3.3/5 and Bulletin2015/01 revision3. */
+/** @internal IFPI Handbook 2021 sections 3.3/5 and Bulletin 2015/01 revision 3. */
 final class IsrcStructure
 {
     /** Called after the original input bound; never pads, truncates or infers a date. */

@@ -43,8 +43,19 @@ final class FakerQualityGenerator
     {
         $policies = $this->policies();
         $entries = Registry::all();
-        if (array_column($policies, 'id') !== array_column($entries, 'id')) {
-            throw new RuntimeException('Faker quality policies must cover every actual registry ID exactly once in registry order.');
+        $found = array_column($policies, 'id');
+        $expected = array_column($entries, 'id');
+        if ($found !== $expected) {
+            $row = 0;
+            while (($found[$row] ?? null) === ($expected[$row] ?? null)) {
+                $row++;
+            }
+            throw new RuntimeException(sprintf(
+                'Faker quality policies must cover every actual registry ID exactly once in registry order. Row %d should be %s, found %s.',
+                $row + 1,
+                $expected[$row] ?? 'absent',
+                $found[$row] ?? 'nothing',
+            ));
         }
 
         $rows = [];
@@ -160,9 +171,9 @@ final class FakerQualityGenerator
             'IGNORED' => 'Supplied or omitted now is ignored without inspecting it or reading a clock.',
             'CIVIL_DATE' => 'Written civil date is normalized to UTC midnight; nonfuture supported dates only. Omitted now uses current UTC day; explicit birthDate skips its draw.',
             'CIVIL_DATE_DRAW' => 'The written reference day bounds the generated date. Omitted now uses the current UTC day.',
-            'AGE_WINDOW' => 'Written civil date/reference is normalized to UTC midnight. Explicit birthDate overrides validated age bounds; default age window0..100. Omitted now uses current UTC day.',
+            'AGE_WINDOW' => 'Written civil date/reference is normalized to UTC midnight. Explicit birthDate overrides validated age bounds; default age window 0..100. Omitted now uses current UTC day.',
             'REFERENCE_YEAR' => 'Reference civil year bounds registrationYear; omitted year defaults to reference year. The clock is inspected even with explicit registrationYear.',
-            'REFERENCE_YEAR_UNLESS_EXPLICIT' => 'Omitted year defaults to reference civil year; explicit year0000..9999 ignores now entirely.',
+            'REFERENCE_YEAR_UNLESS_EXPLICIT' => 'Omitted year defaults to reference civil year; explicit year 0000..9999 ignores now entirely.',
             'DELEGATED' => 'Seed/now forwarded unchanged to selected national Faker and parser; DE default ignores now, while date-bearing delegates can depend on it.',
             'NOT_APPLICABLE' => 'No Faker or generation clock contract.',
             default => throw new RuntimeException('Unknown Faker quality clock policy.'),

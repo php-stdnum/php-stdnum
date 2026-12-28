@@ -15,7 +15,7 @@ use Stdnum\Algorithm\Luhn;
 use Stdnum\SE\Samordningsnummer;
 use Stdnum\Support\Fake;
 
-/** @internal Complete-date, historical-compatible SKV707 subset (docs/reference/se.md#se-samordningsnummer-provenance). */
+/** @internal Complete-date, historical-compatible SKV 707 subset (docs/reference/se.md#se-samordningsnummer-provenance). */
 final class SamordningsnummerFaker
 {
     public static function build(?DateTimeImmutable $birthDate, ?string $sex, ?int $seed, ?DateTimeImmutable $now): Samordningsnummer
@@ -38,7 +38,7 @@ final class SamordningsnummerFaker
         }
 
         // Refuse every impossible request before RNG creation. The serial subset
-        // is sourced for this identifier by SKV707, not inherited from personnummer.
+        // is sourced for this identifier by SKV 707, not inherited from personnummer.
         $rng = Fake::rng($seed);
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';
         $birthDate ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->format('%a')).' days');

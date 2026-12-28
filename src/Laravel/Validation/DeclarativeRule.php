@@ -15,7 +15,7 @@ use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Registry\Registry;
 use WeakMap;
 
-/** One evaluation per failure; weak keys never keep a request or Validator alive. */
+/** @internal One evaluation per failure; weak keys never keep a request or Validator alive. */
 final class DeclarativeRule
 {
     /** @var WeakMap<Validator, ArrayObject<string, array{id: string, reason: string}>> */

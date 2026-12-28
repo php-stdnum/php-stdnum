@@ -17,7 +17,7 @@ final class VatFaker
     /** One body draw, INSEE SIREN Luhn, then the corroborated VAT relation. */
     public static function build(#[\SensitiveParameter] Random $rng): string
     {
-        // Initial1..9 is a bounded sampling policy, not an allocation rule.
+        // Initial 1..9 is a bounded sampling policy, not an allocation rule.
         $body = (string) $rng->nextInt(10_000_000, 99_999_999);
         $siren = $body.Luhn::checkDigit($body);
         $key = (12 + 3 * ((int) $siren % 97)) % 97;

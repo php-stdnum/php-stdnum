@@ -130,7 +130,11 @@ final readonly class Cui implements Detectable, Fakeable, SemanticExtractor, Sen
         return new Nit(substr($this->value(), 0, 9));
     }
 
-    /** SAT's first-nine CUI assignment only. A conventional NIT cannot establish this route. */
+    /**
+     * SAT's first-nine CUI assignment only. A conventional NIT cannot establish this route.
+     *
+     * @throws InvalidArgumentException unless each code is two ASCII digits.
+     */
     public static function fromNineDigitNit(
         #[\SensitiveParameter] Nit $nit,
         #[\SensitiveParameter] string $departmentCode,

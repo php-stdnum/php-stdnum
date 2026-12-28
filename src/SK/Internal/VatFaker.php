@@ -11,7 +11,7 @@ namespace Stdnum\SK\Internal;
 use Stdnum\SK\Vat;
 use Stdnum\Support\Fake;
 
-/** @internal Issuer-approved2020 subset; not a current rejecting validator rule. */
+/** @internal Issuer-approved 2020 subset; not a current rejecting validator rule. */
 final class VatFaker
 {
     public static function build(?int $seed): Vat

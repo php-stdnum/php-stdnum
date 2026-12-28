@@ -49,7 +49,7 @@ it('rejects an unresolvable or future date as InvalidDate', function (string $pn
 })->with(TestVectors::INVALID_DATE);
 
 it('rejects individual number 000 as InvalidComponent, and accepts its neighbour', function () use ($now): void {
-    // Skatteverket never allocates individual number 000 (Civil number component and presentation limits).
+    // Skatteverket never allocates individual number 000 (docs/reference/se.md#se-personnummer-provenance).
     expect(Personnummer::check('199001010009', $now))->toBe(GenericInvalidReason::InvalidComponent)
         ->and(Personnummer::isValid('199001010017', $now))->toBeTrue();
 });

@@ -28,9 +28,9 @@ use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
 /**
- * Swedish organisationsnummer: ten ASCII digits, third digit2..9 and Luhn.
- * The separate16-prefixed twelve-digit presentation normalizes to the same
- * ten-digit identity; the16 is excluded from the checksum. No personnummer,
+ * Swedish organisationsnummer: ten ASCII digits, third digit 2..9 and Luhn.
+ * The separate 16-prefixed twelve-digit presentation normalizes to the same
+ * ten-digit identity; the 16 is excluded from the checksum. No personnummer,
  * samordningsnummer, VAT status or exact legal form is inferred.
  *
  * [UNSOURCED:se-orgnr-allocation-unchecked] Every structure-compatible group
@@ -39,9 +39,9 @@ use Stringable;
  *
  * Sources, rules and limitations: docs/reference/se.md#se-orgnr-provenance
  *
- * @link https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1974174-om-identitetsbeteckning-for_sfs-1974-174/ SFS1974:174 section4, ten-digit identity and final control
+ * @link https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1974174-om-identitetsbeteckning-for_sfs-1974-174/ SFS1974:174 section 4, ten-digit identity and final control
  * @link https://www4.skatteverket.se/rattsligvagledning/edition/2026.12/326447.html Skatteverket, current third-digit restriction
- * @link https://www.skatteverket.se/download/18.7eada0316ed67d728240c9/1708607929567/Pisa_faltlista_v2_0.pdf PISA v2, 15January2020, OrganisationsnummerTYPE and16 presentation
+ * @link https://www.skatteverket.se/download/18.7eada0316ed67d728240c9/1708607929567/Pisa_faltlista_v2_0.pdf PISA v2, 15 January 2020, OrganisationsnummerTYPE and 16 presentation
  * @link https://www.skatteverket.se/download/18.70685bee19c85dd5dd012f7/1772627452666/ocr-berakning.1.0.6.min.js Current issuer calculator, named organisation-control path
  */
 #[NumberType(

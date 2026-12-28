@@ -25,6 +25,6 @@ final class InvalidOgmVcsException extends InvalidNumberException
 
     public static function invalidChecksum(#[\SensitiveParameter] string $value): self
     {
-        return new self($value, GenericInvalidReason::InvalidChecksum, 'OGM/VCS has an invalid modulo97 control pair.');
+        return new self($value, GenericInvalidReason::InvalidChecksum, 'OGM/VCS has an invalid modulo 97 control pair.');
     }
 }

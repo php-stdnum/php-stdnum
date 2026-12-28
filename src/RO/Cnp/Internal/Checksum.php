@@ -15,7 +15,7 @@ use Stdnum\Algorithm\Weighted;
  *
  * Romanian CNP checksum algorithm (vimishor/cnp-spec):
  *   weights = 2 7 9 1 4 6 3 5 8 2 7 9
- *   sum = Σ digit[i] * weight[i]    for i = 0..11   (shared {@see Weighted::sum})
+ *   sum = Σ digit[i] * weight[i]    for i = 0..11   (shared {@see Weighted::sum()})
  *   check = sum mod 11
  *   if check == 10 then check = 1
  *

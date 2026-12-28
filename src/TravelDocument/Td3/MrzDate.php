@@ -24,6 +24,7 @@ final readonly class MrzDate
 {
     private SensitiveParameterValue $date;
 
+    /** @throws InvalidArgumentException when no calendar date can match the text. */
     public function __construct(#[SensitiveParameter] string $value)
     {
         if (! self::isPossible($value)) {

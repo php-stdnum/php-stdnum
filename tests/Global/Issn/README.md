@@ -14,10 +14,10 @@ vendor/bin/pest tests/Global/Issn --parallel
 ```
 
 The ISSN Centre identification page publishes `0317-8471` and `1050-124X`.
-The Manual December2024 edition, both the May2025 compilation and the current
-November2026 compilation, publishes `1092-003X`, `21623546` and `15487180`.
+The Manual December 2024 edition, both the May 2025 compilation and the current
+November 2026 compilation, publishes `1092-003X`, `21623546` and `15487180`.
 These are structural illustrations, not current issued/activity observations.
-The exact GS1 article's `0174736X` fails ISSN MOD11 (sum118 requires3), while
+The exact GS1 article's `0174736X` fails ISSN MOD11 (sum 118 requires 3), while
 its `9770174736005` commercial representation independently passes GS1 MOD10.
 The corrected ISSN is an arithmetic construction, never a corrected source quote.
 

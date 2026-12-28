@@ -55,7 +55,7 @@ used. No rejecting rule is introduced.
 
 3. **2019 issuer brochure — acquired, OCR reading limited.** Registers
    Iceland's [The Icelandic Passports —2019 Version](https://www.skra.is/library/Samnyttar-skrar-/Vegabref/Iceland_Passport_Brochure_2019.pdf)
-   was acquired from the authority's domain:10,351,497 bytes, SHA-256
+   was acquired from the authority's domain: 10,351,497 bytes, SHA-256
    `b131e689872b8621896ca46831caff7bdcff4ae2aff56d910499eb36abaebbeb`.
    It is image-only: ordinary text extraction yielded no substantive text.
    Both pages were rasterized and OCR-read using Tesseract 5.3.4 with
@@ -84,7 +84,7 @@ used. No rejecting rule is introduced.
    lexical subset may instead be qualified by independently credible
    corroboration with clear generation scope. Separately establish any
    checksum/allocation restrictions and the variable domain needed for Faker.
-   Current 2019, preceding 2013/2006,1999 and older ordinary generations must be
+   Current 2019, preceding 2013/2006, 1999 and older ordinary generations must be
    assessed separately. No assumption is made about allocation continuity
    across redesigns.
 

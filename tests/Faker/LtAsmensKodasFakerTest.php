@@ -141,9 +141,10 @@ it('clips Lithuanian default dates at now and the ordinary six-digit century tab
 
 it('refuses unsupported Lithuanian requests before drawing for every seed', function (): void {
     $now = new DateTimeImmutable('2026-06-15');
+    $range = new InvalidArgumentException('Asmens kodas Faker carries ordinary births from 1800-01-01 to 2099-12-31.');
     $calls = [
-        [static fn (?int $seed) => AsmensKodas::fake(birthDate: new DateTimeImmutable('1799-12-31'), seed: $seed, now: $now), InvalidArgumentException::class],
-        [static fn (?int $seed) => AsmensKodas::fake(birthDate: new DateTimeImmutable('2100-01-01'), seed: $seed, now: new DateTimeImmutable('2150-01-01')), InvalidArgumentException::class],
+        [static fn (?int $seed) => AsmensKodas::fake(birthDate: new DateTimeImmutable('1799-12-31'), seed: $seed, now: $now), $range],
+        [static fn (?int $seed) => AsmensKodas::fake(birthDate: new DateTimeImmutable('2100-01-01'), seed: $seed, now: new DateTimeImmutable('2150-01-01')), $range],
         [static fn (?int $seed) => AsmensKodas::fake(birthDate: $now->modify('+1 day'), seed: $seed, now: $now), InvalidArgumentException::class],
         [static fn (?int $seed) => AsmensKodas::fake(now: new DateTimeImmutable('1799-12-31'), seed: $seed), InvalidArgumentException::class],
         [static fn (?int $seed) => AsmensKodas::fake(sex: 'Male', seed: $seed), InvalidArgumentException::class],

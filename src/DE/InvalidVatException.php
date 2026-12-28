@@ -14,8 +14,7 @@ use Stdnum\InvalidNumberException;
 /**
  * Every German VAT (USt-IdNr.) validation failure. Carries a
  * {@see GenericInvalidReason}: the number validates on the shared set only
- * (format / length / checksum), so no DE-specific reason enum is introduced
- *.
+ * (format / length / checksum), so no DE-specific reason enum is introduced.
  */
 final class InvalidVatException extends InvalidNumberException
 {
