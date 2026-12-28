@@ -308,3 +308,31 @@ jobs:
           cp tests/Integration/laravel/contracts-only/composer.json "$consumer/"
           composer --working-dir="$consumer" install --no-dev --no-interaction --no-progress --prefer-dist
           php tests/Integration/laravel/contracts-only/probe.php "$consumer/vendor/autoload.php"
+
+  complete:
+    if: always()
+    needs: [test, adapters, application-changes, application-hosts]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check all required and selected jobs
+        shell: bash
+        env:
+          TESTS: ${{ needs.test.result }}
+          ADAPTERS: ${{ needs.adapters.result }}
+          SELECTOR: ${{ needs.application-changes.result }}
+          RUN_HOSTS: ${{ needs.application-changes.outputs.run }}
+          HOSTS: ${{ needs.application-hosts.result }}
+        run: |
+          if [[ "$TESTS" != success || "$ADAPTERS" != success || "$SELECTOR" != success ]]; then
+            echo "The library tests, adapter analysis and path selector must all pass." >&2
+            exit 1
+          fi
+
+          if [[ "$RUN_HOSTS" == true && "$HOSTS" == success ]]; then
+            exit 0
+          fi
+          if [[ "$RUN_HOSTS" == false && "$HOSTS" == skipped ]]; then
+            exit 0
+          fi
+          echo "The application hosts must pass when selected and be skipped otherwise." >&2
+          exit 1
