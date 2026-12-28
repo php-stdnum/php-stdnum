@@ -160,7 +160,7 @@ individual tax system. The population register number, a family-card number,
 and other 16-digit tax registrations have different issuing identities. The
 [Directorate General of Taxes](https://www.pajak.go.id/en/get-to-know-coretax/registration/npwp)
 explains that an eligible resident individual uses the NIK as NPWP. This
-source qualifies the possible tax use under Registry and detection. Parsing does not establish
+source qualifies the possible tax use under [Registry and detection](../development/architecture.md#registry-and-detection). Parsing does not establish
 tax registration, eligibility or activation.
 
 - **Register and width.** **SOURCED.** [PP 40/2019, arts. 30–32](https://disdukcapil.endekab.go.id/dukcapil/download-formulir/send/2-regulasi/64-pp-nomor-40-tahun-2019) says “NIK sebagai nomor identitas tunggal” and “NIK terdiri dari 16 (enam belas) digit”. District/city civil registration services issue the domestic number. Article 32 provides for Indonesian missions to issue an equivalent NIK to Indonesian citizens abroad who lack it. Public tests use the compact field. Spaces in explanations are not a separate issued presentation.

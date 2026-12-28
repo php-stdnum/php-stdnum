@@ -180,6 +180,8 @@ Writing a valid string or exact matching object stores `compact()` with leading 
 
 Reading existing formatted text leaves the column unchanged. Explicit reassignment writes canonical text. Reassigning an equivalent value to canonical storage stays clean. Converting a legacy spelling to canonical text may mark the attribute dirty. Bulk writes and raw queries can bypass casts and model events. Validate and canonicalize those values at the write boundary. An application migration must handle legacy integer columns, where leading zeros may already be lost.
 
+Every read of the attribute creates a new value object. To compare two values, compare `compact()`. Some types, such as CNP, also keep the time they were parsed. Two objects with the same canonical text can compare unequal with `==` if those times differ.
+
 Casts read, write and serialize canonical text for every registered type, including payment card and passport numbers. Applications choose whether to persist a value and supply any required encryption or tokenization. Control exposure through model `hidden`/`visible`, response fields, mass assignment and application logging. A masked resource cannot redact a raw model included alongside it.
 
 ## HTTP resources

@@ -37,7 +37,7 @@
 
 **Rule sources**
 
-- Validation and typed failures; shape per ЗРБ чл. 6(2) and the Registry Agency BULSTAT page (Fr-about2.html). «Кодът по БУЛСТАТ на лицата по чл. 3, ал. 1, т. 8 е 13-значен, като първите 9 цифри са кодът на юридическото лице.»
+- [Validation and typed failures](../development/architecture.md#validation-and-typed-failures); shape per ЗРБ чл. 6(2) and the Registry Agency BULSTAT page (Fr-about2.html). «Кодът по БУЛСТАТ на лицата по чл. 3, ал. 1, т. 8 е 13-значен, като първите 9 цифри са кодът на юридическото лице.»
 - [Registry Agency BULSTAT technical page (archived)](https://web.archive.org/web/20150416055434/http://bulstat.registryagency.bg/Fr-about2.html) — Registry Agency (BULSTAT register), archived 2015 (Wayback capture 20150416055434); last verified live 2015/2016. «Контролното число за деветцифровия Единен идентификационен код се изчислява по следния начин: изчислява се сумата: 1*а1+2*а2+3*а3+4*а4+5*а5+6*а6+7*а7+8*а8... остатъкът по модул 11... ако остатъкът е 10, се изчислява сумата…»
 - The [ЕГН rules](#bg-egn-provenance) apply only to that candidate reading of a ten-digit value.
 

@@ -100,8 +100,8 @@ suffixes for every date/sex prefix. An unrepresentable last-digit remainder is
 never mapped to 0; the Czech historical exception is not part of generation.
 Requests with an invalid sex, future/out-of-domain birth date or a reference
 date before 1854 are refused with `InvalidArgumentException` before the PRNG
-is created, consistently with Deterministic generation and time. The common PHP date-range restriction
-also applies. Draw order is optional sex, optional date, suffix.
+is created, consistently with [Deterministic generation and time](../development/architecture.md#deterministic-generation-and-time).
+Draw order is optional sex, optional date, suffix.
 
 Tests use source-constructed vectors and a whole-number alternating digit sum
 independent of both the generator's progression of divisible values and the

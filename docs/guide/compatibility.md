@@ -32,11 +32,25 @@ Composer keeps `^0.6` below 0.7.0, so you decide when to move to the next minor 
 
 ### Write code that survives an update
 
-- **Compare the class and `value()`.** Use `$a::class === $b::class && $a->value() === $b->value()`. The `==` operator also compares internal state. Two `Stdnum\RO\Cnp\Cnp` objects parsed from the same text differ, because each keeps its reference time.
+- **Compare the class and `value()`.** Use `$a::class === $b::class && $a->value() === $b->value()`. The `==` operator also compares internal state. Two `Stdnum\RO\Cnp\Cnp` objects parsed from the same text can differ because each keeps its reference time.
 - **Add a `default` arm to a `match` on an enum.** A minor release can add a case, such as a new failure reason or format.
 - **Decide on `$reason` or the violation code, not on the message.** The wording of exception messages and translations can change. Message keys are part of the promise, including the English phrases that serve as keys in [Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides).
-- **Catch exceptions, do not create them.** Their constructors and factory methods serve the library. `Stdnum\RO\Cnp\Exception\InvalidCnpException` is the only concrete one that you can extend.
+- **Catch exceptions, do not create them.** Their constructors and factory methods serve the library. `Stdnum\RO\Cnp\Exception\InvalidCnpException` is the only concrete one that you can extend. In a class of your own, throw your own exception.
 - **Replace deprecated names.** A deprecated name still works. Its PHPDoc carries `@deprecated` with the replacement, and the [changelog](../../CHANGELOG.md) lists it under Deprecated. A later minor release can remove it. `Stdnum\RO\Cnp\Symfony\CnpConstraint` is different. The package keeps it as a migration guard in v0.6.x. Its constructor throws a `LogicException` naming the replacement. [Migrate old attributes and clear cached metadata](cnp-migration.md#symfony).
+
+### Implement an interface in your application
+
+Use the interfaces in `Stdnum\Contract` in type declarations and `instanceof` checks. Three methods also accept a class of your own.
+
+| Your class implements | It works with |
+| --- | --- |
+| `EncodesBirthDate` | `Stdnum\Semantic\CivilAge::years()` |
+| `Validator` and `EncodesBirthDate`, `EncodesBirthDateCandidates`, `InfersBirthDate` or `EncodesSex` | `Stdnum\Semantic\PersonalRequirements::failure()` |
+| `InvalidReason`, as a string-backed enum | `Stdnum\Localization\ValidationMessages::message()`, which returns its general message for your reason |
+
+The registry lists only the types of this package. Detection, `Stdnum\Integration\IdentifierPresenter`, `Stdnum\EU\Vat::fromNational()` and the framework adapters therefore do not accept your class, even if it implements the same interfaces.
+
+A minor release can add a method to an interface. PHP then stops with an error until your class has the method too. The upgrade steps on this page name the interface.
 
 Contributors apply the [version and compatibility policy](../development/releasing.md#version-and-compatibility-policy).
 

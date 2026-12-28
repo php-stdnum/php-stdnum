@@ -48,7 +48,7 @@ Parsing requires all eleven ASCII digits and checks the ABR equation. [`Abn::fro
 
 - **Strip ASCII whitespace; native `2 3 3 3` grouping; Masked hides every digit.** Project policy. An ABN can belong to a sole trader. Presentation tolerance consistent with ABR's spaced example; the grouping is presentation, not issuance evidence. Labels, prefixes, hyphens and other punctuation are not stripped.
 
-- **Format precedes width, which precedes checksum; over-128-byte input is refused first.** Project policy. Tier-0 reason order; Validation and typed failures's shared `InputBound` refusal, not a national invalidity claim. Exceptions preserve the caller's input through `forInput`; Privacy and disclosure applies.
+- **Format precedes width, which precedes checksum; over-128-byte input is refused first.** Project policy. Tier-0 reason order; [Validation and typed failures](../development/architecture.md#validation-and-typed-failures)'s shared `InputBound` refusal, not a national invalidity claim. Exceptions preserve the caller's input through `forInput`; [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) applies.
 
 - **No mandatory ACN checksum, first-digit/holder whitelist, GST, activity or cancellation gate.** Project policy bounded by SOURCED identity. ABR verifier; ASIC's conditional ABN/ACN explanation; [ABN Lookup FAQ](https://abr.business.gov.au/FAQ/ABNLookup) exposes ABN status and GST registration as separate fields. Structural acceptance includes unallocated values and cannot establish those external facts.
 
@@ -109,9 +109,9 @@ and physical-source fault controls are separate from this finite reality sample.
 
 - **Native separated form `3 3 3`.** SOURCED. Appendix B's express ASIC display convention.
 
-- **ASCII-whitespace compaction; Masked retains first and last characters.** Project policy. Tolerance for the sourced blank-separated form; Privacy and disclosure masking. No label/prefix or punctuation removal.
+- **ASCII-whitespace compaction; Masked retains first and last characters.** Project policy. Tolerance for the sourced blank-separated form; [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) masking. No label/prefix or punctuation removal.
 
-- **Input refusal over 128 bytes; format → length → checksum; safe original-input exceptions.** Project policy. Validation and typed failures, Tier-0, Privacy and disclosure; no national formation claim is made for the resource bound.
+- **Input refusal over 128 bytes; format → length → checksum; safe original-input exceptions.** Project policy. [Validation and typed failures](../development/architecture.md#validation-and-typed-failures), Tier-0, [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure); no national formation claim is made for the resource bound.
 
 - **Company facet.** SOURCED. Current ASIC ACN guidance identifies company registration and issuance; no Tax, Vat or Person facet is inferred.
 
@@ -295,7 +295,7 @@ introduced. Structural parsing proves no authenticity or holder association.
 
 - **Strip ASCII whitespace; native `3 3 3` grouping; Masked retains only first and last characters.** Project policy. ACN's sourced blank-separated convention is reused for ARBN presentation. The ARBN formula attachment does not itself mandate its printing style. Labels/prefixes and punctuation are not stripped.
 
-- **128-byte resource refusal; format → width → control; safe caller-input exceptions.** Project policy. Shared Validation and typed failures, Tier-0 and Privacy and disclosure contracts, not national allocation rules.
+- **128-byte resource refusal; format → width → control; safe caller-input exceptions.** Project policy. Shared [Validation and typed failures](../development/architecture.md#validation-and-typed-failures), Tier-0 and [Privacy and disclosure](../development/architecture.md#privacy-and-disclosure) contracts, not national allocation rules.
 
 - **Company facet for registered Australian bodies and foreign companies.** SOURCED. ASIC's ARBN glossary; no Tax, Vat or Person facet is inferred.
 

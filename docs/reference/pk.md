@@ -27,7 +27,7 @@ Adult NADRA citizen number in compact or printed form. No location lookup or che
 
 - **Input presentation.** SOURCED. NADRA's own guide shows five, seven and one digit separated by two ASCII hyphens. FBR's Iris FAQ describes the citizen ID for an individual Pakistani as “13-digits CNIC/NICOP (without dashes)”. The compact form is canonical; accept this or exactly the two printed separators.
 
-- **Application purpose.** SOURCED. FBR uses the CNIC as the NTN/registration number of an enrolled individual. Primary Person and secondary Tax follow Registry and detection. Companies and associations receive distinct seven-digit numbers. A successful parse does not imply enrolment.
+- **Application purpose.** SOURCED. FBR uses the CNIC as the NTN/registration number of an enrolled individual. Primary Person and secondary Tax follow [Registry and detection](../development/architecture.md#registry-and-detection). Companies and associations receive distinct seven-digit numbers. A successful parse does not imply enrolment.
 
 - **Allocation and terminal digit.** UNSOURCED for a universally rejecting allocation rule (`pk-cnic-allocation`). The jurisdiction-supplied TIN sheet, section II, describes five geographic positions, seven family positions and a terminal digit. Its terminal list is 1–9, whereas NADRA's illustrative renewal number ends in zero. The comparison provides no issuer rule for rejecting zero or treating this digit as a checksum. The marker reading adds no series or parity restriction.
 

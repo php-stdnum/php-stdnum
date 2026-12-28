@@ -24,7 +24,8 @@ use Stdnum\Kind;
  * display and detection.
  *
  * Consumed at build time by {@see \Stdnum\Registry\ManifestGenerator} and never
- * reflected on the hot path.
+ * reflected on the hot path. The registry lists only the types of this package, so
+ * the attribute does not register a class of your own.
  */
 #[Attribute(Attribute::TARGET_CLASS)]
 final class NumberType

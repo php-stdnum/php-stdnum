@@ -174,7 +174,7 @@ digit greater than zero. It publishes body weights `9,8,7,6,5,4,3,2` and
 `11 − (sum mod 11)`, with both 10 and 11 replaced by 0. This is an official
 cross-country publication; the Member State publication-approval statement does
 not provide AT's original technical text. Consequently the formula stays
-**CORROBORATED** under Authority and scope, with BMF now a documentary witness independent of
+**CORROBORATED** under [Authority and scope](../development/architecture.md#authority-and-scope), with BMF now a documentary witness independent of
 the oracle lineage and the Wikipedia/Madeira copy.  AT's [2019 NIF
 notice](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Nota_Informativa_20190704_NIF_Gama.aspx),
 re-read 2026-11-05, independently names NIF and says «um número composto por nove
@@ -213,8 +213,8 @@ validator.
 - [Decreto-Lei n.º 14/2013, de 28 de janeiro, art. 4.º n.º 1][source-3] — Diário da República, 1.ª série — N.º 19 — 28 de janeiro de 2013 (Ministério das Finanças), retrieved 2026-07-23 (status: current). «O NIF a atribuir às pessoas singulares, sejam cidadãos nacionais ou estrangeiros, é um número composto por nove dígitos, sendo os oito primeiros sequenciais e o último um dígito de controlo.»
 - [Decreto-Lei n.º 14/2013, arts. 4.º n.º 2, 11.º n.º 3 and 16.º n.º 2][source-4] — Diário da República, consolidated text, version of 31-8-2020 (Ministério das Finanças), retrieved 2026-11-02 (status: current); [art. 13.º n.º 2 of the RNPC regime annexed to Decreto-Lei n.º 129/98](https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1998-34526475) — Diário da República, consolidated text, version of 23-9-2019 (Ministério da Justiça), retrieved 2026-11-02 (status: current).
 - [BMF UID construction rules, November 2020, p. 18](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf); official cross-country publication, retrieved 2026-11-05; national AT technical original not obtained. «PT – Portugiesische UID»; «VAT format» (nine numeric digits)
-- [Decreto-Lei n.º 14/2013, art. 4.º n.º 2 (Registry and detection; class docblock)][source-3] — Diário da República, 1.ª série — N.º 19 — 28 de janeiro de 2013 (Ministério das Finanças), retrieved 2026-07-23 (status: current).
-- [Decreto-Lei n.º 14/2013 art. 11.º(3) and 16.º(2); art. 13.º(2) of the RNPC regime annexed to Decreto-Lei n.º 129/98 (Registry and detection; class docblock)][source-3] — Diário da República, 1.ª série — N.º 19 — 28 de janeiro de 2013 (Ministério das Finanças); art. 11.º n.º 1 quoted as in force: [consolidated text, version of 31-8-2020][source-4], retrieved 2026-11-02. «O NIF das entidades abrangidas pelo regime jurídico do Registo Nacional de Pessoas Coletivas (RNPC) corresponde ao Número de Identificação de Pessoa Coletiva (NIPC) que for atribuído por esta entidade»
+- [Decreto-Lei n.º 14/2013, art. 4.º n.º 2][source-3] (see [Registry and detection](../development/architecture.md#registry-and-detection)) — Diário da República, 1.ª série — N.º 19 — 28 de janeiro de 2013 (Ministério das Finanças), retrieved 2026-07-23 (status: current).
+- [Decreto-Lei n.º 14/2013 art. 11.º(3) and 16.º(2); art. 13.º(2) of the RNPC regime annexed to Decreto-Lei n.º 129/98][source-3] (see [Registry and detection](../development/architecture.md#registry-and-detection)) — Diário da República, 1.ª série — N.º 19 — 28 de janeiro de 2013 (Ministério das Finanças); art. 11.º n.º 1 quoted as in force: [consolidated text, version of 31-8-2020][source-4], retrieved 2026-11-02. «O NIF das entidades abrangidas pelo regime jurídico do Registo Nacional de Pessoas Coletivas (RNPC) corresponde ao Número de Identificação de Pessoa Coletiva (NIPC) que for atribuído por esta entidade»
 
 ### Limits of the evidence
 

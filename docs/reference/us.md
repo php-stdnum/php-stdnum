@@ -113,7 +113,7 @@ classification.** [IRM 21.7.13.2.4 and 21.7.13.5.6.5](https://www.irs.gov/irm/pa
 identifies a reserved 6/7 million series for trust and estate processing and
 describes TEFRA accounts. This rule distinguishes series. It cannot determine
 the holder of a particular nine-digit input across all issuance periods.
-Registry and detection retain the maximal facets `[Tax, Company, Person]`.
+[Registry and detection](../development/architecture.md#registry-and-detection) retain the maximal facets `[Tax, Company, Person]`.
 A hit in the Company or Person scope can belong to a different holder class.
 
 **issued-example limits:** bounded IRS EO-BMF records can establish that issued corporate

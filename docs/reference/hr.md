@@ -177,7 +177,7 @@ The Croatian *osobni identifikacijski broj* (OIB) is used for identification of 
 | tax | issued for it | `Kind::Tax` declared | `HR-PDV77` | «(6) PDV identifikacijski broj je osobni identifikacijski broj (OIB) kojemu se dodaje predznak »HR«.» |
 | vat | issued for it | `Kind::Vat` declared | `HR-PDV77` | «(6) PDV identifikacijski broj je osobni identifikacijski broj (OIB) kojemu se dodaje predznak »HR«.» |
 | company | issued for it | `Kind::Company` declared | `HR-PDV77` | «(6) PDV identifikacijski broj je osobni identifikacijski broj (OIB) kojemu se dodaje predznak »HR«.» |
-| social_security | not issued for it | no `Kind` case (social security is outside the vocabulary, Registry and detection) | `HR-HZZO` | «– brojčanu oznaku matičnog broja osigurane osobe u obveznom zdravstvenom osiguranju (MBO)» |
+| social_security | not issued for it | no `Kind` case (social security is outside the vocabulary, [Registry and detection](../development/architecture.md#registry-and-detection)) | `HR-HZZO` | «– brojčanu oznaku matičnog broja osigurane osobe u obveznom zdravstvenom osiguranju (MBO)» |
 
 | id | issuer | document | retrieved | status | quote that names the identifier |
 |---|---|---|---|---|---|

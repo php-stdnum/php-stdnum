@@ -23,6 +23,9 @@ use Stdnum\Support\InputBound;
  * Stateless DBAL flyweight. Generated subclasses fix identity; no per-column
  * selector, parser options, clock, codec or personal input is kept on the type.
  * The unmarked AbstractPlatform callback arguments hold SQL dialect/schema metadata.
+ *
+ * Use a generated type. For a column with rules of your own, extend Doctrine's
+ * {@see Type} and let a generated type convert the value.
  */
 abstract class AbstractIdentifierType extends Type
 {

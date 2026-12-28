@@ -137,7 +137,7 @@ seven-digit body 1,000,000–9,999,999. Its complete VAT algorithm is
 `R = 11 − (sum mod 11)` with body weights `8,7,6,5,4,3,2`: R=10 yields 0;
 R=11 is invalid; otherwise R is the control. This is an official cross-country
 publication, not FURS's original technical note, so the grade remains
-**CORROBORATED** under Authority and scope. It supplies direct documentary evidence of the
+**CORROBORATED** under [Authority and scope](../development/architecture.md#authority-and-scope). It supplies direct documentary evidence of the
 VAT-specific exceptions, independent of both EMŠO's different rule and the
 python-stdnum lineage. The [FURS tax-register page][source-2]
 and the [jurisdiction-supplied OECD sheet][source-3]
@@ -400,7 +400,7 @@ shared core remain separate and unchanged.
    delimiters. This is Microsoft's historical DLP detection rule. Its P prefix,
    uppercase-letter position, seven-digit suffix and nine-character width each
    reproduce the independently published 2024 `PB` and 2026 `PL` illustrations.
-   WITNESSES (Authority and scope — agreement, not independence): the ministry's 2024
+   WITNESSES ([Authority and scope](../development/architecture.md#authority-and-scope) — agreement, not independence): the ministry's 2024
    explanation and 2026 specimen share one Slovenian-issuer lineage; Microsoft
    is a separate technical publication with unestablished ancestry. Agreement
    is not independent verification of the complete issuing universe.

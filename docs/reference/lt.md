@@ -231,7 +231,7 @@ Lithuania’s Population Register Act, arts. 2(3) and 8, identifies the personal
 - Alphabet: after normalisation the value must be non-empty and all digits, else InvalidFormat. **Sourced**.
 - Length: 12 digits (10-digit sequence + PVM index + check digit) or 9 digits (the code of a legal person registered before 2004-03-14), else InvalidLength. **Sourced (12 digits); sourced, historical (9 digits)**.
 - PVM index: the penultimate digit must be 1 at both lengths, else InvalidComponent. **Sourced (12 digits); sourced, historical, with the reality evidence (9 digits)**. Reality evidence: every one of the 38,827 nine-digit and 137,808 twelve-digit codes in VMI's register carries the index (2026-11-02).
-- Check digit (both lengths): first cyclic weighted remainder unless 10; then shifted weighted remainder, with a second 10 mapped to 0. **Corroborated (Authority and scope: official cross-country publication, no VMI algorithm text obtained)**.
+- Check digit (both lengths): first cyclic weighted remainder unless 10; then shifted weighted remainder, with a second 10 mapped to 0. **Corroborated ([Authority and scope](../development/architecture.md#authority-and-scope): official cross-country publication, no VMI algorithm text obtained)**.
 
 **Rule sources**
 
@@ -242,7 +242,7 @@ Lithuania’s Population Register Act, arts. 2(3) and 8, identifies the personal
 
 ### Limits of the evidence
 
-- **CORROBORATED.** Two-stage mod-11 checksum at both lengths (`lt-vat-checksum`). VMI order 178 current point 23 gives composition, not arithmetic; i.MAS-MMIS v5.0 gives error 32006. BMF November 2020 p. 24 explicitly publishes both VAT formulas: official cross-country evidence, not the issuing body's text under Authority and scope. Shared implementation lineage remains one additional witness. **Open question.** A VMI publication of the PVM check-digit arithmetic itself.
+- **CORROBORATED.** Two-stage mod-11 checksum at both lengths (`lt-vat-checksum`). VMI order 178 current point 23 gives composition, not arithmetic; i.MAS-MMIS v5.0 gives error 32006. BMF November 2020 p. 24 explicitly publishes both VAT formulas: official cross-country evidence, not the issuing body's text under [Authority and scope](../development/architecture.md#authority-and-scope). Shared implementation lineage remains one additional witness. **Open question.** A VMI publication of the PVM check-digit arithmetic itself.
 
 ### Issuance and scope
 

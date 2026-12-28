@@ -44,7 +44,7 @@ for births before the rename. [Liguria Regional Law 1/2026, art. 1](https://lrv.
 - D.M. 23 dicembre 1976, Sistemi di codificazione dei soggetti da iscrivere all'anagrafe tributaria (Gazzetta Ufficiale), the citation of record for the algorithm (month-letter table, art. 5) — D.M. 23 dicembre 1976.
 - D.M. 23 dicembre 1976, Sistemi di codificazione dei soggetti da iscrivere all'anagrafe tributaria (Gazzetta Ufficiale), the citation of record for the algorithm, art. 7 (control-character tables) — D.M. 23 dicembre 1976.
 - D.M. 23 dicembre 1976, Sistemi di codificazione dei soggetti da iscrivere all'anagrafe tributaria (Gazzetta Ufficiale), the citation of record for the algorithm (day+40 female offset, month letters) — D.M. 23 dicembre 1976.
-- D.M. 23 December 1976, Art. 5 (the year as tens and units digits only), as quoted in Deterministic generation and time — D.M. 23 dicembre 1976. «There is no century in a codice fiscale.»
+- The [decree of 23 December 1976, articles 2 and 5](https://www.gazzettaufficiale.it/eli/gu/1976/12/29/345/so/0/sg/pdf#page=3) defines the 16-character codice fiscale for individuals. The birth year contributes only its tens and units digits. The library treats the century as uncertain.
 - Agenzia delle Entrate, Tabella dei codici catastali (T4), and ISTAT report 469 Storico Paesi esteri — Agenzia delle Entrate; ISTAT.
 
 ### Issuance and scope

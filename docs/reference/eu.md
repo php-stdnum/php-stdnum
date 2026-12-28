@@ -180,7 +180,7 @@ The European wrapper routes a prefixed number to its national validator. [Countr
 
 - domain knowledge (BZSt / python-stdnum de/vat) — no document named. «The intracommunity form prefixes `DE`.»
 - BZSt Merkblatt on the USt-IdNr (structure table: "neun, nur Ziffern") — Bundeszentralamt für Steuern (BZSt). «the issuing authority's own structure spec (the BZSt *Merkblatt* on the USt-IdNr) lists Germany as **"neun, nur Ziffern"** (nine, digits only) with no leading-digit constraint»
-- Validation and typed failures; shape per WIdV § 1(1) and AO § 139c(5a). «Die Wirtschafts-Identifikationsnummer enthält an ihrem Ende zusätzlich ein Unterscheidungsmerkmal nach Absatz 5.»
+- [Validation and typed failures](../development/architecture.md#validation-and-typed-failures); shape per WIdV § 1(1) and AO § 139c(5a). «Die Wirtschafts-Identifikationsnummer enthält an ihrem Ende zusätzlich ein Unterscheidungsmerkmal nach Absatz 5.»
 - BZSt Merkblatt on the USt-IdNr (structure table: "neun, nur Ziffern") — lists no leading-digit constraint while the same table states such rules for other states — Bundeszentralamt für Steuern (BZSt).
 - ISO/IEC 7064 MOD 11,10. «The German VAT check digit is the standard **ISO/IEC 7064 MOD 11,10** algorithm over the first eight digits.»
 
