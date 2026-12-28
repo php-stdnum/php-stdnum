@@ -35,6 +35,8 @@ final class Identifier extends Constraint
      *
      * @param array<string, mixed> $options
      * @param list<string>|null $groups
+     * @throws InvalidArgumentException for an unknown selector or a wrong parser option.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     #[HasNamedArguments]
     public function __construct(

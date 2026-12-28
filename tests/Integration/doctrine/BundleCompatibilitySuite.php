@@ -190,6 +190,22 @@ final class BundleCompatibilitySuite extends TestCase
         }
     }
 
+    public function testAnApplicationDecoratorOfTheConnectionFactoryIsKept(): void
+    {
+        $kernel = new Kernel(decoratedFactory: true);
+        try {
+            DecoratedConnectionFactory::$calls = 0;
+            $kernel->boot();
+            $connection = $kernel->getContainer()->get('stdnum.test.connection');
+            $valid = IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid'];
+            self::assertInstanceOf(\Stdnum\RO\Cnp\Cnp::class, $connection->convertToPHPValue($valid, 'stdnum_ro_cnp'));
+            self::assertSame(1, $connection->executeQuery('SELECT 1')->fetchOne());
+            self::assertSame(1, DecoratedConnectionFactory::$calls);
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
     public function testForeignGlobalTypesAreNotOverwrittenBeforeCompilation(): void
     {
         $this->assertForeignTypeIsRetained(false);

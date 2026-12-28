@@ -18,6 +18,40 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 
+/** Stands in for DoctrineBundle's factory: it reads its types when the first connection is created. */
+final class GuardedBundleFactory
+{
+    public function __construct(private readonly mixed $types)
+    {
+    }
+
+    public function createConnection(#[SensitiveParameter] mixed ...$arguments): Connection
+    {
+        $names = $this->types instanceof \Symfony\Contracts\Service\ServiceProviderInterface ? $this->types->getProvidedServices() : $this->types;
+        GuardedFactoryDecorator::$calls[] = 'bundle factory with '.count($names).' types';
+
+        return DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    }
+}
+
+/** An application service around the factory, for example one that adds credentials or tracing. */
+final class GuardedFactoryDecorator
+{
+    /** @var list<string> */
+    public static array $calls = [];
+
+    public function __construct(private readonly object $inner, private readonly string $name = 'decorator')
+    {
+    }
+
+    public function createConnection(#[SensitiveParameter] mixed ...$arguments): Connection
+    {
+        self::$calls[] = $this->name;
+
+        return $this->inner->createConnection(...$arguments);
+    }
+}
+
 beforeEach(function (): void {
     if (! class_exists(ContainerBuilder::class) || ! class_exists(Connection::class)) {
         $this->markTestSkipped('Optional Symfony DependencyInjection and Doctrine DBAL are absent.');
@@ -499,3 +533,124 @@ it('checks the type provider each connection actually uses when the connection i
     'identifier class under another name',
     'configuration substituting its provider',
 ]);
+
+it('guards connections created through decorators of the Doctrine connection factory', function (bool $typeLocator, array $decorators, array $expectedCalls): void {
+    $container = new ContainerBuilder();
+    (new \Stdnum\Symfony\StdnumBundle())->build($container);
+    $container->setParameter('stdnum.doctrine.enabled', true);
+    $map = IdentifierTypeRegistry::typeMap();
+    $container->setParameter('doctrine.dbal.connection_factory.types', $map);
+    $types = $typeLocator
+        ? \Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass::register($container, array_map(static fn (string $class) => new Definition($class), $map))
+        : '%doctrine.dbal.connection_factory.types%';
+    $container->register('doctrine.dbal.connection_factory', GuardedBundleFactory::class)->setArguments([$types]);
+    foreach ($decorators as $id => [$decorated, $priority, $arguments]) {
+        $container->register($id, GuardedFactoryDecorator::class)->setDecoratedService($decorated, null, $priority)->setArguments($arguments);
+    }
+    foreach (['first', 'second'] as $connection) {
+        $container->register($connection, Connection::class)->setPublic(true)
+            ->setFactory([new Reference('doctrine.dbal.connection_factory'), 'createConnection'])
+            ->setArguments([['password' => 'sample'], null, []]);
+    }
+    $container->compile();
+    GuardedFactoryDecorator::$calls = [];
+
+    // The guard stays outermost: a conflicting registration stops the connection before any factory runs.
+    $property = new ReflectionProperty(Type::class, 'typeRegistry');
+    $original = $property->getValue();
+    $property->setValue(null, new TypeRegistry(['stdnum_ro_cnp' => new StringType()]));
+    try {
+        expect(fn () => $container->get('first'))->toThrow(LogicException::class, 'A Doctrine identifier type name is already registered with another class.')
+            ->and(GuardedFactoryDecorator::$calls)->toBe([]);
+    } finally {
+        $property->setValue(null, $original);
+    }
+
+    foreach (['first', 'second'] as $connection) {
+        GuardedFactoryDecorator::$calls = [];
+        expect($container->get($connection)->fetchOne('SELECT 1'))->toBe(1)
+            ->and(GuardedFactoryDecorator::$calls)->toBe([...$expectedCalls, 'bundle factory with '.count($map).' types']);
+        $container->get($connection)->close();
+    }
+})->with(['configured classes' => false, 'type locator' => true])->with([
+    'no decorator' => [[], []],
+    'inner service only' => [['app' => ['doctrine.dbal.connection_factory', 0, [new Reference('.inner')]]], ['decorator']],
+    'inner service after another argument' => [['app' => ['doctrine.dbal.connection_factory', 0, ['$name' => 'named', '$inner' => new Reference('.inner')]]], ['named']],
+    'two decorators' => [[
+        'app.inner_most' => ['doctrine.dbal.connection_factory', 10, [new Reference('.inner'), 'priority 10']],
+        'app.outer_most' => ['doctrine.dbal.connection_factory', 0, [new Reference('.inner'), 'priority 0']],
+    ], ['priority 0', 'priority 10']],
+    'a decorated decorator' => [[
+        'app.base' => ['doctrine.dbal.connection_factory', 0, [new Reference('.inner'), 'base']],
+        'app.around_base' => ['app.base', 0, [new Reference('.inner'), 'around base']],
+    ], ['around base', 'base']],
+]);
+
+it('refuses a foreign type of the bundle factory below a decorator', function (): void {
+    $container = new ContainerBuilder();
+    (new \Stdnum\Symfony\StdnumBundle())->build($container);
+    $container->setParameter('stdnum.doctrine.enabled', true);
+    $map = IdentifierTypeRegistry::typeMap();
+    $container->setParameter('doctrine.dbal.connection_factory.types', $map);
+    $services = array_map(static fn (string $class) => new Definition($class), $map);
+    $services['stdnum_ro_cnp'] = new Definition(StringType::class);
+    $container->register('doctrine.dbal.connection_factory', GuardedBundleFactory::class)
+        ->setArguments([\Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass::register($container, $services)]);
+    $container->register('app', GuardedFactoryDecorator::class)
+        ->setDecoratedService('doctrine.dbal.connection_factory')
+        ->setArguments([new Reference('.inner')]);
+    $container->register('connection', Connection::class)->setPublic(true)
+        ->setFactory([new Reference('doctrine.dbal.connection_factory'), 'createConnection']);
+    $container->compile();
+
+    expect(fn () => $container->get('connection'))
+        ->toThrow(LogicException::class, 'The final Doctrine identifier type configuration is incomplete or conflicting.');
+});
+
+it('refuses a connection factory that replaces the one of the bundle', function (bool $decorated): void {
+    $container = new ContainerBuilder();
+    (new \Stdnum\Symfony\StdnumBundle())->build($container);
+    $container->setParameter('stdnum.doctrine.enabled', true);
+    $container->register('app', GuardedBundleFactory::class)->setArguments([IdentifierTypeRegistry::typeMap()]);
+    $container->setAlias('doctrine.dbal.connection_factory', 'app');
+    if ($decorated) {
+        $container->register('around_app', GuardedFactoryDecorator::class)->setDecoratedService('app')->setArguments([new Reference('.inner')]);
+    }
+    $container->register('connection', Connection::class)->setPublic(true)
+        ->setFactory([new Reference('doctrine.dbal.connection_factory'), 'createConnection']);
+
+    expect(fn () => $container->compile())
+        ->toThrow(LogicException::class, 'The enabled Doctrine integration requires a DoctrineBundle connection factory definition.');
+})->with(['alone' => false, 'with a decorator of its own' => true]);
+
+it('guards a connection that another compiler pass adds next to a decorator', function (): void {
+    $container = new ContainerBuilder();
+    $container->addCompilerPass(new class () implements \Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface {
+        public function process(ContainerBuilder $container): void
+        {
+            $container->register('added', Connection::class)->setPublic(true)
+                ->setFactory([new Reference('doctrine.dbal.connection_factory'), 'createConnection']);
+        }
+    }, \Symfony\Component\DependencyInjection\Compiler\PassConfig::TYPE_OPTIMIZE);
+    (new \Stdnum\Symfony\StdnumBundle())->build($container);
+    $container->setParameter('stdnum.doctrine.enabled', true);
+    $container->register('doctrine.dbal.connection_factory', GuardedBundleFactory::class)->setPublic(true)
+        ->setArguments([IdentifierTypeRegistry::typeMap()]);
+    $container->register('app', GuardedFactoryDecorator::class)
+        ->setDecoratedService('doctrine.dbal.connection_factory')
+        ->setArguments([new Reference('.inner')]);
+    $container->register('first', Connection::class)->setPublic(true)
+        ->setFactory([new Reference('doctrine.dbal.connection_factory'), 'createConnection']);
+    $container->compile();
+    GuardedFactoryDecorator::$calls = [];
+
+    $property = new ReflectionProperty(Type::class, 'typeRegistry');
+    $original = $property->getValue();
+    $property->setValue(null, new TypeRegistry(['stdnum_ro_cnp' => new StringType()]));
+    try {
+        expect(fn () => $container->get('added'))->toThrow(LogicException::class, 'A Doctrine identifier type name is already registered with another class.')
+            ->and(GuardedFactoryDecorator::$calls)->toBe([]);
+    } finally {
+        $property->setValue(null, $original);
+    }
+});

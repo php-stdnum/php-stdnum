@@ -14,6 +14,7 @@ use Stdnum\Doctrine\IdentifierTypeRegistry;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Registry\Registry;
 use Stdnum\Symfony\DependencyInjection\StdnumExtension;
+use Stdnum\Tests\Integration\DoctrineApplication\DecoratedConnectionFactory;
 use Stdnum\Tests\Integration\DoctrineApplication\IdentifierRecord;
 use Stdnum\Tests\Integration\DoctrineApplication\Kernel;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
@@ -80,6 +81,27 @@ it('preserves unprocessed DoctrineBundle configuration fragments when prepending
     ]);
 });
 
+it('reads a column when DoctrineBundle lists only the generated type the application maps', function (): void {
+    // A fresh process, because other tests register every type in the shared registry.
+    $source = 'require '.var_export(__DIR__.'/bootstrap.php', true).'; require '.var_export(__DIR__.'/Kernel.php', true).';'.<<<'PHP'
+        $kernel = new Stdnum\Tests\Integration\DoctrineApplication\Kernel(singleType: true);
+        $kernel->boot();
+        $connection = $kernel->getContainer()->get('stdnum.test.connection');
+        $connection->executeStatement('CREATE TABLE customers (identifier VARCHAR(128))');
+        $connection->insert('customers', ['identifier' => '2700925426704'], ['identifier' => 'stdnum_ro_cnp']);
+        $identifier = $connection->convertToPHPValue($connection->fetchOne('SELECT identifier FROM customers'), 'stdnum_ro_cnp');
+        try {
+            $connection->convertToPHPValue(null, 'stdnum_eu_vat');
+            $other = 'registered';
+        } catch (Doctrine\DBAL\Exception) {
+            $other = 'unknown';
+        }
+        echo json_encode([$identifier::class, $identifier->value(), $other]);
+        PHP;
+    expect(json_decode(\Stdnum\Tests\Differential\Arm::runPhp($source), true, flags: JSON_THROW_ON_ERROR))
+        ->toBe([\Stdnum\RO\Cnp\Cnp::class, '2700925426704', 'unknown']);
+});
+
 it('refuses a foreign global type before Bundle compilation without overriding the instance', function (): void {
     IdentifierTypeRegistry::registerAll();
     $original = Type::getType('stdnum_ro_cnp');
@@ -143,6 +165,34 @@ it('refuses a foreign global type registered after compilation before first conn
         Type::getTypeRegistry()->override('stdnum_ro_cnp', $foreign);
         expect(fn () => $kernel->getContainer()->get('stdnum.test.connection')->executeQuery('SELECT 1'))->toThrow(LogicException::class);
         expect(Type::getType('stdnum_ro_cnp'))->toBe($foreign);
+    } finally {
+        Type::getTypeRegistry()->override('stdnum_ro_cnp', $original);
+        $kernel->shutdown();
+    }
+});
+
+it('keeps an application decorator of the connection factory behind the guard', function (): void {
+    $kernel = new Kernel(decoratedFactory: true);
+    try {
+        DecoratedConnectionFactory::$calls = 0;
+        $kernel->boot();
+        $connection = $kernel->getContainer()->get('stdnum.test.connection');
+        $valid = IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid'];
+        expect($connection->executeQuery('SELECT 1')->fetchOne())->toBe(1);
+        expect($connection->convertToPHPValue($valid, 'stdnum_ro_cnp'))->toBeInstanceOf(\Stdnum\RO\Cnp\Cnp::class);
+        expect(DecoratedConnectionFactory::$calls)->toBe(1);
+    } finally {
+        $kernel->shutdown();
+    }
+
+    $original = Type::getType('stdnum_ro_cnp');
+    $kernel = new Kernel(deferConnections: true, decoratedFactory: true);
+    try {
+        $kernel->boot();
+        Type::getTypeRegistry()->override('stdnum_ro_cnp', new StringType());
+        DecoratedConnectionFactory::$calls = 0;
+        expect(fn () => $kernel->getContainer()->get('stdnum.test.connection')->executeQuery('SELECT 1'))->toThrow(LogicException::class);
+        expect(DecoratedConnectionFactory::$calls)->toBe(0);
     } finally {
         Type::getTypeRegistry()->override('stdnum_ro_cnp', $original);
         $kernel->shutdown();

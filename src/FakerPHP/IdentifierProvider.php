@@ -21,27 +21,30 @@ final class IdentifierProvider
      * The selector must already be a string. FakerPHP invokes formatters from
      * a coercive caller, so a string type declaration would convert objects.
      *
-     * @throws InvalidArgumentException for invalid selectors or native generation refusals
+     * @throws InvalidArgumentException for an unknown selector, a type without a generator or a native generation refusal
      * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
      */
     public function stdnumIdentifier(#[\SensitiveParameter] mixed $selector, ?int $seed = null, ?DateTimeImmutable $now = null): Fakeable
     {
+        $entry = null;
         if (is_string($selector)) {
             try {
                 $entry = Registry::resolve($selector);
             } catch (InvalidArgumentException) {
                 // Keep the rejected selector out of the public exception chain.
-                $entry = null;
-            }
-            if ($entry !== null && $entry['id'] === $selector && is_subclass_of($entry['class'], Fakeable::class)) {
-                // The native contract fixes these names across differing parameter positions.
-                /** @var \Closure(?int $seed, ?DateTimeImmutable $now): Fakeable $generate */
-                $generate = $entry['class']::fake(...);
-
-                return $generate(seed: $seed, now: $now);
             }
         }
+        if ($entry === null || $entry['id'] !== $selector) {
+            throw new InvalidArgumentException('Unknown identifier selector. Use an exact canonical ID string such as "ro.cnp".');
+        }
+        if (! is_subclass_of($entry['class'], Fakeable::class)) {
+            throw new InvalidArgumentException(sprintf('The identifier type "%s" has no generator.', $entry['id']));
+        }
 
-        throw new InvalidArgumentException('A canonical selector with native generation support is required.');
+        // The native contract fixes these names across differing parameter positions.
+        /** @var \Closure(?int $seed, ?DateTimeImmutable $now): Fakeable $generate */
+        $generate = $entry['class']::fake(...);
+
+        return $generate(seed: $seed, now: $now);
     }
 }

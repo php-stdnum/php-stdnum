@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
 
 /**
- * Leave DoctrineBundle's concrete factory service intact; guard its connection callbacks.
+ * Leave DoctrineBundle's concrete factory service and its decorators intact; guard their connection callbacks.
  *
  * @internal
  */
@@ -27,7 +27,21 @@ final class GuardConnectionFactoriesPass implements CompilerPassInterface
         if (! $container->hasParameter('stdnum.doctrine.enabled') || $container->getParameter('stdnum.doctrine.enabled') !== true) {
             return;
         }
-        $factoryDefinition = $container->findDefinition('doctrine.dbal.connection_factory');
+        $bundleId = $calledId = 'doctrine.dbal.connection_factory';
+        while ($container->hasAlias($calledId)) {
+            $calledId = (string) $container->getAlias($calledId);
+        }
+        // Connections call the outermost decorator, while the types belong to the factory it finally decorates.
+        $factoryDefinition = $container->getDefinition($calledId);
+        $decorated = false;
+        while (is_array($decorator = $factoryDefinition->getTag('container.decorator')[0] ?? null) && is_string($decorator['inner'] ?? null)) {
+            $decorated = $decorated || ($decorator['id'] ?? null) === $bundleId;
+            $factoryDefinition = $container->findDefinition($decorator['inner']);
+        }
+        if ($calledId !== $bundleId && ! $decorated) {
+            // Another service took over the ID through an alias, and nothing shows that it registers the types.
+            throw new LogicException('The enabled Doctrine integration requires a DoctrineBundle connection factory definition.');
+        }
         $typesArgument = $factoryDefinition->getArgument(0);
         if ($typesArgument instanceof Reference) {
             $this->guardConnectionProviders($container);
@@ -43,7 +57,7 @@ final class GuardConnectionFactoriesPass implements CompilerPassInterface
         $guarded = 0;
         foreach ($container->getDefinitions() as $definition) {
             $factory = $definition->getFactory();
-            if (! is_array($factory) || ! ($factory[0] ?? null) instanceof Reference || (string) $factory[0] !== 'doctrine.dbal.connection_factory' || ($factory[1] ?? null) !== 'createConnection') {
+            if (! is_array($factory) || ! ($factory[0] ?? null) instanceof Reference || ! in_array((string) $factory[0], [$bundleId, $calledId], true) || ($factory[1] ?? null) !== 'createConnection') {
                 continue;
             }
             $definition->setFactory([new Reference($guardId), 'createConnection']);
@@ -52,7 +66,7 @@ final class GuardConnectionFactoriesPass implements CompilerPassInterface
         if ($guarded === 0) {
             throw new LogicException('The enabled Doctrine integration requires a DoctrineBundle connection factory definition.');
         }
-        $container->setDefinition($guardId, new Definition(IdentifierConnectionFactory::class, [new Reference('doctrine.dbal.connection_factory'), $typesArgument]));
+        $container->setDefinition($guardId, new Definition(IdentifierConnectionFactory::class, [new Reference($calledId), $typesArgument]));
     }
 
     private function guardConnectionProviders(#[\SensitiveParameter] ContainerBuilder $container): void

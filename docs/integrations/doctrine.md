@@ -34,9 +34,42 @@ private ?Cnp $identifier = null;
 
 Find the type in the [selector inventory](../../IDENTIFIERS.md) or [identifier catalogue](https://php-stdnum.org/identifiers.html). Names derive from stable selectors. For example, `ro.cnp` maps to `stdnum_ro_cnp`, and `eu.vat` to `stdnum_eu_vat`. `typeMap()` returns all name/class pairs even without DBAL installed. `assertCompatible()` checks existing registrations. `registerAll()` verifies the whole mapping before registration and preserves existing instances with the expected mappings. A conflicting name or class raises a configuration error. Both registry methods accept an optional `Doctrine\DBAL\Types\TypeRegistry` for an isolated registry. Generated classes such as `Stdnum\Doctrine\Types\Generated\RoCnpType` expose both the DBAL name (`TYPE_NAME`) and selector (`TYPE_ID`). On DBAL 4.6, inspecting registrations can resolve lazy types during iteration. [Generated type map](../../resources/doctrine/types.generated.php) · [DBAL type registry](https://github.com/doctrine/dbal/blob/1b56fbfb22704712786fea81ff4bb156fcc6427e/src/Types/TypeRegistry.php)
 
+### Register only the types you map
+
+`registerAll()` creates every registered type at bootstrap. An application that maps a few identifiers can register just those types under their generated names. Every tested DBAL and ORM version accepts this.
+
+```php
+use Doctrine\DBAL\Types\Type;
+use Stdnum\Doctrine\Types\Generated\RoCnpType;
+
+Type::addType(RoCnpType::TYPE_NAME, RoCnpType::class);
+```
+
+DBAL 4.6 deprecates `Type::addType()`. There you can give the connection its own provider. DBAL then creates the type when a column first needs it. Use this with DBAL alone or with ORM 3.8, because ORM 3.7 reads only the shared registry.
+
+```php
+use Doctrine\DBAL\Configuration;
+use Doctrine\DBAL\DriverManager;
+use Doctrine\DBAL\Types\TypeRegistry;
+use Stdnum\Doctrine\Types\Generated\RoCnpType;
+
+$configuration = new Configuration();
+$configuration->setTypeProvider(new TypeRegistry([RoCnpType::TYPE_NAME => RoCnpType::class]));
+$connection = DriverManager::getConnection($parameters, $configuration);
+```
+
+In a Symfony application, keep `stdnum.doctrine.enabled` off and list the types in the DoctrineBundle configuration.
+
+```yaml
+doctrine:
+    dbal:
+        types:
+            stdnum_ro_cnp: Stdnum\Doctrine\Types\Generated\RoCnpType
+```
+
 ## Read and write values
 
-The default SQL declaration is `VARCHAR(128)`. Write a valid string or an object of the exact selected class. Reads restore the same type. Null converts to null in either direction and the database enforces `NOT NULL`. Empty or invalid strings, incorrect PHP types and different identifier classes raise `IdentifierConversionException`. This exception extends DBAL’s `ConversionException`. Symfony’s `MapEntity` resolver can therefore treat a malformed lookup as an absent entity. Corrupt stored values still fail during typed hydration. When `MapEntity` hydrates such a row, it can likewise answer 404, as it does for DBAL's own types. Direct conversions still raise the exception. All registered types support canonical text conversion. The application controls storage, access, encryption or tokenization, including for PANs and passports.
+The default SQL declaration is `VARCHAR(128)`. Give a `CHAR` column exactly the length of the identifier. Some databases return a wider one padded with blanks, and most types refuse those. Write a valid string or an object of the exact selected class. Reads restore the same type. Null converts to null in either direction and the database enforces `NOT NULL`. Empty or invalid strings, incorrect PHP types and different identifier classes raise `IdentifierConversionException`. This exception extends DBAL’s `ConversionException`. Symfony’s `MapEntity` resolver can therefore treat a malformed lookup as an absent entity. Corrupt stored values still fail during typed hydration. When `MapEntity` hydrates such a row, it can likewise answer 404, as it does for DBAL's own types. Direct conversions still raise the exception. All registered types support canonical text conversion. The application controls storage, access, encryption or tokenization, including for PANs and passports.
 
 Entity hydration converts mapped identifier properties to their registered classes. Raw DBAL fetches return driver scalars. ORM scalar projections, including `getScalarResult()`, can return plain text depending on the projection and hydration mode. Request conversion when consuming such results, and bind the type explicitly for query parameters. The following fragments assume a DBAL connection, a stored string and an ORM query with an `:identifier` parameter.
 
@@ -129,7 +162,9 @@ stdnum:
         enabled: true
 ```
 
-The bundle supplies the generated mappings. A guard checks the effective type registrations before connection creation to catch global or application configuration conflicts. This includes tagged overrides and nonshared type services. The original factory creates each connection. An explicitly enabled integration requires DBAL and an active DoctrineBundle. The standard connection-local provider generated by DoctrineBundle is checked against the same effective registrations. At connection creation, the guard checks the effective provider for wrong-class resolution and prohibited aliases, including providers set later in container compilation. The container rejects custom per-connection type providers detected during compilation. If one omits a registration, DBAL can report an unknown type during conversion. [DoctrineBundle type registration](https://github.com/doctrine/DoctrineBundle/blob/467740778a47d0bb9833dd94ee5d4e5151f7c70f/src/DependencyInjection/Compiler/RegisterDbalTypePass.php#L254) · [Connection factory](https://github.com/doctrine/DoctrineBundle/blob/467740778a47d0bb9833dd94ee5d4e5151f7c70f/src/ConnectionFactory.php#L176)
+The bundle supplies the generated mappings. A guard checks the effective type registrations before connection creation to catch global or application configuration conflicts. This includes tagged overrides and nonshared type services. The original factory creates each connection, and services that decorate `doctrine.dbal.connection_factory` keep working. An explicitly enabled integration requires DBAL and an active DoctrineBundle. The standard connection-local provider generated by DoctrineBundle is checked against the same effective registrations. At connection creation, the guard checks the effective provider for wrong-class resolution and prohibited aliases, including providers set later in container compilation. The container rejects custom per-connection type providers detected during compilation. If one omits a registration, DBAL can report an unknown type during conversion. [DoctrineBundle type registration](https://github.com/doctrine/DoctrineBundle/blob/467740778a47d0bb9833dd94ee5d4e5151f7c70f/src/DependencyInjection/Compiler/RegisterDbalTypePass.php#L254) · [Connection factory](https://github.com/doctrine/DoctrineBundle/blob/467740778a47d0bb9833dd94ee5d4e5151f7c70f/src/ConnectionFactory.php#L176)
+
+Before it returns a connection, the integration creates and checks every registered type and every DBAL type that the application configures or tags. If you map only a few identifiers, [list just those types](#register-only-the-types-you-map) and leave the integration off.
 
 DoctrineBundle 2 works with Symfony 6.4/7.x. On PHP 8.4+, set `doctrine.orm.enable_native_lazy_objects: true` when using native lazy objects, including with VarExporter 8.x. DoctrineBundle 3 requires PHP 8.4+, enables native lazy objects and uses DBAL 4. The tested Symfony 8.1 configuration uses Bundle 3. With DoctrineBundle 2.19.4 and DBAL 4.6, the bundle’s connection factory can emit a deprecation for `Type::hasType()` during registration.
 

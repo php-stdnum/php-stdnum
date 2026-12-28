@@ -9,6 +9,7 @@ declare(strict_types=1);
 use Composer\InstalledVersions;
 use Faker\Factory;
 use Faker\Generator;
+use Stdnum\CH\Ahv;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\EU\Vat;
@@ -83,7 +84,7 @@ $unsupported = [];
 $selectors = [];
 $nativeCount = 0;
 $digest = hash_init('sha256');
-$refusalMessage = 'A canonical selector with native generation support is required.';
+$refusalMessage = 'Unknown identifier selector. Use an exact canonical ID string such as "ro.cnp".';
 foreach (Registry::all() as $entry) {
     $id = $entry['id'];
     $class = $entry['class'];
@@ -95,7 +96,7 @@ foreach (Registry::all() as $entry) {
         $expectedNext = mt_rand();
         $faker->seed(128);
         $error = refusal(fn () => $faker->stdnumIdentifier($id), InvalidArgumentException::class);
-        verify($error->getMessage() === $refusalMessage && mt_rand() === $expectedNext, 'unsupported before draw '.$id);
+        verify($error->getMessage() === "The identifier type \"{$id}\" has no generator." && $error->getPrevious() === null && mt_rand() === $expectedNext, 'unsupported before draw '.$id);
 
         continue;
     }
@@ -152,7 +153,7 @@ $resource = fopen('php://memory', 'r+');
 verify(is_resource($resource), 'PHP resource discriminator');
 $privateInput = $faker->stdnumIdentifier('global.payment_card_pan', 24, $now)->compact();
 foreach ([$stringable, $throwing, new SplFileInfo('ro.cnp'), $resource, [], new stdClass(), true, 7, 7.5, null,
-    'RO.CNP', Cnp::class, '\\'.Cnp::class, '', 'unknown.type', "ro.cnp\n", $privateInput] as $input) {
+    'RO.CNP', Cnp::class, '\\'.Cnp::class, 'CH.AHV', Ahv::class, '\\'.Ahv::class, '', 'unknown.type', "ro.cnp\n", $privateInput] as $input) {
     foreach ([$provider, $faker] as $caller) {
         $faker->seed(512);
         $expectedNext = mt_rand();
@@ -222,6 +223,17 @@ foreach (['fr.siren', 'ro.cnp', 'ro.passport', 'global.payment_card_pan'] as $id
         verify(! str_contains(print_r($actual, true), $raw), 'native redacted diagnostics '.$id);
     }
 }
+
+// unique() needs another value to move on to: three BRN examples allow three calls, a repeated seed only one.
+$faker->seed(40);
+$small = [];
+for ($call = 1; $call <= 3; $call++) {
+    $small[] = $faker->unique(reset: $call === 1, maxRetries: 200)->stdnumIdentifier('hk.brn')->compact();
+}
+verify(count(array_unique($small)) === 3, 'three unique values of a small domain');
+refusal(fn () => $faker->unique()->stdnumIdentifier('hk.brn'), OverflowException::class);
+$faker->unique()->stdnumIdentifier('ro.cnp', seed: 7, now: $now);
+refusal(fn () => $faker->unique()->stdnumIdentifier('ro.cnp', seed: 7, now: $now), OverflowException::class);
 
 echo json_encode([
     'php' => PHP_VERSION, 'fakerphp' => InstalledVersions::getPrettyVersion('fakerphp/faker'),

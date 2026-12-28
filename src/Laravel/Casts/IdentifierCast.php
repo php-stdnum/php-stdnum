@@ -11,6 +11,7 @@ namespace Stdnum\Laravel\Casts;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes;
 use Illuminate\Database\Eloquent\Model;
+use InvalidArgumentException;
 use Stdnum\Contract\Validator;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Integration\InputTypeException;
@@ -29,8 +30,16 @@ final readonly class IdentifierCast implements CastsAttributes, SerializesCastab
 
     private IdentifierCodec $codec;
 
+    /**
+     * @throws InvalidArgumentException for an unknown selector or a second argument.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
     public function __construct(string $type)
     {
+        // Eloquent passes every comma-separated argument, and PHP drops the surplus silently.
+        if (func_num_args() > 1) {
+            throw new InvalidArgumentException('IdentifierCast accepts only a registered identifier selector.');
+        }
         $this->withoutObjectCaching = true;
         $this->codec = new IdentifierCodec($type);
     }
