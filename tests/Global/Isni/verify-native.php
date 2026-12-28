@@ -62,6 +62,7 @@ $assert($number->format(Stdnum\Global\IsniFormat::Separated) === '1422 4586 3573
 $assert($number->format(Stdnum\Global\IsniFormat::Printed) === 'ISNI 1422 4586 3573 0476', 'source printed grouping');
 $assert($number->format(Stdnum\Global\IsniFormat::Masked) === '1**************6', 'native privacy mask');
 $assert((string) $number === '1422458635730476' && json_encode($number) === '"1422458635730476"', 'canonical core disclosure');
+$assert(in_array('global.isni', array_column(Stdnum\Registry\Registry::all(), 'id'), true), 'registered type');
 $presenter = new Stdnum\Integration\IdentifierPresenter();
 $assert($presenter->present($number, 'masked') === '1**************6', 'selected HTTP mask');
 $assert($presenter->present($number) === '1422458635730476' && $presenter->present($number, 'canonical') === '1422458635730476', 'canonical HTTP output');

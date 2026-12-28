@@ -4,9 +4,11 @@
 from pathlib import Path
 import importlib.util
 import fcntl
+import io
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -63,6 +65,146 @@ class StorageTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'exited 7'):
             storage.checked_run([sys.executable, '-c', 'print("failure");raise SystemExit(7)'], work, env, work / 'failed.log')
         self.assertFalse(json.loads((work / 'failed.log.status.json').read_text())['passed'])
+
+    def test_a_failure_report_shows_its_cause_its_log_and_its_signal(self):
+        work, env = self.environment()
+        log = work / 'killed.log'
+        with self.assertRaises(storage.CommandError) as failure:
+            storage.checked_run([sys.executable, '-c', 'import os;print("reason", flush=True);os.kill(os.getpid(), 9)'], work, env, log)
+        self.assertFalse(json.loads((work / 'killed.log.status.json').read_text())['passed'])
+        failure.exception.__cause__ = RuntimeError('also failed')
+        with patch('sys.stderr', new_callable=io.StringIO) as output:
+            storage.report_failure(failure.exception)
+        self.assertEqual(f'also failed\nreason\nCommand was stopped by signal 9 (Killed); see {log}\n', output.getvalue())
+
+    def test_a_command_line_exits_with_1_after_a_reported_failure(self):
+        work, env = self.environment()
+        log = work / 'command.log'
+        for status, expected in [(0, (0, 'reason\n', '')), (7, (1, '', f'reason\nCommand exited 7; see {log}\n'))]:
+            with self.subTest(status=status):
+                process = subprocess.run([sys.executable, str(MODULE), 'command', '--cwd', str(work), '--log', str(log), '--',
+                                          sys.executable, '-c', f'print("reason");raise SystemExit({status})'], env=env, capture_output=True, text=True)
+                self.assertEqual(expected, (process.returncode, process.stdout, process.stderr))
+
+    def interruptible(self, name, mode='', ignored=''):
+        """Start a command line whose child has a worker that ignores SIGTERM.
+
+        A stubborn child ignores SIGTERM too. A silent one closes its output. A nested one runs below a second command line.
+        """
+        work = self.root / 'sessions' / name
+        program = self.base / (name + '.py')
+        program.write_text('''import importlib.util, signal, sys
+from pathlib import Path
+helper, work, root, mode, ignored = sys.argv[1:]
+for number in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+    signal.signal(number, signal.SIG_IGN if number.name == ignored else signal.SIG_DFL)
+spec = importlib.util.spec_from_file_location('verification_storage', helper)
+storage = importlib.util.module_from_spec(spec); spec.loader.exec_module(storage)
+child = """import os, signal, subprocess, sys, time
+stubborn = 'import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); print(1, flush=True); time.sleep(60)'
+worker = subprocess.Popen([sys.executable, '-c', stubborn], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+worker.stdout.readline()
+if sys.argv[1] == 'stubborn': signal.signal(signal.SIGTERM, signal.SIG_IGN)
+print(os.getpid(), worker.pid, flush=True)
+if sys.argv[1] == 'silent': os.closerange(1, 3)
+time.sleep(60)
+"""
+def main():
+    environment = storage.storage_environment(Path(work), root, reserve_bytes=0)
+    if mode == 'nested':
+        command, log, grace = [sys.executable, *sys.argv[:4], 'stubborn', ignored], 'outer.log', 8
+    else:
+        command, log, grace = [sys.executable, '-c', child, mode], 'child.log', 1
+    storage.checked_run(command, work, environment, Path(work)/log, grace=grace)
+storage.run_command_line(main)
+''')
+        process = subprocess.Popen([sys.executable, str(program), str(MODULE), str(work), str(self.root), mode, ignored],
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.addCleanup(process.communicate)
+        self.addCleanup(process.kill)
+        log = work / 'child.log'
+        deadline = time.monotonic() + 10
+        while not (log.is_file() and log.read_text().endswith('\n')) and process.poll() is None and time.monotonic() < deadline:
+            time.sleep(.02)
+        return process, [int(pid) for pid in log.read_text().split()], log
+
+    def assertStopped(self, pids):
+        def running(pid):
+            try:
+                return (Path('/proc') / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()[0] != 'Z'
+            except (FileNotFoundError, ProcessLookupError):
+                return False
+        deadline = time.monotonic() + 3
+        while any(map(running, pids)) and time.monotonic() < deadline:
+            time.sleep(.02)
+        self.assertEqual([], [pid for pid in pids if running(pid)])
+
+    def test_a_signal_stops_the_children_before_the_command_line(self):
+        for number in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+            with self.subTest(signal=number.name):
+                process, pids, log = self.interruptible(number.name)
+                process.send_signal(number)
+                _, errors = process.communicate(timeout=10)
+                self.assertStopped(pids)
+                self.assertEqual((-number, f'Stopped by {number.name}\n'), (process.returncode, errors))
+                receipt = json.loads(log.with_suffix('.log.status.json').read_text())
+                self.assertFalse(receipt['passed'])
+                self.assertEqual(f'Stopped by {number.name}', receipt['resource_failure'])
+
+    def test_a_second_signal_does_not_interrupt_the_cleanup(self):
+        process, pids, _ = self.interruptible('second', 'stubborn')
+        process.send_signal(signal.SIGTERM)
+        time.sleep(.3)
+        self.assertIsNone(process.poll())
+        process.send_signal(signal.SIGINT)
+        process.communicate(timeout=10)
+        self.assertStopped(pids)
+        self.assertEqual(-signal.SIGTERM, process.returncode)
+
+    def test_an_outer_command_line_waits_until_the_inner_one_stopped_its_children(self):
+        process, pids, _ = self.interruptible('nested', 'nested')
+        process.send_signal(signal.SIGTERM)
+        process.communicate(timeout=15)
+        self.assertStopped(pids)
+        self.assertEqual(-signal.SIGTERM, process.returncode)
+
+    def test_a_signal_stops_a_command_that_closed_its_output(self):
+        process, pids, _ = self.interruptible('silent', 'silent')
+        time.sleep(.5)
+        process.send_signal(signal.SIGTERM)
+        process.communicate(timeout=10)
+        self.assertStopped(pids)
+        self.assertEqual(-signal.SIGTERM, process.returncode)
+
+    def test_a_killed_command_leaves_no_worker_behind(self):
+        work, env = self.environment()
+        source = self.root / 'source'
+        for package in storage.MUTATION_PACKAGES:
+            (source / 'vendor/pestphp' / package).mkdir(parents=True)
+        mutation = storage.mutation_storage_environment(source, work, env)
+        for name, output, environment in [('quiet', 'subprocess.DEVNULL', env), ('writing', 'None', env), ('mutation', 'subprocess.DEVNULL', mutation)]:
+            with self.subTest(worker=name):
+                child = f'''import os, signal, subprocess, sys
+worker = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(20)'], stdout={output}, stderr={output})
+print(worker.pid, flush=True)
+os.kill(os.getpid(), signal.SIGKILL)
+'''
+                log = work / (name + '.log')
+                start = time.monotonic()
+                with self.assertRaisesRegex(storage.CommandError, 'was stopped by signal 9'):
+                    storage.checked_run([sys.executable, '-c', child], work, environment, log)
+                self.assertLess(time.monotonic() - start, 10)
+                self.assertStopped([int(log.read_text())])
+
+    def test_an_ignored_signal_stays_ignored(self):
+        process, pids, _ = self.interruptible('nohup', ignored='SIGHUP')
+        process.send_signal(signal.SIGHUP)
+        time.sleep(.3)
+        self.assertIsNone(process.poll())
+        process.send_signal(signal.SIGTERM)
+        process.communicate(timeout=10)
+        self.assertStopped(pids)
+        self.assertEqual(-signal.SIGTERM, process.returncode)
 
     def test_free_space_reserve_refuses_before_launch(self):
         work, env = self.environment()

@@ -66,11 +66,11 @@ Without a usable Symfony catalogue, literal keys may surface as English messages
 
 Install the framework components your application uses. The table records the combinations exercised by php-stdnum. Upstream projects publish their own support policies.
 
-| Integration | Locally tested combinations | PHP 8.6.0 coverage |
+| Integration | Locally tested combinations | PHP 8.6.1 coverage |
 | --- | --- | --- |
 | [Laravel](../integrations/laravel.md) | Laravel 12 on PHP 8.3–8.5 and Laravel 13 on PHP 8.3–8.6 | Laravel 13.46.0 |
-| [Symfony](../integrations/symfony.md) | Symfony 6.4 and 7.4 on PHP 8.3–8.5, Symfony 8.1 on PHP 8.4–8.5 and Symfony 8.2 on PHP 8.4 | FrameworkBundle, Form and Serializer 8.1.15 |
-| [Doctrine](../integrations/doctrine.md) | DBAL 3.10 and 4.5 on PHP 8.3–8.5, plus DBAL 4.6.0 with ORM 3.8.0, DoctrineBundle 3.4.2 and FrameworkBundle 8.1.15 on PHP 8.4 | DBAL 4.5.1 and ORM 3.8.0 on SQLite |
+| [Symfony](../integrations/symfony.md) | Symfony 6.4 and 7.4 on PHP 8.3–8.5, Symfony 8.1 on PHP 8.4–8.6 and Symfony 8.2 on PHP 8.4 | FrameworkBundle, Form and Serializer 8.1.15 |
+| [Doctrine](../integrations/doctrine.md) | DBAL 3.10 and 4.5 on PHP 8.3–8.5, DBAL 4.5 with ORM 3 on PHP 8.6, plus DBAL 4.6.0 with ORM 3.8.0, DoctrineBundle 3.4.2 and FrameworkBundle 8.1.15 on PHP 8.4 | DBAL 4.5.1 and ORM 3.8.0 on SQLite, without DoctrineBundle |
 | [FakerPHP](../integrations/fakerphp.md) | FakerPHP 1.24.0 and 1.24.1 | Both versions |
 
 The [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy) lists PHP 8.2–8.5 for Laravel 12 and PHP 8.3–8.6 for Laravel 13 (checked December 23, 2026). The [local application matrix](../development/testing.md#local-application-matrix) covers all seven pairs within the library's PHP range. Its extra PHP 8.4 profile checks Laravel 13 with FakerPHP 1.24.1. The [library test jobs](../development/testing.md#ordinary-checks) select individual Illuminate components for development. The core requires no framework.

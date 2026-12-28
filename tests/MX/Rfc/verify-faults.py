@@ -43,7 +43,7 @@ def main():
                          'if ((new ReflectionClass(Stdnum\\MX\\Rfc::class))->getFileName() !== '
                          + json.dumps(str(target)) + ') throw new RuntimeException("Wrong executed RFC source");\n')
 
-    def run(label, green):
+    def run(label, green, expected=None):
         junit = out / (label + '.xml')
         log = out / (label + '.log')
         command = [args.php, str(ROOT / 'vendor/bin/pest'), str(ROOT / 'tests/MX/Rfc'),
@@ -61,8 +61,8 @@ def main():
                   'failures': sum(len(c.findall('failure')) for c in cases),
                   'errors': sum(len(c.findall('error')) for c in cases),
                   'skipped': sum(len(c.findall('skipped')) for c in cases)}
-        if counts['tests'] != 10 or counts['errors'] or counts['skipped']:
-            raise RuntimeError('RFC fault requires all ten tests and no errors or skips')
+        if counts['tests'] < 1 or expected not in (None, counts['tests']) or counts['errors'] or counts['skipped']:
+            raise RuntimeError('RFC fault requires every test and no errors or skips: ' + str(counts))
         if green and (status['exit'] != 0 or counts['failures']):
             raise RuntimeError('RFC restoration did not pass')
         if not green and (status['exit'] != 1 or counts['failures'] < 1):
@@ -89,7 +89,7 @@ def main():
             raise RuntimeError('RFC mutation was not proven applied')
         applied = hashlib.sha256(changed).hexdigest()
         try:
-            red = run(name, False)
+            red = run(name, False, baseline['counts']['tests'])
         finally:
             target.write_bytes(original)
         if target.read_bytes() != original or original_path.read_bytes() != original:

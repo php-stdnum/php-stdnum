@@ -132,6 +132,15 @@ jobs:
           php tests/Global/RfCreditorReference/verify-standalone.php "$PWD" native
           php tests/Global/RfCreditorReference/verify-standalone.php "$PWD" runtime
 
+      - name: Check the test vectors with independent JavaScript readers
+        if: matrix.php == '8.4'
+        run: |
+          shopt -s globstar
+          for reader in tests/**/verify-independent.mjs; do
+            echo "$reader"
+            node "$reader"
+          done
+
       - name: Canadian lexical Faker expectations are up to date
         run: python3 tests/Faker/CaLexical/build-expectations.py --check
 
@@ -158,12 +167,16 @@ jobs:
       - name: Replay public authority corpora offline
         run: php bin/reality-check
 
-      - name: Verify the application matrix and workspace safeguards
+      - name: Verify the integration tools and corpus builders
         if: matrix.php == '8.4'
         run: |
           python3 tests/Integration/test_host_matrix.py &
           hosts=$!
           python3 tests/Integration/test_verification_storage.py
+          python3 tests/Integration/test_host_source_bridge.py
+          python3 tests/Integration/test_composer_mirror.py
+          python3 tests/Integration/test_distribution.py
+          python3 -m unittest discover -s tests/Reality/builders
           wait "$hosts"
 
       - name: Check file licenses
@@ -201,7 +214,7 @@ jobs:
             range="$BASE...$HEAD"
           fi
           changed="$(git diff --no-renames --name-only "$range")"
-          if grep -qE '^(src/|resources/|composer\.json$|\.gitattributes$|tests/Integration/|tests/Contract/TraceSurvey\.php$|tests/RO/Cnp/TestVectors\.php$|\.github/workflows/)' <<< "$changed"; then
+          if grep -qE '^(src/|resources/|composer\.json$|\.gitattributes$|bin/check-junit\.php$|tests/Integration/|tests/Contract/TraceSurvey\.php$|tests/Differential/Arm\.php$|tests/RO/Cnp/TestVectors\.php$|\.github/workflows/)' <<< "$changed"; then
             echo run=true >> "$GITHUB_OUTPUT"
           else
             echo run=false >> "$GITHUB_OUTPUT"
@@ -280,6 +293,7 @@ jobs:
 
       - name: Test standalone Laravel validation rules with contracts only
         run: |
+          set -o pipefail
           consumer="$(mktemp -d "$RUNNER_TEMP/laravel-contracts.XXXXXX")"
           git archive --prefix=package/ HEAD | tar -xf - -C "$consumer"
           cp tests/Integration/laravel/contracts-only/composer.json "$consumer/"

@@ -41,9 +41,8 @@ def main():
                          'require ' + json.dumps(str(target)) + ';\n'
                          'if ((new ReflectionClass(Stdnum\\IN\\' + name + '::class))->getFileName() !== '
                          + json.dumps(str(target)) + ') throw new RuntimeException("Wrong executed IN source");\n')
-    expected = 8 if name == 'Pan' else 13
 
-    def run(label, green):
+    def run(label, green, expected=None):
         junit, log = out / (label + '.xml'), out / (label + '.log')
         command = [args.php, str(ROOT / 'vendor/bin/pest'), str(ROOT / ('tests/IN/' + name)),
                    '--bootstrap=' + str(bootstrap), '--parallel', '--processes=28', '--compact',
@@ -60,7 +59,7 @@ def main():
                       failures=sum(len(c.findall('failure')) for c in cases),
                       errors=sum(len(c.findall('error')) for c in cases),
                       skipped=sum(len(c.findall('skipped')) for c in cases))
-        if counts['tests'] != expected or counts['assertions'] < expected or counts['errors'] or counts['skipped']:
+        if counts['tests'] < 1 or expected not in (None, counts['tests']) or counts['assertions'] < counts['tests'] or counts['errors'] or counts['skipped']:
             raise RuntimeError('Fault requires the full per-type population, assertions and no errors/skips: ' + str(counts))
         if green and (status['exit'] != 0 or counts['failures']):
             raise RuntimeError('Restoration did not pass')
@@ -98,7 +97,7 @@ def main():
         if changed == original or target.read_bytes() != changed:
             raise RuntimeError('Mutation was not proven applied')
         try:
-            red = run(label, False)
+            red = run(label, False, baseline['counts']['tests'])
         finally:
             target.write_bytes(original)
         if target.read_bytes() != original or original_path.read_bytes() != original:

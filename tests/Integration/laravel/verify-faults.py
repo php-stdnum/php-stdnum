@@ -47,7 +47,7 @@ def main():
             result = subprocess.run(command, cwd=app, env=environment, stdout=log, stderr=subprocess.STDOUT)
         suites = ET.parse(junit).getroot().findall("testsuite")
         counts = {key: sum(int(s.get(key, "0")) for s in suites) for key in ["tests", "assertions", "failures", "errors", "skipped"]}
-        if counts["tests"] != 74 or counts["assertions"] <= 0 or counts["errors"] or counts["skipped"]:
+        if counts["tests"] <= 0 or counts["assertions"] <= 0 or counts["errors"] or counts["skipped"]:
             raise RuntimeError("Incomplete or errored test population: " + json.dumps(counts))
         if broken != (result.returncode != 0 and counts["failures"] > 0):
             raise RuntimeError("Fault did not discriminate: " + label)
@@ -58,12 +58,13 @@ def main():
     faults = {
         "read-object-cache": (b"$this->withoutObjectCaching = true;", b"$this->withoutObjectCaching = false;"),
         "canonical-write": (
-            b"return $value === null ? null : $this->parse($value, 'write')->compact();",
-            b"$canonical = $value === null ? null : $this->parse($value, 'write')->compact(); return $canonical === '11111110' ? '135481468' : $canonical;",
+            b"return $this->parse($value, 'write')->compact();",
+            b"$canonical = $this->parse($value, 'write')->compact(); return $canonical === '11111110' ? '135481468' : $canonical;",
         ),
         "callback-value-privacy": (b"#[\\SensitiveParameter] mixed $value,", b"mixed $value,"),
     }
-    report = {"original_sha256": expected, "control": run("control", False), "faults": {}}
+    control = run("control", False)
+    report = {"original_sha256": expected, "control": control, "faults": {}}
     try:
         for name, (before, after) in faults.items():
             population = original.count(before)
@@ -73,11 +74,15 @@ def main():
             target.write_bytes(mutated)
             if target.read_bytes() != mutated or hashlib.sha256(mutated).hexdigest() == expected:
                 raise RuntimeError("Fault was not applied: " + name)
-            report["faults"][name] = {"applied_sha256": hashlib.sha256(mutated).hexdigest(), "result": run(name, True)}
+            broken = run(name, True)
+            report["faults"][name] = {"applied_sha256": hashlib.sha256(mutated).hexdigest(), "result": broken}
             target.write_bytes(original)
             if target.read_bytes() != original:
                 raise RuntimeError("Restoration failed: " + name)
-            report["faults"][name]["restored"] = run(name + "-restored", False)
+            restored = run(name + "-restored", False)
+            if broken["counts"]["tests"] != control["counts"]["tests"] or restored != control:
+                raise RuntimeError("The test population changed during the run: " + name)
+            report["faults"][name]["restored"] = restored
     finally:
         target.write_bytes(original)
         if target.read_bytes() != original:

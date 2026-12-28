@@ -5,10 +5,15 @@ import importlib.util
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
+import shutil
+import signal
+import socket
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 import xml.etree.ElementTree as ET
@@ -60,9 +65,22 @@ class HostMatrixTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, r"without assertions \['second'\]"):
                     host_test_counts(report, configuration)
 
+    def test_host_report_needs_a_test_from_every_configured_suite(self):
+        configuration = ET.fromstring('<phpunit><testsuites><testsuite><file>First.php</file><file>Second.php</file></testsuite></testsuites></phpunit>')
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary)/'junit.xml'
+            for suites in (['First', 'Second'], ['First']):
+                cases = ''.join(f'<testcase class="Tests\\{suite}" name="passes" assertions="1"/>' for suite in suites)
+                report.write_text(f'<testsuites><testsuite tests="{len(suites)}" assertions="{len(suites)}" failures="0" errors="0" skipped="0">{cases}</testsuite></testsuites>')
+                if len(suites) == 2:
+                    self.assertEqual(2, host_test_counts(report, configuration)['tests'])
+                    continue
+                with self.assertRaisesRegex(RuntimeError, r"missing \['Second'\]"):
+                    host_test_counts(report, configuration)
+
     def test_supported_application_population(self):
         rows = host_matrix.graphs()
-        self.assertEqual(51, len(rows))
+        self.assertEqual(53, len(rows))
         expected = {
             f'laravel{major}-php{php}-current': (php, [f'--framework={major}', f'--framework-version={version}'])
             for major, version in [(12, '12.77.0'), (13, '13.46.0')]
@@ -71,8 +89,9 @@ class HostMatrixTests(unittest.TestCase):
         expected['laravel13-php8.6-current'] = ('8.6', ['--framework=13', '--framework-version=13.46.0'])
         expected['laravel13-faker-php8.4'] = ('8.4', ['--framework=13', '--fakerphp=1.24.1'])
         self.assertEqual(expected, {r['name']: (r['php'], r['arguments']) for r in rows if r['kind'] == 'laravel'})
-        self.assertEqual(14, sum(r['kind'] == 'symfony' for r in rows))
-        self.assertEqual(29, sum(r['kind'] == 'doctrine' for r in rows))
+        self.assertEqual(15, sum(r['kind'] == 'symfony' for r in rows))
+        self.assertEqual(30, sum(r['kind'] == 'doctrine' for r in rows))
+        self.assertEqual(['laravel13-php8.6-current', 'current8.1-php8.6', 'orm3-dbal4-php86'], [r['name'] for r in rows if r['php'] == '8.6'])
         self.assertEqual({'symfony', 'doctrine'}, {r['kind'] for r in rows if '--symfony=8.2' in r['arguments']})
 
     def test_measured_hosts_must_match_each_selected_profile(self):
@@ -156,6 +175,68 @@ class HostMatrixTests(unittest.TestCase):
         for backends in [['mariadb', 'pg'], [None, None]]:
             with self.subTest(backends=backends):
                 self.assertEqual(self.concurrent_graph_peak(backends), 2)
+
+
+class CommandLineTests(unittest.TestCase):
+    """Run the real orchestrator with a stand-in for PHP and for the Laravel runner."""
+    hosts = ['laravel12-php8.4-current', 'laravel13-php8.4-current']
+
+    def orchestrate(self, behavior, *arguments):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        source = root/'source/tests/Integration'
+        (source/'laravel').mkdir(parents=True)
+        for name in ['run-host-matrix.py', 'verification_storage.py', 'host_source_bridge.py']:
+            shutil.copy2(Path(__file__).with_name(name), source/name)
+        subprocess.run(['git', 'init', '--quiet', str(root/'source')], check=True)
+        php = root/'php'
+        php.write_text('#!/bin/sh\necho \'["8.4.0",true,true]\'\n')
+        php.chmod(0o755)
+        (source/'laravel/run.py').write_text(f"""import os, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from verification_storage import checked_run, run_command_line
+
+def main():
+    work = Path(next(part for part in sys.argv if part.startswith('--work-dir=')).split('=', 1)[1])
+    work.mkdir()
+    child = 'import os, time; print(os.getpid(), flush=True); ' + {behavior!r}
+    checked_run([sys.executable, '-c', child], work, os.environ.copy(), work/'application.log')
+
+run_command_line(main)
+""")
+        self.work = root/'work'
+        process = subprocess.Popen([sys.executable, str(source/'run-host-matrix.py'), '--work-dir='+str(self.work), '--php84='+str(php),
+                                    *('--only='+name for name in self.hosts), *arguments],
+                                   env=dict(os.environ, STDNUM_VERIFY_ROOT=str(root/'storage')),
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.addCleanup(process.communicate)
+        self.addCleanup(process.kill)
+        return process
+
+    def test_a_signal_stops_the_running_host_and_skips_the_others(self):
+        process = self.orchestrate('time.sleep(240)')
+        log = self.work/self.hosts[0]/'application.log'
+        deadline = time.monotonic()+60
+        while not (log.is_file() and log.read_text().endswith('\n')) and process.poll() is None and time.monotonic() < deadline:
+            time.sleep(.02)
+        child = Path('/proc')/log.read_text().strip()
+        self.assertTrue(child.exists())
+        process.send_signal(signal.SIGTERM)
+        _, errors = process.communicate(timeout=60)
+        self.assertEqual((-signal.SIGTERM, 'Stopped by SIGTERM\n'), (process.returncode, errors))
+        self.assertFalse(child.exists())
+        self.assertFalse((self.work/self.hosts[1]).exists())
+        self.assertFalse((self.work/'execution-summary.json').exists())
+
+    def test_a_failed_host_ends_the_run_and_shows_the_output_of_its_own_command(self):
+        process = self.orchestrate('raise SystemExit("the reason") if "laravel12" in os.getcwd() else time.sleep(240)')
+        output, errors = process.communicate(timeout=60)
+        log = self.work/self.hosts[0]
+        self.assertEqual((1, ''), (process.returncode, output))
+        self.assertRegex(errors, f'^[0-9]+\nthe reason\nCommand exited 1; see {log}/application.log\nCommand exited 1; see {log}.log\n$')
+        self.assertFalse((self.work/'execution-summary.json').exists())
 
 
 class MonitorTests(unittest.TestCase):
@@ -246,7 +327,6 @@ class MonitorTests(unittest.TestCase):
                 env = storage_environment(root/'hosts', root, reserve_bytes=16*1024*1024)
                 db = host_matrix.PrivateDatabases(root/'hosts/db', env, root)
                 db.pg_data.mkdir(parents=True)
-                db.start_timeout = 2
                 db.drain_timeout = .5
                 pidfile = db.pg_data/'postmaster.pid'
                 idle = [sys.executable, '-c', 'import time; time.sleep(240)']
@@ -266,13 +346,16 @@ for _ in range(2400):
     if Path('finish').exists(): break
     time.sleep(.1)
 '''], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-Path('workers').write_text(f'{os.getpid()} {child.pid}')
+Path('started').write_text(f'{os.getpid()} {child.pid}')
+os.replace('started', 'workers')
 if sys.argv[2] == 'crash':
     raise SystemExit(17)  # Helper holds no pipes open.
 try:
     if sys.argv[2] != 'missing':
         pid = sys.argv[3] if sys.argv[2] in ('foreign', 'same-directory') else os.getpid()
-        (Path(sys.argv[1])/'postmaster.pid').write_text(str(pid))
+        with open(Path(sys.argv[1])/'postmaster.pid', 'w') as file:
+            time.sleep(.5)  # A server creates this file before it writes its number.
+            file.write(str(pid))
     while not Path('finish').exists():
         time.sleep(.05)
 finally:
@@ -282,14 +365,17 @@ finally:
 """, db.pg_data, mode, str(sentinel.pid)]
                     ready = [sys.executable, '-c', 'pass']
                     expected = 'ownership mismatch'
+                    # A start that has to time out does so once the processes that it has to stop are running.
+                    overdue = db.work/{'missing': 'workers', 'blocked': 'waiting'}.get(mode, 'never')
+                    clock = mock.Mock(sleep=time.sleep, monotonic=lambda: time.monotonic()+(db.start_timeout+5)*overdue.exists())
                     if mode == 'crash':
                         expected = 'exited 17'
                     elif mode in ('missing', 'blocked'):
                         expected = 'did not become ready'
-                        ready[-1] = 'import os, time; os.close(1); os.close(2); time.sleep(8)'
+                        ready[-1] = 'import os, time; os.close(1); os.close(2); open("waiting", "w").close(); time.sleep(8)'
                     elif mode in ('failed-stop', 'stuck'):
                         expected = 'stop failed' if mode == 'failed-stop' else 'monitor did not finish'
-                    with self.assertRaisesRegex(RuntimeError, expected):
+                    with mock.patch.object(host_matrix, 'time', clock), self.assertRaisesRegex(RuntimeError, expected):
                         with host_matrix.matrix_session(mock.Mock(work=db.work), db):
                             db.launch('pg', server, ready, pidfile, db.pg_data)
                             if mode in ('failed-stop', 'stuck'):
@@ -300,8 +386,13 @@ finally:
                         self.assertIn('timed out', result['resource_failure'])
                     self.assertIsNone(sentinel.poll())
                     self.assertFalse(db.servers['pg'][0].is_alive())
-                    for pid in (db.work/'workers').read_text().split():
-                        self.assertFalse((Path('/proc')/pid).exists())
+                    workers = [Path('/proc')/pid for pid in (db.work/'workers').read_text().split()]
+                    self.assertEqual(2, len(workers))
+                    # The system removes a stopped helper some time after its parent has ended.
+                    deadline = time.monotonic()+10
+                    while any(worker.exists() for worker in workers) and time.monotonic() < deadline:
+                        time.sleep(.05)
+                    self.assertEqual([], [worker for worker in workers if worker.exists()])
                     report = json.loads((db.work/'pg-server.log.status.json').read_text())
                     self.assertFalse(report['passed'])
                     self.assertEqual(17 if mode == 'crash' else 23, report['exit'])
@@ -310,6 +401,31 @@ finally:
                     db.servers['pg'][0].join(5)
                     sentinel.terminate()
                     sentinel.wait(timeout=3)
+
+    @unittest.skipIf(os.geteuid() == 0, 'Database servers refuse to run as root')
+    def test_real_servers_start_and_stop_without_errors_in_their_logs(self):
+        try:
+            socket.socket(socket.AF_UNIX).close()
+        except OSError:
+            self.skipTest('This environment does not allow Unix sockets')
+        pg_bin = Path('/usr/lib/postgresql/16/bin')
+        servers = {'pg': (pg_bin/'initdb').exists(), 'mariadb': shutil.which('mariadb-install-db') is not None}
+        if not any(servers.values()):
+            self.skipTest('No supported database server is installed')
+        for name in [name for name, installed in servers.items() if installed]:
+            # Unix socket paths are limited to 107 bytes, so do not follow TMPDIR.
+            with self.subTest(database=name), tempfile.TemporaryDirectory(dir='/tmp') as folder:
+                root = Path(folder)
+                english = dict(os.environ, LC_ALL='C.UTF-8')
+                env = storage_environment(root/'hosts', root, base=english, reserve_bytes=16*1024*1024)
+                db = host_matrix.PrivateDatabases(root/'db', env, pg_bin)
+                try:
+                    db.start({name})
+                finally:
+                    db.close()
+                log = (db.work/(name+'-server.log')).read_text()
+                self.assertIn('ready', log)
+                self.assertNotRegex(log, "FATAL|ERROR|Can't")
 
     def test_failed_service_stop_prevents_passing(self):
         db, _ = self.database(1)

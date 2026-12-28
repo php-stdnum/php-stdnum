@@ -8,7 +8,7 @@ For a single identifier, start with its tests and independent vectors. For examp
 
 The **CI** workflow runs on pushes to `main` and on pull requests. To run the ordinary checks and all eight application hosts on demand, use **Actions → CI → Run workflow** or `gh workflow run ci.yml --ref main`. [CI workflow](../../.github/workflows/ci.yml)
 
-Use a separate checkout for each 64-bit PHP runtime. The arithmetic reference tests require BCMath and the database tests use PDO SQLite. The library tests install individual Illuminate components. The [application hosts](#framework-hosts) install the full framework separately.
+Use a separate checkout for each 64-bit PHP runtime. Do not put it below a folder named `tests`. Doctrine then reports its own deprecated calls too, and one conversion test fails. The arithmetic reference tests require BCMath and the database tests use PDO SQLite. The library tests install individual Illuminate components. The [application hosts](#framework-hosts) install the full framework separately.
 
 | PHP | Full Pest suite in CI | Additional local full suites |
 | --- | --- | --- |
@@ -130,6 +130,8 @@ From the consumer, run `composer update --no-dev` and `composer check-platform-r
 
 For integration and mutation runs, set `STDNUM_VERIFY_ROOT` to a writable data volume outside the checkout. The default is a sibling directory named `stdnum-verification`. Give each run a fresh workspace under that root. The manager sets child temporary directories, shares download caches and checks available space, inodes and output budgets. Keep incompatible runtimes, dependency graphs and databases separate. Inspect completion status and remove disposable installations after review once child processes have exited. [Workspace manager](../../tests/Integration/verification_storage.py)
 
+After changing a Python tool in `tests/Integration/`, run its test file, for example `python3 tests/Integration/test_host_matrix.py`. The PHP 8.4 job in CI runs the tests of the host runners, workspace manager, package mirror, archive check and corpus builders. The mutation workflow runs the tests of the mutation tools.
+
 ## Behavioral comparisons and authority checks
 
 Two-tree comparisons run each implementation in its own PHP process and verify both source paths. Give the runner a disposable physical baseline. It changes a known location to prove the observation responds and verifies the restored bytes. Compare verdicts, typed reasons, formats, detection order, values and generator state. [Comparison runner](../../tests/Differential/CommonSet/README.md)
@@ -154,7 +156,7 @@ For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a te
 
 ## Framework hosts
 
-CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI has 14 jobs including four library suites, the path selector and adapter analysis.
+CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `bin/check-junit.php`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, `tests/Differential/Arm.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI has 14 jobs including four library suites, the path selector and adapter analysis.
 
 | Application jobs | PHP | Selection |
 | --- | --- | --- |
@@ -163,11 +165,13 @@ CI runs eight representative application hosts on manual dispatch and for each m
 | Symfony | 8.4 | 6.4, 7.4 and 8.2 |
 | Doctrine | 8.4 | Symfony 8.2 and a pinned DBAL 4.6.0 graph on Symfony 8.1 |
 
-The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+
+Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. It compares the installed library with the checkout before and after its tests and refuses a changed, missing or additional file. A deprecation, notice or warning in the application tests fails the host. PHPUnit leaves out diagnostics silenced with `@`, the form in which Symfony and Doctrine announce their deprecations, so a host does not show that an adapter uses a deprecated framework API.
 
 ### Local application matrix
 
-The [local runner](../../tests/Integration/run-host-matrix.py) defines 51 application profiles. Eight cover Laravel, 14 Symfony and 29 Doctrine. The standard Laravel profiles pin 12.77.0 on PHP 8.3–8.5 and 13.46.0 on PHP 8.3–8.6. A separate PHP 8.4 profile resolves Laravel 13 with FakerPHP 1.24.1. CI resolves the requested Laravel majors independently.
+The [local runner](../../tests/Integration/run-host-matrix.py) defines 53 application profiles. Eight cover Laravel, 15 Symfony and 30 Doctrine. The standard Laravel profiles pin 12.77.0 on PHP 8.3–8.5 and 13.46.0 on PHP 8.3–8.6. A separate PHP 8.4 profile resolves Laravel 13 with FakerPHP 1.24.1. On PHP 8.6 there is one Symfony profile with version 8.1, Forms and Serializer, and one Doctrine profile with DBAL 4.5 and ORM 3 on SQLite. CI resolves the requested Laravel majors independently.
 
 For one profile, set up a [workspace](#workspaces) and run the following commands. Use a fresh directory for each run. The runner needs only the selected PHP binaries and their SQLite extensions. Use `--sqlite86` with a directory containing matching `pdo_sqlite.so` and `sqlite3.so` modules if PHP 8.6 does not load them by default.
 
@@ -179,6 +183,8 @@ python3 tests/Integration/run-host-matrix.py \
 ```
 
 Omit `--only` for the full run. Supply `--tooling83`, `--tooling84` and `--tooling85` pointing to compatible development installations for the three separate no-dev consumers. Choose a short work path for the private database sockets. By default Composer uses cached downloads. Audits still require Packagist access. Check `passed` and `complete_matrix` in `execution-summary.json` after successful shutdown. A selected run skips the three consumers and leaves `complete_matrix` false.
+
+A failed host stops the remaining ones. The runner then prints the last lines of the log that explains the failure. The exit status is 1 after a failure and 3 if every host passed but a private database did not stop cleanly. On SIGINT or SIGTERM a runner stops its child processes and databases first and then ends with that signal.
 
 ## Mutation testing
 

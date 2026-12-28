@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Shared, bounded storage for disposable verification; never caches test results."""
+from collections import deque
 from pathlib import Path
 from contextlib import contextmanager
 import argparse
@@ -15,6 +16,7 @@ import shutil
 import signal
 import stat
 import subprocess
+import sys
 import time
 import uuid
 
@@ -23,6 +25,54 @@ IGNORED = {'vendor', 'node_modules', '.git', 'var', 'build', '.pest', '.phpunit.
 MUTATION_STORAGE = 'STDNUM_VERIFY_MUTATION_STORAGE'
 MUTATION_PACKAGES = ('pest','pest-plugin-mutate')
 MOUNTINFO_PATH = Path('/proc/self/mountinfo')
+STOP_SIGNALS = (signal.SIGHUP, signal.SIGINT, signal.SIGTERM)
+
+
+class CommandError(RuntimeError):
+    """A failure whose reason is in a log file."""
+    def __init__(self, message, log):
+        super().__init__(message)
+        self.log = Path(log)
+
+
+class Interrupted(BaseException):
+    """A signal asked this process to stop. Children run in their own sessions and must be stopped first."""
+    def __init__(self, number):
+        super().__init__('Stopped by ' + signal.Signals(number).name)
+        self.number = number
+
+
+def report_failure(error):
+    """Print the end of each log and then the message, because a CI job discards the log file."""
+    if error.__cause__ is not None:
+        report_failure(error.__cause__)
+    if isinstance(error, CommandError) and error.log.is_file():
+        with error.log.open(errors='replace') as log:
+            print(''.join(deque(log, maxlen=60))[-16384:].rstrip(), file=sys.stderr)
+    print(error, file=sys.stderr, flush=True)
+
+
+def run_command_line(main):
+    """Run a command line. Its status is 1 after a reported failure and the signal itself after an interruption."""
+    handled = [number for number in STOP_SIGNALS if signal.getsignal(number) != signal.SIG_IGN]
+
+    def interrupt(number, frame):
+        for each in handled:
+            signal.signal(each, lambda *_: None)  # A second signal must not break the cleanup.
+        raise Interrupted(number)
+
+    try:
+        for number in handled:
+            signal.signal(number, interrupt)
+        main()
+    except (RuntimeError, subprocess.CalledProcessError) as error:
+        report_failure(error)
+        raise SystemExit(1) from error
+    except Interrupted as error:
+        report_failure(error)
+        signal.signal(error.number, signal.SIG_DFL)
+        os.kill(os.getpid(), error.number)
+        raise SystemExit(128 + error.number)  # Reached only if this process cannot receive its own signal.
 
 
 def digest(path):
@@ -281,7 +331,13 @@ def _exited(pid):
     return os.waitid(os.P_PID, pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
 
 
-def _cancel_session(process):
+def _killed(pid, options=0):
+    # Observe the child in the same way. Only a signal can end it without an exit status.
+    state = os.waitid(os.P_PID, pid, os.WEXITED | os.WNOWAIT | options)
+    return state is not None and state.si_code != os.CLD_EXITED
+
+
+def _cancel_session(process, grace):
     # Only the spawning thread waits or signals. Its unreaped child pins
     # the fresh session even if the leader exits before a worker.
     pid = process.pid
@@ -290,15 +346,18 @@ def _cancel_session(process):
         raise RuntimeError('Refusing to stop a non-private process group')
     if not exited:
         os.killpg(pid, signal.SIGTERM)
-        deadline = time.monotonic() + 5
+        deadline = time.monotonic() + grace
         while not _exited(pid) and time.monotonic() < deadline:
             time.sleep(.05)
     # A worker may have closed its pipes and outlived its leader.
     os.killpg(pid, signal.SIGKILL)
 
 
-def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_stderr=False, supervise=None):
-    """Stream capped output; resource failures terminate only this owned process group."""
+def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_stderr=False, supervise=None, grace=5):
+    """Stream capped output; resource failures terminate only this owned process group.
+
+    A child gets SIGTERM and SIGKILL after the grace period. Give one that starts children of its own more time.
+    """
     logfile = Path(logfile)
     allocated_peak = check_budget(environment)
     allocated_final = None
@@ -323,6 +382,8 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
             while selector.get_map() or (supervise and not _exited(process.pid)):
                 if supervise:
                     supervise(process.pid)
+                if _killed(process.pid, os.WNOHANG):
+                    _cancel_session(process, grace)  # A worker can hold the output open.
                 for key, _ in selector.select(.25):
                     block = os.read(key.fileobj.fileno(), 65536)
                     if not block:
@@ -341,6 +402,8 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
                     allocated_peak = max(allocated_peak,allocated)
                 if time.monotonic() - last_size >= 5:
                     last_size = time.monotonic()
+            if _killed(process.pid):  # A command can close its output before it ends.
+                _cancel_session(process, grace)
             if MUTATION_STORAGE in environment:
                 process.wait()
                 allocated_final = check_budget(environment)
@@ -349,16 +412,10 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
                 raise RuntimeError('Command stderr is nonempty; the comparison is not qualified')
         except BaseException as error:
             failure = str(error)
-            if not supervise and process.poll() is None:
-                os.killpg(process.pid, signal.SIGTERM)
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    os.killpg(process.pid, signal.SIGKILL)
             raise
         finally:
-            if supervise and process.returncode is None:
-                _cancel_session(process)
+            if (supervise or failure is not None) and process.returncode is None:
+                _cancel_session(process, grace)
             selector.close()
             process.stdout.close()
             if process.stderr:
@@ -374,7 +431,8 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
                 report.update(peak_sampled_mutation_allocated_bytes=allocated_peak,final_mutation_allocated_bytes=allocated_final)
             logfile.with_suffix(logfile.suffix + '.status.json').write_text(json.dumps(report, indent=2) + '\n')
     if process.returncode:
-        raise RuntimeError(f'Command exited {process.returncode}; see {logfile}')
+        reason = f'exited {code}' if code > 0 else f'was stopped by signal {-code} ({signal.strsignal(-code)})'
+        raise CommandError(f'Command {reason}; see {logfile}', logfile)
     return captured.decode('utf-8', errors='replace')
 
 
@@ -654,7 +712,7 @@ def cleanup_committed(work, source, committed_head, summary):
     return receipt
 
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
     clean = sub.add_parser('cleanup', help='After acceptance and local commit, remove one inactive owned workspace')
@@ -731,3 +789,7 @@ if __name__ == '__main__':
         host.complete_external(result)
         host.close()
         print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    run_command_line(main)

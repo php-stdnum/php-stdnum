@@ -9,8 +9,8 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from host_source_bridge import verify_installed_runtime
-from verification_storage import Workspace, checked_run, runtime_identity
+from host_source_bridge import complete_application_host, verify_installed_runtime
+from verification_storage import Workspace, checked_run, run_command_line, runtime_identity
 
 
 RELEASES = {
@@ -80,12 +80,11 @@ def main():
                                              str(work / 'vendor/autoload.php')]))
         summary = {'passed': True, 'php': runtime['runtime'][0], 'packages': expected,
                    'source_identity': workspace.state['source_identity'], 'audit': audit, 'provider': result}
-        (work / 'result.json').write_text(json.dumps(summary, indent=2) + '\n')
-        workspace.complete(summary)
+        complete_application_host(workspace, summary, receipt)
         print(json.dumps(summary))
     finally:
         workspace.close()
 
 
 if __name__ == '__main__':
-    main()
+    run_command_line(main)

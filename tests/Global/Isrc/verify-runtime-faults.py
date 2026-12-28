@@ -41,7 +41,7 @@ spl_autoload_register(static function (string $class): void {
             if child.returncode == 0:
                 data = json.loads(child.stdout)
                 assert data["passed"] and data["checks"] == 25052 and data["seeds"] == 2010
-                assert data["php"] == {"8.3": "8.3.36", "8.4": "8.4.27", "8.5": "8.5.12"}[version]
+                assert data["php"].startswith(version + ".")
                 assert data["root"] == str(root)
             return child
 

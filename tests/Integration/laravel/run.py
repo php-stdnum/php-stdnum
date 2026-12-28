@@ -19,9 +19,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verification_storage import add_storage_arguments, argument_identity, checked_run, runtime_identity, workspace_from_args
+from verification_storage import add_storage_arguments, argument_identity, checked_run, run_command_line, runtime_identity, workspace_from_args
 from composer_mirror import configure_repository
-from host_source_bridge import complete_application_host, host_test_counts, verify_installed_runtime
+from host_source_bridge import complete_application_host, host_test_counts, require_clean_report, verify_installed_runtime
 
 
 def run(command, cwd, environment, logfile):
@@ -117,6 +117,7 @@ def main():
         file.text = str(fixture / file.text)
     xml.write(configuration, encoding="utf-8", xml_declaration=True)
     run([php, str(work / "vendor/bin/paratest"), "-p", str(args.processes), "-c", str(configuration), "--log-junit=" + str(work / "junit.xml")], work, environment, work / "application.log")
+    require_clean_report(php, work, environment)
     counts = host_test_counts(work / "junit.xml", xml)
     # Analyze against this actual framework major, without loading optional Symfony glue.
     analysis = "parameters:\n    level: max\n    paths:\n        - vendor/php-stdnum/php-stdnum/src/Laravel\n        - vendor/php-stdnum/php-stdnum/src/RO/Cnp/Laravel\n    tmpDir: phpstan-cache\n"
@@ -124,9 +125,6 @@ def main():
     run([php, str(work / "vendor/bin/phpstan"), "analyse", "--no-progress", "--memory-limit=1G"], work, environment, work / "phpstan.log")
     run([php, composer, "validate", "--strict"], work, environment, work / "validate.log")
     run([php, composer, "check-platform-reqs"], work, environment, work / "platform.log")
-    for relative, expected in receipt.items():
-        if hashlib.sha256((package / relative).read_bytes()).hexdigest() != expected:
-            raise RuntimeError(f"Tested source changed: {relative}")
     packages = json.loads((work / "vendor/composer/installed.json").read_text())["packages"]
     versions = {p["name"]: p["version"] for p in packages}
     actual_major = versions["laravel/framework"].lstrip("v").split(".")[0]
@@ -140,15 +138,10 @@ def main():
     (work / "dependencies.json").write_text(json.dumps(inventory, indent=2) + "\n")
     source_identity = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode()).hexdigest()
     result = {"php": version, "php_binary": str(Path(php).resolve()), "laravel": versions["laravel/framework"], "framework_constraint": framework_constraint, "console_constraint": args.console_version, "prefer_lowest": args.prefer_lowest, "resolution_command": resolution, "lock_sha256": hashlib.sha256((work / "composer.lock").read_bytes()).hexdigest(), "dependencies": versions, "source_sha256": source_identity, "counts": counts, "source_files": len(receipt), "production_files": production, "types": int(loaded), "sqlite": True, "source": str(installed / "src"), "phpstan": "passed", "platform": "passed", "composer_strict": "passed", "features": ["discovery", "discovery-opt-out", "manual-provider-file", "legacy-coexistence", "validation", "form-request-http", "eloquent-sqlite", "http-resource", "en-ro", "privacy-traces"]}
-    (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     complete_application_host(storage, result, receipt)
     storage.close()
     print(json.dumps(result))
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (RuntimeError, subprocess.CalledProcessError) as error:
-        print(error, file=sys.stderr)
-        sys.exit(1)
+    run_command_line(main)

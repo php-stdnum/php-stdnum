@@ -13,9 +13,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verification_storage import add_storage_arguments, argument_identity, checked_run, runtime_identity, workspace_from_args
+from verification_storage import add_storage_arguments, argument_identity, checked_run, run_command_line, runtime_identity, workspace_from_args
 from composer_mirror import configure_repository
-from host_source_bridge import complete_application_host, host_test_counts, verify_installed_runtime
+from host_source_bridge import complete_application_host, host_test_counts, require_clean_report, verify_installed_runtime
 
 
 def execute(command, cwd, environment, log):
@@ -151,7 +151,7 @@ def main():
         execute(resolution, work, environment, work / "install.log")
         execute([php, composer, "reinstall", "php-stdnum/php-stdnum", "--prefer-dist", "--no-progress", "--no-interaction", "--no-scripts"], work, environment, work / "reinstall.log")
     installed = work / "vendor/php-stdnum/php-stdnum"
-    production = verify_installed_runtime(source, package, installed, receipt)
+    production = len(verify_installed_runtime(source, package, installed, receipt))
     environment["STDNUM_DOCTRINE_ENV"] = str(work)
     environment["STDNUM_DOCTRINE_PACKAGE"] = str(installed)
     if args.database_config:
@@ -177,6 +177,7 @@ def main():
     tree.write(configuration, encoding="unicode", xml_declaration=True)
     runner = [php, str(work / "vendor/bin/paratest"), "-p", str(args.processes)] if args.phpunit else [php, str(work / "vendor/bin/pest"), "--ci", "--parallel", f"--processes={args.processes}", "--compact"]
     execute(runner + ["--configuration=" + str(configuration), "--log-junit=" + str(work / "junit.xml")], fixture, environment, work / "application.log")
+    require_clean_report(php, work, environment)
     counts = host_test_counts(work / "junit.xml", tree)
     analysis = work / "phpstan.neon"
     analysis_paths = [installed / "src/Doctrine"]
@@ -202,17 +203,11 @@ def main():
     versions = {p["name"]: p["version"] for p in packages}
     if args.dbal_only and any(name in versions for name in ["doctrine/orm", "doctrine/migrations", "doctrine/doctrine-bundle", "symfony/framework-bundle"]):
         raise RuntimeError("A standalone DBAL environment pulled an application framework")
-    for relative, digest in receipt.items():
-        if hashlib.sha256((package / relative).read_bytes()).hexdigest() != digest:
-            raise RuntimeError(f"Execution changed the package snapshot: {relative}")
-    for relative, digest in production.items():
-        if hashlib.sha256((installed / relative).read_bytes()).hexdigest() != digest:
-            raise RuntimeError(f"Execution changed the installed source: {relative}")
     lock_digest = hashlib.sha256((work / "composer.lock").read_bytes()).hexdigest()
     result = {"php": version, "php_binary": str(Path(php).resolve()), "dbal_only": args.dbal_only, "bundle": args.bundle, "symfony": args.symfony if args.bundle != "none" else None,
               "prefer_lowest": args.prefer_lowest, "versions": versions, **counts,
               "source_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip(),
-              "source_files": len(receipt), "production_files": len(production), "source_snapshot_sha256": hashlib.sha256(json.dumps(receipt, sort_keys=True).encode()).hexdigest(),
+              "source_files": len(receipt), "production_files": production, "source_snapshot_sha256": hashlib.sha256(json.dumps(receipt, sort_keys=True).encode()).hexdigest(),
               "source": str(installed / "src"), "composer_resolution": "PASS", "composer_strict": "PASS", "platform": "PASS", "lock_sha256": lock_digest,
               "adapter_phpstan": "PASS", "actual_packagist_advisories": 0,
               "features": {"dbal": True, "orm": not args.dbal_only, "migrations": not args.dbal_only, "doctrine_bundle": args.bundle != "none", "sqlite": True},
@@ -221,15 +216,10 @@ def main():
         code = "require 'vendor/autoload.php'; $parameters = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR); $connection = Doctrine\\DBAL\\DriverManager::getConnection($parameters); echo json_encode(['driver' => $parameters['driver'], 'server' => $connection->getNativeConnection()->getAttribute(PDO::ATTR_SERVER_VERSION), 'database' => $parameters['dbname']]), PHP_EOL; $connection->close();"
         result["external_database"] = json.loads(execute([php, "-r", code, str(args.database_config.resolve())], work, environment, work / "external-platform.json"))
     (work / "dependencies.json").write_text(json.dumps(packages, indent=2) + "\n")
-    (work / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     complete_application_host(storage, result, receipt)
     storage.close()
     print(json.dumps(result))
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (RuntimeError, subprocess.CalledProcessError) as error:
-        print(error, file=sys.stderr)
-        sys.exit(1)
+    run_command_line(main)

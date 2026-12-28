@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: MIT
 """Physical hosts bind source bytes and modes."""
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
 
-from host_source_bridge import complete_application_host, qualify_tool_changes, physical_snapshot_identity, verify_installed_runtime
-from verification_storage import digest, signature, source_identity
+from host_source_bridge import complete_application_host, qualify_tool_changes, physical_snapshot_identity, require_clean_report, verify_installed_runtime
+from verification_storage import CommandError, digest, signature, source_identity, storage_environment
 
 
 class HostSourceBridgeTests(unittest.TestCase):
@@ -76,7 +77,7 @@ class HostSourceBridgeTests(unittest.TestCase):
         changed = self.package/'src/Example.php'
         changed.write_bytes(b'physical snapshot fault\n')
         self.assertEqual(changed.read_bytes(), b'physical snapshot fault\n')
-        with self.assertRaises(RuntimeError): physical_snapshot_identity(self.package, self.receipt)
+        with self.assertRaisesRegex(RuntimeError, 'src/Example.php'): physical_snapshot_identity(self.package, self.receipt)
 
     def test_generated_configuration_is_refused_inside_the_package(self):
         name = 'tests/Integration/symfony/config/reference.php'
@@ -93,14 +94,90 @@ class HostSourceBridgeTests(unittest.TestCase):
                                reuse=reuse, previous={'lock_sha256': 'a'*64}, complete=normal_completion,
                                complete_external=lambda result, lock: None)
 
+    def test_a_host_completes_only_while_its_installed_library_is_unchanged(self):
+        installed = self.root/'vendor/php-stdnum/php-stdnum'
+        shutil.copytree(self.source/'src', installed/'src')
+        example = installed/'src/Example.php'
+        original = example.read_bytes()
+        completed = []
+        storage = SimpleNamespace(work=self.root, source=self.source, state={'source_identity': signature(self.original)},
+                                  reuse=False, complete=completed.append)
+        faults = {
+            'changed': lambda: example.write_bytes(b'changed\n'),
+            'removed': example.unlink,
+            'added': (installed/'src/Added.php').touch,
+            'added below resources': lambda: ((installed/'resources').mkdir(), (installed/'resources/added.json').touch()),
+            'replaced by a link': lambda: (example.unlink(), example.symlink_to(self.source/'src/Example.php')),
+        }
+        for name, change in faults.items():
+            with self.subTest(fault=name):
+                change()
+                with self.assertRaisesRegex(RuntimeError, 'Installed runtime source'):
+                    complete_application_host(storage, {'passed': True}, self.receipt)
+                self.assertEqual([], completed)
+                self.assertFalse((self.root/'result.json').exists())
+                shutil.rmtree(installed)
+                shutil.copytree(self.source/'src', installed/'src')
+        self.assertEqual(original, example.read_bytes())
+        complete_application_host(storage, {'passed': True}, self.receipt)
+        self.assertEqual([{'passed': True}], completed)
+        self.assertEqual({'passed': True}, json.loads((self.root/'result.json').read_text()))
+
+    def report_environment(self):
+        (self.package/'bin').mkdir()
+        shutil.copy(Path(__file__).resolve().parents[2]/'bin/check-junit.php', self.package/'bin')
+        return storage_environment(self.root/'work', self.root, reserve_bytes=16*1024*1024)
+
+    def test_a_report_that_does_not_show_every_test_does_not_pass(self):
+        environment = self.report_environment()
+        complete = {'counted': 2, 'printed': 2, 'asserted': 3, 'cases': [('first', 2), ('second', 1)]}
+        for fault, change in [
+            ('none', {}),
+            ('a test without an assertion', {'cases': [('first', 3), ('second', 0)]}),
+            ('two tests with the same name', {'cases': [('first', 2), ('first', 1)]}),
+            ('a printed test that the report does not have', {'counted': 1, 'cases': [('first', 3)]}),
+            ('a counted test that the report does not have', {'printed': 1, 'cases': [('first', 3)]}),
+            ('a printed assertion that the report does not have', {'asserted': 4}),
+        ]:
+            report = {**complete, **change}
+            cases = ''.join(f'<testcase name="{name}" class="Suite" assertions="{count}"/>' for name, count in report['cases'])
+            (self.root/'junit.xml').write_text(f'<testsuites><testsuite tests="{report["counted"]}" assertions="3" errors="0" failures="0" '
+                                               f'skipped="0">{cases}</testsuite></testsuites>')
+            (self.root/'application.log').write_text(f'  Tests:    {report["printed"]} passed ({report["asserted"]} assertions)\n')
+            with self.subTest(fault=fault):
+                if not change:
+                    require_clean_report(shutil.which('php'), self.root, environment)
+                    continue
+                with self.assertRaisesRegex(CommandError, 'did not pass cleanly'):
+                    require_clean_report(shutil.which('php'), self.root, environment)
+
+    def test_a_suite_that_printed_a_diagnostic_does_not_pass(self):
+        environment = self.report_environment()
+        (self.root/'junit.xml').write_text('<testsuites><testsuite tests="1" assertions="2" errors="0" failures="0" skipped="0">'
+                                           '<testcase name="passes" class="Suite" assertions="2"/></testsuite></testsuites>')
+        log = self.root/'application.log'
+        for summary, clean in [('  Tests:    1 passed (2 assertions)', True), ('OK (1 test, 2 assertions)', True),
+                               ('  Tests:    1 deprecated, 0 passed (2 assertions)', False), ('  Tests:    1 notice, 0 passed (2 assertions)', False),
+                               ('OK, but there were issues!\nTests: 1, Assertions: 2, Deprecations: 1.', False),
+                               ('Deprecated: a call in Suite.php on line 1\n  Tests:    1 passed (2 assertions)', False),
+                               ('Configuration: /srv/skipped/phpunit.xml\nOK (1 test, 2 assertions)', True)]:
+            with self.subTest(summary=summary):
+                log.write_text(summary+'\n')
+                if clean:
+                    require_clean_report(shutil.which('php'), self.root, environment)
+                    continue
+                with self.assertRaisesRegex(CommandError, 'did not pass cleanly') as caught:
+                    require_clean_report(shutil.which('php'), self.root, environment)
+                self.assertEqual(log, caught.exception.log)
+
     def test_changed_tool_cannot_bridge_an_explicit_failed_result(self):
         storage = self.completion_storage()
-        with self.assertRaises(RuntimeError): complete_application_host(storage, {'passed': False}, self.receipt)
+        with self.assertRaisesRegex(RuntimeError, 'Failed application checks'): complete_application_host(storage, {'passed': False}, self.receipt)
 
     def test_changed_tool_cannot_bridge_a_changed_reused_dependency_lock(self):
         storage = self.completion_storage(reuse=True)
         self.assertNotEqual(digest(storage.work/'composer.lock'), storage.previous['lock_sha256'])
-        with self.assertRaises(RuntimeError): complete_application_host(storage, {'passed': True}, self.receipt)
+        with self.assertRaisesRegex(RuntimeError, 'reused dependency lock changed'): complete_application_host(storage, {'passed': True}, self.receipt)
 
 
 if __name__ == '__main__': unittest.main()

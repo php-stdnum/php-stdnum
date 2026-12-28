@@ -39,6 +39,7 @@ $assert($number->format(Stdnum\Global\IswcFormat::Separated) === 'T-034.524.680-
 $assert($number->format(Stdnum\Global\IswcFormat::Printed) === 'ISWC T-034.524.680-1', 'source printed grouping');
 $assert($number->format(Stdnum\Global\IswcFormat::Masked) === 'T*********1', 'native privacy mask');
 $assert((string) $number === 'T0345246801' && json_encode($number) === '"T0345246801"', 'canonical core disclosure');
+$assert(in_array('global.iswc', array_column(Stdnum\Registry\Registry::all(), 'id'), true), 'registered type');
 $presenter = new Stdnum\Integration\IdentifierPresenter();
 $assert($presenter->present($number, 'masked') === 'T*********1', 'selected HTTP mask');
 $assert($presenter->present($number) === 'T0345246801' && $presenter->present($number, 'canonical') === 'T0345246801', 'canonical HTTP output');

@@ -56,6 +56,7 @@ jobs:
           python3 tests/Integration/mutation_schedule.py check
           python3 tests/Integration/test_mutation_schedule.py
           python3 tests/Integration/test_mutation_policy.py
+          python3 tests/Integration/test_mutation_observation.py
           python3 tests/Integration/check_mutation_render_spool.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
           python3 tests/Integration/test_mutation_occurrences.py
           python3 tests/Integration/check_mutation_occurrence_capture.py --source "$PWD" --php "$(command -v php)" --scratch "$RUNNER_TEMP"
@@ -96,10 +97,16 @@ jobs:
           # Bound each worker if a mutation introduces unbounded recursion.
           ini-values: memory_limit=2G
 
+      - name: Locate Composer package archives
+        id: composer-cache
+        run: |
+          path="$(composer config cache-files-dir --absolute)"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
       - name: Cache Composer packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.composer/cache
+          path: ${{ steps.composer-cache.outputs.path }}
           key: composer-mutation-${{ hashFiles('composer.json') }}
           restore-keys: composer-mutation-
 
@@ -188,10 +195,16 @@ jobs:
           # Contain recursive mutants within one worker. Errors and timeouts earn zero kill credit.
           ini-values: memory_limit=2G
 
+      - name: Locate Composer package archives
+        id: composer-cache
+        run: |
+          path="$(composer config cache-files-dir --absolute)"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
       - name: Cache Composer packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.composer/cache
+          path: ${{ steps.composer-cache.outputs.path }}
           key: composer-mutation-${{ hashFiles('composer.json') }}
           restore-keys: composer-mutation-
 
