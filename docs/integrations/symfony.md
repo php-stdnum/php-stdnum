@@ -8,7 +8,7 @@ Use a standalone Validator constraint to check a field, or register the bundle i
 
 Install the packages for standalone validation. A translator, container, Form and Serializer are optional. Save each standalone example in a separate PHP file beside `composer.json` and run it with the PHP CLI. The examples below use synthetic values.
 
-The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051). If your application uses `CnpConstraint` or `StdnumRoCnpBundle`, [move it to the shared constraint](../guide/cnp-migration.md#symfony).
+If you use v0.5.1, review the [upgrade steps](../guide/compatibility.md#upgrading-from-v051) first. If your application uses `CnpConstraint` or `StdnumRoCnpBundle`, [move it to the shared constraint](../guide/cnp-migration.md#symfony).
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6" 'symfony/validator:7.4.*'

@@ -1,6 +1,6 @@
 # Installation and compatibility
 
-This guide targets the upcoming v0.6.0 release. For the published series, use the [v0.5.1 guide](https://github.com/php-stdnum/php-stdnum/blob/v0.5.1/docs/guide/compatibility.md). After release, install the offline library with
+Install the offline library with Composer. If you use the VIES client or dedicated CNP rules in v0.5.1, follow the [upgrade steps](#upgrading-from-v051) first.
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6"
@@ -58,7 +58,7 @@ Contributors apply the [version and compatibility policy](../development/releasi
 
 Composer keeps `^0.5` below 0.6.0. Version 0.6 removes the VIES client with its contracts in `Stdnum\Vies` and `Stdnum\Verification`, and the Laravel and Symfony integrations that served only the Romanian CNP, including 19 Laravel translation keys.
 
-- **Applications that use neither** can move directly to `^0.6` once published. Parsing, detection, generation, canonical text and identifier serialization retain their existing contracts. Read the points about masks, debug output and age limits below. Check reflection-based integrations for the two [removed VAT methods](online-verification.md#eligible-vat-types).
+- **Applications that use neither** can move directly to `^0.6`. Parsing, detection, generation, canonical text and identifier serialization retain their existing contracts. Read the points about masks, debug output and age limits below. Check reflection-based integrations for the two [removed VAT methods](online-verification.md#eligible-vat-types).
 - **Applications that use the rule `cnp`, `CnpRule`, `CnpConstraint`, `CnpServiceProvider` or `StdnumRoCnpBundle`** must [move to the shared rules](cnp-migration.md). The page has the search commands, the new code, the messages and a list of leftovers that fail without an error.
 - **Code that reads a Laravel key such as `stdnum::validation.cnp_summary`** can now display the key itself. [Migrate direct lookups and overrides](cnp-migration.md#move-the-messages) even if you already use `stdnum:ro.cnp`. Plain PHP message IDs and Symfony translation keys are unchanged.
 - **Applications that display registry explanations or the [generation catalogue](../reference/faker-quality.md)** should review their snapshots. Many of these texts gained missing spaces.

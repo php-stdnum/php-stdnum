@@ -2,7 +2,7 @@
 
 Install the package in a Laravel 12 or 13 application. Laravel discovers the service provider, which adds the rule `stdnum` and the translated messages. Component-only applications need Illuminate Validation for rules, Database for Eloquent casts and HTTP for resources. [Compatibility and tested versions](../guide/compatibility.md)
 
-The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051). If your application uses the old rule `cnp`, `CnpRule` or `CnpServiceProvider`, [move it to the shared rules](../guide/cnp-migration.md).
+If you use v0.5.1, review the [upgrade steps](../guide/compatibility.md#upgrading-from-v051) first. If your application uses the old rule `cnp`, `CnpRule` or `CnpServiceProvider`, [move it to the shared rules](../guide/cnp-migration.md).
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6"

@@ -1,6 +1,6 @@
 # Verify EU VAT registration with VIES
 
-Parsing a VAT number checks its national structure offline. VIES answers a separate question about registration for cross-border transactions within the EU. Starting with v0.6.0, use [php-stdnum/online](https://github.com/php-stdnum/online) for that check. The commands below assume the indicated versions have been released. The [v0.5.1 guide](https://github.com/php-stdnum/php-stdnum/blob/v0.5.1/docs/guide/online-verification.md) documents the original client.
+Parsing a VAT number checks its national structure offline. VIES answers a separate question about registration for cross-border transactions within the EU. In v0.6.0, [php-stdnum/online](https://github.com/php-stdnum/online) handles that check. Version 0.1.0 of the online package works with both core v0.5.1 and the 0.6 series. The [v0.5.1 guide](https://github.com/php-stdnum/php-stdnum/blob/v0.5.1/docs/guide/online-verification.md) documents the original client.
 
 Both examples run locally. Save each as `example.php` next to `vendor/` and run `php example.php`.
 
@@ -61,7 +61,7 @@ composer require "php-stdnum/php-stdnum:^0.5.1" "php-stdnum/online:^0.1"
 2. Update the [result handling](#registration-results) and [cache policy](#caching-and-privacy). Migrate or invalidate sessions, queued messages and stored verification results while v0.5.1 can still read their PHP classes. After the upgrade a missing enum can make `unserialize()` return `false` for the whole payload. A session read can discard unrelated fields too. Treat a failed read as missing data and keep the check pending. Preserve the original observation time if you recorded one. Keep missing metadata distinct from a negative answer.
 3. Exercise all three verdicts, including in workers. Check serializers, reflection-based method lists and service bindings for references to the retired types. Review the lock file and test the application before changing the core dependency.
 
-Once v0.6.0 is available, declare both dependencies together, rebuild the container, restart workers and repeat the tests. A worker started before the update keeps the classes it has loaded and fails when it needs another retired one. Applications using core classes directly should declare the compatible series themselves so a dependency update cannot silently choose another series.
+After migrating the verifier, update the core to the 0.6 series. Declare both dependencies together, rebuild the container, restart workers and repeat the tests. A worker started before the update keeps the classes it has loaded and fails when it needs another retired one. Applications using core classes directly should declare the compatible series themselves so a dependency update cannot silently choose another series.
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6" "php-stdnum/online:^0.1"
