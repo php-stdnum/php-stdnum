@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::IN, kind: Kind::Person, name: 'Indian Elector Photo Identity Card number (standard FUSN series)', abbreviation: 'EPIC', additionalKinds: [Kind::Document], id: 'in.epic')]
 final readonly class Epic implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = EpicFormat::class;
 
     private SensitiveParameterValue $number;
 

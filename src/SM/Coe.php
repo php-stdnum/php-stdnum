@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -35,7 +36,10 @@ use Stringable;
 #[NumberType(iso: Iso::SM, kind: Kind::Tax, name: 'San Marino economic operator code', localName: 'Codice operatore economico', abbreviation: 'COE', additionalKinds: [Kind::Company, Kind::Person], id: 'sm.coe')]
 final readonly class Coe implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CoeFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -398,7 +398,7 @@ final class ResourceSuite extends TestCase
     public function testBrazilianResourcesPreserveCpfAndBothCnpjVariantsWithSelectedMasks(): void
     {
         foreach ([
-            ['br.cpf', '000.000.001-91', '00000000191', '0*********1'],
+            ['br.cpf', '000.000.001-91', '00000000191', '***********'],
             ['br.cnpj', '00.000.000/0001-91', '00000000000191', '**************'],
             ['br.cnpj', '12.ABC.345/01DE-35', '12ABC34501DE35', '**************'],
             ['br.cnpj', '00.000.000/E08G-12', '00000000E08G12', '**************'],
@@ -634,7 +634,7 @@ final class ResourceSuite extends TestCase
 
     public function testTfnHttpMasksBothWidthsAndDisclosesOnlyExplicitCanonicalText(): void
     {
-        foreach ([['00000013', '000 000 13', '0******3'], ['000000019', '000 000 019', '0*******9']] as [$raw, $separated, $masked]) {
+        foreach ([['00000013', '000 000 13', '********'], ['000000019', '000 000 019', '*********']] as [$raw, $separated, $masked]) {
             $object = \Stdnum\AU\Tfn::parse($raw);
             self::assertSame(['data' => ['type' => 'au.tfn', 'value' => $masked]], $this->json(IdentifierResource::masked($object)));
             self::assertSame(['data' => ['type' => 'au.tfn', 'value' => $raw]], $this->json(IdentifierResource::canonical($object)));
@@ -650,9 +650,9 @@ final class ResourceSuite extends TestCase
         self::assertTrue(class_exists(\Stdnum\CA\Ttn::class));
         foreach ([['ca.itn', \Stdnum\CA\Itn::class, '080000000'], ['ca.ttn', \Stdnum\CA\Ttn::class, '010000000']] as [$id, $class, $raw]) {
             $object = $class::parse($raw);
-            self::assertSame(['data' => ['type' => $id, 'value' => '0*******0']], $this->json(IdentifierResource::masked($object)));
+            self::assertSame(['data' => ['type' => $id, 'value' => '*********']], $this->json(IdentifierResource::masked($object)));
             self::assertSame(['data' => ['type' => $id, 'value' => $raw]], $this->json(IdentifierResource::canonical($object)));
-            self::assertSame(['data' => ['identifier' => ['type' => $id, 'value' => '0*******0'], 'nullable' => null, 'scalar' => '0*******0']], $this->json(new NestedIdentifierFixtureResource($object)));
+            self::assertSame(['data' => ['identifier' => ['type' => $id, 'value' => '*********'], 'nullable' => null, 'scalar' => '*********']], $this->json(new NestedIdentifierFixtureResource($object)));
             self::assertSame(json_encode($raw), json_encode($object));
             self::assertSame($raw, (string) $object);
             self::assertTrue($object instanceof \Stdnum\Contract\Fakeable);

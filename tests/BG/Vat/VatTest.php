@@ -87,7 +87,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($vat->format())->toBe('700000007')
         ->and($vat->format(VatFormat::Raw))->toBe('700000007')
-        ->and($vat->format(VatFormat::Masked))->toBe('********7')
+        ->and($vat->format(VatFormat::Masked))->toBe('*********')
         ->and($vat->format(VatFormat::Separated))->toBe('BG700000007');
 });
 

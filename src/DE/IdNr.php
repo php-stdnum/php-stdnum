@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -81,7 +82,10 @@ use Stringable;
 )]
 final readonly class IdNr implements Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IdNrFormat::class;
 
     public string $value;
 
@@ -213,7 +217,7 @@ final readonly class IdNr implements Detectable, Formattable, Fakeable, JsonSeri
     {
         return match ($format) {
             IdNrFormat::Raw => $this->value,
-            IdNrFormat::Masked => Mask::window($this->value, 0, 9),
+            IdNrFormat::Masked => Mask::window($this->value),
             IdNrFormat::Separated => sprintf(
                 '%s %s %s %s',
                 substr($this->value, 0, 2),
@@ -232,5 +236,11 @@ final readonly class IdNr implements Detectable, Formattable, Fakeable, JsonSeri
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

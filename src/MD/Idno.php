@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::MD, kind: Kind::Company, name: 'Moldovan state identification number of a legal unit', localName: 'Numărul de identificare de stat al unității de drept', abbreviation: 'IDNO', additionalKinds: [Kind::Tax], id: 'md.idno')]
 final readonly class Idno implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IdnoFormat::class;
 
     private SensitiveParameterValue $number;
 

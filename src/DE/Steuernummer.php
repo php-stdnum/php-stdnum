@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::DE, kind: Kind::Tax, name: 'German tax number (ELSTER representation)', localName: 'Steuernummer', id: 'de.steuernummer')]
 final readonly class Steuernummer implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = SteuernummerFormat::class;
 
     /** One published training or test tax office example per Land, ELSTER table 4-1. */
     private const TEST_NUMBERS = [

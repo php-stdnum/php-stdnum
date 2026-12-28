@@ -76,7 +76,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($nir->format())->toBe('295109912608918')
         ->and($nir->format(NirFormat::Raw))->toBe('295109912608918')
-        ->and($nir->format(NirFormat::Masked))->toBe('2************18')
+        ->and($nir->format(NirFormat::Masked))->toBe('***************')
         ->and($nir->format(NirFormat::Separated))->toBe('2 95 10 99 126 089 18');
 });
 

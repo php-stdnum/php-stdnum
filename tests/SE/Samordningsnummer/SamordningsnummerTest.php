@@ -94,7 +94,7 @@ it('formats raw / masked / separated', function () use ($now): void {
 
     expect($n->format())->toBe('197010632391')
         ->and($n->format(SamordningsnummerFormat::Raw))->toBe('197010632391')
-        ->and($n->format(SamordningsnummerFormat::Masked))->toBe('********2391')
+        ->and($n->format(SamordningsnummerFormat::Masked))->toBe('************')
         ->and($n->format(SamordningsnummerFormat::Separated))->toBe('19701063-2391');
 });
 

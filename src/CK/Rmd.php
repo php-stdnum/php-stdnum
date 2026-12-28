@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::CK, kind: Kind::Tax, name: 'Cook Islands RMD taxpayer number', localName: 'RMD number', abbreviation: 'RMD', additionalKinds: [Kind::Company, Kind::Person], id: 'ck.rmd')]
 final readonly class Rmd implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RmdFormat::class;
 
     private SensitiveParameterValue $number;
 

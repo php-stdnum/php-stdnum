@@ -125,7 +125,7 @@ def main():
             (number + '-punctuation-normalized', native,
              b'$normalized = trim($value, " \\t\\n\\r\\v\\f");',
              b'$normalized = str_replace([\'-\', \'.\'], \'\', trim($value, " \\t\\n\\r\\v\\f"));', grammar),
-            (number + '-native-mask-raw-leak', native, b'Mask::window($this->value, 1, 7)',
+            (number + '-native-mask-raw-leak', native, b'Mask::window($this->value)',
              b'$this->value', presentation),
             (number + '-unsafe-native-parse-trace', native,
              br'public static function parse(#[\SensitiveParameter] string $value)',
@@ -139,8 +139,8 @@ def main():
             (number + '-unsafe-fixed-message', exception,
              b"'CRA " + number.upper().encode() + b" has an invalid format: use ASCII digits without internal separators.'",
              b"'CRA " + number.upper().encode() + b" has an invalid format: use ASCII digits without internal separators.'.$value", privacy),
-            (number + '-invented-checksum-corroboration', native, b'        return [];',
-             b'        return [Corroboration::Checksum];', capability),
+            (number + '-invented-checksum-corroboration', native, b'corroboration(): array\n    {\n        return [];',
+             b'corroboration(): array\n    {\n        return [Corroboration::Checksum];', capability),
         ])
     originals = {p: (tree / p).read_bytes() for p in paths}
     control, all_names = run('control')

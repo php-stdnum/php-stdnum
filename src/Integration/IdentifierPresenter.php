@@ -85,6 +85,20 @@ final class IdentifierPresenter
     }
 
     /**
+     * Apply the native display policy or an exact pattern to a registered identifier.
+     *
+     * @throws InvalidArgumentException for an invalid pattern or one that exposes the entire value.
+     * @throws PresentationException for an unregistered identifier or a failed presentation.
+     * @throws \Stdnum\MissingResourceException when a bundled data file cannot be read.
+     */
+    public function mask(#[\SensitiveParameter] mixed $identifier, #[\SensitiveParameter] ?string $pattern = null): string
+    {
+        return $pattern === null
+            ? $this->present($identifier, 'masked')
+            : Mask::apply($this->present($identifier), $pattern);
+    }
+
+    /**
      * Explicit null-aware field boundary; ordinary present() never guesses a type.
      *
      * @throws InvalidArgumentException for a representation that the type does not support.

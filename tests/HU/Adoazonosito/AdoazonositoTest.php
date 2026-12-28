@@ -74,7 +74,7 @@ it('formats raw / masked', function () use ($now): void {
 
     expect($id->format())->toBe('8347566259')
         ->and($id->format(AdoazonositoFormat::Raw))->toBe('8347566259')
-        ->and($id->format(AdoazonositoFormat::Masked))->toBe('8*****6259');
+        ->and($id->format(AdoazonositoFormat::Masked))->toBe('**********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function () use ($now): void {

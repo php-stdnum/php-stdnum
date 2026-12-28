@@ -22,6 +22,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -29,7 +30,10 @@ use Stringable;
 #[NumberType(iso: Iso::JP, kind: Kind::Person, name: 'Japanese Individual Number', localName: '個人番号', abbreviation: 'My Number', additionalKinds: [Kind::Tax], id: 'jp.individual_number')]
 final readonly class IndividualNumber implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IndividualNumberFormat::class;
 
     private SensitiveParameterValue $number;
 

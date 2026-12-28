@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::US, kind: Kind::Person, name: 'National Provider Identifier', abbreviation: 'NPI', additionalKinds: [Kind::Company], id: 'us.npi')]
 final readonly class Npi implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NpiFormat::class;
 
     /** CMS DPC's sandbox bundle, in its published entry order. */
     private const TEST_PRACTITIONERS = ['1234329724', '1232131239', '1232125215', '2323232225'];

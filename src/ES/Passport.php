@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -41,7 +42,10 @@ use Stringable;
 #[NumberType(iso: Iso::ES, kind: Kind::Document, name: 'Spanish passport number (qualified representation)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'es.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PassportFormat::class;
 
     private SensitiveParameterValue $number;
 

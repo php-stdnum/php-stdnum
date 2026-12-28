@@ -21,6 +21,7 @@ use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -28,7 +29,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Object, name: 'Bitcoin payment address', id: 'global.bitcoin')]
 final readonly class Bitcoin implements Detectable, SensitiveIdentifier, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BitcoinFormat::class;
 
     private SensitiveParameterValue $number;
 

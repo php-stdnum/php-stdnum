@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\GB;
 
-/** Ten-digit core, first/last disclosure, or editable five-plus-five grouping. */
+/** Ten-digit core, one asterisk per digit, or editable five-plus-five grouping. */
 enum UtrFormat
 {
     case Raw;

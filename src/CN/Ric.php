@@ -30,6 +30,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::CN, kind: Kind::Person, name: 'Chinese Resident Identity Card number', localName: '公民身份号码', abbreviation: 'RIC', additionalKinds: [Kind::Tax], id: 'cn.ric')]
 final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = RicFormat::class;
 
     private SensitiveParameterValue $number;
 

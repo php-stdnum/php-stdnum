@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\Mod97Complement;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
@@ -75,7 +76,10 @@ use Stringable;
 )]
 final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NirFormat::class;
 
     public string $value;
 
@@ -231,7 +235,7 @@ final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattabl
     {
         return match ($format) {
             NirFormat::Raw => $this->value,
-            NirFormat::Masked => Mask::window($this->value, 1, 12),
+            NirFormat::Masked => Mask::window($this->value),
             NirFormat::Separated => sprintf(
                 '%s %s %s %s %s %s %s',
                 substr($this->value, 0, 1),
@@ -253,5 +257,11 @@ final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattabl
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

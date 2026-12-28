@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -44,7 +45,10 @@ use Stringable;
 #[NumberType(iso: Iso::BR, kind: Kind::Company, name: 'Brazilian legal entity register number', localName: 'Cadastro Nacional da Pessoa Jurídica', abbreviation: 'CNPJ', additionalKinds: [Kind::Tax, Kind::Person], id: 'br.cnpj')]
 final readonly class Cnpj implements Detectable, Fakeable, SemanticExtractor, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CnpjFormat::class;
 
     public string $value;
 
@@ -190,5 +194,11 @@ final readonly class Cnpj implements Detectable, Fakeable, SemanticExtractor, Fo
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

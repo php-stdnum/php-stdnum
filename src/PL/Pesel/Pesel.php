@@ -30,6 +30,7 @@ use Stdnum\Semantic\CivilAge;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -72,7 +73,10 @@ use Stringable;
 )]
 final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBirthDate, EncodesSex, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = PeselFormat::class;
 
     public string $value;
 
@@ -278,7 +282,7 @@ final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBi
     {
         return match ($format) {
             PeselFormat::Raw => $this->value,
-            PeselFormat::Masked => Mask::window($this->value, 2, 7),
+            PeselFormat::Masked => Mask::window($this->value),
             PeselFormat::Separated => sprintf(
                 '%s %s %s %s %s %s',
                 substr($this->value, 0, 2),
@@ -299,5 +303,11 @@ final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBi
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

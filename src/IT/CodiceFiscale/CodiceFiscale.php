@@ -36,6 +36,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stringable;
 
 /**
@@ -84,6 +85,10 @@ use Stringable;
 )]
 final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, TemporalDetectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
+
+    private const MASK_FORMAT = CodiceFiscaleFormat::class;
+
     private const PATTERN = '/\A[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]\z/';
 
     public string $value;
@@ -366,7 +371,7 @@ final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, Te
     {
         return match ($format) {
             CodiceFiscaleFormat::Raw => $this->value,
-            CodiceFiscaleFormat::Masked => Mask::window($this->value, 0, 6),
+            CodiceFiscaleFormat::Masked => Mask::window($this->value),
             CodiceFiscaleFormat::Separated => sprintf(
                 '%s %s %s %s %s %s %s',
                 substr($this->value, 0, 3),   // surname
@@ -388,6 +393,12 @@ final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, Te
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     /**

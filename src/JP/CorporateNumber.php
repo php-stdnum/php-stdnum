@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::JP, kind: Kind::Company, name: 'Japanese Corporate Number', localName: '法人番号', abbreviation: 'JCN', additionalKinds: [Kind::Tax], id: 'jp.corporate_number')]
 final readonly class CorporateNumber implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CorporateNumberFormat::class;
 
     private SensitiveParameterValue $number;
 

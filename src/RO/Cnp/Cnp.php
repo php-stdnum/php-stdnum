@@ -40,6 +40,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\Clock;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stringable;
 
 /**
@@ -76,6 +77,10 @@ use Stringable;
 )]
 final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
+
+    private const MASK_FORMAT = CnpFormat::class;
+
     public string $value;
 
     public ?Gender $gender;
@@ -546,7 +551,7 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
     {
         return match ($format) {
             CnpFormat::Raw => $this->value,
-            CnpFormat::Masked => Mask::window($this->value, 1, 9),
+            CnpFormat::Masked => Mask::window($this->value),
             CnpFormat::Separated => sprintf(
                 '%s %s %s %s %s %s %s',
                 $this->value[0],
@@ -560,11 +565,6 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
         };
     }
 
-    public function mask(): string
-    {
-        return $this->format(CnpFormat::Masked);
-    }
-
     public function toString(): string
     {
         return $this->value;
@@ -573,6 +573,12 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     public function jsonSerialize(): string

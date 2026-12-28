@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::BY, kind: Kind::Tax, name: 'Belarusian taxpayer account number', localName: 'Учетный номер плательщика', abbreviation: 'УНП', additionalKinds: [Kind::Company, Kind::Person], id: 'by.unp')]
 final readonly class Unp implements Detectable, Fakeable, BranchFaceted, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UnpFormat::class;
 
     private SensitiveParameterValue $number;
 

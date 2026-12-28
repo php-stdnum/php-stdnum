@@ -40,7 +40,7 @@ it('preserves all eleven Norwegian personal digits with explicit masks and canon
     expect(class_exists(Fodselsnummer::class))->toBeTrue()
         ->and(class_exists(DNummer::class))->toBeTrue();
     $presenter = new IdentifierPresenter();
-    foreach ([['no.fodselsnummer', '01010000110', '0*********0'], ['no.d_nummer', '41010000023', '4*********3']] as [$id, $canonical, $masked]) {
+    foreach ([['no.fodselsnummer', '01010000110', '***********'], ['no.d_nummer', '41010000023', '***********']] as [$id, $canonical, $masked]) {
         $codec = new IdentifierCodec($id);
         $object = $codec->parse($canonical);
         expect($object->value())->toBe($canonical)->and($object->compact())->toBe($canonical)

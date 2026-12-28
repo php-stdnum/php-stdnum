@@ -82,7 +82,8 @@ it('accepts and presents each independently constructed profile control with eve
     ibanAvailable();
     $raw = $profile['synthetic'];
     $print = implode(' ', str_split($raw, 4));
-    $mask = $raw[0].str_repeat('*', strlen($raw) - 2).substr($raw, -1);
+    $trailing = in_array($profile['country'], ['BR', 'IS', 'MU', 'SC'], true) ? '****' : substr($raw, -4);
+    $mask = $profile['country'].str_repeat('*', strlen($raw) - 6).$trailing;
     foreach ([$raw, $print, strtolower($raw), strtolower($print), " \t\n\r\v\f".$print."\f\v\r\n\t "] as $input) {
         $value = new Iban($input);
         expect(Iban::check($input))->toBeNull()->and(Iban::isValid($input))->toBeTrue()
@@ -97,6 +98,22 @@ it('accepts and presents each independently constructed profile control with eve
             ->and((string) $value)->toBe($raw);
     }
 })->with(ibanProfiles());
+
+it('shows only the country of an account whose number can contain a personal number', function (string $value): void {
+    expect(Iban::parse($value)->format(IbanFormat::Masked))->toBe(substr($value, 0, 2).str_repeat('*', strlen($value) - 2));
+})->with([
+    'Nordea personal account' => ['SE4330000000001201029277'],
+    'Polish tax account' => ['PL61101000712221890304346340'],
+    'Polish social insurance account' => ['PL03600000020260002234567895'],
+]);
+
+it('shows the last four characters of an account that only resembles one of these', function (string $value): void {
+    expect(Iban::parse($value)->format(IbanFormat::Masked))->toBe(substr($value, 0, 2).str_repeat('*', strlen($value) - 6).'1234');
+})->with([
+    'Nordea account with a clearing number' => ['SE1930000000011000001234'],
+    'other account at the National Bank of Poland' => ['PL38101000712230000000001234'],
+    'account of another Polish institution' => ['PL76600000020270000000001234'],
+]);
 
 it('matches source-first checksum length country-pattern and construction-independent seam vectors', function (string $input, ?string $reason): void {
     ibanAvailable();
@@ -153,7 +170,7 @@ it('preserves canonical presentation and explicitly selected masking', function 
         ->and($codec->parse('de07 4018 1472 7825 6851 40')->compact())->toBe($raw)
         ->and($presenter->present($value, 'canonical'))->toBe($raw)
         ->and($presenter->present($value))->toBe($raw)
-        ->and($presenter->present($value, 'masked'))->toBe('D'.str_repeat('*', 20).'0');
+        ->and($presenter->present($value, 'masked'))->toBe('DE'.str_repeat('*', 16).'5140');
     try {
         $codec->parse(new Stdnum\CA\BusinessNumber('123456789'));
         test()->fail('A country VAT object cannot become an IBAN.');

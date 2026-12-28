@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::CA, kind: Kind::Vat, name: 'Québec sales tax registration number', localName: 'Numéro d’inscription au fichier de la TVQ', abbreviation: 'QST', additionalKinds: [Kind::Tax], id: 'ca.qst')]
 final readonly class Qst implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = QstFormat::class;
 
     private SensitiveParameterValue $number;
 

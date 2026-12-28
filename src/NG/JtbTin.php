@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[NumberType(iso: Iso::NG, kind: Kind::Tax, name: 'Nigerian historical Joint Tax Board TIN', localName: 'Joint Tax Board Taxpayer Identification Number', abbreviation: 'JTB TIN', additionalKinds: [Kind::Company, Kind::Person], id: 'ng.jtb_tin')]
 final readonly class JtbTin implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = JtbTinFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -54,7 +54,7 @@ it('constructs a one-draw finite nine-digit structural TFN for seeds zero throug
             ->and(in_array($value, TestVectors::PLACEHOLDERS, true))->toBeFalse()
             ->and(Tfn::parse($value)->value())->toBe($value)->and(Tfn::check($value))->toBeNull()
             ->and(generatedTfn(['seed' => $seed, 'now' => $now])->value())->toBe($value)
-            ->and($number->format(TfnFormat::Masked))->toBe($value[0].'*******'.$value[8]);
+            ->and($number->format(TfnFormat::Masked))->toBe('*********');
     }
     ksort($controls);
     expect(array_keys($controls))->toBe(range(0, 9))->and($fallbacks)->toBeGreaterThan(0)->and($fallbacks)->toBeLessThan(2000);

@@ -80,7 +80,7 @@ it('formats raw / masked / separated', function () use ($now): void {
 
     expect($pnr->format())->toBe('198803208472')
         ->and($pnr->format(PersonnummerFormat::Raw))->toBe('198803208472')
-        ->and($pnr->format(PersonnummerFormat::Masked))->toBe('********8472')
+        ->and($pnr->format(PersonnummerFormat::Masked))->toBe('************')
         ->and($pnr->format(PersonnummerFormat::Separated))->toBe('19880320-8472');
 });
 

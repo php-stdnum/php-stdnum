@@ -33,7 +33,7 @@ it('preserves a constructed leading-zero SIN in codec presentation and scalar JS
     $presenter = new IdentifierPresenter();
     expect($object)->toBeInstanceOf(Sin::class)
         ->and($object->compact())->toBe('000000018')
-        ->and($presenter->present($object, 'masked'))->toBe('0*******8')
+        ->and($presenter->present($object, 'masked'))->toBe('*********')
         ->and($presenter->present($object, 'canonical'))->toBe('000000018')
         ->and($presenter->present($object, 'raw'))->toBe('000000018')
         ->and($presenter->present($object, 'separated'))->toBe('000-000-018')

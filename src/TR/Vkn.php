@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::TR, kind: Kind::Tax, name: 'Turkish tax identification number', localName: 'Vergi Kimlik Numarası', abbreviation: 'VKN', additionalKinds: [Kind::Company, Kind::Person], id: 'tr.vkn')]
 final readonly class Vkn implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VknFormat::class;
 
     private SensitiveParameterValue $number;
 

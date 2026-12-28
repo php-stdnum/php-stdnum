@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::HK, kind: Kind::Person, name: 'Hong Kong identity card number', localName: '香港身份證號碼', abbreviation: 'HKID', additionalKinds: [Kind::Tax], id: 'hk.hkid')]
 final readonly class Hkid implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = HkidFormat::class;
 
     private SensitiveParameterValue $number;
 

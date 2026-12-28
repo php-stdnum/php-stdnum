@@ -11,8 +11,7 @@ namespace Stdnum\GR;
 /**
  * Presentation formats for {@see Amka::format()}.
  *
- * `Raw` is the canonical 11-digit string; `Masked` hides the six date-encoding
- * digits and keeps the trailing four-digit serial + check digit as `******SSSSC`.
+ * `Raw` is the canonical 11-digit string; `Masked` hides every digit.
  */
 enum AmkaFormat
 {

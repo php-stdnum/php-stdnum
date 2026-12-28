@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\US\Internal\Separators;
 use Stringable;
@@ -53,7 +54,10 @@ use Stringable;
 )]
 final readonly class Ein implements SemanticExtractor, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = EinFormat::class;
 
     public string $value;
 
@@ -160,7 +164,7 @@ final readonly class Ein implements SemanticExtractor, Detectable, Formattable, 
     {
         return match ($format) {
             EinFormat::Raw => $this->value,
-            EinFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            EinFormat::Masked => Mask::window($this->value),
             EinFormat::Separated => substr($this->value, 0, 2).'-'.substr($this->value, 2),
         };
     }
@@ -173,5 +177,11 @@ final readonly class Ein implements SemanticExtractor, Detectable, Formattable, 
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Object, name: 'Integrated Circuit Card Identifier (complete SIM or profile number)', abbreviation: 'ICCID', id: 'global.iccid')]
 final readonly class Iccid implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IccidFormat::class;
 
     /** GSMA SGP.23-3 v3.1, Annex A.1 test profile identifiers 1 and 2. */
     private const array TEST_PROFILES = ['8929901012345678905', '8929901023456789019'];

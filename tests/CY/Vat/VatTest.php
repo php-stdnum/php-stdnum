@@ -110,7 +110,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($vat->format())->toBe('00112233T')
         ->and($vat->format(VatFormat::Raw))->toBe('00112233T')
-        ->and($vat->format(VatFormat::Masked))->toBe('********T')
+        ->and($vat->format(VatFormat::Masked))->toBe('*********')
         ->and($vat->format(VatFormat::Separated))->toBe('CY00112233T');
 });
 

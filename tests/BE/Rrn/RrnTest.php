@@ -85,7 +85,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($rrn->format())->toBe('85073051927')
         ->and($rrn->format(RrnFormat::Raw))->toBe('85073051927')
-        ->and($rrn->format(RrnFormat::Masked))->toBe('******519.27')
+        ->and($rrn->format(RrnFormat::Masked))->toBe('***********')
         ->and($rrn->format(RrnFormat::Separated))->toBe('85.07.30-519.27');
 });
 

@@ -17,12 +17,16 @@ use Stdnum\InvalidNumberException;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 
 /** @internal Shared operations of the two immutable NACE editions (docs/reference/eu.md#eu-nace-classification). */
 trait NaceValue
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NaceFormat::class;
 
     public readonly string $value;
 

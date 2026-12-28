@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[NumberType(iso: Iso::NG, kind: Kind::Company, name: 'Corporate Affairs Commission company registration number', abbreviation: 'RC', id: 'ng.rc')]
 final readonly class Rc implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RcFormat::class;
 
     private SensitiveParameterValue $number;
 

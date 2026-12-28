@@ -11,8 +11,7 @@ namespace Stdnum\IE;
 /**
  * Presentation formats for {@see Pps::format()}.
  *
- * `Raw` is the canonical compacted string; `Masked` hides the seven leading
- * digits, keeping the check letter (and any second letter) as `*******L`.
+ * `Raw` is the canonical compacted string; `Masked` hides every character.
  */
 enum PpsFormat
 {

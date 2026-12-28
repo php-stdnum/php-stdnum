@@ -1,6 +1,6 @@
 # Presentation and serialization
 
-Registered identifiers provide canonical text for string conversion, JSON and the framework-neutral presenter. Select the scheme’s mask before displaying a value to an audience that should see only part of it.
+Registered identifiers provide canonical text for string conversion, JSON and the framework-neutral presenter. Select the scheme’s mask before you show a value to someone who may not see all of it.
 
 General-purpose getter discovery can expose derived information, including birth dates. A scalar JSON contract only governs encoders that honor it. For Symfony DTOs, [select the identifier normalizer ahead of object traversal](../integrations/symfony.md#serializer). In custom resources, return only the fields your application intends to disclose.
 
@@ -17,7 +17,7 @@ $presenter = new IdentifierPresenter();
 $vat = Vat::parse('11111110');
 
 echo $presenter->present($vat), PHP_EOL; // 11111110
-echo $presenter->present($vat, 'masked'), PHP_EOL; // ******10
+echo $presenter->present($vat, 'masked'), PHP_EOL; // ********
 // RO 11111110
 echo $presenter->present($vat, VatFormat::Separated), PHP_EOL;
 // 11111110
@@ -30,7 +30,7 @@ var_dump($presenter->nullable(null)); // NULL
 | Surface | Output |
 | --- | --- |
 | Native `value()`, `compact()`, raw format, string and JSON | Full identifier text under the selected scheme’s normalization rules |
-| Native `format(TypeFormat::…)` | Selected native presentation, including masks and scheme-specific grouping where supplied |
+| Native `format(TypeFormat::…)` | Selected native presentation, including [masks](#what-a-mask-shows) and scheme-specific grouping where supplied |
 | Presenter, Laravel HTTP Resource and opt-in Symfony normalizer | Canonical by default. Select `masked` or an available native format. Laravel Resources also include the selector. |
 | Symfony Forms | Canonical text by default, with an editable native format where supported |
 | Eloquent and Doctrine | Typed nonnull reads and canonical text writes. Null passes through. |
@@ -40,7 +40,65 @@ The presenter accepts the exact native enum or its lowercase case name, such as 
 
 Each type defines its own `separated` form. For national VAT numbers this can be `SK1122334455`, `RO 11111110` or `135 792 460` without the country. When a list must look uniform, pass each national object to `Stdnum\EU\Vat::fromNational()`, or parse the text with its country prefix. The separated form of the result is always the prefix, a space and the number, for example `DE 135792460`.
 
-Selecting `masked` uses the type’s native mask. A type without a mask, such as EU VAT, gets one asterisk per canonical byte. A failing native mask raises an error. Masks can retain distinguishing information. For example, the PAN mask reveals up to the last four digits. Keep masked output out of storage and editing paths that need the original value.
+Selecting `masked` uses the type’s native mask. A type without a mask, such as EU VAT, gets one asterisk per canonical byte. A failing native mask raises an error. Keep masked output out of storage and editing paths that need the original value.
+
+### Choose visible positions
+
+Use `mask()` or `mask(null)` for the [default policy](#what-a-mask-shows). A custom pattern replaces that policy for one display. It can expose details the default hides, including parts of an embedded personal number. Review the audience and purpose before choosing visible positions. These synthetic examples illustrate the syntax.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\Global\Iban;
+use Stdnum\Global\PaymentCardPan;
+use Stdnum\Integration\IdentifierPresenter;
+use Stdnum\RO\Cnp\Cnp;
+
+$cnp = Cnp::parse('2700925426704');
+echo $cnp->mask(), PHP_EOL; // *************
+echo $cnp->mask('**********###'), PHP_EOL; // **********704
+echo $cnp->mask('***********##'), PHP_EOL; // ***********04
+
+$iban = Iban::parse('RO85 TEST 0000 0000 0000 1234');
+echo $iban->mask(), PHP_EOL; // RO******************1234
+echo $iban->mask(pattern: '##********************##'), PHP_EOL; // RO********************34
+
+$pan = PaymentCardPan::parse('0000000000000000');
+echo $pan->mask(), PHP_EOL; // ************0000
+echo (new IdentifierPresenter())->mask($pan, '**************##'), PHP_EOL; // **************00
+```
+
+Each `*` hides one position and each `#` copies one position from `compact()`. Use exactly one symbol per Unicode code point, including punctuation in the canonical value. Input separators discarded by the parser do not count. A combining mark counts separately from its base letter. For example, `8/Ă` has three positions. The pattern `***###` always needs six positions. It cannot consume a variable prefix.
+
+An empty pattern, a length mismatch, any other symbol or a result identical to the canonical text throws `InvalidArgumentException`. Hiding only literal asterisks would expose the whole value. A pattern of all asterisks hides every position.
+
+The pattern stays local to the call. It does not configure diagnostics, framework defaults, JSON, serialization or storage. Pass a pattern to `IdentifierPresenter::mask()` explicitly. The representation argument of `present()`, `nullable()` and `fromString()` still selects a named format.
+
+### What a mask shows
+
+A mask is for a screen, a receipt or a support message. It hides characters in one text. The object, its canonical text and every stored copy still hold the full number.
+
+| Identifier | What stays visible |
+| --- | --- |
+| Every type with the `person` kind in the registry, such as a CNP, a PESEL, a US social security number or a Spanish VAT number | Nothing |
+| IBAN | The country and the last four characters, as in `DE****************5140`. Only the country for Brazil, Iceland, Mauritius and Seychelles, for a Nordea personal account in Sweden and for a Polish individual tax account or social insurance account. |
+| Payment card number | The last four digits |
+| Some other business and VAT numbers, such as a German VAT number or a French SIREN | A few characters, for example the last two. Even a short suffix can link records. The Dutch VAT subnumber alone does not establish whether the holder is a sole trader. |
+| Some public codes, such as an ISBN, an ISIN or an ORCID iD | The first and the last character |
+| Every other type | Nothing |
+
+**Why a personal number is hidden completely.** Its digits have a meaning. A first digit can state a sex and a century, and a serial can state a sex or a region. A few visible digits can also be enough to rebuild the rest. With the sex, the birth date and the county, the last three digits of a CNP leave only a few possible numbers. The Swedish VAT number of a sole trader contains the personal number, and a British UTR belongs to a person or a company. Both are hidden too, although the registry lists them under other kinds.
+
+**Why some accounts show no digits.** The last characters of an Icelandic IBAN belong to the identity number of the holder. A [Nordea personal account](https://www.nordea.se/privat/produkter/konton-betalningar/clearingnummer.html) in Sweden can have the personal number of the holder as its account number, and a [Polish individual tax account](https://podatki.gov.pl/pytania-i-odpowiedzi/mikrorachunek/z-czego-sklada-sie-mikrorachunek-podatkowy) contains a PESEL or a NIP. A [Polish social insurance account](https://www.zus.pl/documents/10182/167561/Jak_wypelnic_dokument_platniczy_ulotka.pdf) can end with the NIP of the payer. In [Brazil](https://www.bcb.gov.br/Pom/Spb/Ing/IBAN-Guidelines_English.pdf) the last characters state the type of account and the position of the holder in a joint account, in Mauritius and Seychelles the currency. The linked documents describe the accounts in Sweden, Poland and Brazil. The one for Brazil is from 2013. For Iceland, Mauritius and Seychelles this list follows the examples in the [SWIFT IBAN registry](https://www.swift.com/standards/standards-resources), which does not name these fields. A bank can put other facts into its account numbers.
+
+**When people must recognise their own number.** Use the type’s mask for an IBAN or payment card. Taking the last four characters yourself would bypass the account exceptions above. For personal numbers, consider a label chosen by the user or the date the record was added.
+
+- **Length can reveal information.** Most native masks replace each hidden byte with one asterisk. A DOI can therefore show more asterisks than Unicode characters. The Mexican RFC counts Ñ as one character. A Czech birth number with nine digits was issued to someone born before 1954.
+- **Two numbers can have the same mask.** Do not compare, deduplicate or cache by masked text, and do not use it as a key. Review snapshots after an update of the package, because a mask can hide more.
+- **Official short forms belong to one document.** Some authorities print a part of a number in a certain letter or publication. The library does not copy these forms. [PCI DSS](https://www.pcisecuritystandards.org/faqs/1492/) limits what a card display may show. The limit is a maximum, not a duty to show digits.
+- **A mask is not anonymous data.** It gives no access control and no protection for stored values. The rules that apply to your application still apply.
 
 `fromString($type, $value, representation: 'canonical', options: [], now: null)` uses the selected type’s parser. Invalid input raises `PresentationException` with a safe reason and, when available, the type. This includes the scalar input bound, reported as `input_too_large`. Invalid selectors or parser configuration raise `InvalidArgumentException`. Use `nullable()` to preserve null.
 
@@ -97,7 +155,20 @@ Choose from `type`, `iso`, `scheme`, `name`, `localName`, `abbreviation` and `ki
 
 Parsing and native generation return the same value-object type with the same representations. Generated values can coincide with issued identifiers. Treat serialized objects, JSON, detection results containing parsed objects, editable form data and database values as full data. Deserialize PHP objects only from a trusted source.
 
-Since v0.5.0, `print_r()` and `var_dump()` omit the digits of an IMEI object, including one obtained from a MEID. The `value` property, `value()`, string conversion, JSON, native serialization and `var_export()` still expose the digits. Keep these representations out of logs.
+What a debug dump shows depends on the type:
+
+| Type | `print_r()` and `var_dump()` | `var_export()` and the Symfony or Laravel `dump()` |
+| --- | --- | --- |
+| Implements `Stdnum\Contract\SensitiveIdentifier` | Hide the number | Hide the number |
+| Any other type that lists `Kind::Person` and not `Kind::Vat`, such as `RO\Cnp\Cnp` and `US\Ssn`, and `GB\Utr`, since v0.6.0 | Hide the number | Show the number |
+| `Stdnum\Global\Imei`, since v0.5.0, including an object obtained from a MEID | Hide the number | Show the number |
+| Every other type | Show the number | Show the number |
+
+The second row leaves out VAT types because businesses print their numbers on invoices.
+
+**A number in the last row can still be personal.** `EU\Eori` and most VAT types belong there. The VAT number of a Swedish sole trader contains the personnummer. A Latvian VAT number can contain the personal code, and a Bulgarian one from before 2024 the ЕГН. [VAT numbers built from personal fields](european-business.md#personal-and-organisation-tax-fields)
+
+Outside the first row, every type has a public `value` property. An array cast and `dd()` therefore show the number too, and so can a failed PHPUnit assertion. For every type, `value()`, string conversion, JSON and native serialization return it in full. Check nested objects and exceptions too. An outer object may retain the input even when the identifier hides it. Keep these representations out of logs, traces and telemetry.
 
 Library-owned diagnostics use protected parameters, value-independent messages and safe framework errors. `SensitiveIdentifier` identifies types whose package exceptions also redact the input property. Existing public exception properties for other types can retain bounded input. Frameworks may retain the submitted value in request objects, form views, violation roots and profiler data. PHP can print named-argument labels in traces, so use fixed argument names and avoid unpacking request keys into them.
 

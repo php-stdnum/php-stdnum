@@ -16,7 +16,7 @@ import re
 import subprocess
 
 MASK = (1 << 32) - 1
-FROZEN = '988c6d4fa0d2702741f0682b8118436f303c8a2315688d11d95c1c3c1b628c80'
+FROZEN = 'ac017525361e21215b171fe9ecf167b5786530ff607422e2e48190428ed790db'
 VERSIONS = ['8.3', '8.4', '8.5']
 SEEDS = [*range(2000), -(1 << 63), -(1 << 32), -42, -1, 1 << 31, (1 << 32) - 1, 1 << 32, (1 << 63) - 1]
 
@@ -84,7 +84,7 @@ def main():
             check(full_sum(value) % 10 == 0, 'independent full-number Luhn congruence')
             check(row['positional'] == row['normalized'] == row['other_clock'] == row['omitted_clock'] == value, 'seed argument and ignored-clock contracts')
             check(row['canonical'] == row['raw'] == value and row['reason'] is None, 'canonical parse closure')
-            check(row['masked'] == value[0] + '*' * 7 + value[-1], 'seven-middle-digit native mask')
+            check(row['masked'] == '*' * 9, 'complete native mask')
             check(row['separated'] == '-'.join((value[:3], value[3:6], value[6:])), 'exact 3-3-3 native presentation')
             check(row['before_rng'] == row['after_rng'], 'exact seeded global RNG state')
         row = data['unseeded']
@@ -96,7 +96,7 @@ def main():
             check(body_sum(value[:8]) == row['sum'] and str(-row['sum'] % 10) == row['control'] == value[-1], 'independent frozen body sum ' + label)
             check(full_sum(value) % 10 == 0, 'independent frozen full congruence ' + label)
             check(row['reason'] is None and row['canonical'] == value, 'frozen positive observation ' + label)
-            check(row['masked'] == value[0] + '*' * 7 + value[-1], 'frozen mask ' + label)
+            check(row['masked'] == '*' * 9, 'frozen mask ' + label)
             check(row['separated'] == '-'.join((value[:3], value[3:6], value[6:])), 'frozen separation ' + label)
         check(len(data['mutations']) == 17 * 9 * 9, 'complete all-position single-digit mutation population')
         check(len({(r[0], r[1], r[2]) for r in data['mutations']}) == 17 * 9 * 9, 'unique mutation keys')

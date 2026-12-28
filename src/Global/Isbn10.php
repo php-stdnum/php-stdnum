@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -40,7 +41,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Product, name: 'International Standard Book Number (ISBN-10)', abbreviation: 'ISBN-10', id: 'global.isbn10')]
 final readonly class Isbn10 implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = Isbn10Format::class;
 
     public string $value;
 

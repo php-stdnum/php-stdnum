@@ -11,9 +11,8 @@ namespace Stdnum\MT;
 /**
  * Presentation formats for {@see IdentityCard::format()}.
  *
- * `Raw` is the canonical seven-digits-plus-letter string; `Masked` hides the
- * seven digits (which encode the registration number and year) and keeps only the
- * trailing category letter as `*******L`.
+ * `Raw` is the canonical seven-digits-plus-letter string; `Masked` hides every
+ * character.
  */
 enum IdentityCardFormat
 {

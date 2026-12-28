@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::ID, kind: Kind::Tax, name: 'Indonesian taxpayer identification number', localName: 'Nomor Pokok Wajib Pajak', abbreviation: 'NPWP', id: 'id.npwp')]
 final readonly class Npwp implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NpwpFormat::class;
 
     private SensitiveParameterValue $number;
 

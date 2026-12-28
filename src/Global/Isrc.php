@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -40,7 +41,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Recording, name: 'International Standard Recording Code', abbreviation: 'ISRC', id: 'global.isrc')]
 final readonly class Isrc implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IsrcFormat::class;
 
     public string $value;
 

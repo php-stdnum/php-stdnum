@@ -41,7 +41,7 @@ it('uses canonical defaults across presenter entry points', function (): void {
     expect($presenter->present($number))->toBe('11111110')
         ->and($presenter->nullable($number))->toBe('11111110')
         ->and($presenter->fromString('ro.vat', 'RO 111 111 10'))->toBe('11111110')
-        ->and($presenter->present($number, 'masked'))->toBe('******10');
+        ->and($presenter->present($number, 'masked'))->toBe('********');
 });
 
 it('presents each registered type canonically and masks through its native contract', function (string $class, array $sample): void {

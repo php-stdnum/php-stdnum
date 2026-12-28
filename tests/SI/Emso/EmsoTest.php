@@ -69,7 +69,7 @@ it('formats raw / masked', function () use ($now): void {
 
     expect($emso->format())->toBe('0101006500499')
         ->and($emso->format(EmsoFormat::Raw))->toBe('0101006500499')
-        ->and($emso->format(EmsoFormat::Masked))->toBe('*******500499');
+        ->and($emso->format(EmsoFormat::Masked))->toBe('*************');
 });
 
 it('rejects a future birth date as InvalidDate (future-birth-date rule)', function () use ($now): void {

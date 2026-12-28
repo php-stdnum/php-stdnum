@@ -99,7 +99,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($nif->format())->toBe('9000123456789')
         ->and($nif->format(NifFormat::Raw))->toBe('9000123456789')
-        ->and($nif->format(NifFormat::Masked))->toBe('9000*********')
+        ->and($nif->format(NifFormat::Masked))->toBe('*************')
         ->and($nif->format(NifFormat::Separated))->toBe('9 000 123456789');
 });
 

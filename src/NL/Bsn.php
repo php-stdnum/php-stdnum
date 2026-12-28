@@ -24,6 +24,7 @@ use Stdnum\NL\Internal\BsnFaker;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -82,7 +83,10 @@ use Stringable;
 )]
 final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BsnFormat::class;
 
     /** The elfproof weights over the nine digits (the 9th is the check digit). */
     private const WEIGHTS = [9, 8, 7, 6, 5, 4, 3, 2, -1];
@@ -201,7 +205,7 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             BsnFormat::Raw => $this->value,
-            BsnFormat::Masked => Mask::window($this->value, 1, 7),
+            BsnFormat::Masked => Mask::window($this->value),
             BsnFormat::Separated => substr($this->value, 0, 4).'.'.substr($this->value, 4, 2).'.'.substr($this->value, 6, 3),
         };
     }
@@ -214,6 +218,12 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     /**

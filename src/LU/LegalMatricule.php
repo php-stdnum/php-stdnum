@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\LU\Internal\LegalMatriculeFaker;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -100,7 +101,10 @@ use Stringable;
 )]
 final readonly class LegalMatricule implements SemanticExtractor, BranchCorroborated, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = LegalMatriculeFormat::class;
 
     /** Mod-11 weights over the first ten digits (RGD 21 déc 1987, Art. 1er). */
     private const WEIGHTS = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];

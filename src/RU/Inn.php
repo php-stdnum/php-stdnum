@@ -27,6 +27,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::RU, kind: Kind::Tax, name: 'Russian taxpayer identification number', localName: 'Идентификационный номер налогоплательщика', abbreviation: 'INN', additionalKinds: [Kind::Company, Kind::Person], id: 'ru.inn')]
 final readonly class Inn implements Detectable, Fakeable, BranchFaceted, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = InnFormat::class;
 
     private SensitiveParameterValue $number;
 

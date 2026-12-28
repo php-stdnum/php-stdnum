@@ -25,6 +25,7 @@ use Stdnum\NO\Internal\PersonalNumberFaker;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -56,7 +57,10 @@ use Stringable;
 )]
 final readonly class Fodselsnummer implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = FodselsnummerFormat::class;
 
     public string $value;
 
@@ -174,7 +178,7 @@ final readonly class Fodselsnummer implements SemanticExtractor, Detectable, Fak
     {
         return match ($format) {
             FodselsnummerFormat::Raw => $this->value,
-            FodselsnummerFormat::Masked => Mask::window($this->value, 1, 9),
+            FodselsnummerFormat::Masked => Mask::window($this->value),
         };
     }
 
@@ -186,5 +190,11 @@ final readonly class Fodselsnummer implements SemanticExtractor, Detectable, Fak
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

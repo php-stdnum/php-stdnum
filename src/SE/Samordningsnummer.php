@@ -27,6 +27,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\SwedishIdentityNumber;
 use Stringable;
@@ -117,7 +118,10 @@ use Stringable;
 )]
 final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = SamordningsnummerFormat::class;
 
     public string $value;
 
@@ -371,7 +375,7 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
     {
         return match ($format) {
             SamordningsnummerFormat::Raw => $this->value,
-            SamordningsnummerFormat::Masked => Mask::window($this->value, 0, 8),
+            SamordningsnummerFormat::Masked => Mask::window($this->value),
             SamordningsnummerFormat::Separated => substr($this->value, 0, 8).'-'.substr($this->value, 8),
         };
     }
@@ -384,5 +388,11 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

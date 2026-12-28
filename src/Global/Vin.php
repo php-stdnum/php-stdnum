@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Object, name: 'Vehicle Identification Number (ISO 3779 documentary profile)', abbreviation: 'VIN', id: 'global.vin')]
 final readonly class Vin implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VinFormat::class;
 
     private SensitiveParameterValue $number;
 

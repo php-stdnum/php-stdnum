@@ -45,12 +45,25 @@ function memoisedTables(): array
     ];
 }
 
+/** Drop every memoised table, whether src/ built it or a test replaced it. */
+function forgetMemoisedTables(): void
+{
+    foreach (memoisedTables() as [$class, $property]) {
+        (new ReflectionProperty($class, $property))->setValue(null, null);
+    }
+}
+
 // Each test starts without the memoised tables, so the line coverage of the lines
 // that build them -- which decides the tests a mutant of those lines runs -- names
 // every test that reads a table, not only the first one a process happens to run (or
 // none at all, when a dataset built the table before the first test started).
-pest()->in(__DIR__)->beforeEach(function (): void {
-    foreach (memoisedTables() as [$class, $property]) {
-        (new ReflectionProperty($class, $property))->setValue(null, null);
-    }
-});
+//
+// Each test also ends without them. Some tests put a probe type into the registry, and
+// a parallel worker loads the datasets of its next file before the next test starts.
+pest()->in(__DIR__)
+    ->beforeEach(function (): void {
+        forgetMemoisedTables();
+    })
+    ->afterEach(function (): void {
+        forgetMemoisedTables();
+    });

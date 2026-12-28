@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::SN, kind: Kind::Company, name: 'Senegalese enterprise and association identification number', localName: 'Numéro d’identification national des entreprises et associations', abbreviation: 'NINEA', additionalKinds: [Kind::Tax], id: 'sn.ninea')]
 final readonly class Ninea implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NineaFormat::class;
 
     private SensitiveParameterValue $number;
 

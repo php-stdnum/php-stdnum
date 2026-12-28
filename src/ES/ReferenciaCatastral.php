@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::ES, kind: Kind::Object, name: 'Spanish cadastral property reference', localName: 'Referencia catastral', abbreviation: 'RC', id: 'es.referencia_catastral')]
 final readonly class ReferenciaCatastral implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = ReferenciaCatastralFormat::class;
 
     private SensitiveParameterValue $number;
 

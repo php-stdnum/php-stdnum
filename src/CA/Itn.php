@@ -21,6 +21,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -53,7 +54,10 @@ use Stringable;
 )]
 final readonly class Itn implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = ItnFormat::class;
 
     public string $value;
 
@@ -145,7 +149,7 @@ final readonly class Itn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             ItnFormat::Raw => $this->value,
-            ItnFormat::Masked => Mask::window($this->value, 1, 7),
+            ItnFormat::Masked => Mask::window($this->value),
         };
     }
 
@@ -157,5 +161,11 @@ final readonly class Itn implements Detectable, Fakeable, Formattable, JsonSeria
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

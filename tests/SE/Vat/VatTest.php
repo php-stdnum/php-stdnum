@@ -72,7 +72,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($vat->format())->toBe('222222222201')
         ->and($vat->format(VatFormat::Raw))->toBe('222222222201')
-        ->and($vat->format(VatFormat::Masked))->toBe('********2201')
+        ->and($vat->format(VatFormat::Masked))->toBe('************')
         ->and($vat->format(VatFormat::Separated))->toBe('222222-2222 01');
 });
 

@@ -27,6 +27,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::VN, kind: Kind::Tax, name: 'Vietnamese tax identification number', localName: 'Mã số thuế', abbreviation: 'MST', additionalKinds: [Kind::Person, Kind::Company], id: 'vn.mst')]
 final readonly class Mst implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = MstFormat::class;
 
     private SensitiveParameterValue $number;
 

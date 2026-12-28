@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Product, name: 'Global Trade Item Number (GTIN-14)', abbreviation: 'GTIN-14', id: 'global.gtin14')]
 final readonly class Gtin14 implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = Gtin14Format::class;
 
     public string $value;
 

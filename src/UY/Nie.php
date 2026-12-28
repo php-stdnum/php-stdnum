@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[NumberType(iso: Iso::UY, kind: Kind::Tax, name: 'Uruguayan foreign individual taxpayer identification number', localName: 'Número de Identificación de Extranjero', abbreviation: 'NIE', additionalKinds: [Kind::Person], id: 'uy.nie')]
 final readonly class Nie implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NieFormat::class;
 
     private SensitiveParameterValue $number;
 

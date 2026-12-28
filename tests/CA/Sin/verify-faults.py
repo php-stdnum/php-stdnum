@@ -112,7 +112,7 @@ def main():
          b'throw InvalidSinException::invalidComponent($normalized);', grammar),
         ('original-input-bound-bypassed', native, b'if (InputBound::exceeds($value))',
          b'if (false && InputBound::exceeds($value))', 'refuses more than 128 original bytes'),
-        ('native-mask-raw-leak', native, b'Mask::window($this->value, 1, 7)', b'$this->value', presentation),
+        ('native-mask-raw-leak', native, b'Mask::window($this->value)', b'$this->value', presentation),
         ('modified-deterministic-seed', native, b'Fake::rng($seed)',
          b'Fake::rng($seed === null ? null : ($seed ^ 1))', faker_seeds),
         ('extra-Faker-PRNG-draw', faker, b'$body = (string) $rng->nextInt(1, 7)',

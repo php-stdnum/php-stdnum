@@ -25,6 +25,7 @@ use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -96,7 +97,10 @@ use Stringable;
 )]
 final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Positional weights for the first eight digits (docs/reference/pt.md#pt-vat-provenance). */
     private const WEIGHTS = [9, 8, 7, 6, 5, 4, 3, 2];
@@ -292,7 +296,7 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::window($this->value, 0, 6),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => sprintf(
                 '%s %s %s',
                 substr($this->value, 0, 3),

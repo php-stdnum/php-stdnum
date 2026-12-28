@@ -98,7 +98,7 @@ it('formats raw / masked', function (): void {
 
     expect($pps->format())->toBe('6238994PA')
         ->and($pps->format(PpsFormat::Raw))->toBe('6238994PA')
-        ->and($pps->format(PpsFormat::Masked))->toBe('*******PA');
+        ->and($pps->format(PpsFormat::Masked))->toBe('*********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function (): void {

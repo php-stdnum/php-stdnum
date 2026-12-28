@@ -23,6 +23,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -83,7 +84,10 @@ use Stringable;
 )]
 final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VnrFormat::class;
 
     /** Check-digit weights over all ten digits; the `0` sits on the check position. */
     private const WEIGHTS = [3, 7, 9, 0, 5, 8, 4, 2, 1, 6];
@@ -211,7 +215,7 @@ final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, For
     {
         return match ($format) {
             VnrFormat::Raw => $this->value,
-            VnrFormat::Masked => Mask::window($this->value, 4, 6),
+            VnrFormat::Masked => Mask::window($this->value),
         };
     }
 
@@ -223,5 +227,11 @@ final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, For
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

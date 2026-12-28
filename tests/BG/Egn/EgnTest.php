@@ -72,7 +72,7 @@ it('formats raw / masked / separated', function () use ($now): void {
 
     expect($egn->format())->toBe('8032050938')
         ->and($egn->format(EgnFormat::Raw))->toBe('8032050938')
-        ->and($egn->format(EgnFormat::Masked))->toBe('******0938')
+        ->and($egn->format(EgnFormat::Masked))->toBe('**********')
         ->and($egn->format(EgnFormat::Separated))->toBe('803205-0938');
 });
 

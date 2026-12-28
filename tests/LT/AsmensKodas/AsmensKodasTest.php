@@ -79,7 +79,7 @@ it('formats raw / masked', function () use ($now): void {
 
     expect($ak->format())->toBe('33309240064')
         ->and($ak->format(AsmensKodasFormat::Raw))->toBe('33309240064')
-        ->and($ak->format(AsmensKodasFormat::Masked))->toBe('3******0064');
+        ->and($ak->format(AsmensKodasFormat::Masked))->toBe('***********');
 });
 
 it('reports a 9-led ILTU code as a declared unsupported class (Validation and typed failures)', function () use ($now): void {

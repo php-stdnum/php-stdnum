@@ -20,6 +20,7 @@ use Stdnum\Kind;
 use Stdnum\RO\Internal\NifFaker;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -78,7 +79,10 @@ use Stringable;
 )]
 final readonly class Nif implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NifFormat::class;
 
     public string $value;
 
@@ -195,7 +199,7 @@ final readonly class Nif implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             NifFormat::Raw => $this->value,
-            NifFormat::Masked => Mask::window($this->value, 4, 9),
+            NifFormat::Masked => Mask::window($this->value),
             NifFormat::Separated => sprintf(
                 '%s %s %s',
                 substr($this->value, 0, 1),
@@ -213,5 +217,11 @@ final readonly class Nif implements Detectable, Fakeable, Formattable, JsonSeria
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

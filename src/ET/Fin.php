@@ -21,6 +21,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::ET, kind: Kind::Person, name: 'Ethiopian Fayda Identification Number', abbreviation: 'FIN', id: 'et.fin')]
 final readonly class Fin implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = FinFormat::class;
 
     private SensitiveParameterValue $number;
 

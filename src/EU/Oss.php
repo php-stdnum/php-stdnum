@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::EU, kind: Kind::Tax, name: 'EU special-scheme identification number', abbreviation: 'OSS/IOSS', additionalKinds: [Kind::Vat], id: 'eu.oss')]
 final readonly class Oss implements SemanticExtractor, BranchFaceted, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = OssFormat::class;
 
     private const array MEMBER_STATE_CODES = [
         '040', '056', '100', '191', '196', '203', '208', '233', '246', '250', '276', '300', '348', '372',

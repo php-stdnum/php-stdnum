@@ -32,8 +32,8 @@ parameter attributes), interface names and public property types, modifiers and
 defaults. It allows typed operations and factories. Names starting with `get`,
 `is`, `has` or `can` can expose automatic properties even before a lowercase
 letter. The check rejects these prefixes, references, untyped arguments and
-`void` or `never` results. The only permitted new magic method is the
-parameterless IMEI debug hook returning an array.
+`void` or `never` results. The only permitted new magic method is a
+parameterless `__debugInfo()` returning an array.
 
 For classes and interfaces directly in `src/`, `src/Contract/` and
 `src/Semantic/`, the same mode requires unchanged public properties, interface

@@ -23,6 +23,7 @@ use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\Mod97Complement;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
@@ -76,7 +77,10 @@ use Stringable;
 )]
 final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     public string $value;
 

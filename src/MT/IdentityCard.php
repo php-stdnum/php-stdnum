@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\MT\Internal\IdentityCardFaker;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -75,7 +76,10 @@ use Stringable;
 )]
 final readonly class IdentityCard implements BranchFaceted, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IdentityCardFormat::class;
 
     /** The eight allowed category letters (Malta/Gozo × century band, plus A/P). */
     private const LETTERS = 'ABGHLMPZ';
@@ -224,7 +228,7 @@ final readonly class IdentityCard implements BranchFaceted, Detectable, Formatta
     {
         return match ($format) {
             IdentityCardFormat::Raw => $this->value,
-            IdentityCardFormat::Masked => Mask::window($this->value, 0, 7),
+            IdentityCardFormat::Masked => Mask::window($this->value),
         };
     }
 
@@ -236,5 +240,11 @@ final readonly class IdentityCard implements BranchFaceted, Detectable, Formatta
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

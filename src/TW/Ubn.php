@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::TW, kind: Kind::Company, name: 'Taiwan unified business number', localName: '營利事業統一編號', abbreviation: 'UBN', additionalKinds: [Kind::Tax], id: 'tw.ubn')]
 final readonly class Ubn implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UbnFormat::class;
 
     private SensitiveParameterValue $number;
 

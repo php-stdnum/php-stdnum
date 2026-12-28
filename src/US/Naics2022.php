@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\US\Internal\Naics2022Catalog;
 use Stringable;
@@ -31,7 +32,10 @@ use Stringable;
 #[NumberType(iso: Iso::US, kind: Kind::EconomicActivity, name: 'North American Industry Classification System, United States 2022', abbreviation: 'NAICS US 2022', id: 'us.naics_2022')]
 final readonly class Naics2022 implements Detectable, Fakeable, Formattable, JsonSerializable, SemanticExtractor, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NaicsFormat::class;
 
     public string $value;
 

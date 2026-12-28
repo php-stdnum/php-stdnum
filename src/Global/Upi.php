@@ -20,6 +20,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -30,7 +31,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Security, name: 'Unique Product Identifier', abbreviation: 'UPI', id: 'global.upi')]
 final readonly class Upi implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UpiFormat::class;
 
     private const ALPHABET = '0123456789BCDFGHJKLMNPQRSTVWXZ';
 

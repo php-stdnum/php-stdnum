@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::AE, kind: Kind::Tax, name: 'UAE Tax Registration Number (complete FTA field)', abbreviation: 'TRN', id: 'ae.trn')]
 final readonly class Trn implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = TrnFormat::class;
 
     /** Seller and buyer TRNs in the Ministry of Finance sample electronic tax invoice. */
     private const array EXAMPLES = ['123456789012003', '124578091212003'];

@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::US, kind: Kind::Person, name: 'Medicare Beneficiary Identifier', abbreviation: 'MBI', id: 'us.mbi')]
 final readonly class Mbi implements Detectable, Fakeable, Formattable, SensitiveIdentifier, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = MbiFormat::class;
 
     /** CMS sample card and fictional SSNRI presentation specimen, respectively. */
     private const EXAMPLES = ['1EG4TE5MK72', '1EG4TE5MK73'];

@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::RU, kind: Kind::Company, name: 'Russian primary state registration number', localName: 'Основной государственный регистрационный номер', abbreviation: 'OGRN', id: 'ru.ogrn')]
 final readonly class Ogrn implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = OgrnFormat::class;
 
     private SensitiveParameterValue $number;
 

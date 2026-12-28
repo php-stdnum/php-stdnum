@@ -24,6 +24,7 @@ use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\LatvianPersonalCode;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -75,7 +76,10 @@ use Stringable;
 )]
 final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = PersonasKodsFormat::class;
 
     public string $value;
 
@@ -245,7 +249,7 @@ final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborate
         return match ($format) {
             PersonasKodsFormat::Raw => $this->value,
             PersonasKodsFormat::Separated => substr($this->value, 0, 6).'-'.substr($this->value, 6),
-            PersonasKodsFormat::Masked => Mask::window($this->value, 0, 6),
+            PersonasKodsFormat::Masked => Mask::window($this->value),
         };
     }
 
@@ -257,6 +261,12 @@ final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborate
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     /** Require a VAT body valid at the supplied civil day. */

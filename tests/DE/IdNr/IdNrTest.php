@@ -63,7 +63,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($idnr->format())->toBe('72148693092')
         ->and($idnr->format(IdNrFormat::Raw))->toBe('72148693092')
-        ->and($idnr->format(IdNrFormat::Masked))->toBe('*********92')
+        ->and($idnr->format(IdNrFormat::Masked))->toBe('***********')
         ->and($idnr->format(IdNrFormat::Separated))->toBe('72 148 693 092');
 });
 

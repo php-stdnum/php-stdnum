@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -30,7 +31,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Object, name: 'IEEE 48-bit Extended Unique Identifier', abbreviation: 'EUI-48', id: 'global.eui48')]
 final readonly class Eui48 implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = Eui48Format::class;
 
     private SensitiveParameterValue $number;
 

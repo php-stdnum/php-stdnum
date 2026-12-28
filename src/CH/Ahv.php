@@ -19,6 +19,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -49,7 +50,10 @@ use Stringable;
 )]
 final readonly class Ahv implements Detectable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = AhvFormat::class;
 
     public string $value;
 
@@ -131,7 +135,7 @@ final readonly class Ahv implements Detectable, Formattable, JsonSerializable, S
     {
         return match ($format) {
             AhvFormat::Raw => $this->value,
-            AhvFormat::Masked => Mask::window($this->value, 1, 11),
+            AhvFormat::Masked => Mask::window($this->value),
             AhvFormat::Separated => substr($this->value, 0, 3).'.'.substr($this->value, 3, 4).'.'.substr($this->value, 7, 4).'.'.substr($this->value, 11, 2),
         };
     }
@@ -144,5 +148,11 @@ final readonly class Ahv implements Detectable, Formattable, JsonSerializable, S
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

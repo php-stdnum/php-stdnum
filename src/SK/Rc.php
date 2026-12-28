@@ -27,6 +27,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\CzechoslovakBirthNumber;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -69,7 +70,10 @@ use Stringable;
 )]
 final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = RcFormat::class;
 
     public string $value;
 
@@ -227,7 +231,7 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
     {
         return match ($format) {
             RcFormat::Raw => $this->value,
-            RcFormat::Masked => Mask::window($this->value, 0, 6),
+            RcFormat::Masked => Mask::window($this->value),
             RcFormat::Separated => substr($this->value, 0, 6).'/'.substr($this->value, 6),
         };
     }
@@ -240,5 +244,11 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

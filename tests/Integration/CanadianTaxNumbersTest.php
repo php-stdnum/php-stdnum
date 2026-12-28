@@ -29,7 +29,7 @@ it('preserves Canadian personal tax lexical text and explicit masking through se
             $value = $codec->parse(" \t".$raw."\r\n");
             expect($value::class)->toBe($class)->and($value->compact())->toBe($raw)
                 ->and($codec->parse($value)->compact())->toBe($raw)
-                ->and($presenter->present($value, 'masked'))->toBe('0*******'.substr($raw, -1))
+                ->and($presenter->present($value, 'masked'))->toBe('*********')
                 ->and($presenter->present($value, 'canonical'))->toBe($raw)
                 ->and($presenter->present($value, 'raw'))->toBe($raw)
                 ->and($presenter->metadata($value, ['type', 'iso', 'kinds']))->toBe([

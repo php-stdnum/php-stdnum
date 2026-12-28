@@ -88,9 +88,9 @@ it('formats raw / masked / separated', function (): void {
 
     expect($vat->format())->toBe('1234567T')
         ->and($vat->format(VatFormat::Raw))->toBe('1234567T')
-        ->and($vat->format(VatFormat::Masked))->toBe('*******T')
+        ->and($vat->format(VatFormat::Masked))->toBe('********')
         ->and($vat->format(VatFormat::Separated))->toBe('IE1234567T')
-        ->and($two->format(VatFormat::Masked))->toBe('*******KA');
+        ->and($two->format(VatFormat::Masked))->toBe('*********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function (): void {

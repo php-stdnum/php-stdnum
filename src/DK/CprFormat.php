@@ -11,9 +11,9 @@ namespace Stdnum\DK;
 /**
  * Presentation formats for {@see Cpr::format()}.
  *
- * `Raw` is the canonical 10-digit string; `Masked` hides the birth-date digits,
- * keeping the sequence as `******SSSS`; `Separated` groups the number as
- * `DDMMYY-SSSS`, the standard Danish presentation.
+ * `Raw` is the canonical 10-digit string; `Masked` hides every digit;
+ * `Separated` groups the number as `DDMMYY-SSSS`, the standard Danish
+ * presentation.
  */
 enum CprFormat
 {

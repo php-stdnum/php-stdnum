@@ -86,7 +86,7 @@ it('formats raw / masked', function (): void {
 
     expect($hetu->format())->toBe('131052-308T')
         ->and($hetu->format(HetuFormat::Raw))->toBe('131052-308T')
-        ->and($hetu->format(HetuFormat::Masked))->toBe('******-308T');
+        ->and($hetu->format(HetuFormat::Masked))->toBe('***********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function (): void {

@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -72,7 +73,10 @@ use Stringable;
 )]
 final readonly class Dni implements Detectable, Formattable, Fakeable, SemanticExtractor, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = DniFormat::class;
 
     public string $value;
 
@@ -232,7 +236,7 @@ final readonly class Dni implements Detectable, Formattable, Fakeable, SemanticE
     {
         return match ($format) {
             DniFormat::Raw => $this->value,
-            DniFormat::Masked => Mask::window($this->value, 1, 7),
+            DniFormat::Masked => Mask::window($this->value),
             DniFormat::Separated => substr($this->value, 0, 8).'-'.substr($this->value, 8),
         };
     }
@@ -245,6 +249,12 @@ final readonly class Dni implements Detectable, Formattable, Fakeable, SemanticE
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     /** Use the DNI including its control letter as the national VAT body. */

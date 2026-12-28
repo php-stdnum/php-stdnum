@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -38,7 +39,10 @@ use Stringable;
 #[NumberType(iso: Iso::TH, kind: Kind::Company, name: 'Thai memorandum of association registration number', localName: 'เลขทะเบียนหนังสือบริคณห์สนธิ', abbreviation: 'MOA', id: 'th.moa')]
 final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = MoaFormat::class;
 
     private const string MEMORANDUM_CLASSES = '46';
 

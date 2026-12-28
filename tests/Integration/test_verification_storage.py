@@ -131,7 +131,7 @@ storage.run_command_line(main)
     def assertStopped(self, pids):
         def running(pid):
             try:
-                return (Path('/proc') / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()[0] != 'Z'
+                return (Path('/proc') / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()[0] not in 'XZ'
             except (FileNotFoundError, ProcessLookupError):
                 return False
         deadline = time.monotonic() + 3

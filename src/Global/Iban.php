@@ -29,6 +29,7 @@ use Stdnum\Kind;
 use Stdnum\NO\Kontonummer;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -45,7 +46,18 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Bank, name: 'International Bank Account Number', abbreviation: 'IBAN', id: 'global.iban')]
 final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSerializable, SemanticExtractor, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = IbanFormat::class;
+
+    /**
+     * The mask of these accounts keeps only the country code. Their last characters can state more than an
+     * account number: the identity or tax number of the holder (IS, a Nordea personal account in SE, an
+     * individual tax account or social insurance account in PL), the type of account and the position of
+     * the holder in it (BR), or the currency (MU, SC).
+     */
+    private const string COUNTRY_ONLY_MASKS = '/\A(?:BR|IS|MU|SC|SE[0-9]{2}3000000000|PL[0-9]{2}(?:10100071222|60000002026))/';
 
     public string $value;
 
@@ -222,7 +234,10 @@ final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSeri
     {
         return match ($format) {
             IbanFormat::Raw => $this->value,
-            IbanFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            IbanFormat::Masked => $this->countryCode().Mask::revealTrailing(
+                substr($this->value, 2),
+                preg_match(self::COUNTRY_ONLY_MASKS, $this->value) === 0 ? 4 : 0,
+            ),
             IbanFormat::Separated => implode(' ', str_split($this->value, 4)),
         };
     }

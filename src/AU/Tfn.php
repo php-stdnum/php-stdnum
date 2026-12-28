@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -60,7 +61,10 @@ use Stringable;
 )]
 final readonly class Tfn implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = TfnFormat::class;
 
     /** Current reporting substitutes; the final eight-zero entry is project policy. */
     private const REPORTING_CODES = [
@@ -161,7 +165,7 @@ final readonly class Tfn implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             TfnFormat::Raw => $this->value,
-            TfnFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            TfnFormat::Masked => Mask::window($this->value),
             TfnFormat::Separated => substr($this->value, 0, 3).' '.substr($this->value, 3, 3).' '.substr($this->value, 6),
         };
     }
@@ -174,5 +178,11 @@ final readonly class Tfn implements Detectable, Fakeable, Formattable, JsonSeria
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

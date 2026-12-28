@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\PersonalRegisterFields;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
@@ -38,8 +39,11 @@ use Stringable;
 #[NumberType(iso: Iso::MK, kind: Kind::Person, name: 'North Macedonian citizen identification number', localName: 'Единствен матичен број на граѓанинот', abbreviation: 'ЕМБГ', additionalKinds: [Kind::Tax], id: 'mk.jmbg')]
 final readonly class Jmbg implements EncodesSex, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use PersonalRegisterFields;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = JmbgFormat::class;
 
     private SensitiveParameterValue $number;
 

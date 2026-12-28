@@ -24,7 +24,8 @@ use Stdnum\US\Naics2022;
  * test that read it, and a mutant of one of its entries then runs that one test. On
  * a two-process run every county row was covered by two tests, and removing any of
  * the 55 rows survived. tests/Pest.php resets each table listed by memoisedTables()
- * before every test; these tests keep that list complete and show the reset works.
+ * before and after every test; these tests keep that list complete and show the
+ * resets work.
  */
 
 it('resets every static property under src/, each of them a memoised table', function (): void {
@@ -78,3 +79,18 @@ it('starts the next test with every memoised table unbuilt', function (): void {
         expect((new ReflectionProperty($class, $property))->getValue())->toBeNull();
     }
 })->depends('it builds each memoised table when a test reads it');
+
+it('lets a test replace a memoised table', function (): void {
+    (new ReflectionProperty(Registry::class, 'entries'))->setValue(null, []);
+
+    expect(Registry::all())->toBe([]);
+});
+
+// A parallel worker loads the datasets of its next file at this point.
+afterAll(function (): void {
+    foreach (memoisedTables() as [$class, $property]) {
+        if ((new ReflectionProperty($class, $property))->getValue() !== null) {
+            throw new LogicException("{$class}::\${$property} outlives the test that changed it.");
+        }
+    }
+});

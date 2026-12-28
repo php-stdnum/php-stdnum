@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[NumberType(iso: Iso::TT, kind: Kind::Tax, name: 'Trinidad and Tobago Board of Inland Revenue file number', localName: 'Board of Inland Revenue file number', abbreviation: 'BIR', additionalKinds: [Kind::Company, Kind::Person], id: 'tt.bir')]
 final readonly class Bir implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BirFormat::class;
 
     private SensitiveParameterValue $number;
 

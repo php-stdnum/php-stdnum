@@ -92,7 +92,7 @@ residence, registration status or holder inference follows.
 
 - **Faker domain and distribution.** Structural, synthetic library policy over nonrepeated decimal bodies. No guaranteed nonassignment, reservation, uniqueness, fictional holder, or match to issuer allocation frequency. A generated number may coincide with an assigned CPF.
 
-- **Privacy.** First/last digit mask, generic typed error messages, and `SensitiveParameter` on input-bearing entrypoints/helpers. String conversion and JSON return canonical text. Select the masked format for display.
+- **Privacy.** The mask hides every digit. Error messages are typed and never contain the value, and parameters that receive it are marked `SensitiveParameter`. String conversion and JSON return canonical text. Select the masked format for display.
 
 No registration/status lookup or real-person corpus is used. Published arithmetic
 specimens qualify the equations, not all real issued numbers. Because CPF is a

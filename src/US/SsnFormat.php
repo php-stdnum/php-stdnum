@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\US;
 
-/** Native presentation of {@see Ssn}; Masked reveals only the two endpoints. */
+/** Native presentation of {@see Ssn}; Masked hides every digit. */
 enum SsnFormat
 {
     case Raw;

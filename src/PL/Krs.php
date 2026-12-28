@@ -21,6 +21,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::PL, kind: Kind::Company, name: 'Polish National Court Register number', localName: 'Numer Krajowego Rejestru Sądowego', abbreviation: 'KRS', id: 'pl.krs')]
 final readonly class Krs implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = KrsFormat::class;
 
     public string $value;
 

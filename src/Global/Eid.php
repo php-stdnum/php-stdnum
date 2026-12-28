@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -31,7 +32,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Object, name: 'eUICC Identifier', abbreviation: 'EID', id: 'global.eid')]
 final readonly class Eid implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = EidFormat::class;
 
     /** GSMA SGP.23-3 v3.1, Annex A.1 test eUICC identifiers EID1 and EID2. */
     private const array TEST_EIDS = ['89049032123451234512345678901235', '89049032112341234012345678901375'];

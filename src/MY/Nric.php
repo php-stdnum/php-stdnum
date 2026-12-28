@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::MY, kind: Kind::Person, name: 'Malaysian National Registration Identity Card number', localName: 'Nombor Kad Pengenalan', abbreviation: 'NRIC', additionalKinds: [Kind::Tax], id: 'my.nric')]
 final readonly class Nric implements SemanticExtractor, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NricFormat::class;
 
     private SensitiveParameterValue $number;
 

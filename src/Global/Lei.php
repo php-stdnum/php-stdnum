@@ -22,6 +22,7 @@ use Stdnum\Global\Internal\LeiFaker;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -39,7 +40,10 @@ use Stringable;
 #[GlobalNumberType(kind: Kind::Company, name: 'Legal Entity Identifier', abbreviation: 'LEI', id: 'global.lei')]
 final readonly class Lei implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = LeiFormat::class;
 
     public string $value;
 

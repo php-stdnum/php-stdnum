@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\US\Internal\Separators;
 use Stdnum\US\Internal\SsnStructure;
@@ -53,8 +54,11 @@ use Stringable;
 )]
 final readonly class Ssn implements SemanticExtractor, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
     use TaxNumberFields;
+
+    private const MASK_FORMAT = SsnFormat::class;
 
     public string $value;
 
@@ -151,7 +155,7 @@ final readonly class Ssn implements SemanticExtractor, Detectable, Formattable, 
     {
         return match ($format) {
             SsnFormat::Raw => $this->value,
-            SsnFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            SsnFormat::Masked => Mask::window($this->value),
             SsnFormat::Separated => substr($this->value, 0, 3).'-'.substr($this->value, 3, 2).'-'.substr($this->value, 5),
         };
     }
@@ -164,5 +168,11 @@ final readonly class Ssn implements SemanticExtractor, Detectable, Formattable, 
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

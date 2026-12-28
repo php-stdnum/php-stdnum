@@ -101,7 +101,10 @@ it('keeps canonical strings and explicitly pinned native presentation', function
     expect($number->compact())->toBe($value)
         ->and($number->format())->toBe($value)
         ->and($number->format(constant($enum.'::Separated')))->toBe($separated)
-        ->and($number->format(constant($enum.'::Masked')))->toBe($value[0].str_repeat('*', strlen($value) - 2).substr($value, -1));
+        // A number that can belong to a person hides every character.
+        ->and($number->format(constant($enum.'::Masked')))->toBe(in_array($id, ['au.acn', 'au.arbn', 'no.organisasjonsnummer'], true)
+            ? $value[0].'*******'.$value[8]
+            : str_repeat('*', strlen($value)));
     if ($id === 'gb.nino') {
         expect($class::parse(strtolower($separated))->compact())->toBe($value);
     }

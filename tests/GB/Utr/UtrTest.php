@@ -168,7 +168,7 @@ it('enforces exact selected UTR object identity and supports explicitly masked p
     expect(class_exists(Utr::class))->toBeTrue();
     $utr = Utr::parse('1000000006');
     expect((new IdentifierCodec('gb.utr'))->parse($utr)->compact())->toBe('1000000006')
-        ->and((new IdentifierPresenter())->present($utr, 'masked'))->toBe('1********6');
+        ->and((new IdentifierPresenter())->present($utr, 'masked'))->toBe('**********');
     $company = CompanyNumber::parse('00007312');
     foreach ([static fn () => (new IdentifierCodec('gb.utr'))->parse($company), static fn () => (new IdentifierCodec('gb.company_number'))->parse($utr)] as $call) {
         try {

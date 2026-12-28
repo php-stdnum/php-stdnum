@@ -313,7 +313,7 @@ final class SerializerApplicationSuite extends TestCase
             $kernel->boot();
             $serializer = $kernel->getContainer()->get('stdnum_test.serializer');
             foreach ([
-                ['br_cpf', \Stdnum\BR\Cpf::class, '000.000.001-91', '00000000191', '0*********1'],
+                ['br_cpf', \Stdnum\BR\Cpf::class, '000.000.001-91', '00000000191', '***********'],
                 ['br_cnpj', \Stdnum\BR\Cnpj::class, '00.000.000/0001-91', '00000000000191', '**************'],
                 ['br_cnpj', \Stdnum\BR\Cnpj::class, '12.ABC.345/01DE-35', '12ABC34501DE35', '**************'],
                 ['br_cnpj', \Stdnum\BR\Cnpj::class, '00.000.000/E08G-12', '00000000E08G12', '**************'],
@@ -671,7 +671,7 @@ final class SerializerApplicationSuite extends TestCase
                 $envelope = new IdentifierEnvelope();
                 $envelope->identifiers->$property = $class::parse($raw);
                 $masked = json_decode($serializer->serialize($envelope, 'json', ['stdnum_representation' => 'masked']), true, flags: JSON_THROW_ON_ERROR);
-                self::assertSame('0*******0', $masked['identifiers'][$property]);
+                self::assertSame('*********', $masked['identifiers'][$property]);
                 $canonical = $serializer->serialize($envelope, 'json');
                 self::assertSame($raw, json_decode($canonical, true, flags: JSON_THROW_ON_ERROR)['identifiers'][$property]);
                 $again = $serializer->deserialize($canonical, IdentifierEnvelope::class, 'json');
@@ -701,7 +701,7 @@ final class SerializerApplicationSuite extends TestCase
         try {
             $kernel->boot();
             $serializer = $kernel->getContainer()->get('stdnum_test.serializer');
-            foreach ([['00000013', '0******3'], ['000000019', '0*******9']] as [$raw, $masked]) {
+            foreach ([['00000013', '********'], ['000000019', '*********']] as [$raw, $masked]) {
                 $envelope = new IdentifierEnvelope();
                 $envelope->identifiers->au_tfn = \Stdnum\AU\Tfn::parse($raw);
                 $ordinary = json_decode($serializer->serialize($envelope, 'json', ['stdnum_representation' => 'masked']), true, flags: JSON_THROW_ON_ERROR);

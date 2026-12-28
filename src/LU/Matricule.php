@@ -27,6 +27,7 @@ use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -97,7 +98,10 @@ use Stringable;
 )]
 final readonly class Matricule implements SemanticExtractor, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = MatriculeFormat::class;
 
     public string $value;
 
@@ -299,7 +303,7 @@ final readonly class Matricule implements SemanticExtractor, BranchCorroborated,
     {
         return match ($format) {
             MatriculeFormat::Raw => $this->value,
-            MatriculeFormat::Masked => Mask::window($this->value, 0, 8),
+            MatriculeFormat::Masked => Mask::window($this->value),
         };
     }
 
@@ -311,5 +315,11 @@ final readonly class Matricule implements SemanticExtractor, BranchCorroborated,
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

@@ -23,6 +23,7 @@ use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -54,7 +55,10 @@ use Stringable;
 )]
 final readonly class Utr implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = UtrFormat::class;
 
     public string $value;
 
@@ -154,7 +158,7 @@ final readonly class Utr implements Detectable, Fakeable, Formattable, JsonSeria
     {
         return match ($format) {
             UtrFormat::Raw => $this->value,
-            UtrFormat::Masked => Mask::window($this->value, 1, 8),
+            UtrFormat::Masked => Mask::window($this->value),
             UtrFormat::Separated => substr($this->value, 0, 5).' '.substr($this->value, 5),
         };
     }
@@ -167,5 +171,11 @@ final readonly class Utr implements Detectable, Fakeable, Formattable, JsonSeria
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

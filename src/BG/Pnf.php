@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::BG, kind: Kind::Person, name: 'Bulgarian personal number of a foreigner', localName: 'Личен номер на чужденец', abbreviation: 'ЛНЧ', additionalKinds: [Kind::Tax], id: 'bg.pnf')]
 final readonly class Pnf implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PnfFormat::class;
 
     private SensitiveParameterValue $number;
 

@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -59,7 +60,10 @@ use Stringable;
 )]
 final readonly class Sin implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = SinFormat::class;
 
     public string $value;
 
@@ -160,7 +164,7 @@ final readonly class Sin implements SemanticExtractor, Detectable, Fakeable, For
     {
         return match ($format) {
             SinFormat::Raw => $this->value,
-            SinFormat::Masked => Mask::window($this->value, 1, 7),
+            SinFormat::Masked => Mask::window($this->value),
             SinFormat::Separated => substr($this->value, 0, 3).'-'.substr($this->value, 3, 3).'-'.substr($this->value, 6, 3),
         };
     }
@@ -173,5 +177,11 @@ final readonly class Sin implements SemanticExtractor, Detectable, Fakeable, For
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

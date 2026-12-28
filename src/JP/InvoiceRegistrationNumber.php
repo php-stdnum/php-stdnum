@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,7 +35,10 @@ use Stringable;
 #[NumberType(iso: Iso::JP, kind: Kind::Vat, name: 'Japanese qualified invoice issuer registration number', localName: '適格請求書発行事業者の登録番号', additionalKinds: [Kind::Tax, Kind::Person, Kind::Company], id: 'jp.invoice_registration_number')]
 final readonly class InvoiceRegistrationNumber implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = InvoiceRegistrationNumberFormat::class;
 
     /** NTA's sample qualified invoice and simplified receipt, in brochure order. */
     private const array EXAMPLES = ['T1234567890123', 'T2345678901234'];

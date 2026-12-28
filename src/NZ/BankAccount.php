@@ -28,6 +28,7 @@ use Stdnum\NZ\Internal\BankAccountChecksum;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -40,7 +41,10 @@ use Stringable;
 #[NumberType(iso: Iso::NZ, kind: Kind::Bank, name: 'New Zealand domestic bank account number', id: 'nz.bank_account')]
 final readonly class BankAccount implements SemanticExtractor, BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = BankAccountFormat::class;
 
     private SensitiveParameterValue $number;
 

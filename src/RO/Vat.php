@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -76,7 +77,10 @@ use Stringable;
 )]
 final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** The CIF/CUI check-digit weights over the number left-padded to 9 digits. */
     private const WEIGHTS = [7, 5, 3, 2, 1, 7, 5, 3, 2];
@@ -218,7 +222,7 @@ final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, For
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::revealTrailing($this->value, 2),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => 'RO '.$this->value,
         };
     }

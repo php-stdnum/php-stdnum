@@ -90,7 +90,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($vat->format())->toBe('52000000000')
         ->and($vat->format(VatFormat::Raw))->toBe('52000000000')
-        ->and($vat->format(VatFormat::Masked))->toBe('**********0')
+        ->and($vat->format(VatFormat::Masked))->toBe('***********')
         ->and($vat->format(VatFormat::Separated))->toBe('LV52000000000');
 });
 

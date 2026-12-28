@@ -52,6 +52,10 @@ it('isolates opt-in method additions from changes to the existing contracts', fu
     ] as $method) {
         expect($check($new + ['convert' => $method]))->toBeFalse();
     }
+    $debug = [$public, 'array', false, []];
+    expect($check($new + ['__debugInfo' => $debug]))->toBeTrue()
+        ->and(SemanticIncrement::methodsOnly($new + ['__debugInfo' => $debug], [], $new, []))->toBeFalse()
+        ->and($check($new + ['__debugInfo' => [$public, '?array', false, []]]))->toBeFalse();
     $new['parse'][3][0][0] = 'value';
     expect($check($new))->toBeFalse();
 });

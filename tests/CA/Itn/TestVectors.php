@@ -20,13 +20,13 @@ final class TestVectors
 {
     /** Input, canonical text and masked text; every zero remains significant. */
     public const VALID = [
-        '08 lower endpoint' => ['080000000', '080000000', '0*******0'],
-        '08 upper endpoint' => ['089999999', '089999999', '0*******9'],
-        '09 lower endpoint' => ['090000000', '090000000', '0*******0'],
-        '09 upper endpoint' => ['099999999', '099999999', '0*******9'],
-        'internal zeros' => ['080010002', '080010002', '0*******2'],
-        'leading-zero collision illustration' => ['080000003', '080000003', '0*******3'],
-        'all outer ASCII whitespace bytes' => [" \t\n\r\v\f090000000\f\v\r\n\t ", '090000000', '0*******0'],
+        '08 lower endpoint' => ['080000000', '080000000', '*********'],
+        '08 upper endpoint' => ['089999999', '089999999', '*********'],
+        '09 lower endpoint' => ['090000000', '090000000', '*********'],
+        '09 upper endpoint' => ['099999999', '099999999', '*********'],
+        'internal zeros' => ['080010002', '080010002', '*********'],
+        'leading-zero collision illustration' => ['080000003', '080000003', '*********'],
+        'all outer ASCII whitespace bytes' => [" \t\n\r\v\f090000000\f\v\r\n\t ", '090000000', '*********'],
     ];
 
     /** The prefix component is judged only after ASCII characters and width. */

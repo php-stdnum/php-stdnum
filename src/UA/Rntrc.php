@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -36,7 +37,10 @@ use Stringable;
 #[NumberType(iso: Iso::UA, kind: Kind::Tax, name: 'Ukrainian taxpayer account card registration number', localName: 'Реєстраційний номер облікової картки платника податків', abbreviation: 'RNOKPP', additionalKinds: [Kind::Person], id: 'ua.rntrc')]
 final readonly class Rntrc implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = RntrcFormat::class;
 
     private SensitiveParameterValue $number;
 

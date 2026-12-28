@@ -11,8 +11,7 @@ namespace Stdnum\LU;
 /**
  * Presentation formats for {@see Matricule::format()}.
  *
- * `Raw` is the canonical 13-digit string; `Masked` hides the eight date-encoding
- * digits while keeping the trailing serial + two check digits as `********SSSC1C2`.
+ * `Raw` is the canonical 13-digit string; `Masked` hides every digit.
  */
 enum MatriculeFormat
 {

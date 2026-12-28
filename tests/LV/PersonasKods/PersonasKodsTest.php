@@ -99,7 +99,7 @@ it('formats raw / separated / masked', function () use ($now): void {
     expect($id->format())->toBe('16117512867')
         ->and($id->format(PersonasKodsFormat::Raw))->toBe('16117512867')
         ->and($id->format(PersonasKodsFormat::Separated))->toBe('161175-12867')
-        ->and($id->format(PersonasKodsFormat::Masked))->toBe('******12867');
+        ->and($id->format(PersonasKodsFormat::Masked))->toBe('***********');
 });
 
 it('parse throws the typed reason and tryParse returns null on invalid', function () use ($now): void {

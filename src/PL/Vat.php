@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\PL\Internal\VatFaker;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -81,7 +82,10 @@ use Stringable;
 )]
 final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** The NIP check-digit weights over the first nine digits. */
     private const WEIGHTS = [6, 5, 7, 2, 3, 4, 5, 6, 7];
@@ -214,7 +218,7 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::window($this->value, 0, 8),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => sprintf(
                 '%s-%s-%s-%s',
                 substr($this->value, 0, 3),

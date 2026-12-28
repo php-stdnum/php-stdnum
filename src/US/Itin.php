@@ -22,6 +22,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\US\Internal\ItinStructure;
 use Stdnum\US\Internal\Separators;
@@ -54,8 +55,11 @@ use Stringable;
 )]
 final readonly class Itin implements SemanticExtractor, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
     use TaxNumberFields;
+
+    private const MASK_FORMAT = ItinFormat::class;
 
     public string $value;
 
@@ -150,7 +154,7 @@ final readonly class Itin implements SemanticExtractor, Detectable, Formattable,
     {
         return match ($format) {
             ItinFormat::Raw => $this->value,
-            ItinFormat::Masked => Mask::window($this->value, 1, strlen($this->value) - 2),
+            ItinFormat::Masked => Mask::window($this->value),
             ItinFormat::Separated => substr($this->value, 0, 3).'-'.substr($this->value, 3, 2).'-'.substr($this->value, 5),
         };
     }
@@ -163,5 +167,11 @@ final readonly class Itin implements SemanticExtractor, Detectable, Formattable,
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

@@ -12,7 +12,7 @@ During the 0.x series, only the latest release receives security fixes. Laravel 
 
 ## Protect identifiers in applications
 
-String conversion, JSON, native serialization, editable fields and ORM converters can disclose the full identifier, including payment card and passport numbers. Select a masked representation explicitly when the recipient needs only a partial value. Application storage controls must protect both the database and serialized objects.
+String conversion, JSON, native serialization, editable fields and ORM converters can disclose the full identifier, including payment card and passport numbers. Select a masked representation explicitly for a recipient who may not see the full value. [What a mask shows](docs/guide/serialization.md#what-a-mask-shows). Application storage controls must protect both the database and serialized objects.
 
 Treat decoded fields and expected values in personal requirements as sensitive. Avoid logging policies, cached constraints or complete violations. A Symfony violation can retain its constraint even when its message discloses no personal details. [Cache isolation and deployment](docs/integrations/symfony.md#cached-constraints)
 

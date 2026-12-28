@@ -30,6 +30,7 @@ use Stdnum\Kind;
 use Stdnum\Registry\Registry;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
+use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -407,6 +408,14 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
             VatFormat::Raw => $this->value,
             VatFormat::Separated => $this->prefix.' '.$this->national->value(),
         };
+    }
+
+    /** @throws InvalidArgumentException for an invalid pattern or one that exposes the entire value. */
+    public function mask(#[\SensitiveParameter] ?string $pattern = null): string
+    {
+        return $pattern === null
+            ? Mask::window($this->compact())
+            : Mask::apply($this->compact(), $pattern);
     }
 
     public function jsonSerialize(): string

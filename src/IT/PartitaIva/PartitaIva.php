@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -80,7 +81,10 @@ use Stringable;
 )]
 final readonly class PartitaIva implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = PartitaIvaFormat::class;
 
     public string $value;
 
@@ -230,7 +234,7 @@ final readonly class PartitaIva implements Detectable, NationalVatNumber, Format
     {
         return match ($format) {
             PartitaIvaFormat::Raw => $this->value,
-            PartitaIvaFormat::Masked => Mask::window($this->value, 0, 7),
+            PartitaIvaFormat::Masked => Mask::revealTrailing($this->value, 1),
             PartitaIvaFormat::Separated => sprintf(
                 '%s %s %s',
                 substr($this->value, 0, 7),

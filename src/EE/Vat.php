@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -76,7 +77,10 @@ use Stringable;
 )]
 final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Positional weights over all nine digits; the ninth (weight 1) is the check digit (docs/reference/ee.md#ee-vat-provenance). */
     private const WEIGHTS = [3, 7, 1, 3, 7, 1, 3, 7, 1];

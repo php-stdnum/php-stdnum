@@ -26,6 +26,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stdnum\Support\SwedishIdentityNumber;
 use Stringable;
@@ -82,7 +83,10 @@ use Stringable;
 )]
 final readonly class Personnummer implements EncodesSex, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = PersonnummerFormat::class;
 
     public string $value;
 
@@ -279,7 +283,7 @@ final readonly class Personnummer implements EncodesSex, TemporalDetectable, For
     {
         return match ($format) {
             PersonnummerFormat::Raw => $this->value,
-            PersonnummerFormat::Masked => Mask::window($this->value, 0, 8),
+            PersonnummerFormat::Masked => Mask::window($this->value),
             PersonnummerFormat::Separated => substr($this->value, 0, 8).'-'.substr($this->value, 8),
         };
     }
@@ -292,5 +296,11 @@ final readonly class Personnummer implements EncodesSex, TemporalDetectable, For
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

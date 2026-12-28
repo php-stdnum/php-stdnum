@@ -25,6 +25,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -32,7 +33,10 @@ use Stringable;
 #[NumberType(iso: Iso::ZA, kind: Kind::Company, name: 'South African enterprise registration number', abbreviation: 'CIPC', id: 'za.enterprise_registration_number')]
 final readonly class EnterpriseRegistrationNumber implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = EnterpriseRegistrationNumberFormat::class;
 
     private SensitiveParameterValue $number;
 

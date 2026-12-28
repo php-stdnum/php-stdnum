@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -52,7 +53,10 @@ use Stringable;
 )]
 final readonly class Nino implements Detectable, Fakeable, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NinoFormat::class;
 
     public string $value;
 
@@ -160,7 +164,7 @@ final readonly class Nino implements Detectable, Fakeable, Formattable, Semantic
     {
         return match ($format) {
             NinoFormat::Raw => $this->value,
-            NinoFormat::Masked => Mask::window($this->value, 1, 7),
+            NinoFormat::Masked => Mask::window($this->value),
             NinoFormat::Separated => substr($this->value, 0, 2).' '.substr($this->value, 2, 2).' '.substr($this->value, 4, 2).' '.substr($this->value, 6, 2).' '.$this->value[8],
         };
     }
@@ -173,5 +177,11 @@ final readonly class Nino implements Detectable, Fakeable, Formattable, Semantic
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

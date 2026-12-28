@@ -26,6 +26,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BulgarianEgn;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -90,7 +91,10 @@ use Stringable;
 )]
 final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = EgnFormat::class;
 
     public string $value;
 
@@ -234,7 +238,7 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
     {
         return match ($format) {
             EgnFormat::Raw => $this->value,
-            EgnFormat::Masked => Mask::window($this->value, 0, 6),
+            EgnFormat::Masked => Mask::window($this->value),
             EgnFormat::Separated => substr($this->value, 0, 6).'-'.substr($this->value, 6),
         };
     }
@@ -247,6 +251,12 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     /** For the personal registration route replaced in 2024. */

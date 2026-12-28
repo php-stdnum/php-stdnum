@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -42,7 +43,10 @@ use Stringable;
 #[NumberType(iso: Iso::BR, kind: Kind::Person, name: 'Brazilian individual taxpayer register number', localName: 'Cadastro de Pessoas Físicas', abbreviation: 'CPF', additionalKinds: [Kind::Tax], id: 'br.cpf')]
 final readonly class Cpf implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = CpfFormat::class;
 
     public string $value;
 
@@ -148,7 +152,7 @@ final readonly class Cpf implements SemanticExtractor, Detectable, Fakeable, For
     {
         return match ($format) {
             CpfFormat::Raw => $this->value,
-            CpfFormat::Masked => Mask::window($this->value, 1, 9),
+            CpfFormat::Masked => Mask::window($this->value),
             CpfFormat::Separated => substr($this->value, 0, 3).'.'.substr($this->value, 3, 3).'.'.substr($this->value, 6, 3).'-'.$this->getCheckDigits(),
         };
     }
@@ -161,5 +165,11 @@ final readonly class Cpf implements SemanticExtractor, Detectable, Fakeable, For
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

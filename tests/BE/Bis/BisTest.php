@@ -128,7 +128,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($bis->format())->toBe('85473003317')
         ->and($bis->format(BisFormat::Raw))->toBe('85473003317')
-        ->and($bis->format(BisFormat::Masked))->toBe('******033.17')
+        ->and($bis->format(BisFormat::Masked))->toBe('***********')
         ->and($bis->format(BisFormat::Separated))->toBe('85.47.30-033.17');
 });
 

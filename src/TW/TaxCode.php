@@ -26,6 +26,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -37,7 +38,10 @@ use Stringable;
 #[NumberType(iso: Iso::TW, kind: Kind::Tax, name: 'Taiwanese individual Tax Code', localName: '稅籍編號', additionalKinds: [Kind::Person], id: 'tw.tax_code')]
 final readonly class TaxCode implements EncodesBirthDate, Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = TaxCodeFormat::class;
 
     private SensitiveParameterValue $number;
 

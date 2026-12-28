@@ -549,7 +549,7 @@ choices are identified separately and have no authority grade.
 | Final suffix A–D | SOURCED | NIM39110, identity and suffix sections |
 | Accept other ordinary prefixes, including PY/PZ, without an allocation whitelist | SOURCED | NIM39110, prefix section; administrative history is not a further ordinary-prefix ban |
 | No extra numeric serial, checksum, date or demographic rejection | SOURCED | Complete NIM39110 structure; adding those fields would invent a rule |
-| Whitespace tolerance and ASCII uppercasing; Raw/Masked/Separated formats | Library decision | The compact/format contract, Privacy and disclosure and this reference; separated output is `AB 12 34 56 A`, masked output reveals the first and last character |
+| Whitespace tolerance and ASCII uppercasing; Raw/Masked/Separated formats | Library decision | The compact/format contract, Privacy and disclosure and this reference; separated output is `AB 12 34 56 A`, masked output hides every character |
 | Resource refusal, reason precedence and safe exception handling | Library decision | Validation and typed failures / Privacy and disclosure |
 | AB-only structural generation | Library decision | Sourced HMRC domain, restricted as described above |
 

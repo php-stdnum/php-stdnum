@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Stdnum\CA;
 
-/** Canonical nine-digit text or shared first/last-character masking. */
+/** Canonical nine-digit text or one asterisk per digit. */
 enum ItnFormat
 {
     case Raw;

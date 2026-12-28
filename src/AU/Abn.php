@@ -24,6 +24,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -58,7 +59,10 @@ use Stringable;
 )]
 final readonly class Abn implements Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = AbnFormat::class;
 
     public string $value;
 
@@ -186,7 +190,7 @@ final readonly class Abn implements Detectable, Formattable, Fakeable, JsonSeria
     {
         return match ($format) {
             AbnFormat::Raw => $this->value,
-            AbnFormat::Masked => Mask::window($this->value, 1, 9),
+            AbnFormat::Masked => Mask::window($this->value),
             AbnFormat::Separated => substr($this->value, 0, 2).' '.substr($this->value, 2, 3).' '.substr($this->value, 5, 3).' '.substr($this->value, 8, 3),
         };
     }
@@ -199,5 +203,11 @@ final readonly class Abn implements Detectable, Formattable, Fakeable, JsonSeria
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

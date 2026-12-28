@@ -27,6 +27,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -83,7 +84,10 @@ use Stringable;
 )]
 final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = CprFormat::class;
 
     public string $value;
 
@@ -247,7 +251,7 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
     {
         return match ($format) {
             CprFormat::Raw => $this->value,
-            CprFormat::Masked => Mask::window($this->value, 0, 6),
+            CprFormat::Masked => Mask::window($this->value),
             CprFormat::Separated => substr($this->value, 0, 6).'-'.substr($this->value, 6),
         };
     }
@@ -260,5 +264,11 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 }

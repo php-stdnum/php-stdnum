@@ -23,6 +23,7 @@ use Stdnum\Kind;
 use Stdnum\SI\Internal\VatFaker;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\Support\VatSeparators;
 use Stringable;
@@ -82,7 +83,10 @@ use Stringable;
 )]
 final readonly class Vat implements Detectable, NationalVatNumber, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = VatFormat::class;
 
     /** Positional weights over the first seven digits; the eighth is the check digit (docs/reference/si.md#si-vat-provenance). */
     private const WEIGHTS = [8, 7, 6, 5, 4, 3, 2];
@@ -222,7 +226,7 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
     {
         return match ($format) {
             VatFormat::Raw => $this->value,
-            VatFormat::Masked => Mask::window($this->value, 0, 7),
+            VatFormat::Masked => Mask::window($this->value),
             VatFormat::Separated => 'SI'.$this->value,
         };
     }

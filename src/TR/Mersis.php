@@ -24,6 +24,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -35,7 +36,10 @@ use Stringable;
 #[NumberType(iso: Iso::TR, kind: Kind::Company, name: 'Turkish Central Registry Record System number', localName: 'MERSİS numarası', abbreviation: 'MERSİS', id: 'tr.mersis')]
 final readonly class Mersis implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = MersisFormat::class;
 
     private SensitiveParameterValue $number;
 

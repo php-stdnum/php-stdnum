@@ -24,6 +24,7 @@ use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -74,7 +75,10 @@ use Stringable;
 )]
 final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = AmkaFormat::class;
 
     public string $value;
 
@@ -203,7 +207,7 @@ final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Fo
     {
         return match ($format) {
             AmkaFormat::Raw => $this->value,
-            AmkaFormat::Masked => Mask::window($this->value, 0, 6),
+            AmkaFormat::Masked => Mask::window($this->value),
         };
     }
 
@@ -215,6 +219,12 @@ final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Fo
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     /**

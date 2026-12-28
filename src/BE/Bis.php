@@ -29,6 +29,7 @@ use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -135,7 +136,10 @@ use Stringable;
 )]
 final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesDatedIdentifier;
+
+    private const MASK_FORMAT = BisFormat::class;
 
     /** Art. 5/1, the creation-date form, came into force with its publication (MB 14-07-2010). */
     private const CREATION_DATE_FORM_SINCE = '2010-07-14';
@@ -417,7 +421,7 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
     {
         return match ($format) {
             BisFormat::Raw => $this->value,
-            BisFormat::Masked => self::dotted(Mask::window($this->value, 0, 6)),
+            BisFormat::Masked => Mask::window($this->value),
             BisFormat::Separated => sprintf(
                 '%s.%s.%s-%s.%s',
                 substr($this->value, 0, 2),
@@ -439,14 +443,9 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
         return $this->value;
     }
 
-    /**
-     * Re-insert the register's own `xxxxxx xxx.xx` dot into an already-masked
-     * value. Kept separate from the masking so {@see Mask::window()} can keep its
-     * same-length guarantee — the separator is presentation, applied after.
-     */
-    private static function dotted(#[\SensitiveParameter] string $masked): string
+    /** @return array<never, never> */
+    public function __debugInfo(): array
     {
-        return substr($masked, 0, 9).'.'.substr($masked, 9, 2);
+        return [];
     }
-
 }

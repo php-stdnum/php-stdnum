@@ -47,7 +47,7 @@ it('keeps synthetic CPF zeros and masking through the generic codec and presente
     expect($number)->toBeInstanceOf(Cpf::class)->and($number->compact())->toBe('00000000191')
         ->and($number->getBody())->toBe('000000001')->and($number->getCheckDigits())->toBe('91')
         ->and($codec->parse($number)->compact())->toBe('00000000191')
-        ->and($presenter->present($number, 'masked'))->toBe('0*********1')
+        ->and($presenter->present($number, 'masked'))->toBe('***********')
         ->and($presenter->present($number, 'canonical'))->toBe('00000000191')
         ->and($presenter->present($number, CpfFormat::Separated))->toBe('000.000.001-91')
         ->and(json_encode($number, JSON_THROW_ON_ERROR))->toBe('"00000000191"')

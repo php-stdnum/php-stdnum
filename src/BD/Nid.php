@@ -26,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\MasksIdentifier;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -33,7 +34,10 @@ use Stringable;
 #[NumberType(iso: Iso::BD, kind: Kind::Person, name: 'Bangladeshi National Identity Card number', localName: 'জাতীয় পরিচয়পত্র নম্বর', abbreviation: 'NID', id: 'bd.nid')]
 final readonly class Nid implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use MasksIdentifier;
     use SerializesIdentifier;
+
+    private const MASK_FORMAT = NidFormat::class;
 
     private SensitiveParameterValue $number;
 

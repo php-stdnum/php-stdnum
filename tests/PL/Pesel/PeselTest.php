@@ -82,7 +82,7 @@ it('formats raw / masked / separated', function (): void {
 
     expect($pesel->format())->toBe('55030148659')
         ->and($pesel->format(PeselFormat::Raw))->toBe('55030148659')
-        ->and($pesel->format(PeselFormat::Masked))->toBe('55*******59')
+        ->and($pesel->format(PeselFormat::Masked))->toBe('***********')
         ->and($pesel->format(PeselFormat::Separated))->toBe('55 03 01 486 5 9');
 });
 
