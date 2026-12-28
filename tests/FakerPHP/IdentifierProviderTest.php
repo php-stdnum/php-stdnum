@@ -44,6 +44,7 @@ it('dispatches once by name and returns the original native object', function ()
     $native::$calls = [];
     $entry = Registry::resolve('ro.cnp');
     $entry['class'] = $native::class;
+    Registry::flush();
     (new ReflectionProperty(Registry::class, 'entries'))->setValue(null, [$entry]);
     $now = new DateTimeImmutable('2001-03-04T12:34:56+05:45');
     $result = providerOutcome(fn () => (new IdentifierProvider())->stdnumIdentifier('ro.cnp', seed: -17, now: $now));

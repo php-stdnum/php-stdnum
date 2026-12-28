@@ -11,7 +11,6 @@ import argparse
 import concurrent.futures
 import hashlib
 import json
-import re
 import shutil
 import stat
 import subprocess
@@ -47,7 +46,7 @@ def remove_registry_entry(data):
     positions = [index for index, line in enumerate(lines) if "'id' => 'global.isni'" in line]
     assert len(positions) == 1
     identity = positions[0]
-    start = max(index for index in range(identity) if re.fullmatch(r'  [0-9]+ => \n', lines[index]))
+    start = max(index for index in range(identity) if lines[index] == '  array (\n')
     end = next(index for index in range(identity + 1, len(lines)) if lines[index] == '  ),\n') + 1
     assert "'class' => 'Stdnum\\\\Global\\\\Isni'" in ''.join(lines[start:end])
     return ''.join(lines[:start] + lines[end:]).encode()

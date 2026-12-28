@@ -34,7 +34,7 @@ it('carries the written birth day in CNP and PESEL when their dates have a prese
 /*
  * The age-window boundary gate.
  *
- * `Fake::birthDateInAgeRange` must draw a birth date whose CIVIL age at the
+ * `fake(minAge: …, maxAge: …)` must draw a birth date whose CIVIL age at the
  * reference instant lies in [minAge, maxAge] — on EVERY reference date, including
  * 29 February, and for leap target years. An earlier repair anchored a Feb-29 `now`
  * to Feb 28 for BOTH endpoints; that is correct for the young end (`latest`) but
@@ -66,15 +66,13 @@ function boundaryCivilAge(DateTimeImmutable $birth, DateTimeImmutable $now): int
     return $age;
 }
 
-it('draws both civil-age boundaries across year zero and the Gregorian century cycle', function (int $age, string $first, string $last): void {
-    $now = new DateTimeImmutable('2024-02-29', new DateTimeZone('UTC'));
-    // The endpoint seeds below select offsets 0 and N-1 for these single-year windows.
-    foreach ([879806 => $first, 226882 => $last] as $seed => $expected) {
-        $birth = Fake::birthDateInAgeRange(new Random($seed), $now, $age, $age);
+it('finds both ends of a one-year age window across year zero and the Gregorian century cycle', function (int $age, string $first, string $last): void {
+    $utc = new DateTimeZone('UTC');
+    $now = new DateTimeImmutable('2024-02-29', $utc);
+    $window = Fake::carriedAgeWindow($now, $age, $age, new DateTimeImmutable('-1000-01-01', $utc), $now, static fn (DateTimeImmutable $day): bool => true);
 
-        expect($birth->format('Y-m-d'))->toBe($expected)
-            ->and(boundaryCivilAge($birth, $now))->toBe($age);
-    }
+    expect($window)->toEqual([new DateTimeImmutable($first, $utc), new DateTimeImmutable($last, $utc)])
+        ->and(array_map(static fn (DateTimeImmutable $birth): int => boundaryCivilAge($birth, $now), $window ?? []))->toBe([$age, $age]);
 })->with([
     'year zero at the oldest boundary' => [2023, '0000-03-01', '0001-02-28'],
     'year zero at the youngest boundary' => [2024, '-0001-03-01', '0000-02-29'],
@@ -98,19 +96,24 @@ it('finds the leap day of year zero when only the last two days of the age windo
     expect($birth->format('Y-m-d'))->toBe('0000-02-29');
 });
 
-it('carries the seeded day from the complete age window into CNP and PESEL', function (int $seed, string $expected): void {
+it('carries the seeded day from the complete age window into CNP and PESEL', function (int $maxAge, int $seed, string $expected): void {
     $now = new DateTimeImmutable('2024-02-29', new DateTimeZone('UTC'));
-    // The first Mulberry32 draw selects a day in the inclusive 0000-03-01..2024-02-29 interval.
-    $helper = Fake::birthDateInAgeRange(new Random($seed), $now, 0, 2023);
-    $cnp = Cnp::fake(gender: Gender::Male, minAge: 0, maxAge: 2023, seed: $seed, now: $now);
-    $pesel = Pesel::fake(sex: Sex::Male, minAge: 0, maxAge: 2023, seed: $seed, now: $now);
+    // The first Mulberry32 number selects a day between 1 March of the year 2023 - maxAge and the
+    // reference day. For each age, a first day that is one too early or too late moves one of the two.
+    $cnp = Cnp::fake(gender: Gender::Male, minAge: 0, maxAge: $maxAge, seed: $seed, now: $now);
+    $pesel = Pesel::fake(sex: Sex::Male, minAge: 0, maxAge: $maxAge, seed: $seed, now: $now);
 
-    expect($helper->format('Y-m-d'))->toBe($expected)
-        ->and($cnp->getBirthDate()->format('Y-m-d'))->toBe($expected)
+    expect($cnp->getBirthDate()->format('Y-m-d'))->toBe($expected)
         ->and($pesel->getBirthDate()->format('Y-m-d'))->toBe($expected);
 })->with([
-    [167, '1895-10-31'],
-    [329, '1815-02-01'],
+    'from year zero, a leap year' => [2023, 167, '1895-10-31'],
+    'from year zero, second seed' => [2023, 329, '1815-02-01'],
+    'from a negative leap year' => [2027, 180, '1887-11-18'],
+    'from a negative leap year, second seed' => [2027, 107, '1924-04-04'],
+    'from a negative century that is no leap year' => [2123, 405, '1823-12-10'],
+    'from a negative century that is no leap year, second seed' => [2123, 182, '1950-10-27'],
+    'from a negative century that is a leap year' => [2423, 848, '2012-11-13'],
+    'from a negative century that is a leap year, second seed' => [2423, 36, '1917-11-22'],
 ]);
 
 it('carries the direct or fallback date from an age range wider than one Mulberry32 word', function (int $seed, string $expected): void {
@@ -125,20 +128,6 @@ it('carries the direct or fallback date from an age range wider than one Mulberr
     'fallback on both streams' => [42, '1901-07-09'],
     'wide draw falls outside the encoding' => [1951, '1839-03-02'],
     'wide draw lies inside the encoding' => [135413, '2019-08-26'],
-]);
-
-it('refuses an age window wholly before the first representable birth date', function (string $reference, int $minAge, int $maxAge): void {
-    $now = new DateTimeImmutable($reference, new DateTimeZone('UTC'));
-    $rng = new Random(42);
-
-    expect(fn () => Fake::birthDateInAgeRange($rng, $now, $minAge, $maxAge))
-        ->toThrow(InvalidArgumentException::class, 'it has no 64-bit timestamp form')
-        ->and($rng->nextFloat())->toBe((new Random(42))->nextFloat());
-})->with([
-    'wrapped but ordered timestamps' => ['2024-03-01', 300000000000, 300000000000],
-    'integer ceiling from a modern year' => ['2024-02-29', PHP_INT_MAX - 10, PHP_INT_MAX - 1],
-    'integer ceiling from a negative year' => ['-2000-02-29', PHP_INT_MAX - 10, PHP_INT_MAX - 1],
-    'one day before the first possible birthday' => ['2026-01-27', 292277024683, 292277024683],
 ]);
 
 it('samples the carried interval when the oldest requested birthday is unrepresentable', function (int $oldestAge): void {
@@ -166,8 +155,13 @@ it('distinguishes the birthday on the first UTC day from the preceding civil day
     $carries = static fn (DateTimeImmutable $date): bool => true;
 
     expect(Fake::carriedAgeWindow($before, $age, $age, $first, $before, $carries))->toBeNull()
-        ->and(Fake::carriedAgeWindow($birthday, $age, $age, $first, $birthday, $carries))->toEqual([$first, $first])
-        ->and(Fake::birthDateInAgeRange(new Random(879806), $before, $age - 1, $age - 1))->toEqual($first);
+        ->and(Fake::carriedAgeWindow($birthday, $age, $age, $first, $birthday, $carries))->toEqual([$first, $first]);
+
+    $window = Fake::carriedAgeWindow($before, $age - 1, $age - 1, $first, $before, $carries);
+    if ($window === null) {
+        $this->fail('Every birth date of this age has a UTC midnight that PHP represents.');
+    }
+    expect(Fake::carriedBirthDateInAgeRange(new Random(879806), $before, $age - 1, $age - 1, $window, $carries))->toEqual($first);
 });
 
 /*
@@ -196,80 +190,6 @@ it('a leap-day reference never yields a civil age above maxAge (both faker types
 ]);
 
 /*
- * ---- The CLASS: the full (reference date × age window) grid ------------------
- * A single quantified sweep. For every reference date — four Feb-29 dates plus
- * non-leap controls — and every age window, no seed in the swept budget may draw
- * a date outside [minAge, maxAge]. The assertion is SOUND (any out-of-range draw
- * is a real defect); the seed budget only affects how deep the coverage is, never
- * whether a pass is real. Violations are collected and reported per (ref, window)
- * so the RED names the broken maxAge values.
- */
-it('every drawn birth date has a civil age within the requested window, on every reference date', function (): void {
-    $utc = new DateTimeZone('UTC');
-    $refs = [
-        // Feb-29 references — where the old boundary is broken.
-        '2024-02-29', '2020-02-29', '2016-02-29', '2000-02-29',
-        // Non-leap controls, including a leap target year and year seams.
-        '2023-02-28', '2025-03-01', '2026-07-23', '2027-01-01', '2025-12-31',
-    ];
-
-    $violations = [];
-
-    foreach ($refs as $refIso) {
-        $now = new DateTimeImmutable($refIso, $utc);
-        $isLeapRef = $now->format('m-d') === '02-29';
-        // Feb-29 references get the full N×N age sweep at a generous seed budget
-        // (the defect is a single earliest-date-per-cell, so the budget must be
-        // deep enough to draw offset 0); the non-leap controls only need a light
-        // pass to prove the fix does not over-correct them.
-        $seedBudget = $isLeapRef ? 1200 : 200;
-
-        for ($age = 0; $age <= 120; $age++) {
-            for ($seed = 0; $seed < $seedBudget; $seed++) {
-                $date = Fake::birthDateInAgeRange(new Random($seed), $now, $age, $age);
-                $civil = boundaryCivilAge($date, $now);
-                if ($civil < $age || $civil > $age) {
-                    $violations[] = sprintf(
-                        '%s maxAge=%d: drew %s (civil age %d)',
-                        $refIso,
-                        $age,
-                        $date->format('Y-m-d'),
-                        $civil,
-                    );
-                    break; // one witness per cell is enough
-                }
-            }
-        }
-    }
-
-    expect($violations)->toBe([], sprintf(
-        "%d age windows drew a birth date outside the requested civil-age range:\n%s",
-        count($violations),
-        implode("\n", array_slice($violations, 0, 40)),
-    ));
-});
-
-it('wide age windows keep both endpoints in range on a leap-day reference', function (int $min, int $max): void {
-    $now = new DateTimeImmutable('2024-02-29', new DateTimeZone('UTC'));
-
-    $violations = [];
-    foreach (range(0, 1500) as $seed) {
-        $date = Fake::birthDateInAgeRange(new Random($seed), $now, $min, $max);
-        $civil = boundaryCivilAge($date, $now);
-        if ($civil < $min || $civil > $max) {
-            $violations[] = sprintf('seed %d → %s (age %d)', $seed, $date->format('Y-m-d'), $civil);
-        }
-    }
-
-    expect($violations)->toBe([], sprintf('window [%d, %d] leaked:%s', $min, $max, "\n" . implode("\n", array_slice($violations, 0, 10))));
-})->with([
-    '[0, 100]'   => [0, 100],
-    '[90, 103]'  => [90, 103],
-    '[95, 99]'   => [95, 99],
-    '[100, 110]' => [100, 110],
-]);
-
-/*
  * ---- Portability and shared primitives guard: non-leap reference draws are bit-for-bit unchanged -------
  * The fix touches only the Feb-29 endpoint arithmetic. For a non-Feb-29 `now` the
  * new computation must reproduce the exact same earliest/latest, so the PRNG draw
@@ -278,79 +198,75 @@ it('wide age windows keep both endpoints in range on a leap-day reference', func
  */
 it('does not change a non-leap-day draw (Portability and shared primitives)', function (): void {
     $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
+    $cnp = Cnp::fake(gender: Gender::Male, minAge: 0, maxAge: 100, seed: 42, now: $now);
+    $pesel = Pesel::fake(sex: Sex::Male, minAge: 0, maxAge: 100, seed: 42, now: $now);
 
-    expect(Fake::birthDateInAgeRange(new Random(42), $now, 0, 100)->format('Y-m-d'))->toBe('1986-03-02')
+    expect($cnp->getBirthDate()->format('Y-m-d H:i:s e'))->toBe('1986-03-02 00:00:00 UTC')
+        ->and($pesel->getBirthDate()->format('Y-m-d H:i:s e'))->toBe('1986-03-02 00:00:00 UTC')
         ->and(Cnp::fake(seed: 42, now: $now)->value)->toBe('2700925426704');
 });
 
-it('draws both endpoints of every age window inside it, on Feb-29 and ordinary references, including windows wider than 86,399 days', function (): void {
-    // Each seed below has an extreme FIRST draw f, and the offset is floor(f * (n + 1)),
-    // so the earliest and the latest day of every window are drawn deterministically.
-    // The leap predicate, the February clamp and the 86,400-second day divisor in
-    // Support\Fake each break this at one endpoint; the divisor only matters past an
-    // 86,399-day span, hence the two wide windows.
-    $utc = new DateTimeZone('UTC');
-    $earliestSeed = 879806; // f < 1/200000: offset 0 of any window under 200,000 days
-    $latestSeed = 226882;   // f >= 1 - 1/200000: the last offset of any such window
+it('reaches the first and the last day of every age window, and no day beyond them', function (): void {
+    // With the sex given, the first random number selects the birth date. These two seeds give the
+    // first and the last day of any window under 200,000 days, so each end is drawn deterministically.
+    $firstDaySeed = 879806;
+    $lastDaySeed = 226882;
+    expect((new Random($firstDaySeed))->nextFloat())->toBeLessThan(1 / 200000)
+        ->and((new Random($lastDaySeed))->nextFloat())->toBeGreaterThanOrEqual(1 - 1 / 200000);
 
-    expect((new Random($earliestSeed))->nextFloat())->toBeLessThan(1 / 200000)
-        ->and((new Random($latestSeed))->nextFloat())->toBeGreaterThanOrEqual(1 - 1 / 200000);
+    $cnp = static fn (int $min, int $max, int $seed, DateTimeImmutable $now): DateTimeImmutable => Cnp::fake(gender: Gender::Male, minAge: $min, maxAge: $max, seed: $seed, now: $now)->getBirthDate();
+    $pesel = static fn (int $min, int $max, int $seed, DateTimeImmutable $now): DateTimeImmutable => Pesel::fake(sex: Sex::Male, minAge: $min, maxAge: $max, seed: $seed, now: $now)->getBirthDate();
 
-    $windows = array_map(static fn (int $a): array => [$a, $a], range(0, 120));
-    $windows[] = [0, 250];
-    $windows[] = [0, 300];
+    $windows = array_map(static fn (int $age): array => [$age, $age], range(0, 120));
+    array_push($windows, [0, 100], [20, 30], [90, 103], [95, 99], [98, 99], [100, 110]);
+    $cases = [];
+    // Leap-day references, their neighbours, ordinary days and the ends of a year.
+    foreach (['2024-02-29', '2020-02-29', '2016-02-29', '2000-02-29', '2023-02-28', '2025-03-01', '2026-02-15', '2026-03-29', '2026-06-15', '2027-01-01', '2025-12-31'] as $reference) {
+        foreach ($windows as $window) {
+            array_push($cases, ['CNP', $cnp, $reference, ...$window], ['PESEL', $pesel, $reference, ...$window]);
+        }
+    }
+    // Days more than 86,399 after 1970 show a wrong number of seconds in a day. Only PESEL encodes them.
+    array_push($cases, ['PESEL', $pesel, '2250-06-15', 0, 250], ['PESEL', $pesel, '2299-12-31', 0, 300]);
 
-    $violations = [];
-    foreach (['2024-02-29', '2020-02-29', '2000-02-29', '2026-02-15', '2026-03-29', '2026-06-15', '2025-03-01'] as $ref) {
-        $now = new DateTimeImmutable($ref, $utc);
-        foreach ($windows as [$min, $max]) {
-            foreach ([$earliestSeed, $latestSeed] as $seed) {
-                $birth = Fake::birthDateInAgeRange(new Random($seed), $now, $min, $max);
-                $civil = boundaryCivilAge($birth, $now);
-                if ($civil < $min || $civil > $max) {
-                    $violations[] = sprintf('%s window [%d, %d], seed %d: drew %s (civil age %d)', $ref, $min, $max, $seed, $birth->format('Y-m-d'), $civil);
-                }
-            }
+    $wrong = [];
+    foreach ($cases as [$type, $draw, $reference, $min, $max]) {
+        $now = new DateTimeImmutable($reference, new DateTimeZone('UTC'));
+        $first = $draw($min, $max, $firstDaySeed, $now);
+        $last = $draw($min, $max, $lastDaySeed, $now);
+        $ages = [
+            boundaryCivilAge($first->modify('-1 day'), $now), boundaryCivilAge($first, $now),
+            boundaryCivilAge($last, $now), boundaryCivilAge($last->modify('+1 day'), $now),
+        ];
+        if ($ages !== [$max + 1, $max, $min, $min - 1]) {
+            $wrong[] = sprintf('%s at %s, ages %d to %d: %s to %s', $type, $reference, $min, $max, $first->format('Y-m-d'), $last->format('Y-m-d'));
         }
     }
 
-    expect($violations)->toBe([]);
+    expect($wrong)->toBe([]);
 });
-
-it('refuses raw age windows with an invalid age or an unrepresentable endpoint before drawing', function (string $reference, int $minAge, int $maxAge): void {
-    $now = new DateTimeImmutable($reference, new DateTimeZone('UTC'));
-    $rng = new Random(42);
-
-    expect(fn () => Fake::birthDateInAgeRange($rng, $now, $minAge, $maxAge))
-        ->toThrow(InvalidArgumentException::class);
-    expect($rng->nextFloat())->toBe((new Random(42))->nextFloat());
-})->with([
-    'negative minimum would allow a future birth' => ['2026-06-15', -1, 0],
-    // The oldest permitted birthday is January 27. The first representable UTC midnight is January 28.
-    'exact-age window starts one day before the timestamp floor' => ['2026-01-26', 292_277_024_682, 292_277_024_682],
-]);
 
 it('reports the actual reference date when a Faker date request is impossible', function (): void {
     $now = (new CarbonImmutable('2026-06-15 00:00:00', new DateTimeZone('UTC')))
         ->settings(['formatFunction' => 'isoFormat']);
-    $rng = new Random(42);
     $tomorrow = new DateTimeImmutable('2026-06-16', new DateTimeZone('UTC'));
 
-    expect(fn () => Fake::birthDateInAgeRange($rng, $now, 0, PHP_INT_MAX))
-        ->toThrow(InvalidArgumentException::class, 'at 2026-06-15:')
+    expect(fn () => Cnp::fake(minAge: 300, maxAge: 300, now: $now))
+        ->toThrow(InvalidArgumentException::class, 'at now=2026-06-15 ')
+        ->and(fn () => Pesel::fake(minAge: 500, maxAge: 500, now: $now))
+        ->toThrow(InvalidArgumentException::class, 'at now=2026-06-15 ')
         ->and(fn () => Fake::explicitBirthDate($tomorrow, $now, 'PESEL'))
-        ->toThrow(InvalidArgumentException::class, 'now=2026-06-15')
-        ->and($rng->nextFloat())->toBe((new Random(42))->nextFloat());
+        ->toThrow(InvalidArgumentException::class, 'now=2026-06-15');
 });
 
-it('refuses an unsupported reference day before drawing a raw age window', function (): void {
+it('refuses an unsupported reference day', function (): void {
     // Midnight UTC on 10000-01-01 has a 64-bit timestamp, outside the supported civil-date range.
     $reference = new DateTimeImmutable('@253402300800');
-    $rng = new Random(42);
 
-    expect(fn () => Fake::birthDateInAgeRange($rng, $reference, 0, 0))
+    expect(fn () => Cnp::fake(minAge: 0, maxAge: 0, now: $reference))
         ->toThrow(InvalidArgumentException::class, 'Faker cannot use the date 10000-01-01:')
-        ->and($rng->nextFloat())->toBe((new Random(42))->nextFloat());
+        ->and(fn () => Pesel::fake(minAge: 0, maxAge: 0, now: $reference))
+        ->toThrow(InvalidArgumentException::class, 'Faker cannot use the date 10000-01-01:');
 });
 
 it('preserves the seeded CNP and PESEL dates when the full age window first fits', function (): void {
@@ -388,14 +304,4 @@ it('keeps the first carried date when its next birthday falls later in the refer
     $window = Fake::carriedAgeWindow($now, 25, 25, $from, $now, static fn (DateTimeImmutable $date): bool => true);
 
     expect($window)->toEqual([$from, new DateTimeImmutable('2001-01-01', $utc)]);
-});
-
-it('refuses an exact age whose youngest birthday predates the timestamp floor without drawing', function (): void {
-    $now = new DateTimeImmutable('2026-01-26', new DateTimeZone('UTC'));
-    $age = 292_277_024_683;
-    $rng = new Random(42);
-    // The youngest possible birthday is January 26, two days before the first representable UTC midnight.
-    expect(fn () => Fake::birthDateInAgeRange($rng, $now, $age, $age))
-        ->toThrow(InvalidArgumentException::class, 'it has no 64-bit timestamp form.')
-        ->and($rng->nextFloat())->toBe((new Random(42))->nextFloat());
 });

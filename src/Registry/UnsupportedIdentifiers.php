@@ -18,12 +18,14 @@ use Stdnum\BG\Vat as BgVat;
 use Stdnum\CY\Vat as CyVat;
 use Stdnum\CZ\Rc as CzRc;
 use Stdnum\DE\IdNr as DeIdNr;
+use Stdnum\DE\Svnr as DeSvnr;
 use Stdnum\DE\Vat as DeVat;
 use Stdnum\DK\Cpr as DkCpr;
 use Stdnum\ES\Vat as EsVat;
 use Stdnum\EU\Vat as EuVat;
 use Stdnum\FI\Hetu as FiHetu;
 use Stdnum\FR\Nir;
+use Stdnum\GB\Internal\VatChecksum;
 use Stdnum\GR\Amka as GrAmka;
 use Stdnum\GR\Vat as GrVat;
 use Stdnum\HU\Adoazonosito as HuAdoazonosito;
@@ -37,6 +39,7 @@ use Stdnum\LU\Matricule as LuMatricule;
 use Stdnum\MT\IdentityCard as MtIdentityCard;
 use Stdnum\NL\Bsn as NlBsn;
 use Stdnum\PL\Vat as PlVat;
+use Stdnum\PT\CitizenCard;
 use Stdnum\PT\Vat as PtVat;
 use Stdnum\SE\Personnummer as SePersonnummer;
 use Stdnum\Support\CzechoslovakBirthNumber;
@@ -44,9 +47,11 @@ use Stdnum\Support\Mod97Complement;
 use Stdnum\Support\VatSeparators;
 
 /**
- * The curated register of **real, issued identifiers this library deliberately
- * does not validate** — the "out-of-scope ≠ invalid" declaration required by
- * docs/development/architecture.md#validation-and-typed-failures.
+ * The curated register of **real, issued identifiers outside the scope of a
+ * neighbouring type** — the "out-of-scope ≠ invalid" declaration required by
+ * docs/development/architecture.md#validation-and-typed-failures. Most of them
+ * have no validator in this library. Where an identifier has gained its own type,
+ * such as `de.svnr`, the reason names that type.
  *
  * A narrowing fix can correctly refuse a value that is a *different, real*
  * identifier (a foreigner code, a waiting number). Refusing it is right; leaving
@@ -582,16 +587,7 @@ final class UnsupportedIdentifiers
                         return false;
                     }
 
-                    // HMRC mod-97: weights 8..2 over the first 7 digits + the last
-                    // two digits as a number; valid when that sum, or that sum + 55,
-                    // is divisible by 97.
-                    $body = $m[1];
-                    $sum = (int) substr($body, 7, 2);
-                    foreach ([8, 7, 6, 5, 4, 3, 2] as $i => $weight) {
-                        $sum += $weight * (int) $body[$i];
-                    }
-
-                    return $sum % 97 === 0 || ($sum + 55) % 97 === 0;
+                    return VatChecksum::isValid($m[1]);
                 },
                 'reason' => 'Under the Windsor Framework, Northern Ireland VAT numbers keep the GB 9-/12-digit format under the `XI` country prefix and are live in VIES ("XI… Available"). The `EU\Vat` dispatcher has no `XI` route (there is no `Iso::XI`), so an `XI…` value is `InvalidComponent`, indistinguishable from a typo — unless it is a well-formed NI VAT number, which this registry recognises: the matcher applies HMRC\'s published GB **mod-97 / mod-97-55** check-digit test to the 9-digit body (the 12-digit form adds an unchecked 3-digit branch), so only a value that is actually a valid GB-format VAT number is claimed, not any `XI`+digits string. A dedicated NI validator would require XI dispatch and GB-format checking.',
                 'source_reference' => 'docs/reference/eu.md#eu-vat-provenance-and-dispatch',
@@ -796,41 +792,15 @@ final class UnsupportedIdentifiers
                 'name' => 'Rentenversicherungsnummer (pension insurance number)',
                 'localName' => 'Versicherungsnummer (VKVV § 2)',
                 'relatedType' => DeIdNr::class,
-                // Sourced shape and check (VKVV § 2; Anlage 13 of the issuers' joint
-                // principles): two digits from the published area-number list, six digits, a
-                // capital A-Z, three digits, the last the § 2(6) check digit. Positions 3-8 are not
-                // checked as a date: § 2(3) leaves their form to the issuers when the birth date is
-                // not proven. It can never claim a valid IdNr: it needs a letter.
+                // DE\Svnr holds the sourced shape, area numbers and check digit (VKVV § 2; Anlage 13
+                // of the issuers' joint principles). It can never claim a valid IdNr: it needs a
+                // letter.
                 'matches' => static function (#[\SensitiveParameter] string $value): bool {
                     // Normalise exactly as DE\IdNr does (whitespace, - . / ,) so classify() and
                     // IdNr::check() agree.
                     $normalized = preg_replace('/[\s\-.\/,]+/', '', $value) ?? $value;
-                    if (preg_match('/^(\d{2})\d{6}([A-Z])\d{3}$/', $normalized, $m) !== 1) {
-                        return false;
-                    }
 
-                    // The area numbers Anlage 13 permits; 40, which the VKVV Anlage gives the ZfA's
-                    // Zulagenummer (a different identifier built the same way), is not among them.
-                    $area = (int) $m[1];
-                    $allowed = ($area >= 2 && $area <= 4) || ($area >= 8 && $area <= 21) || ($area >= 23 && $area <= 26)
-                        || in_array($area, [28, 29, 38, 39, 68, 69, 89], true)
-                        || ($area >= 42 && $area <= 44) || ($area >= 48 && $area <= 61) || ($area >= 63 && $area <= 66)
-                        || ($area >= 78 && $area <= 82);
-                    if (! $allowed) {
-                        return false;
-                    }
-
-                    // § 2(6): the letter becomes its two-digit place in the alphabet; the twelve
-                    // digits are weighted 2,1,2,5,7,1,2,1,2,1,2,1; the digit sums of the products
-                    // are added; the remainder mod 10 is the check digit.
-                    $digits = substr($normalized, 0, 8).sprintf('%02d', ord($m[2]) - 64).substr($normalized, 9, 2);
-                    $sum = 0;
-                    foreach ([2, 1, 2, 5, 7, 1, 2, 1, 2, 1, 2, 1] as $i => $weight) {
-                        $product = (int) $digits[$i] * $weight;
-                        $sum += intdiv($product, 10) + $product % 10;
-                    }
-
-                    return $sum % 10 === (int) $normalized[11];
+                    return DeSvnr::isValid($normalized);
                 },
                 'reason' => 'The twelve-character number the Datenstelle der Rentenversicherung assigns to every insured person — distinct from the Steueridentifikationsnummer `DE\\IdNr` models. SGB VI § 147(2): *"(2) Die Versicherungsnummer einer Person setzt sich zusammen aus 1. der Bereichsnummer des zuständigen Trägers der Rentenversicherung, 2. dem Geburtsdatum, 3. dem Anfangsbuchstaben des Geburtsnamens, 4. der Seriennummer, die auch eine Aussage über das Geschlecht einer Person enthalten darf, und 5. der Prüfziffer."* The Versicherungsnummern-, Kontoführungs- und Versicherungsverlaufsverordnung (VKVV), last amended 12.6.2020, fixes the places — *"(2) Die Bereichsnummer des vergebenden Rentenversicherungsträgers gemäß der Anlage bildet die ersten beiden Stellen."* *"Der Geburtstag und der Geburtsmonat - jeweils zweistellig - und die beiden letzten Ziffern des Geburtsjahres der Versicherten bilden die Stellen drei bis acht."* *"(4) Der Anfangsbuchstabe des Geburtsnamens des Versicherten im Zeitpunkt der Vergabe bildet die neunte Stelle."* *"(5) Die Stellen zehn und elf enthalten die Seriennummer."* — and the check: *"(6) Die zwölfte Stelle, die Prüfziffer, wird errechnet, indem der Buchstabe in der neunten Stelle durch eine zweistellige Zahl ersetzt wird, die die Position des Buchstabens im deutschen Alphabet kennzeichnet. Die Ziffern der damit zwölfstelligen Nummer werden - an der ersten Stelle beginnend - mit den Faktoren 2, 1, 2, 5, 7, 1, 2, 1, 2, 1, 2 und 1 multipliziert. Von den Produkten werden die Quersummen gebildet. Die Quersummen werden addiert. Die Summe wird durch 10 dividiert. Der verbleibende Rest ist die Prüfziffer."* The issuers\' joint data-exchange principles (GKV- Spitzenverband, DRV and BA, *Gemeinsame Grundsätze*, Anlage 13, Stand 10.04.2024, gültig ab 01.01.2025) add *"Im numerischen Teil (Stellen 1-8 und 10-12) sind nur Ziffern und für den Anfangsbuchstaben des Namens (Stelle 9) nur ein Großbuchstabe (ohne Umlaute) zugelassen."* and list the area numbers: *"Zulässig sind die Nummern „02“ - „04“, „08“ - „21“, „23“ - „26“, „28“, „29“, „38“, „39“, „42“ - „44“, „48“ - „61“, „63“ - „66“, „68“, „69“, „78“ - „82“ oder „89“."* `DE\\IdNr` accepts digits only, so a Versicherungsnummer was `InvalidFormat`, indistinguishable from a typo. The matcher normalises as `DE\\IdNr` does (whitespace, `-`, `.`, `/`, `,`) and claims an area number from that list, six digits, a capital A–Z and three digits, the last of them the § 2(6) check digit. It cannot claim a valid IdNr, by construction: it needs a letter, and `DE\\IdNr` consults it only at its format rejection. Positions 3–8 are not checked as a date: § 2(3) leaves their form to the issuers when the birth date is not proven, and Anlage 13 says only *"Das Geburtsdatum muss grundsätzlich logisch richtig sein."* RESIDUAL: (a) area number 40, which the VKVV Anlage gives the ZfA\'s Zulagenummer, a different identifier built the same way, is not claimed (Anlage 13 omits it too); (b) Anlage 13 lists 78 and 79, which the VKVV Anlage of 2004 does not, and they are claimed; (c) the check digit lets about 1 in 10 strings of the shape through; (d) the illustration in the DRV glossary does not satisfy the published check and is not claimed; (e) Issued-number verification is unavailable: a personal identifier with no public existence oracle. For standalone validation select DE\\Svnr (docs/reference/de.md#de-svnr-provenance).',
                 'source_reference' => 'docs/reference/de.md#de-idnr-provenance',
@@ -1082,11 +1052,9 @@ final class UnsupportedIdentifiers
                 'name' => 'Cartão de Cidadão document number',
                 'localName' => 'número de documento do cartão de cidadão',
                 'relatedType' => PtVat::class,
-                // Sourced shape and check (Lei 7/2007 art. 17.º; AMA, Validação de Número de
-                // Documento do Cartão de Cidadão v1.0): the 8-digit civil number, its check digit, a
-                // two-character version A-Z/0-9 and a check digit over all twelve characters (A=10 ..
-                // Z=35, every second from the right doubled, 9 subtracted above 9, sum mod 10 = 0).
-                // It can never claim a valid NIF: twelve characters, not nine.
+                // PT\CitizenCard holds the sourced shape and check digit (Lei 7/2007 art. 17.º; AMA,
+                // Validação de Número de Documento do Cartão de Cidadão v1.0). It can never claim a
+                // valid NIF: twelve characters, not nine.
                 'matches' => static function (#[\SensitiveParameter] string $value): bool {
                     // Normalise exactly as PT\Vat does (VatSeparators + leading-PT strip) so
                     // classify() and Vat::check() agree.
@@ -1094,23 +1062,8 @@ final class UnsupportedIdentifiers
                     if (str_starts_with($normalized, 'PT')) {
                         $normalized = substr($normalized, 2);
                     }
-                    if (preg_match('/^\d{9}[A-Z0-9]{2}\d$/', $normalized) !== 1) {
-                        return false;
-                    }
 
-                    $sum = 0;
-                    foreach (str_split(strrev($normalized)) as $i => $char) {
-                        $digit = ctype_digit($char) ? (int) $char : ord($char) - 55;
-                        if ($i % 2 === 1) {
-                            $digit *= 2;
-                            if ($digit > 9) {
-                                $digit -= 9;
-                            }
-                        }
-                        $sum += $digit;
-                    }
-
-                    return $sum % 10 === 0;
+                    return CitizenCard::isValid($normalized);
                 },
                 'reason' => 'The document number of a Portuguese citizen card: the holder\'s civil identification number, its check digit, a two-character version and a check digit over the whole; it changes with each card and is distinct from the NIF `PT\\Vat` models. Lei n.º 7/2007 (consolidated text on diariodarepublica.pt, latest amendment Lei n.º 19-A/2024): *"Artigo 17.º Número de documento e número de versão do cartão de cidadão 1 - A cada cartão de cidadão é atribuído um número de documento, constituído por três caracteres, sendo dois alfanuméricos e um dígito de controlo, antecedidos pelo número de identificação civil do respectivo titular."* The Agência para a Modernização Administrativa, *Validação de Número de Documento do Cartão de Cidadão* (versão 1.0, 26 January 2009), gives the format, *"O número de documento é constituído por 4 elementos distintos, sendo que se encontra visível na parte frontal do Cartão de Cidadão. Formato: DDDDDDDD C AAT Onde: D- Número de Identificação Civil [0.. 9] C – Check Digit do Número de Identificação Civil [0.. 9] A – Versão [A.. Z, 0.. 9] T – Check Digit Número de Documento [0.. 9]"*, and the check, *"1. Efectuando uma contagem da direita para a esquerda do número de documento, duplicar o valor de cada 2º elemento, sendo que as letras deverão ser substituídas de acordo com a tabela de conversão presente neste documento; 2. No caso do resultado da duplicação ser igual ou superior a 10, subtrair 9 ao seu valor; 3. Somar a totalidade dos valores obtidos; 4. Ao valor obtido, deve-se calcular o resto da sua divisão por 10, sendo que se esse valor for 0 o número de documento é válido."*, with letters converted A=10 to Z=35; its worked example, *"Como exemplo, e usando o número de documento 00000000 0 ZZ4"*, is valid by that check. `PT\\Vat` refused it as `InvalidFormat` (a letter in the version) or `InvalidLength` (an all-digit version), indistinguishable from a typo. The matcher normalises as `PT\\Vat` does (`VatSeparators`, optional `PT`) and claims nine digits, two characters from A–Z and 0–9 and a digit, the twelve passing AMA\'s check. It cannot claim a valid NIF, by construction: twelve characters against nine, consulted only at the format and length rejections. RESIDUAL: (a) the civil number\'s own check digit C is not checked, as no document read states its algorithm; (b) the whole-number check lets 1 in 10 strings of the shape through; (c) Issued-number verification is unavailable: no public existence oracle. The independent pt.citizen_card validator (docs/reference/pt.md#pt-citizen-card-provenance) covers the documented card profile. This VAT matcher retains the VAT parser’s historical separator and prefix recognition.',
                 'source_reference' => 'docs/reference/pt.md#pt-vat-provenance',

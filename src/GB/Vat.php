@@ -72,7 +72,7 @@ final readonly class Vat implements SemanticExtractor, Detectable, BranchCorrobo
             }
 
             $normalized = strtoupper(trim($value, " \t\n\r\v\f"));
-            if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
+            if (str_starts_with($normalized, 'XI') && UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
                 throw InvalidVatException::unsupportedIdentifierClass($normalized);
             }
             if (str_starts_with($normalized, 'GB')) {

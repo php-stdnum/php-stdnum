@@ -636,6 +636,76 @@ it('rejects unsafe unknown aliases and malformed selectors before autoloading', 
     expect($loaderWorks)->toBeTrue()->and($accepted)->toBe([])->and($attempts)->toBe([])->and($rejected)->toBe(17);
 });
 
+it('keeps ID and class selectors apart after an earlier lookup', function (): void {
+    $entry = Registry::resolve('ro.cnp');
+
+    expect(Registry::resolve('RO.CNP'))->toBe($entry)
+        ->and(Registry::resolve('\\Stdnum\\RO\\Cnp\\Cnp'))->toBe($entry)
+        ->and(Registry::idFor('Stdnum\\RO\\Cnp\\Cnp'))->toBe('ro.cnp')
+        // An ID is not a class name, not even one that has just been found.
+        ->and(fn () => Registry::idFor('ro.cnp'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Registry::resolve('\\ro.cnp'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Registry::resolve('stdnum\\ro\\cnp\\cnp'))->toThrow(InvalidArgumentException::class);
+});
+
+it('forgets found entries when the registry is flushed', function (): void {
+    Registry::resolve('ro.cnp');
+    Registry::idFor('Stdnum\\RO\\Cnp\\Cnp');
+    Registry::flush();
+    // Use an empty process-local manifest. Pest resets it before every test.
+    (new ReflectionProperty(Registry::class, 'entries'))->setValue(null, []);
+
+    expect(fn () => Registry::resolve('ro.cnp'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Registry::idFor('Stdnum\\RO\\Cnp\\Cnp'))->toThrow(InvalidArgumentException::class);
+});
+
+it('reads the manifest again after a flush', function (): void {
+    (new ReflectionProperty(Registry::class, 'entries'))->setValue(null, []);
+    Registry::flush();
+
+    expect(Registry::resolve('ro.cnp')['class'])->toBe('Stdnum\\RO\\Cnp\\Cnp');
+});
+
+it('does not remember a name that it does not know', function (): void {
+    foreach (['ro.unknown', 'Stdnum\\RO\\Unknown'] as $name) {
+        expect(fn () => Registry::resolve($name))->toThrow(InvalidArgumentException::class)
+            ->and(fn () => Registry::idFor($name))->toThrow(InvalidArgumentException::class);
+    }
+
+    expect((new ReflectionProperty(Registry::class, 'found'))->getValue())->toBeNull();
+});
+
+it('lists the entries of every country in registry order, also when it is asked again', function (): void {
+    $expected = [];
+    foreach (Registry::all() as $entry) {
+        if ($entry['iso'] !== null) {
+            $expected[$entry['iso']][] = $entry;
+        }
+    }
+
+    // Ask for every country before repeating any, so entries kept under a wrong country would show.
+    foreach (['first', 'second'] as $lookup) {
+        foreach (Iso::cases() as $iso) {
+            expect(Registry::byIso($iso))->toBe($expected[$iso->value] ?? [], "{$lookup} lookup of {$iso->value}");
+        }
+    }
+});
+
+it('walks the manifest once for each country until the registry is flushed', function (): void {
+    $entries = Registry::byIso(Iso::RO);
+    $manifest = new ReflectionProperty(Registry::class, 'entries');
+    // Use an empty process-local manifest. Pest resets it before every test.
+    $manifest->setValue(null, []);
+
+    expect($entries)->not->toBeEmpty()
+        ->and(Registry::byIso(Iso::RO))->toBe($entries)
+        ->and(Registry::byIso(Iso::FR))->toBe([]);
+
+    Registry::flush();
+    $manifest->setValue(null, []);
+    expect(Registry::byIso(Iso::RO))->toBe([]);
+});
+
 it('applies the 256-byte lookup limit even to registered classes', function (): void {
     $generator = new ManifestGenerator();
     $class = str_pad('Stdnum\\DE\\Boundary', 256, 'a');

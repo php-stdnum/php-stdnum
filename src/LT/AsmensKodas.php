@@ -99,18 +99,14 @@ final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, Tempor
                 throw InvalidAsmensKodasException::invalidLength($normalized);
             }
 
-            // The declared-gap classification runs HERE — after format and length, so
-            // it cannot mask a malformed value, and before the type's own rules, so the
-            // constructor, parse() and check() all deliver the same reason. As an
-            // overlay applied only inside check(), it would let the exception path
-            // report an ordinary structural failure while check() reported the
-            // runtime distinction (docs/development/architecture.md#validation-and-typed-failures).
-            if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
-                throw InvalidAsmensKodasException::unsupportedIdentifierClass($normalized);
-            }
-
-            // The ILTU check above has already handled a leading 9.
             if ($normalized[0] < '1' || $normalized[0] > '8') {
+                // A leading 9 is an ILTU foreigner code. Classified in the constructor, so
+                // parse() and check() deliver the same reason
+                // (docs/development/architecture.md#validation-and-typed-failures).
+                if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
+                    throw InvalidAsmensKodasException::unsupportedIdentifierClass($normalized);
+                }
+
                 throw InvalidAsmensKodasException::invalidComponent($normalized);
             }
 

@@ -369,14 +369,10 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
             return $this->national->kinds();
         }
 
-        $nationalClass = $this->national::class;
-        foreach (Registry::all() as $entry) {
-            if ($entry['class'] === $nationalClass) {
-                return array_map(static fn (string $k): Kind => Kind::from($k), Registry::kindsOf($entry));
-            }
-        }
+        // The dispatcher took this class from the registry, so the lookup finds it.
+        $entry = Registry::resolve($this->national::class);
 
-        return [Kind::Vat];
+        return array_map(static fn (string $k): Kind => Kind::from($k), Registry::kindsOf($entry));
     }
 
     /**

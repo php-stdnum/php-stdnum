@@ -101,7 +101,9 @@ it('keeps the committed manifest in sync with the source attributes (no drift)',
         expect($count)->toBe(count($committed))
             ->and(is_file($path))->toBeTrue()
             ->and(file_get_contents($path) === file_get_contents($committedPath))->toBeTrue('Regeneration must reproduce the committed manifest bytes.')
-            ->and((require $path) === $committed)->toBeTrue('The generated PHP must return the complete manifest.');
+            ->and((require $path) === $committed)->toBeTrue('The generated PHP must return the complete manifest.')
+            ->and($committed === (new ManifestGenerator())->generate($root.'/src'))->toBeTrue('The manifest must hold every entry in its order.')
+            ->and(preg_match('/^  \d+ =>/m', file_get_contents($path)))->toBe(0, 'A new type must change only its own lines.');
         if (PHP_OS_FAMILY !== 'Windows') {
             expect(fileperms($directory) & 0o111)->toBe(0o111 & ~umask(), 'The new directory must be searchable wherever the umask permits.');
         }

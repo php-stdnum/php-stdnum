@@ -33,6 +33,7 @@ function memoisedTables(): array
         [IdentifierTypeRegistry::class, 'validatedMap'],
         [UnsupportedIdentifiers::class, 'entries'],
         [Registry::class, 'entries'],
+        [Registry::class, 'found'],
         [NaceCatalog::class, 'tables'],
         [CaenCatalog::class, 'tables'],
         [Naics2022Catalog::class, 'members'],

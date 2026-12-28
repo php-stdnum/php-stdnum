@@ -165,12 +165,13 @@ final class IdentifierPresenter
     private function entry(#[\SensitiveParameter] mixed $identifier): array
     {
         if (is_object($identifier)) {
-            foreach (Registry::all() as $entry) {
-                if ($identifier::class === $entry['class']) {
-                    return $entry;
-                }
+            try {
+                return Registry::resolve($identifier::class);
+            } catch (InvalidArgumentException) {
+                // An unregistered object is refused like any other unsupported value.
             }
         }
+
         throw new PresentationException('invalid_type');
     }
 }

@@ -52,7 +52,7 @@ it('resets every static property under src/, each of them a memoised table', fun
         }
     }
 
-    expect($found)->toHaveCount(11)
+    expect($found)->toHaveCount(12)
         ->and($found)->toEqualCanonicalizing(memoisedTables());
 });
 
@@ -63,9 +63,9 @@ it('builds each memoised table when a test reads it', function (): void {
     IbanProfiles::forCountry('DE');
     Fields::recognized('00');
     Counties::all();
-    Belfiore::exists('F205');
+    Belfiore::name('F205');
     IdentifierTypeRegistry::assertCompatible(new TypeRegistry());
-    Registry::all();
+    Registry::resolve('ro.cnp');
     UnsupportedIdentifiers::all();
 
     foreach (memoisedTables() as [$class, $property]) {

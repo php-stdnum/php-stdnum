@@ -120,16 +120,6 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
                 throw InvalidRcException::invalidComponent($normalized, 'the nine-digit serial 000 is not assigned.');
             }
 
-            // The declared-gap classification runs HERE — after format and length, so
-            // it cannot mask a malformed value, and before the type's own rules, so the
-            // constructor, parse() and check() all deliver the same reason. Applied
-            // only inside check(), it would leave the exception path reporting an
-            // ordinary structural failure where check() reports the runtime
-            // distinction (docs/development/architecture.md#validation-and-typed-failures).
-            if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
-                throw InvalidRcException::unsupportedIdentifierClass($normalized);
-            }
-
             // Month (ČSSZ): +50 = female (shared), then +20 = the Czech RČ+ band
             // (post-2004; CZ-only). Conditional subtraction, NOT modulo — the result
             // must be a real month, which the calendar check below enforces (so an
@@ -153,6 +143,13 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
             $year = CzechoslovakBirthNumber::resolveYear((int) substr($normalized, 0, 2), $length);
             $birthDate = BirthDate::check($year, $month, (int) substr($normalized, 4, 2), $now);
             if ($birthDate->violation !== null) {
+                // An EČP adds 40 to the day, so it always fails the calendar check. Classified
+                // in the constructor, so parse() and check() deliver the same reason
+                // (docs/development/architecture.md#validation-and-typed-failures).
+                if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
+                    throw InvalidRcException::unsupportedIdentifierClass($normalized);
+                }
+
                 // NotACalendarDate (incl. an out-of-range decoded month) or InFuture.
                 throw InvalidRcException::invalidDate($normalized);
             }
