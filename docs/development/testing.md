@@ -170,7 +170,7 @@ For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a te
 
 ## Framework hosts
 
-CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `bin/check-junit.php`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, `tests/Differential/Arm.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI has 14 jobs including four library suites, the path selector and adapter analysis.
+CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `bin/check-junit.php`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, `tests/Differential/Arm.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI runs 15 jobs. The final `complete` job requires all four library suites, adapter analysis and the path selector to pass. It also checks that the application hosts passed when selected or were skipped when the selector excluded them.
 
 | Application jobs | PHP | Selection |
 | --- | --- | --- |
