@@ -211,7 +211,11 @@ if ($reason !== null) {
 
 In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
 
-English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remain unchanged through v0.5.1. We welcome community review of the other 74 locales. Their original 50 messages were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
+English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1.
+
+The community reviewed [Arabic (`ar`)](https://github.com/php-stdnum/php-stdnum/pull/30), [Thai (`th`)](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [Uzbek (`uz`)](https://github.com/php-stdnum/php-stdnum/pull/28) for v0.5.1. We merged the corrections after that release. Version 0.6.0 includes all 32 corrections to messages still in use. The other 71 locales are open for review.
+
+Outside English and Romanian, the original 50 messages were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 
 <a id="framework-integrations"></a>
 
@@ -231,6 +235,16 @@ Tests use authoritative specifications and published examples where available. F
 A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. For lookups in public services, install the separate [php-stdnum/online](https://github.com/php-stdnum/online) package. It has clients for VIES, ANAF, Companies House, Crossref, ROR and others. A request leaves your application only when your code calls a client. Submit only values you are authorized to share. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Use `$identifier->mask()` for display. An [explicit pattern](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-visible-positions) can reveal more than the default. The mask of a national personal number, such as a CNP, hides every character. [What a mask shows](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#what-a-mask-shows). Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
+
+## Community contributions
+
+Thank you to everyone who improves php-stdnum through code, documentation, identifier research and translations.
+
+- [@johnprox](https://github.com/johnprox) reviewed all 52 Uzbek messages and refined 19 of them in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+- [@ffe111](https://github.com/ffe111) suggested more natural Thai wording in the [translation review](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
+- [@mahmoodmohamad](https://github.com/mahmoodmohamad) reviewed the Arabic catalogue and improved 13 messages, including those about age limits, in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
+
+[GitHub contributors](https://github.com/php-stdnum/php-stdnum/graphs/contributors) · [Review a translation](https://github.com/php-stdnum/php-stdnum/issues/16) · [Contribution guide](https://github.com/php-stdnum/php-stdnum/blob/main/CONTRIBUTING.md)
 
 ## Documentation and project policies
 

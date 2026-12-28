@@ -19,7 +19,17 @@ Each locale has one editable `translations/<locale>.json` with 33 canonical slot
 
 ## Review and corrections
 
-English and Romanian are the reference languages. The project maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remain unchanged through v0.5.1. The review included `requirement_mismatch` and `requirement_unavailable`, the two messages added for personal requirements in v0.4.0.
+English and Romanian are the reference languages. The project maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1. The review included `requirement_mismatch` and `requirement_unavailable`, the two messages added for personal requirements in v0.4.0.
+
+The maintainer also marked Arabic, Thai and Uzbek as reviewed for v0.5.1. We merged the corrections after that release.
+
+- [@mahmoodmohamad](https://github.com/mahmoodmohamad) reviewed the Arabic catalogue and improved 13 messages in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
+- [@ffe111](https://github.com/ffe111), a native Thai speaker, [suggested wording changes](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) that we applied to 22 messages in [PR #29](https://github.com/php-stdnum/php-stdnum/pull/29).
+- [@johnprox](https://github.com/johnprox), a native Uzbek speaker, reviewed all 52 messages and refined 19 of them in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+
+Of the 54 corrections, 32 apply to the current catalogues (3 Arabic, 21 Thai and 8 Uzbek). The other 22 were for Laravel keys removed in v0.6.0. Review the 33 source messages in each locale against the current English and Romanian catalogues.
+
+The [review tracker](https://github.com/php-stdnum/php-stdnum/issues/16) lists the current status and evidence for every locale. The other 71 locales are open for review.
 
 **Fluent in a supported language?** [Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to find your locale, check its review status and comment on a single message or the whole catalogue. If everything reads well, tell us which version you checked. No PHP experience is needed.
 
@@ -28,7 +38,7 @@ The original 50 messages in the 74 additional locales were AI-drafted and indepe
 Two questions need particular attention. Is the Dzongkha term for configuration in `invalid_context` appropriate? Is “identifier” spelled correctly in Dhivehi, including in the two comparison messages?
 
 - Check negation and verbs in Pashto, sentence structure in Persian, object terminology in Faroese and pronunciation of CNP in Luxembourgish.
-- Review checksum terms in Haitian Creole, Khmer, Burmese and Sinhala, developer vocabulary in Dhivehi and Kyrgyz, and technical usage in `am`, `az`, `dz`, `ga`, `kk`, `lo`, `lt`, `mn`, `mt`, `sw`, `tg`, `tk` and `uz`.
+- Review checksum terms in Haitian Creole, Khmer, Burmese and Sinhala, developer vocabulary in Dhivehi and Kyrgyz, and technical usage in `am`, `az`, `dz`, `ga`, `kk`, `lo`, `lt`, `mn`, `mt`, `sw`, `tg` and `tk`.
 - Compare each translation with English and Romanian. Check how it explains insufficient information, how it describes age calculations and which type `invalid_target` requires.
 - The original French invitation covered 50 messages in v0.3.0. The [current French reference](https://php-stdnum.org/localization/fr.html#messages) also includes both new messages.
 
