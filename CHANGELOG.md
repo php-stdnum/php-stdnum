@@ -12,6 +12,9 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Changed
 
 - Accepting a UK VAT number, a UTR, a Czech birth number, a Lithuanian personal code or an Indian GSTIN no longer loads the catalogue of unsupported identifiers. Results are unchanged.
+- Thai messages use more familiar words for identifiers and check characters, the usual verb for filling in a form and a clearer configuration error. Thanks to native speaker [@ffe111](https://github.com/ffe111) for the [suggestions](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
+- Uzbek messages use standard technical terms, describe the sex and age indicated by a CNP more naturally and state more clearly when an identifier gives too little information. Thanks to native speaker [@johnprox](https://github.com/johnprox) for reviewing all 52 messages in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
+- Arabic messages now use “in years” to avoid grammatical agreement errors with different age limits. They also clarify input length limits, PHP class terminology and CNP validity. Thanks to [@mahmoodmohamad](https://github.com/mahmoodmohamad) for reviewing the Arabic catalogue in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
 - Framework adapters, EU VAT validation and detection in one country no longer search the whole registry for every value. Results are unchanged.
 
 ### Fixed
