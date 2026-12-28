@@ -4,60 +4,71 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
-### Removed
+## [0.6.0] - 2026-12-28
 
-- **Breaking change.** VIES verification moves to [php-stdnum/online](https://github.com/php-stdnum/online). This removes `Stdnum\Vies`, `Stdnum\Verification` and the `existenceCountryCode()` and `existenceNationalNumber()` methods on the 27 national VAT types and `Stdnum\EU\Vat`. [Migrate the client, verdicts and cache](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration) on v0.5.1 before updating the core.
-- **Breaking change.** The Laravel and Symfony integrations that served only the Romanian CNP are gone. `Stdnum\Laravel\StdnumServiceProvider` and `Stdnum\Symfony\StdnumBundle` check a CNP like every other type, with limits on age, birth date and sex. [Move a CNP check](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/cnp-migration.md)
-  - Laravel: the rule `cnp`, `RO\Cnp\Laravel\CnpRule` and `RO\Cnp\Laravel\CnpServiceProvider`. The name `cnp` is now free for a rule of your own.
-  - The Laravel catalogues no longer include the 19 `cnp_` keys. [Move direct lookups and overrides](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/cnp-migration.md#move-the-messages) to application messages or the shared rules’ reason keys. The four dotted `cnp.*` IDs in plain PHP stay available.
-  - Symfony: `RO\Cnp\Symfony\CnpConstraintValidator`, `RO\Cnp\Symfony\StdnumRoCnpBundle` and its extension. `RO\Cnp\Symfony\CnpConstraint` no longer validates. Its constructor throws in v0.6.x so Symfony’s attribute filter cannot silently drop the old check.
-- Offline validation, canonical values and the `NationalVatNumber` contract are unchanged. [Upgrade from v0.5.1](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v051)
+php-stdnum now handles offline checks only. The core library needs no third-party runtime packages. If you use VIES, migrate the verifier on v0.5.1 before updating the core. If you use the dedicated Laravel or Symfony integration for Romanian CNPs, move to the shared rules.
 
-### Added
+### Breaking changes and migration
 
-- Every registered identifier now supports `mask()` and `mask(pattern: ...)`. The default matches the existing masked presentation. A [custom pattern](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-visible-positions) can reveal different characters. `IdentifierPresenter::mask()` accepts the same patterns.
-- `PersonalRequirements` has the option `allowInferredBirthDate`. A CNP that starts with 7 or 8 does not state the century of birth. With the option, an age limit uses the most recent possible date, as the removed CNP rules did. [Example](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/personal-requirements.md#romanian-cnp-without-a-stated-century)
-- `PersonalRequirements` works without a reference day. It then compares with the current day of each check, also in a worker that runs for weeks.
-- `RO\Cnp\Cnp` lists its possible birth dates through `Contract\EncodesBirthDateCandidates`. The new interface `Contract\InfersBirthDate` adds the date that a type prefers. Only `RO\Cnp\Cnp` implements it.
-- A guide shows [which interfaces you can implement](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#implement-an-interface-in-your-application) in your application and which methods accept your class.
+**Move VIES first.** Install [php-stdnum/online](https://github.com/php-stdnum/online/blob/v0.1.0/docs/guide/vies.md#migrate-from-core-v051) alongside the existing client.
 
-### Changed
+```sh
+composer require "php-stdnum/php-stdnum:^0.5.1" "php-stdnum/online:^0.1"
+```
 
-- **The mask of every type that lists `Kind::Person` now hides every character.** This changes 54 types, such as `RO\Cnp\Cnp`, `PL\Pesel\Pesel`, `US\Ssn` and `RO\Vat`. The masks of `SE\Vat` and `GB\Utr` now hide everything too. The first and last characters that stayed visible could state a sex, a century or a region. `mask()`, `format()` with a `Masked` case, the presenter, Laravel resources and the Symfony normalizer use the new masks. Canonical values, string conversion, JSON and stored values do not change. [What a mask shows](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#what-a-mask-shows)
-- The mask of an Italian VAT number keeps only the control digit. The three digits before it name the provincial office that issued the number.
-- The mask of an IBAN keeps the country and the last four characters, such as `DE****************5140`, so people can recognise their own account. Before, it kept the first and the last character. For Brazil, Iceland, Mauritius and Seychelles, for Nordea personal accounts in Sweden and for Polish individual tax accounts and social insurance accounts, it keeps only the country.
-- `PersonalRequirements` now compares an age limit or an exact birth date with every possible birth date of a CNP that starts with 7 or 8. If all of them meet the requirement, the check succeeds. If none does, it reports `requirement_mismatch`. Before, it always reported `requirement_unavailable`. Belgian numbers already worked this way. No other type changes.
-- Accepting a UK VAT number, a UTR, a Czech birth number, a Lithuanian personal code or an Indian GSTIN no longer loads the catalogue of unsupported identifiers. Results are unchanged.
-- The 21 updated Thai messages use more familiar words for identifiers and check characters, the usual verb for filling in a form and a clearer configuration error. Thanks to native speaker [@ffe111](https://github.com/ffe111) for the [suggestions](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
-- Eight Uzbek messages use standard technical terms and explain more clearly when an identifier gives too little information. Thanks to native speaker [@johnprox](https://github.com/johnprox) for reviewing all 52 messages in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
-- Three Arabic messages clarify input length limits and the required PHP class. Thanks to [@mahmoodmohamad](https://github.com/mahmoodmohamad) for reviewing the Arabic catalogue in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
-- These 32 updates come from 54 community corrections to the v0.5.1 catalogues. The other 22 improved messages for the retired Laravel CNP keys, including wording about age limits and sex.
-- Framework adapters, EU VAT validation and detection in one country no longer search the whole registry for every value. Results are unchanged.
-- Seven classes behind the framework adapters and the method `Registry::flush()` now carry `@internal`. Static analysis can now flag calls to them. Review direct uses before upgrading.
-- `print_r()` and `var_dump()` now hide the number of every type that lists `Kind::Person` and not `Kind::Vat`. This adds 44 types, such as `RO\Cnp\Cnp` and `US\Ssn`. The British UTR is hidden too, because it can belong to a person. Value access, string conversion, JSON, native serialization, `var_export()` and `dump()` still show it. `EU\Eori` and most VAT types still show their number in `print_r()` and `var_dump()` too, and it can be personal. [Guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#protect-diagnostics-and-application-data)
+1. Replace the client and cache observer. Supply a PSR-18 client and both PSR-17 factories for the JSON POST request and its body. Handle each verdict explicitly. Keep an undetermined check pending.
+2. [Remove conditions on retired symbols](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/online-verification.md#eligible-vat-types). Version 0.6.0 removes `Stdnum\Vies`, `Stdnum\Verification` and the methods `existenceCountryCode()` and `existenceNationalNumber()` on the 27 national VAT types and `Stdnum\EU\Vat`. Checks such as `instanceof ExistenceVerifiable`, `method_exists()`, `class_exists()` and registry filters can silently skip verification.
+3. Migrate or expire stored verification results while v0.5.1 can still read them. A missing enum can make `unserialize()` return `false` for the whole payload or cause PHP to discard the session. Test sessions, queues and workers before [updating the core](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/online-verification.md#check-a-registration).
 
-### Fixed
+**Move CNP checks to the shared adapters.** [Switch plain checks on v0.5.1](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/cnp-migration.md#update-and-roll-back) and move age and sex requirements with the upgrade.
 
-- `IDENTIFIERS.md` now links to the published API guide. The Composer package does not contain the file it pointed to.
-- Four error messages and three explanations in `IDENTIFIERS.md` no longer join words and numbers. The messages belong to the Austrian, Lithuanian and Slovenian generators and to the Belgian OGM/VCS check.
-- Registry explanations, the [generation catalogue](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/faker-quality.md) and the reference pages gained many missing spaces between words and numbers.
-- Symfony applications can enable `stdnum.doctrine.enabled` and also decorate `doctrine.dbal.connection_factory`. Before, the container failed to compile.
-- The FakerPHP provider names a registered type that has no generator. Before, the message was the same as for an unknown selector.
-- A Laravel application without the framework's validation service provider can boot with the package installed. The package now registers its rule when the application resolves a validator, and again if it resolves a new one.
-- `IdentifierCast` refuses an argument after the selector, such as `:ro.cnp,masked`. Before, it ignored the argument.
+- In Laravel, replace `CnpServiceProvider`, `CnpRule` and the `cnp` rule with `StdnumServiceProvider` and `stdnum:ro.cnp` or `IdentifierRule`.
+- In Symfony, replace `StdnumRoCnpBundle`, its extension and `CnpConstraintValidator` with `StdnumBundle` and `Identifier('ro.cnp')`. In 0.6.x, constructing the old `CnpConstraint` throws a `LogicException` naming its replacement. Cached mappings can bypass that safeguard.
+- The Laravel catalogues no longer include the 19 `cnp_` keys used by the old rules. A direct lookup can display the key itself. Move standalone text to application keys and [update overrides and failure codes](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/cnp-migration.md#move-the-messages). The four plain PHP `cnp.*` templates and all Symfony keys remain available.
 
-### Documentation
+### Masks and diagnostics
 
-- `php bin/console config:dump-reference stdnum` now explains each setting of the Symfony bundle and the component it needs.
+**Default masks change for 58 types.** All 298 types marked `Kind::Person` now hide every character, as do Swedish VAT and the UK UTR. Belgian RRN and BIS masks lose the dot. Italian VAT shows only the check digit. Most IBANs show the country and last four characters. [Some accounts show only the country](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/serialization.md#what-a-mask-shows).
 
-### Upgrade notes
+All 606 registered types support `$number->mask()`. A [custom pattern](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/serialization.md#choose-visible-positions) uses one `*` to hide or `#` to copy each Unicode code point in `compact()`. It must change the text and can reveal more than the default. Review snapshots, framework displays and cache keys.
 
-- **Remove every condition on the retired names.** `instanceof ExistenceVerifiable`, `method_exists()`, `class_exists()` and registry filters that refer to them become false without an error. The application then skips the VIES check and nothing reports it. [Find these conditions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#eligible-vat-types)
-- **Convert stored verification results while v0.5.1 is installed.** Without the old classes, `unserialize()` can return `false` for a whole payload and `session_start()` can discard the session. Check queues, sessions and your own storage. Restart workers after the update.
-- **Replace the old CNP rules before the update reaches production.** The plain checks `stdnum:ro.cnp` and `Identifier('ro.cnp')` already run on v0.5.1. Change checks with an age or a sex together with the update. Search for the old names, move custom messages to the new keys and clear cached configuration. Isolate queues by version and rebuild policies on upgrade and rollback. The guide lists the leftovers that fail without an error, such as a translation under an old key. [Move a CNP check](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/cnp-migration.md)
-- **Review code that stores, compares or tests masked text.** Different numbers of one type now have the same mask more often. Review each display before choosing a custom pattern.
-- **Keep a way back.** Commit the application with its `composer.json` and `composer.lock` at each step. To roll back, restore all three, run `composer install` and restart workers.
-- **Review code that uses the output of `print_r()` or `var_dump()`, such as a test or a cache key.** It no longer contains the number of the 45 types under **Changed**, so `print_r()` gives the same text for two different numbers of one type.
+`print_r()` and `var_dump()` hide the value for 45 additional types. Most VAT types and `EU\Eori` can still reveal personal data. String conversion, JSON, serialization, storage and [other dumpers](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/serialization.md#protect-diagnostics-and-application-data) still expose full values.
+
+### Age checks and public contracts
+
+A CNP starting with 7 or 8 omits the century. By default, `PersonalRequirements` checks every possible birth date. If all dates qualify, the check passes. If none qualify, it returns `requirement_mismatch`. A split decision gives `requirement_unavailable`. [`allowInferredBirthDate: true`](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/personal-requirements.md#romanian-cnp-without-a-stated-century) allows the most recent date for age limits only. Exact date comparisons still consider every candidate.
+
+Framework rules use the current UTC day on each call. Pass `now` to use a local day for parsing and comparison. In plain PHP, pass the same instant to the parser and `failure()`. An explicit `at` changes only the comparison day.
+
+`RO\Cnp\Cnp` now implements `Contract\EncodesBirthDateCandidates` and the new `Contract\InfersBirthDate`. The `NationalVatNumber` contract and canonical values are unchanged. See [which interfaces applications can implement](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/compatibility.md#implement-an-interface-in-your-application). Review direct uses of seven adapter classes and `Registry::flush()` now marked `@internal`.
+
+### Frameworks and fixes
+
+- Laravel registers the rule when the application resolves a validator. Applications without the validation provider can boot. `IdentifierCast` now rejects extra arguments such as `:ro.cnp,masked`. Pass only the selector.
+- Symfony applications can decorate Doctrine’s connection factory with `stdnum.doctrine.enabled` turned on. `php bin/console config:dump-reference stdnum` explains each setting and the component it needs.
+- The FakerPHP provider distinguishes an unknown selector from a registered type without a generator.
+- Framework adapters, EU VAT validation and single-country detection avoid repeated registry scans. Five validators can accept a value without loading the catalogue of unsupported types.
+- The inventory links to the published API guide. Registry descriptions, reference pages, the generation catalogue and four error messages have corrected spacing.
+
+### Community translations
+
+Each of the 76 catalogues now has 33 source messages, down from 52. The v0.5.1 reviews led to 54 corrections after that release. Thank you to [@johnprox](https://github.com/php-stdnum/php-stdnum/pull/28) for 19 in Uzbek, [@ffe111](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) for 22 in Thai ([PR #29](https://github.com/php-stdnum/php-stdnum/pull/29)) and [@mahmoodmohamad](https://github.com/php-stdnum/php-stdnum/pull/30) for 13 in Arabic ([PR #31](https://github.com/php-stdnum/php-stdnum/pull/31)). All 32 corrections to active messages carry over, eight in Uzbek, 21 in Thai and three in Arabic. The other 22 applied to the retired Laravel messages.
+
+### Upgrade and rollback
+
+Follow the [upgrade checklist](https://github.com/php-stdnum/php-stdnum/blob/v0.6.0/docs/guide/compatibility.md#upgrading-from-v051). Save the application code, `composer.json` and `composer.lock` together at each step. Use this command for the offline library alone.
+
+```sh
+composer require "php-stdnum/php-stdnum:^0.6"
+```
+
+After migrating any existing VIES checks, install both packages together.
+
+```sh
+composer require "php-stdnum/php-stdnum:^0.6" "php-stdnum/online:^0.1"
+```
+
+To roll back, restore the application code and both Composer files together, then run `composer install`. In either direction, isolate queues by version, clear stale caches before Composer runs application scripts, rebuild validation metadata and policies, restart workers and test the forms again.
 
 ## [0.5.1] - 2026-12-23
 
@@ -203,7 +214,8 @@ Install v0.2.x, or update an existing application's `^0.1.0` requirement to allo
 - Read and store registered identifiers canonically through native PHP and framework integrations. Select a mask explicitly for display. Validation errors and diagnostic surfaces retain their input protections.
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
 
-[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.5.1...main
+[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.6.0...main
+[0.6.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/php-stdnum/php-stdnum/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...v0.4.0

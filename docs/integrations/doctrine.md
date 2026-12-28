@@ -8,7 +8,7 @@ Use a named DBAL type for each identifier column. A successful write stores cano
 
 Install the library and a compatible DBAL version in the application. For a complete example with an entity, start with [ORM configuration](#orm-configuration).
 
-The install commands assume v0.6.0 has been released. See [upgrading from v0.5.1](../guide/compatibility.md#upgrading-from-v051).
+If you use v0.5.1, review the [upgrade steps](../guide/compatibility.md#upgrading-from-v051) first.
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6" 'doctrine/dbal:^3.10 || ^4.5'
