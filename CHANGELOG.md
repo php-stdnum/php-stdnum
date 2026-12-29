@@ -4,6 +4,10 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Added
+
+- Examples show how to [check IBAN and EU VAT fields in Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md#validate-an-iban-and-an-eu-vat-number), [compare a SIRET and SIREN in Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md#validate-a-french-siret-and-compare-its-siren) and [generate VAT fixtures with FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#generate-reproducible-tax-numbers-for-several-countries).
+
 ## [0.6.0] - 2026-12-28
 
 php-stdnum now handles offline checks only. The core library needs no third-party runtime packages. If you use VIES, migrate the verifier on v0.5.1 before updating the core. If you use the dedicated Laravel or Symfony integration for Romanian CNPs, move to the shared rules.

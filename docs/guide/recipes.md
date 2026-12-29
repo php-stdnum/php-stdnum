@@ -128,7 +128,7 @@ echo $company->value(), PHP_EOL; // 001234566
 echo $company->toSiret($site->nic)->value(), PHP_EOL; // 00123456600014
 ```
 
-For a supplier invoice, [compare the SIREN with a French VAT number](relationships.md#compare-imported-fields). A match cannot confirm registration.
+If a form collects both fields, [validate and compare the SIRET and SIREN in Symfony](../integrations/symfony.md#validate-a-french-siret-and-compare-its-siren). For a supplier invoice, [compare the SIREN with a French VAT number](relationships.md#compare-imported-fields). A match cannot confirm registration.
 
 ## Find a worked example
 
@@ -143,8 +143,8 @@ For a supplier invoice, [compare the SIREN with a French VAT number](relationshi
 | Handle an ambiguous birth century | [Compare both Belgian RRN dates](personal-requirements.md#handle-an-ambiguous-century) without choosing a century. |
 | Explain insufficient evidence | [Display both comparison outcomes](personal-requirements.md#localize-a-comparison-failure) in French. |
 | Generate test identifiers | [Replay a fixture](generation.md#reproduce-a-failed-fixture) with a fixed seed and day or [generate a specific age](personal-requirements.md#generate-an-age-constrained-fixture). |
-| Use FakerPHP | [Register php-stdnum’s provider](../integrations/fakerphp.md#install-and-register) and compare its output with native generation. |
-| Validate in Laravel | [Check an IBAN](../integrations/laravel.md#validate-an-iban) and [customize validation text](../integrations/laravel.md#messages-and-reasons). |
+| Use FakerPHP | [Register php-stdnum’s provider](../integrations/fakerphp.md#install-and-register) and [generate tax numbers for several countries](../integrations/fakerphp.md#generate-reproducible-tax-numbers-for-several-countries). |
+| Validate in Laravel | [Check an IBAN and EU VAT number](../integrations/laravel.md#validate-an-iban-and-an-eu-vat-number), [choose Romanian CNP and CUI/CIF rules](../integrations/laravel.md#form-requests-and-rules) or [customize validation text](../integrations/laravel.md#messages-and-reasons). |
 | Validate in Symfony | [Check a VAT number](../integrations/symfony.md#validate-a-field) and [apply personal requirements in a group](../integrations/symfony.md#compare-encoded-fields). |
 | Persist a typed value with Doctrine | [Write and hydrate a PESEL](../integrations/doctrine.md#store-and-read-a-pesel-with-dbal) in SQLite, then calculate age. |
 
@@ -154,4 +154,4 @@ For a supplier invoice, [compare the SIREN with a French VAT number](relationshi
 - **Detection found several matches.** Check the issuing register and column definition. A higher score records more checks, without proving which field the sender intended.
 - **A translated message appears in English.** Verify the [locale code and script](localization.md#locale-lookup-order). Frameworks use their own translator and fallback configuration.
 - **A comparison did not run.** Check field presence and structural errors first. On Symfony, also check [validation groups and cached constraints](../integrations/symfony.md#cached-constraints).
-- **An older application lacks a method.** Check the installed version with `composer show php-stdnum/php-stdnum`. A `^0.4` constraint excludes v0.5.0, which added conversions such as `Siret::toSiren()`. Run `composer require "php-stdnum/php-stdnum:^0.5.0"` and review [upgrading from v0.4.0](compatibility.md#upgrading-from-v040).
+- **An older application lacks a method.** Check the installed version with `composer show php-stdnum/php-stdnum`. A `^0.4` constraint excludes v0.5.0, which added conversions such as `Siret::toSiren()`. Review the upgrade steps for [v0.4.0](compatibility.md#upgrading-from-v040) and [v0.5.1](compatibility.md#upgrading-from-v051) before moving to the current series.

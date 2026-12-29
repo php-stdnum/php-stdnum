@@ -1,6 +1,6 @@
 # php-stdnum
 
-Validate, normalize and format identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and company numbers, personal codes, bank accounts, payment cards, passports, ISBNs and postal codes.
+Validate, normalize and format identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and tax numbers, company and personal identifiers, IBANs, payment cards, passports, ISBNs and postal codes.
 
 The core provides **typed validation failures** and works offline with no third-party runtime dependencies. Detect possible types, generate synthetic fixtures for **594 types**, extract encoded fields from **189 types** and display validation errors in **76 locales**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
 
@@ -229,10 +229,10 @@ Outside English and Romanian, the original 50 messages were AI-drafted and indep
 
 | Setup and examples | When to use it |
 | --- | --- |
-| [Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md) | Validate form fields and personal requirements, cast Eloquent attributes and mask HTTP resources. |
-| [Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md) | Apply Validator constraints and validation groups, build editable Form fields and configure Serializer output. |
+| [Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md) | Check [IBAN and EU VAT numbers](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md#validate-an-iban-and-an-eu-vat-number) or [Romanian CNP and CUI/CIF fields](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md#form-requests-and-rules), cast Eloquent attributes and mask HTTP resources. |
+| [Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md) | [Validate a French SIRET and SIREN](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md#validate-a-french-siret-and-compare-its-siren) with Symfony Validator, build editable Form fields and configure Serializer output. |
 | [Doctrine](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/doctrine.md) | Persist canonical text using DBAL types, ORM mappings and optional DoctrineBundle configuration. |
-| [FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#install-and-register) | Generate typed fixtures by selector in tests and factories. Register the provider supplied by php-stdnum explicitly on each Faker generator. |
+| [FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#install-and-register) | Register the provider on each Faker generator. Generate typed fixtures such as [synthetic tax numbers for several countries](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#generate-reproducible-tax-numbers-for-several-countries) in tests and factories. |
 
 ## Validation and privacy
 

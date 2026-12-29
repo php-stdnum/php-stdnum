@@ -2,7 +2,7 @@
 
 Start with the [installation and quick start](../README.md#installation). To find the right PHP class or framework selector for a field, search the [identifier inventory](../IDENTIFIERS.md) by country, local name, abbreviation or purpose.
 
-For copyable examples, open [PHP identifier recipes](guide/recipes.md). Try [validating EU VAT](guide/recipes.md#validate-an-eu-vat-number), [normalizing and masking](guide/recipes.md#normalize-before-storage-and-mask-for-display), [checking a Romanian CNP](guide/recipes.md#check-a-romanian-cnp) or [showing an error in French](guide/recipes.md#display-a-validation-error-in-french).
+For copyable examples, open [PHP identifier recipes](guide/recipes.md). Try [validating EU VAT](guide/recipes.md#validate-an-eu-vat-number), [checking an IBAN and reading the failure reason](reference/banking-and-securities.md#check-an-iban-without-throwing-on-invalid-input), [normalizing and masking](guide/recipes.md#normalize-before-storage-and-mask-for-display), [checking a Romanian CNP](guide/recipes.md#check-a-romanian-cnp) or [showing an error in French](guide/recipes.md#display-a-validation-error-in-french).
 
 ## Guides
 
@@ -19,7 +19,7 @@ New to this vocabulary? Start with [API concepts](reference/api.md#concepts) for
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [VAT and VIES migration](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) offline and [move VIES checks](guide/online-verification.md#check-a-registration) to php-stdnum/online |
 | [php-stdnum/online](https://github.com/php-stdnum/online) | Look up records in public services such as ANAF, Companies House, Crossref and ROR with a separate package |
-| [Move a CNP check to the shared rules](guide/cnp-migration.md) | Replace the Laravel rule `cnp`, `CnpRule`, `CnpConstraint`, the old provider or the old bundle |
+| [Move a CNP check to the shared rules](guide/cnp-migration.md) | Upgrade from the CNP-specific Laravel and Symfony integrations removed in v0.6.0 |
 | [Installation and compatibility](guide/compatibility.md) | Check PHP and framework requirements, see [what can change between releases](guide/compatibility.md#what-can-change-between-releases) or upgrade from [v0.5.1](guide/compatibility.md#upgrading-from-v051) or earlier versions |
 | [Performance and memory](guide/performance.md) | Check the v0.5.1 footprint and compare historical timing measurements |
 
@@ -41,6 +41,7 @@ New to this vocabulary? Start with [API concepts](reference/api.md#concepts) for
 ## Reference
 
 - [Identifier rules and authoritative sources](reference/README.md) by jurisdiction and subject
+- [Romanian CNP, CUI and CIF](reference/ro.md#ro-cif-vat-provenance) and the difference between national and EU VAT fields
 - [API contracts](reference/api.md) for parsing, [personal comparisons by selector](reference/api.md#comparing-personal-fields), formatting, detection and typed failures
 - [Generation by identifier](reference/faker-quality.md) for what each native generator constructs
 - [Known limitations](reference/limitations.md) and the [register of rules with incomplete evidence](../PROVENANCE.md)

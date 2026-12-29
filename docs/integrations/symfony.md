@@ -8,7 +8,7 @@ Use a standalone Validator constraint to check a field, or register the bundle i
 
 Install the packages for standalone validation. A translator, container, Form and Serializer are optional. Save each standalone example in a separate PHP file beside `composer.json` and run it with the PHP CLI. The examples below use synthetic values.
 
-If you use v0.5.1, review the [upgrade steps](../guide/compatibility.md#upgrading-from-v051) first. If your application uses `CnpConstraint` or `StdnumRoCnpBundle`, [move it to the shared constraint](../guide/cnp-migration.md#symfony).
+If you use v0.5.1, review the [upgrade steps](../guide/compatibility.md#upgrading-from-v051) first, including [CNP migration](../guide/cnp-migration.md#symfony).
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6" 'symfony/validator:7.4.*'
@@ -336,6 +336,34 @@ For a policy failure, an injected translator checks the type-specific key and th
 ## Compare related DTO fields
 
 In a class-level validation callback, wait for both fields to contain typed values before [checking consistency](../guide/relationships.md#compare-imported-fields). Attach a violation to the conflicting property only when the comparison is conclusive. For a deserialized `ca.gst_hst` account, `$account->toBusinessNumber()` returns a separate value. The account still serializes with its full program reference unless you explicitly request masking.
+
+### Validate a French SIRET and compare its SIREN
+
+Use Symfony Validator to check the establishment number (`fr.siret`) and a separately supplied legal unit number (`fr.siren`). Both fields are required here. Even if both pass, they can refer to different companies. This standalone example uses synthetic values.
+
+```php
+<?php
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\FR\Siren;
+use Stdnum\FR\Siret;
+use Stdnum\Symfony\Validator\Identifier;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Validation;
+
+$validator = Validation::createValidator();
+$site = '001 234 566 00014';
+$company = '001234566';
+$siteErrors = $validator->validate($site, [new NotBlank(), new Identifier('fr.siret')]);
+$companyErrors = $validator->validate($company, [new NotBlank(), new Identifier('fr.siren')]);
+
+if (count($siteErrors) === 0 && count($companyErrors) === 0) {
+    $embedded = Siret::parse($site)->toSiren();
+    var_dump($embedded->compact() === Siren::parse($company)->compact()); // bool(true)
+}
+```
+
+If you have only the SIRET, [`toSiren()`](../guide/recipes.md#extract-a-siren-from-a-siret) already returns a validated `Stdnum\FR\Siren`. A match cannot establish registration.
 
 ## Cached constraints
 

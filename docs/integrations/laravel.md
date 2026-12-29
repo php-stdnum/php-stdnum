@@ -1,8 +1,8 @@
 # Laravel
 
-Install the package in a Laravel 12 or 13 application. Laravel discovers the service provider, which adds the rule `stdnum` and the translated messages. Component-only applications need Illuminate Validation for rules, Database for Eloquent casts and HTTP for resources. [Compatibility and tested versions](../guide/compatibility.md)
+Install the package in a Laravel 12 or 13 application. Laravel discovers `Stdnum\Laravel\StdnumServiceProvider`, which adds the shared rule `stdnum` and the translated messages. Component-only applications need Illuminate Validation for rules, Database for Eloquent casts and HTTP for resources. [Compatibility and tested versions](../guide/compatibility.md)
 
-If you use v0.5.1, review the [upgrade steps](../guide/compatibility.md#upgrading-from-v051) first. If your application uses the old rule `cnp`, `CnpRule` or `CnpServiceProvider`, [move it to the shared rules](../guide/cnp-migration.md).
+If you use v0.5.1, review the [upgrade steps](../guide/compatibility.md#upgrading-from-v051) first, including [CNP migration](../guide/cnp-migration.md).
 
 ```sh
 composer require "php-stdnum/php-stdnum:^0.6"
@@ -10,28 +10,34 @@ composer require "php-stdnum/php-stdnum:^0.6"
 
 Each fragment lists the imports it needs. If you combine fragments in one file, import each class once.
 
-[Validate an IBAN](#validate-an-iban) · [Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Romanian CNP](#romanian-cnp) · [Manual registration](#manual-registration) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request) · [Related fields](#compare-related-form-fields) · [Upgrade notes](#upgrade-notes)
+[IBAN and EU VAT](#validate-an-iban-and-an-eu-vat-number) · [Romanian CNP and CUI/CIF](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [CNP requirements](#romanian-cnp) · [Manual registration](#manual-registration) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request) · [Related fields](#compare-related-form-fields) · [Upgrade notes](#upgrade-notes)
 
-## Validate an IBAN
+<a id="validate-an-iban"></a>
 
-Run this fragment in a Laravel route or command after application boot, with the imports at file scope. Use the `global.iban` selector from the [catalogue](https://php-stdnum.org/identifiers.html). Here a synthetic account arrives in print format. A second request changes the final digit. The inline message applies just to this field and this rule.
+## Validate an IBAN and an EU VAT number
+
+Run this fragment in a Laravel route or command after application boot, with the imports at file scope. Use `global.iban` for the account and `eu.vat` for the supplier's VAT number with its country prefix. Both checks run offline. The second request changes the last digit of the synthetic IBAN.
 
 ```php
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Validator;
 use Stdnum\Global\Iban;
 
-$rules = ['iban' => ['required', 'string', 'stdnum:global.iban']];
+$rules = [
+    'iban' => ['required', 'string', 'stdnum:global.iban'],
+    'european_vat' => ['required', 'string', 'stdnum:eu.vat'],
+];
 $messages = ['iban.stdnum' => 'Check the account number.'];
 
-$good = ['iban' => 'ES07 0012 0345 0300 0006 7890'];
+$good = ['iban' => 'ES07 0012 0345 0300 0006 7890', 'european_vat' => 'DE 135 792 460'];
 $form = Validator::make($good, $rules, $messages);
 if ($form->passes()) {
     $iban = Iban::parse($form->validated()['iban']);
     echo $iban->bankIdentifier(), PHP_EOL; // 0012
 }
 
-$input = ['iban' => 'ES07 0012 0345 0300 0006 7891'];
+$input = $good;
+$input['iban'] = 'ES07 0012 0345 0300 0006 7891';
 $bad = Validator::make($input, $rules, $messages);
 echo $bad->errors()->first('iban'), PHP_EOL;
 // Check the account number.
@@ -42,13 +48,13 @@ echo $localized->errors()->first('iban'), PHP_EOL;
 // Suma de control pentru câmpul IBAN este incorectă.
 ```
 
-Use `$iban->compact()` for authorized string storage. The rule checks the [IBAN structure](../reference/banking-and-securities.md#global-iban-provenance) offline. It cannot confirm account ownership or whether the bank can receive a transfer. The last call omits the inline message and uses the [Romanian catalogue](#messages-and-reasons) with a trusted field label. [Read more IBAN components](../guide/components.md).
+Use `$iban->compact()` for authorized string storage. The [IBAN check](../reference/banking-and-securities.md#global-iban-provenance) cannot confirm account ownership or whether the bank can receive a transfer. To verify VAT registration for intra-EU transactions, use [VIES](../guide/online-verification.md#check-a-registration) in the separate `php-stdnum/online` package. The last call omits the inline message and uses the [Romanian catalogue](#messages-and-reasons) with a trusted field label. [Read more IBAN components](../guide/components.md).
 
 For a feature test, submit both inputs to the route that applies these rules. On the second response check `$response->assertInvalid(['iban'])`. In Blade, use `@error('iban') {{ $message }} @enderror` to show the escaped error. Keep account numbers out of failure logs.
 
 ## Form Requests and rules
 
-Add a rule to the normal application Form Request. Use a selector for simple validation, or the object rule for a type with native options.
+For a Romanian company’s CUI or a CIF field in the same numeric format, use `stdnum:ro.vat`. For a person's CNP, use `stdnum:ro.cnp` or the shared `IdentifierRule` as below. The Form Request checks each field independently. Collect only the fields you need.
 
 ```php
 use Illuminate\Foundation\Http\FormRequest;
@@ -69,6 +75,8 @@ final class CustomerRequest extends FormRequest
     }
 }
 ```
+
+For storage, `Stdnum\RO\Vat` strips an optional `RO` prefix while `Stdnum\EU\Vat` requires and keeps a country prefix. Neither check establishes company or VAT registration. [Romanian identifiers](../reference/ro.md#ro-cif-vat-provenance) · [Eloquent casts](#eloquent-identifier-attributes)
 
 `stdnum:<selector>` takes one selector. Supply a trusted registry ID or exact registered class. IDs are ASCII, case-insensitive and bounded to 256 bytes. An FQCN accepts one optional leading namespace separator. The object rule accepts named native parser options and an optional `now` reference instant. Supply `now` only once. Unknown or mistyped options, positional arguments, callbacks and overriding `value` are configuration errors. [Selectors](../../IDENTIFIERS.md)
 
