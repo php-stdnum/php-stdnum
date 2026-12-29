@@ -2,7 +2,7 @@
 
 php-stdnum supplies an optional provider for [FakerPHP](https://fakerphp.org/). Register it explicitly on each generator that needs identifier fixtures. A canonical selector such as `global.isbn10` picks the same class as the native PHP call. If all you need is a standalone fixture, call the native generator directly. [Native generation](../guide/generation.md)
 
-[Registration](#install-and-register) · [Generators](#select-a-generator) · [Precedence and privacy](#provider-precedence-and-privacy) · [Personal fixtures](#constrain-a-factorys-personal-identifier) · [Related fixtures](#produce-related-fixtures)
+[Registration](#install-and-register) · [Generators](#select-a-generator) · [Tax fixtures](#generate-reproducible-tax-numbers-for-several-countries) · [Precedence and privacy](#provider-precedence-and-privacy) · [Personal fixtures](#constrain-a-factorys-personal-identifier) · [Related fixtures](#produce-related-fixtures)
 
 ## Install and register
 
@@ -36,6 +36,28 @@ var_dump($shipNumber->compact() === $native->compact()); // bool(true)
 `stdnumIdentifier($selector, ?int $seed = null, ?DateTimeImmutable $now = null)` returns a native `Fakeable` object. Choose one of the 594 native generators by its exact canonical selector from the [identifier catalogue](https://php-stdnum.org/identifiers.html). The other 12 types support validation without generation. Requesting one, such as `ch.ahv`, throws an `InvalidArgumentException` that names the type. Unknown IDs, case variants, class names and non-string selectors throw an `InvalidArgumentException` that never repeats the selector. Both refusals come before a random draw. Native generation errors propagate. For a type-specific option, call the native method directly. For instance, the `eu.vat` formatter uses the native German default. [Selector inventory](../../IDENTIFIERS.md) · [Generation domains](../reference/faker-quality.md#registered-generation-domains)
 
 An explicit seed preserves PHP's global MT state. Omitting it, or passing null, consumes one global draw per successful call, even for a fixed-value generator. FakerPHP's `seed()` affects that same stream. Pass a fixed `now` for date-dependent fixtures. FakerPHP locale selection has no effect on the chosen identifier type.
+
+## Generate reproducible tax numbers for several countries
+
+For a supplier factory, choose a national VAT selector for each country. This fragment runs after Composer autoloading. It generates synthetic German, French and Romanian numbers and converts each to its prefixed EU form.
+
+```php
+use Faker\Factory;
+use Stdnum\EU\Vat;
+use Stdnum\FakerPHP\IdentifierProvider;
+
+$faker = Factory::create();
+$faker->addProvider(new IdentifierProvider());
+$day = new \DateTimeImmutable('2026-06-15 UTC');
+$fixtures = [];
+
+foreach (['de.vat', 'fr.vat', 'ro.vat'] as $selector) {
+    $national = $faker->stdnumIdentifier($selector, seed: 42, now: $day);
+    $fixtures[$selector] = Vat::fromNational($national, now: $day)->compact();
+}
+```
+
+Each value in `$fixtures` passes the offline `eu.vat` check. To [reproduce the same values](../guide/generation.md#reproduce-a-failed-fixture), keep the php-stdnum version, selector, seed and reference day fixed. The same seed can repeat a value across rows. Generated numbers can coincide with issued ones. Keep them out of live registration checks.
 
 ## Provider precedence and privacy
 

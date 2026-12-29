@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "php-stdnum – Offline identifier validation for PHP",
+  "description": "Validate, normalize and format international identifiers offline in PHP. Check VAT and tax IDs, IBANs and other banking identifiers, ISBNs and other publication identifiers. Personal and company identifiers include Romanian CNP and CUI/CIF and French SIRET and SIREN. Generate reproducible test fixtures with PHP or FakerPHP. Integrations cover Laravel, Symfony and Doctrine.",
+  "excludeFolders": [
+    ".github", "tests", "docs/development", "LICENSES", "resources",
+    "archive", "archived", "old", "docs/old", "deprecated", "legacy",
+    "previous", "outdated", "superseded", "_snaps",
+    "benchmark", "benchmarks", "benches",
+    "i18n/zh*", "i18n/es*", "i18n/fr*", "i18n/de*", "i18n/ja*", "i18n/ko*",
+    "i18n/ru*", "i18n/pt*", "i18n/it*", "i18n/ar*", "i18n/hi*", "i18n/tr*",
+    "i18n/nl*", "i18n/pl*", "i18n/sv*", "i18n/vi*", "i18n/th*",
+    "zh-cn", "zh-tw", "zh-hk", "zh-mo", "zh-sg"
+  ],
+  "excludeFiles": [
+    "CONTRIBUTING.md",
+    "CHANGELOG.md", "changelog.md", "CHANGELOG.mdx", "changelog.mdx",
+    "LICENSE.md", "license.md", "CODE_OF_CONDUCT.md", "code_of_conduct.md", "NEWS.md"
+  ]
+}

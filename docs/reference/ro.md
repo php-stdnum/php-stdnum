@@ -4,7 +4,7 @@
 
 - [Individual tax number (NIF)](#ro-nif-and-district-codes)
 - [Personal numerical code (CNP)](#ro-cnp-provenance)
-- [Romanian VAT (CIF)](#ro-cif-vat-provenance)
+- [Romanian CUI, CIF and VAT numbers](#ro-cif-vat-provenance)
 - [Romanian cod poștal](#ro-cod-postal-provenance)
 - [Romanian national CAEN classes, revisions 2 and 3](#ro-caen-classification)
 - [Romanian passport numbers: qualified numeric representation](#ro-passport-qualification)
@@ -33,7 +33,9 @@ ANAF assigns the *număr de identificare fiscală* to individuals who need a Rom
 
 **Localized failures.** In [plain PHP](../guide/localization.md), pass a non-null result of `Cnp::check($input)` to `$messages->message($reason)`. Use `cnp.invalid` for a neutral refusal or `cnp.gender_mismatch`, `cnp.min_age` and `cnp.max_age` after applying a separate policy. A policy failure does not invalidate the number itself.
 
-In a form, use the [Laravel rule](../integrations/laravel.md#romanian-cnp) `stdnum:ro.cnp` or the [Symfony constraint](../integrations/symfony.md#validate-a-field) `Identifier('ro.cnp')`. Both accept [age limits and a sex](../guide/personal-requirements.md). Select the reader’s locale independently of Romania. The bundled messages disclose neither a submitted CNP nor its decoded attributes. Version 0.6.0 removed the separate CNP rules. [Move an existing check](../guide/cnp-migration.md)
+For a structural check, use the [Laravel rule](../integrations/laravel.md#romanian-cnp) `stdnum:ro.cnp` or the [Symfony constraint](../integrations/symfony.md#validate-a-field) `new Identifier('ro.cnp')`. To compare age or encoded sex, pass a [`PersonalRequirements` object](../guide/personal-requirements.md) to `IdentifierRule::for('ro.cnp', requirements: $policy)` in Laravel or `new Identifier('ro.cnp', requirements: $policy)` in Symfony. The Laravel string rule accepts only the selector.
+
+Select the reader’s locale independently of Romania. The bundled messages disclose neither a submitted CNP nor its decoded attributes. Version 0.6.0 removed the separate CNP rules. [Move an existing check](../guide/cnp-migration.md)
 
 The constructor and [shared parsing and validation methods](api.md#validation) take an optional `now`. Supply the same reference date when reading a historic record or reproducing a fixture. For categories 7 and 8, keep the possible birth dates alongside the inferred date.
 
@@ -128,7 +130,17 @@ Review synthetic fixtures that explicitly request a foreign-resident birth in co
 
 `ro.vat` · `Stdnum\RO\Vat`
 
-The national form has two to ten digits, starts with a nonzero digit and uses the ANAF CUI/CIF check. A thirteen-digit CNP is a separate identifier.
+For a Romanian company’s CUI (*cod unic de înregistrare*) or a CIF (*cod de identificare fiscală*) field that expects the same numeric form, use `ro.vat`. The national form has two to ten digits, starts with a nonzero digit and uses the ANAF CUI/CIF checksum. Choose the parser by the field you collect.
+
+| Field | Selector and PHP class | Canonical value |
+| --- | --- | --- |
+| [Personal numerical code (CNP)](#ro-cnp-provenance) | `ro.cnp` · `Stdnum\RO\Cnp\Cnp` | Thirteen digits |
+| National CUI/CIF | `ro.vat` · `Stdnum\RO\Vat` | Digits only, even when the input includes `RO` |
+| [EU VAT number](eu.md#country-prefix-and-dispatch) | `eu.vat` · `Stdnum\EU\Vat` | Requires and retains a country prefix. For `RO`, it checks the national part with `Stdnum\RO\Vat`. |
+
+For example, the synthetic input `RO 111 111 10` gives `11111110` with `ro.vat` and `RO11111110` with `eu.vat`. Both VAT parsers reject a CNP. A successful check cannot establish company registration, legal status or VAT registration.
+
+The separate `php-stdnum/online` package supports [ANAF lookups for a given date](https://github.com/php-stdnum/online/blob/main/docs/guide/online-anaf.md) for confirmed eligible organizations and [VIES checks](https://github.com/php-stdnum/online/blob/main/docs/guide/vies.md#check-a-registration) for intra-EU VAT registration. Keep synthetic fixtures out of both services.
 
 **Generation.** Variable nonzero-leading body of 1..9 digits plus ANAF control.
 
@@ -178,7 +190,7 @@ The national form has two to ten digits, starts with a nonzero digit and uses th
 
 ### Related identifiers
 
-- **`RO.CUI` — codul unic de înregistrare** (Oficiul Național al Registrului Comerțului (ONRC), assigned under special law; ANAF assigns a 'cod de înregistrare fiscală' to entities outside the trade register). The authority issues it for: person, tax, company. Sources: [Romania (ANAF / Ministerul Finanțelor), via the OECD AEOI portal / European TIN Portal][source-1], [Agenția Națională de Administrare Fiscală (ANAF), consolidated text][source-2], [Agenția Națională de Administrare Fiscală (ANAF), consolidated text][source-3].
+- **CUI — codul unic de înregistrare**. The CUI assigned under special law for registration with the Oficiul Național al Registrului Comerțului (ONRC) can serve personal, tax and company purposes. ANAF assigns a *cod de înregistrare fiscală* to entities outside the trade register. [Romania (ANAF / Ministerul Finanțelor), via the OECD AEOI portal / European TIN Portal][source-1] · [Tax Procedure Code][source-2] · [Fiscal Code][source-3]
 
 Further source material: [current D300 download page](https://static.anaf.ro/static/10/Anaf/Declaratii_R/300.html) · [12.0.0 XML specification, 10 February 2026](https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/structura_D300_v12.0.0_10022026.pdf)
 

@@ -49,6 +49,8 @@ The first line prints `DE135792460` for the synthetic supplier. Changing the las
 
 ## Check a registration
 
+For a new application, [install the core and online packages together](../../README.md#installation) and use `Stdnum\Online\Vies\ViesClient`. Its `verify()` method returns a `Stdnum\Online\VerificationResult`. Read `$result->verdict` and keep the check pending for `Undetermined`. [Try all three verdicts offline](#try-it-without-network-access) · [Configure VIES in PHP](https://github.com/php-stdnum/online/blob/main/docs/guide/vies.md#check-a-registration)
+
 ### Upgrade in two stages
 
 If you use the VIES client in v0.5.1, install the new package alongside it. The two clients have separate namespaces.

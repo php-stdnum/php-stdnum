@@ -740,7 +740,26 @@ var_dump($iban->compact() === 'RO82PLWR6I9MVH8VQB7IOL0G'); // bool(true)
 var_dump($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G'); // bool(true)
 ```
 
-`parse()` throws `Stdnum\Global\InvalidIbanException`. For example, `Iban::check()` returns `Stdnum\GenericInvalidReason::InvalidComponent` for an unregistered country prefix. [Shared validation methods](api.md#validation)
+### Check an IBAN without throwing on invalid input
+
+`Stdnum\Global\Iban::check()` has the signature `public static function check(#[\SensitiveParameter] string $value): ?InvalidReason`. It returns `null` for a valid IBAN or a `Stdnum\Contract\InvalidReason` describing the first failed check. The synthetic examples below show success and one possible `GenericInvalidReason` for an unknown country prefix. An input over 128 bytes gives `Stdnum\InputRejection::TooLarge` instead.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\GenericInvalidReason;
+use Stdnum\Global\Iban;
+
+var_dump(Iban::check(value: 'RO82 PLWR 6I9M VH8V QB7I OL0G')); // NULL
+$reason = Iban::check('ZZ89401814727825685140');
+var_dump($reason === GenericInvalidReason::InvalidComponent); // bool(true)
+```
+
+For a boolean, call `Iban::isValid($value)`. To get a validated IBAN object, use `Iban::parse($value)` or `Iban::tryParse($value)`. On invalid input the former throws `Stdnum\Global\InvalidIbanException` and the latter returns `null`. These checks run offline and cannot confirm account existence. [Shared validation methods](api.md#validation)
+
+### IBAN generation and validation limits
 
 `Iban::fake(string $country = 'DE', ?int $seed = null, ?DateTimeImmutable $now = null)` supports the exact country codes `DE` and `RO`. The clock has no effect. Other country codes raise `InvalidArgumentException`. Validation covers 89 SWIFT country profiles. [Banking examples](banking-examples.md#international-banking-identifiers)
 
