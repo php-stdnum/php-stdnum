@@ -219,7 +219,9 @@ In Laravel, select a bundled application locale and configure the translator’s
 
 English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues remained unchanged through v0.5.1.
 
-The community reviewed [Arabic (`ar`)](https://github.com/php-stdnum/php-stdnum/pull/30), [Thai (`th`)](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [Uzbek (`uz`)](https://github.com/php-stdnum/php-stdnum/pull/28) for v0.5.1. We merged the corrections after that release. Version 0.6.0 includes all 32 corrections to messages still in use. The other 71 locales are open for review.
+The community reviewed [Arabic (`ar`)](https://github.com/php-stdnum/php-stdnum/pull/30), [Thai (`th`)](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924) and [Uzbek (`uz`)](https://github.com/php-stdnum/php-stdnum/pull/28) for v0.5.1. We merged the corrections after that release. Version 0.6.0 includes all 32 corrections to messages still in use.
+
+The Persian (`fa`) catalogue has since received a complete review of all 33 messages, and the Kyrgyz (`ky`) catalogue has received a partial review. Six locales are fully reviewed, one is partially reviewed and 69 remain open for review.
 
 Outside English and Romanian, the original 50 messages were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 
@@ -249,6 +251,8 @@ Thank you to everyone who improves php-stdnum through code, documentation, ident
 - [@johnprox](https://github.com/johnprox) reviewed all 52 Uzbek messages and refined 19 of them in [PR #28](https://github.com/php-stdnum/php-stdnum/pull/28).
 - [@ffe111](https://github.com/ffe111) suggested more natural Thai wording in the [translation review](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8036842924).
 - [@mahmoodmohamad](https://github.com/mahmoodmohamad) reviewed the Arabic catalogue and improved 13 messages, including those about age limits, in [PR #30](https://github.com/php-stdnum/php-stdnum/pull/30).
+- [@Sukun088](https://github.com/Sukun088) suggested clearer wording for two Kyrgyz age requirements, incorporated in [PR #48](https://github.com/php-stdnum/php-stdnum/pull/48).
+- [@kiajahan](https://github.com/kiajahan), a native Persian speaker, [reviewed all 33 Persian messages](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8219245997) and suggested six wording improvements.
 
 [GitHub contributors](https://github.com/php-stdnum/php-stdnum/graphs/contributors) · [Review a translation](https://github.com/php-stdnum/php-stdnum/issues/16) · [Contribution guide](https://github.com/php-stdnum/php-stdnum/blob/main/CONTRIBUTING.md)
 
