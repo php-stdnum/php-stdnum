@@ -130,11 +130,11 @@
       </trans-unit>
       <trans-unit id="cnp_min_age">
         <source>The CNP must encode an age of at least {{ min_age }}.</source>
-        <target>CNP кодунун негизинде эсептелген жаш курак кеминде {{ min_age }} болушу керек.</target>
+        <target>CNP кодунун негизинде эсептелген жаш курак кеминде {{ min_age }} жаш болушу керек.</target>
       </trans-unit>
       <trans-unit id="cnp_max_age">
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
-        <target>CNP кодунун негизинде эсептелген жаш курак эң көп дегенде {{ max_age }} болушу керек.</target>
+        <target>CNP кодунун негизинде эсептелген жаш курак эң көп дегенде {{ max_age }} жаш болушу керек.</target>
       </trans-unit>
       <trans-unit id="requirement_mismatch" resname="stdnum.requirement_mismatch">
         <source>The identifier does not meet the requirement.</source>
