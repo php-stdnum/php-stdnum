@@ -48,7 +48,9 @@ echo $localized->errors()->first('iban'), PHP_EOL;
 // Suma de control pentru câmpul IBAN este incorectă.
 ```
 
-Use `$iban->compact()` for authorized string storage. The [IBAN check](../reference/banking-and-securities.md#global-iban-provenance) cannot confirm account ownership or whether the bank can receive a transfer. To verify VAT registration for intra-EU transactions, use [VIES](../guide/online-verification.md#check-a-registration) in the separate `php-stdnum/online` package. The last call omits the inline message and uses the [Romanian catalogue](#messages-and-reasons) with a trusted field label. [Read more IBAN components](../guide/components.md).
+Use `$iban->compact()` for authorized string storage. The [IBAN check](../reference/banking-and-securities.md#global-iban-provenance) cannot confirm account ownership or whether the bank can receive a transfer. The last call omits the inline message and uses the [Romanian catalogue](#messages-and-reasons) with a trusted field label. [Read more IBAN components](../guide/components.md).
+
+The `stdnum:eu.vat` rule leaves submitted text unchanged. This form requires a string, so after `$form->passes()` succeeds, use `Stdnum\EU\Vat::parse($form->validated()['european_vat'])` to get the object. An [Eloquent cast](#eloquent-identifier-attributes) for `eu.vat` can already supply it. If you also need to [check a supplier’s registration with VIES](../guide/online-verification.md#check-a-registration), [configure `php-stdnum/online` in Laravel](https://github.com/php-stdnum/online/blob/main/docs/guide/frameworks.md#laravel) and pass the object to the client’s `verify()` method.
 
 For a feature test, submit both inputs to the route that applies these rules. On the second response check `$response->assertInvalid(['iban'])`. In Blade, use `@error('iban') {{ $message }} @enderror` to show the escaped error. Keep account numbers out of failure logs.
 
