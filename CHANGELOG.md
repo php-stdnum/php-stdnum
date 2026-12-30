@@ -7,6 +7,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Added
 
 - Examples show how to [check IBAN and EU VAT fields in Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md#validate-an-iban-and-an-eu-vat-number), [compare a SIRET and SIREN in Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md#validate-a-french-siret-and-compare-its-siren) and [generate VAT fixtures with FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#generate-reproducible-tax-numbers-for-several-countries).
+- The Laravel and Symfony guides explain when to parse a VAT number before an [optional VIES check](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration).
 
 ## [0.6.0] - 2026-12-28
 

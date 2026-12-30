@@ -176,6 +176,10 @@ var_dump($form->isValid()); // bool(true)
 echo $form->getData()->compact(), PHP_EOL; // DE135792460
 ```
 
+The [Validator](#validate-a-field) leaves the submitted text unchanged. If a non-empty string passes `new Identifier(type: 'eu.vat')`, use `Stdnum\EU\Vat::parse($text)` to get the object. With `IdentifierType` configured for `eu.vat` as above, `$form->getData()` already returns that object for a valid, non-empty submission.
+
+Both checks run offline. For an optional [VIES registration check](../guide/online-verification.md#check-a-registration), [configure `php-stdnum/online` in Symfony](https://github.com/php-stdnum/online/blob/main/docs/guide/frameworks.md#symfony) and pass the object to the client’s `verify()` method. Skip the request if validation fails or the optional field is empty.
+
 ## Serializer
 
 Install the matching Serializer and property helpers for nested DTOs, then enable the host serializer and the identifier normalizer.
