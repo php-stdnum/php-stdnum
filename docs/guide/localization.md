@@ -12,7 +12,11 @@ The community reviewed three more locales for v0.5.1. [@mahmoodmohamad](https://
 
 The original 50 messages in the 74 locales other than English and Romanian were AI-drafted and independently AI-reviewed. The two comparison messages added in v0.4.0 received AI review in all 76 locales.
 
-The other 71 locales are open for review. [Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to suggest a change to one message or review a whole catalogue. The translation guide lists [open wording questions](../development/translations.md#review-and-corrections).
+Following v0.6.0, [@kiajahan](https://github.com/kiajahan) [reviewed all 33 Persian (`fa`) messages](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8219245997), and [@Sukun088](https://github.com/Sukun088) improved two Kyrgyz (`ky`) messages in [PR #48](https://github.com/php-stdnum/php-stdnum/pull/48).
+
+Six locales are fully reviewed, one is partially reviewed and 69 remain open for review.
+
+[Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to suggest a change to one message or review a whole catalogue. The translation guide lists [open wording questions](../development/translations.md#review-and-corrections).
 
 ## Display a typed reason
 

@@ -29,7 +29,12 @@ The maintainer also marked Arabic, Thai and Uzbek as reviewed for v0.5.1. We mer
 
 Of the 54 corrections, 32 apply to the current catalogues (3 Arabic, 21 Thai and 8 Uzbek). The other 22 were for Laravel keys removed in v0.6.0. Review the 33 source messages in each locale against the current English and Romanian catalogues.
 
-The [review tracker](https://github.com/php-stdnum/php-stdnum/issues/16) lists the current status and evidence for every locale. The other 71 locales are open for review.
+Following v0.6.0, the community provided further feedback on the current catalogues:
+
+- [@Sukun088](https://github.com/Sukun088) suggested improvements to two Kyrgyz age messages, incorporated in [PR #48](https://github.com/php-stdnum/php-stdnum/pull/48). Kyrgyz is partially reviewed.
+- [@kiajahan](https://github.com/kiajahan), a native Persian speaker, [reviewed all 33 Persian messages](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8219245997) and suggested six corrections. Persian is fully reviewed.
+
+The [review tracker](https://github.com/php-stdnum/php-stdnum/issues/16) lists the current status and evidence for every locale. Six locales are fully reviewed, one is partially reviewed and 69 remain open for review.
 
 **Fluent in a supported language?** [Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to find your locale, check its review status and comment on a single message or the whole catalogue. If everything reads well, tell us which version you checked. No PHP experience is needed.
 
@@ -37,7 +42,7 @@ The original 50 messages in the 74 additional locales were AI-drafted and indepe
 
 Two questions need particular attention. Is the Dzongkha term for configuration in `invalid_context` appropriate? Is “identifier” spelled correctly in Dhivehi, including in the two comparison messages?
 
-- Check negation and verbs in Pashto, sentence structure in Persian, object terminology in Faroese and pronunciation of CNP in Luxembourgish.
+- Check negation and verbs in Pashto, object terminology in Faroese and pronunciation of CNP in Luxembourgish.
 - Review checksum terms in Haitian Creole, Khmer, Burmese and Sinhala, developer vocabulary in Dhivehi and Kyrgyz, and technical usage in `am`, `az`, `dz`, `ga`, `kk`, `lo`, `lt`, `mn`, `mt`, `sw`, `tg` and `tk`.
 - Compare each translation with English and Romanian. Check how it explains insufficient information, how it describes age calculations and which type `invalid_target` requires.
 - The original French invitation covered 50 messages in v0.3.0. The [current French reference](https://php-stdnum.org/localization/fr.html#messages) also includes both new messages.

@@ -18,11 +18,11 @@
       </trans-unit>
       <trans-unit id="invalid_checksum" resname="stdnum.invalid_checksum">
         <source>The identifier has an invalid checksum.</source>
-        <target>مجموع کنترلی شناسه نادرست است.</target>
+        <target>کد کنترلی شناسه نادرست است.</target>
       </trans-unit>
       <trans-unit id="invalid_date" resname="stdnum.invalid_date">
         <source>The identifier has an invalid date.</source>
-        <target>شناسه حاوی تاریخ نامعتبر است.</target>
+        <target>تاریخ موجود در شناسه نامعتبر است.</target>
       </trans-unit>
       <trans-unit id="invalid_component" resname="stdnum.invalid_component">
         <source>The identifier has an invalid component.</source>
@@ -74,11 +74,11 @@
       </trans-unit>
       <trans-unit id="standalone_3">
         <source>The identifier has an invalid checksum.</source>
-        <target>مجموع کنترلی شناسه نادرست است.</target>
+        <target>کد کنترلی شناسه نادرست است.</target>
       </trans-unit>
       <trans-unit id="standalone_4">
         <source>The identifier has an invalid date.</source>
-        <target>شناسه حاوی تاریخ نامعتبر است.</target>
+        <target>تاریخ موجود در شناسه نامعتبر است.</target>
       </trans-unit>
       <trans-unit id="standalone_5">
         <source>The identifier has an invalid component.</source>
@@ -126,7 +126,7 @@
       </trans-unit>
       <trans-unit id="cnp_gender_mismatch">
         <source>The CNP must encode a {{ expected_gender }} person.</source>
-        <target>کد CNP جنسیت مورد نیاز را نشان نمی‌دهد.</target>
+        <target>جنسیت مشخص‌شده در کد CNP با جنسیت تعیین‌شده مطابقت ندارد.</target>
       </trans-unit>
       <trans-unit id="cnp_min_age">
         <source>The CNP must encode an age of at least {{ min_age }}.</source>
@@ -142,7 +142,7 @@
       </trans-unit>
       <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
         <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
-        <target>شناسه اطلاعات کافی برای بررسی اینکه آیا شرط تعیین‌شده برآورده شده است یا نه، ندارد.</target>
+        <target>اطلاعات موجود در شناسه برای بررسی شرط تعیین‌شده کافی نیست.</target>
       </trans-unit>
       <trans-unit id="standalone_10">
         <source>The identifier does not meet the requirement.</source>
@@ -150,7 +150,7 @@
       </trans-unit>
       <trans-unit id="standalone_11">
         <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
-        <target>شناسه اطلاعات کافی برای بررسی اینکه آیا شرط تعیین‌شده برآورده شده است یا نه، ندارد.</target>
+        <target>اطلاعات موجود در شناسه برای بررسی شرط تعیین‌شده کافی نیست.</target>
       </trans-unit>
     </body>
   </file>

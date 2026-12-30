@@ -9,6 +9,11 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - Examples show how to [check IBAN and EU VAT fields in Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md#validate-an-iban-and-an-eu-vat-number), [compare a SIRET and SIREN in Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md#validate-a-french-siret-and-compare-its-siren) and [generate VAT fixtures with FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#generate-reproducible-tax-numbers-for-several-countries).
 - The Laravel and Symfony guides explain when to parse a VAT number before an [optional VIES check](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md#check-a-registration).
 
+### Fixed
+
+- Clarify the age unit in two Kyrgyz validation messages. Thanks to [@Sukun088](https://github.com/Sukun088) for the suggestions in [PR #48](https://github.com/php-stdnum/php-stdnum/pull/48).
+- Improve six Persian validation messages covering checksum terminology, dates, requirement availability and CNP sex mismatch. Thanks to [@kiajahan](https://github.com/kiajahan) for the [complete review of the 33-message Persian catalogue](https://github.com/php-stdnum/php-stdnum/issues/16#issuecomment-8219245997).
+
 ## [0.6.0] - 2026-12-28
 
 php-stdnum now handles offline checks only. The core library needs no third-party runtime packages. If you use VIES, migrate the verifier on v0.5.1 before updating the core. If you use the dedicated Laravel or Symfony integration for Romanian CNPs, move to the shared rules.
